@@ -1,13 +1,15 @@
 import { cases, domainIndex, palette } from './case.js'
 import { inflate } from './util.js'
 
-export async function loadStructure(id) {
+export async function loadStructure(id, signal) {
+  signal?.throwIfAborted()
   let blob
   if (assets.coordinates?.[id]) {
     blob = await inflate(assets.coordinates[id], 'chemical/x-cif')
   } else {
+    const timeout = AbortSignal.timeout(20000)
     const response = await fetch('https://files.rcsb.org/download/' + id + '.cif', {
-      signal: AbortSignal.timeout(20000)
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout
     })
     if (!response.ok) throw new Error('RCSB 未返回结构，请检查 PDB 编号。')
     const limit = 35 * 1024 * 1024
@@ -16,7 +18,18 @@ export async function loadStructure(id) {
     blob = await response.blob()
     if (blob.size > limit) throw new Error('结构文件超过 35 MB，当前版本暂不支持。')
   }
+  signal?.throwIfAborted()
   const structure = await NGL.autoLoad(blob, { ext: 'cif', firstModelOnly: true })
+  try {
+    signal?.throwIfAborted()
+    return indexStructure(id, structure)
+  } catch (error) {
+    structure.dispose()
+    throw error
+  }
+}
+
+function indexStructure(id, structure) {
   const known = !!cases[id]
   const groups = known ? cases[id].domains.map((d) => ({ ...d, chain: d.chain || 'A' })) : []
   const indices = new Map()
@@ -66,14 +79,24 @@ export async function loadStructure(id) {
 }
 
 const workerURL = URL.createObjectURL(new Blob([assets.matcher], { type: 'text/javascript' }))
-export function estimate(model, canvas, style) {
+export function estimate(model, canvas, style, signal) {
   return new Promise((resolve, reject) => {
+    signal?.throwIfAborted()
+    const image = canvas
+      .getContext('2d', { willReadFrequently: true })
+      .getImageData(0, 0, canvas.width, canvas.height)
     const w = new Worker(workerURL)
     const timer = setTimeout(() => {
-      w.terminate()
+      done()
       reject(new Error('视角搜索超时。'))
     }, 20000)
+    function cancel() {
+      done()
+      reject(signal.reason)
+    }
+    signal?.addEventListener('abort', cancel, { once: true })
     function done() {
+      signal?.removeEventListener('abort', cancel)
       clearTimeout(timer)
       w.terminate()
     }
@@ -86,9 +109,6 @@ export function estimate(model, canvas, style) {
       if (data.error) reject(new Error(data.error))
       else resolve(data)
     }
-    const image = canvas
-      .getContext('2d', { willReadFrequently: true })
-      .getImageData(0, 0, canvas.width, canvas.height)
     w.postMessage(
       {
         image,

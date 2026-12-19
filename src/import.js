@@ -1,20 +1,12 @@
 import { selectionQueue } from './multiselect.js'
-import { $, $$, inflate } from './util.js'
+import { $, $$ } from './util.js'
+import { isPdf, loadPdfJS, pdfOptions } from './pdf.js'
+import { setupPaperReader } from './paper-reader.js'
 import { locatePanels, panelAt } from './detect.js'
 import { findIds, normalizeId } from './pdb.js'
 import { deposits, rankWithEvidence } from './deposits.js'
 
-let pdfModule
-async function loadPdfJS() {
-  if (!pdfModule) {
-    const url = async (data) => URL.createObjectURL(await inflate(data, 'text/javascript'))
-    pdfModule = await import(await url(assets.pdf))
-    pdfModule.GlobalWorkerOptions.workerSrc = await url(assets.pdfWorker)
-  }
-  return pdfModule
-}
-
-export function setupImport(onMatch, practice) {
+export function setupImport(onMatch, practice, pause) {
   const dialog = $('#importer'),
     canvas = $('#preview'),
     input = $('#id'),
@@ -64,11 +56,20 @@ export function setupImport(onMatch, practice) {
   let keepPins = false
   const open = () => {
     if (busy) return
+    $('#manualPdf').checked = false
     showEditor(false)
     msg('')
     dialog.showModal()
   }
   $('#open').onclick = open
+  const readPaper = setupPaperReader({
+    pause,
+    manual: (f, n) => {
+      open()
+      read(f, false, true, n)
+    },
+    available: () => !busy
+  })
   $('#another').onclick = () => {
     showEditor(true)
     msg('')
@@ -103,12 +104,13 @@ export function setupImport(onMatch, practice) {
   $('#drop').ondragleave = () => $('#drop').classList.remove('over')
   $('#drop').ondrop = (e) => {
     e.preventDefault()
+    e.stopPropagation()
     $('#drop').classList.remove('over')
     if (e.dataTransfer.files.length) read(e.dataTransfer.files[0])
   }
   document.addEventListener('paste', (e) => {
     const f = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'))
-    if (!f || $('#sheet').open || busy) return
+    if (!f || $('#sheet').open || $('#paper').open || busy) return
     e.preventDefault()
     if (!dialog.open) open()
     read(f)
@@ -349,8 +351,12 @@ export function setupImport(onMatch, practice) {
       candidates()
     }
   }
-  async function read(f, keep = false) {
+  async function read(f, keep = false, manual = false, startPage = 1) {
     if (busy) return
+    if (isPdf(f) && !manual && !keep && !$('#manualPdf').checked) {
+      readPaper(f)
+      return
+    }
     if (f.size > 64 * 1024 * 1024) {
       msg('文件超过 64 MB，请改用截图。')
       return
@@ -373,22 +379,16 @@ export function setupImport(onMatch, practice) {
       $('#kind').value = 'cartoon'
       draw(null)
       msg('正在本机读取…')
-      const isPDF = f.type === 'application/pdf' || /\.pdf$/i.test(f.name)
+      const isPDF = isPdf(f)
       for (const sel of ['#page', '#prev', '#next', '#total']) $(sel).hidden = !isPDF
       if (isPDF) {
         const lib = await loadPdfJS()
-        pdf = await lib.getDocument({
-          data: new Uint8Array(await f.arrayBuffer()),
-          isEvalSupported: false,
-          useSystemFonts: true,
-          useWasm: false,
-          enableXfa: false
-        }).promise
+        pdf = await lib.getDocument(pdfOptions(new Uint8Array(await f.arrayBuffer()))).promise
         $('#page').max = pdf.numPages
         $('#total').textContent = '/ ' + pdf.numPages
         lock(false)
         showEditor(true)
-        await render(1)
+        await render(startPage)
         scan(pdf, key)
       } else {
         if (!/^image\/(png|jpeg|webp)$/.test(f.type)) throw new Error('请使用 PDF、PNG、JPG 或 WebP。')
@@ -469,4 +469,5 @@ export function setupImport(onMatch, practice) {
     window.addEventListener('message', receive)
     window.parent.postMessage({ type: 'figorbit:ready' }, '*')
   }
+  return readPaper
 }

@@ -11,6 +11,7 @@ import { MolecularView } from './viewer.js'
 import { saveImage, saveScene } from './export.js'
 import { library, editLabels, applyProject, restoreCamera } from './projects.js'
 import { setupImport } from './import.js'
+import { paperSample } from './paper-sample.js'
 
 const figures = { 1: new Image(), 7: new Image(), trpc: new Image() }
 figures.trpc.src = trpcImage
@@ -436,7 +437,8 @@ function controls() {
   $('#guide').onclick = () =>
     modal(
       '使用指南',
-      '<p><b>从论文图开始</b><br>点原图右上角展开，选择虚线框查看对应的三维结构。左上方的 Fig. 1 菜单可以切到 Fig. 7。拖动旋转，滚轮缩放，右键平移。点击原图或「论文视角」随时复位。选择 TRPC4 可查看三视图示例。</p>' +
+      '<p><b>在 PDF 原文里旋转</b><br>将论文拖到窗口，或点击「整篇 PDF」。扫描后点击紫色 3D 框，拖动模型。点编号看出处或更正。问号需要核对，漏掉的结构可用「框选」补充。模型的方向是估计值，不能用于确认构象。Esc 逐层返回，关闭后不保留临时改动。</p>' +
+        '<p><b>从论文图开始</b><br>点原图右上角展开，选择虚线框查看对应的三维结构。左上方的 Fig. 1 菜单可以切到 Fig. 7。拖动旋转，滚轮缩放，右键平移。点击原图或「论文视角」随时复位。选择 TRPC4 可查看三视图示例。</p>' +
         '<p><b>读懂颜色与标注</b><br>点选结构域高亮，其他区域会暂时变灰。再次点选恢复。标注线连接到靠近各域中心的已建模骨架点。</p>' +
         '<p><b>试自己的论文</b><br>导入 PDF 或截图，点选或框选一个白底、彩色的完整分子视图，然后确认 PDB 编号。支持粘贴截图和图注。带圆点的编号有存档线索，点选后可核对 PDF 页码和上下文。非示例结构按链取色。灰度图和空白选区会被拦截，疑似示意图需要确认。</p><p><b>联合匹配</b><br>选择 A 并确认编号，点「固定 A，继续选择 B」，填写论文中 A 到 B 的转角，再选 B。可以再固定 B 选择 C。两到三幅图应为同一结构和配色。在结果中切换独立与联合方案，核对原图和三维模型。角度只用于约束，不代表绝对方向已验证。</p><p><b>自动取色</b><br>按可见链或已知结构域投影采样。点「已取色」查阅各组证据，也可改用默认色。</p>' +
         '<p><b>编辑与续读</b><br>点「编辑标注」修改名称或颜色。手动颜色优先，可在编辑中还原。用「我的项目」保存或下载含选区的文件，稍后可从当前视角继续。项目不含整份 PDF 或外部坐标。</p>' +
@@ -596,8 +598,7 @@ async function init() {
   }
   $('#crop').append(slots[0].canvas)
   controls()
-  viewer = new MolecularView()
-  setupImport(
+  const openPaper = setupImport(
     async ({ items, angles }) => {
       const job = ++ticket
       $('#loading').hidden = true
@@ -608,8 +609,17 @@ async function init() {
         [await (await fetch(trpcImage)).blob()],
         'TRPC4 · Vinayagam et al. 2018 · Fig. 2 · CC BY 4.0.jpg',
         { type: 'image/jpeg' }
-      )
+      ),
+    () => spin(false)
   )
+  const preview = () => openPaper(paperSample(figures[1], figures[7]))
+  $('#samplePaper').onclick = preview
+  viewer = new MolecularView()
+  function fromLink() {
+    if (location.hash === '#paper' && !document.querySelector('dialog[open]')) preview()
+  }
+  window.addEventListener('hashchange', fromLink)
+  fromLink()
   await showDemo(slots[0])
 }
 init().catch(problem)

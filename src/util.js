@@ -1,6 +1,9 @@
 import {
   createIcons,
   ArrowUpRight,
+  BookOpen,
+  PanelLeft,
+  ScanLine,
   Box,
   ChevronDown,
   ChevronLeft,
@@ -31,6 +34,9 @@ import {
 } from 'lucide'
 const icons = {
   ArrowUpRight,
+  BookOpen,
+  PanelLeft,
+  ScanLine,
   Box,
   ChevronDown,
   ChevronLeft,

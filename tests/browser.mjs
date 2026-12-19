@@ -28,6 +28,7 @@ async function sourceBox(x, y) {
 }
 async function openFile(file) {
   await $('#open').click()
+  if (/\.pdf$/i.test(file)) await $('#manualPdf').check()
   await $('#file').setInputFiles(file)
   await $('#editor').waitFor()
 }

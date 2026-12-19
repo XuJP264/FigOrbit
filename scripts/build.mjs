@@ -41,7 +41,10 @@ const main = await bundled('src/main.js')
 const template = read('src/index.html', 'utf8')
 const script = (text) => '<script>' + text.replace(/<\/script/gi, '<\\/script') + '</script>'
 const out = template
-  .replace('<!--style-->', () => '<style>' + read('src/ui.css', 'utf8') + '</style>')
+  .replace(
+    '<!--style-->',
+    () => '<style>' + read('src/ui.css', 'utf8') + '\n' + read('src/paper.css', 'utf8') + '</style>'
+  )
   .replace('<!--engine-->', () => script(read('node_modules/ngl/dist/ngl.js', 'utf8')))
   .replace('<!--app-->', () => script('const assets=' + JSON.stringify(assets) + ';\n' + main))
   .replace('<!--licenses-->', () => notices.replaceAll('&', '&amp;').replaceAll('<', '&lt;'))

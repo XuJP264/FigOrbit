@@ -1,9 +1,9 @@
 {
   "version": "0.3",
-  "baseline": "d6490ec9bf841804c6ca7fd991abb989d566f6511085f1f3aeb9021c791c249b",
+  "baseline": "dc44568544dc469ce3c8a30973f71325a0ed78c0e20da7c8b4300c856998cd5b",
   "hashes": {
     "src/match.js": "91e269d180af76877e070c1b6deb08a8659bd2b83d987b595dab7cc5e079ed0d",
-    "src/structure.js": "bdedad4a4d362d4f87ae4e8092174020f8f3663dda19c3219614c8d76f2261e2",
+    "src/structure.js": "da9d38e9c2006a28b002509a610619d0bf3a2ff313cb398a80bf8a7c09031dfc",
     "src/joint.js": "ce7d4a47c9268e424f808ea87c39556519973a3af632522c691b82e5a16487f8",
     "src/quality.js": "c76d8e255d36a8d0a8ab87d9ad89e1375247566ae73454a1b4384df940159ba7",
     "src/colors.js": "38ae5b68425626d8d1e32406d3a8515b97bf525ac79f708547c90b5b099144e1",

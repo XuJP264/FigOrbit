@@ -1,8 +1,10 @@
 # FigOrbit
 
-**Rotate a protein from a view in a paper.** Select a figure panel, confirm its PDB entry, and inspect an estimated camera pose in your browser.
+**Rotate a protein directly on a PDF page.** Drop a paper into FigOrbit. Click a purple **3D** frame to rotate the structure in place. Click a question mark to review candidate PDB entries and their sources.
 
-[**Open the 3D reader**](https://xujp264.github.io/FigOrbit/) · [**Watch the 33-second demo**](https://xujp264.github.io/FigOrbit/demo/) · [Download](https://github.com/XuJP264/FigOrbit/releases/tag/v1.0.0-rc.1) · [中文指南](README.zh-CN.md)
+[**Try a two-page PDF**](https://xujp264.github.io/FigOrbit/#paper) · [**Open your own PDF**](https://xujp264.github.io/FigOrbit/) · [31-second full-paper demo](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [Offline reader](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [中文指南](README.zh-CN.md)
+
+The sample uses two adapted pages made from the existing [Zhang et al. (2019) figures](data/README.md). The PDF video uses the original paper. Both run through the same scanner. On 14 development papers (233 pages), FigOrbit proposed 162 regions and linked 59 to a single PDB entry. The other 103 required review. These counts measure coverage. Region detection, PDB identity and pose can each be wrong. [Test method and limitations](docs/reader.md).
 
 [![Cas13d in FigOrbit. The model rotates, returns to the paper view and highlights HEPN-1.](docs/demo/FigOrbit-demo.gif)](https://xujp264.github.io/FigOrbit/demo/)
 
@@ -15,13 +17,13 @@
 3. To reproduce the video, download [Figure 1](https://raw.githubusercontent.com/XuJP264/FigOrbit/main/data/fig1.png), click **导入论文或图片** (import), select the left view in panel **1c**, enter **6IV9** and click **匹配三维结构** (match).
 4. **我的项目** saves a local project with the image crops and current camera. **导出视图** exports PNG, JSON or a MolViewSpec scene that can be opened in [Mol*](https://molstar.org/viewer/).
 
-**中文快速上手**　打开[在线阅读器](https://xujp264.github.io/FigOrbit/)，拖动右侧模型，点 HEPN-1 高亮，再点左侧原图复位。用自己的 PDF 或截图时，先框选一幅完整结构图，核对 PDB 编号后匹配。[看分步视频](https://xujp264.github.io/FigOrbit/demo/)。
+**中文快速上手**　[点开两页示例](https://xujp264.github.io/FigOrbit/#paper)，点紫框，直接拖动原文中的模型。点编号可核对证据，点 × 恢复插图。可把自己的 PDF 拖进窗口，或点「换一篇」。
 
 ## Pick an entry point
 
 | Task | Where to start |
 | --- | --- |
-| Use a local PDF or screenshot | [Standalone HTML](https://github.com/XuJP264/FigOrbit/releases/download/v1.0.0-rc.1/FigOrbit.html) · [Reader guide](docs/reader.md) |
+| Use a local PDF or screenshot | [Standalone HTML (ZIP)](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [Reader guide](docs/reader.md) |
 | Pick figures on a paper's web page | [Chromium extension ZIP](https://github.com/XuJP264/FigOrbit/releases/download/v1.0.0-rc.1/FigOrbit-extension.zip) · [Install locally](extension/README.md) |
 | Use the full offline bundle | [Download the ZIP](https://github.com/XuJP264/FigOrbit/releases/download/v1.0.0-rc.1/FigOrbit-1.0.0.zip), extract it, then open `START.html` |
 | Process local images in batches | [Python client and CLI](python/README.md) · [Example jobs](python/example.json) |

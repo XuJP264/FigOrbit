@@ -27,6 +27,11 @@
           FigOrbit
         </button>
         <span class="grow"></span>
+        <button id="readPaper" class="plain" title="拖入 PDF，自动查找结构图">
+          <i data-lucide="book-open"></i>
+          <span>整篇</span>
+          PDF
+        </button>
         <button id="library" class="plain" title="保存或打开项目" disabled>
           <i data-lucide="folder-open"></i>
           我的项目
@@ -260,9 +265,17 @@
         <button id="drop">
           <i data-lucide="file-up"></i>
           <b>拖入 PDF 或结构图</b>
-          <span>点击选择文件，也可以直接粘贴截图</span>
+          <span>自动识别 PDF 结构图，点击原图即可旋转</span>
           <small>PDF · PNG · JPG · WebP</small>
         </button>
+        <button id="samplePaper" class="plain">
+          <i data-lucide="book-open"></i>
+          试读两页 Cas13d 示例 PDF
+        </button>
+        <label class="manual-pdf">
+          <input type="checkbox" id="manualPdf" />
+          使用手动选图模式（多视图、导出与保存）
+        </label>
         <a
           class="example"
           target="_blank"
@@ -355,6 +368,163 @@
         </div>
       </div>
       <div id="importMessage" role="status" hidden></div>
+    </dialog>
+    <input type="file" id="paperFile" hidden accept="application/pdf,.pdf" />
+    <div id="paperDrop" hidden>
+      <i data-lucide="book-open"></i>
+      松开鼠标，开始识别论文中的结构图
+    </div>
+    <dialog id="paper" aria-labelledby="paperTitle">
+      <div class="paper-top">
+        <button
+          type="button"
+          id="paperMenu"
+          class="icon"
+          title="结构图目录"
+          aria-label="结构图目录"
+          aria-controls="paperRail"
+        >
+          <i data-lucide="panel-left"></i>
+        </button>
+        <div class="paper-title">
+          <b id="paperTitle">整篇 PDF</b>
+          <span id="paperStatus" role="status"></span>
+        </div>
+        <div class="paper-tools">
+          <button class="icon" id="paperPrev" aria-label="上一页">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <input id="paperNumber" aria-label="跳转到页" type="number" min="1" value="1" />
+          <span id="paperCount"></span>
+          <button class="icon" id="paperNext" aria-label="下一页">
+            <i data-lucide="chevron-right"></i>
+          </button>
+          <span class="paper-sep"></span>
+          <button class="icon" id="paperMinus" aria-label="缩小页面"><i data-lucide="minus"></i></button>
+          <button class="plain" id="paperFit" title="恢复适合宽度">100%</button>
+          <button class="icon" id="paperPlus" aria-label="放大页面"><i data-lucide="plus"></i></button>
+        </div>
+        <button
+          id="paperMark"
+          class="plain"
+          title="框选漏掉的结构图"
+          aria-label="框选漏掉的结构图"
+          aria-pressed="false"
+          disabled
+        >
+          <i data-lucide="scan-line"></i>
+          <span>框选</span>
+        </button>
+        <button id="paperAgain" class="outline" title="打开其他 PDF" aria-label="打开其他 PDF">
+          <i data-lucide="file-up"></i>
+          <span>换一篇</span>
+        </button>
+        <button class="icon close" title="关闭论文" aria-label="关闭论文">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <progress id="paperProgress" aria-label="扫描进度"></progress>
+      <div class="paper-main">
+        <aside id="paperRail">
+          <div class="paper-summary">
+            <h2>
+              <i data-lucide="box"></i>
+              结构图
+              <span id="paperStats"></span>
+            </h2>
+            <p id="paperHint">正在读取页面与图注…</p>
+            <div id="paperFilters" hidden>
+              <button data-filter="all" aria-pressed="true">全部</button>
+              <button data-filter="linked" aria-pressed="false">已关联</button>
+              <button data-filter="uncertain" aria-pressed="false">待确认</button>
+            </div>
+          </div>
+          <div id="paperList" aria-label="结构图目录"></div>
+          <div class="paper-foot">
+            <button id="paperManual" class="plain">
+              <i data-lucide="scan"></i>
+              转到手动选图
+            </button>
+            <p>
+              <i data-lucide="lock-keyhole"></i>
+              PDF 留在本机。点击未内置的结构时，仅用编号向 RCSB 请求坐标。
+            </p>
+          </div>
+        </aside>
+        <div id="paperScroll" tabindex="0" aria-label="论文原文">
+          <div id="paperPages"></div>
+          <div id="paperEmpty" role="status"></div>
+        </div>
+        <div id="paperMarkHint" role="status" hidden>按住并拖动，框选一幅完整结构图。Esc 取消。</div>
+      </div>
+      <div id="paperDock" hidden>
+        <div id="paperBar">
+          <button id="paperEdit" title="核对 PDB 及来源">
+            <i data-lucide="box"></i>
+            <strong></strong>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <span class="grow"></span>
+          <button id="paperRemove" class="icon" hidden title="移除手动选框" aria-label="移除手动选框">
+            <i data-lucide="minus"></i>
+          </button>
+          <button id="paperReset" class="icon" title="复位" aria-label="恢复起始视角">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+          <button
+            id="paperExpand"
+            class="icon"
+            title="切换大小"
+            aria-label="切换大小"
+            aria-pressed="false"
+          >
+            <i data-lucide="expand"></i>
+          </button>
+          <button id="paperReturn" class="icon" title="返回原图" aria-label="返回原图">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div
+          id="paperViewport"
+          role="region"
+          tabindex="0"
+          aria-label="三维结构，拖动或按方向键旋转，加减键缩放，Home 复位"
+        ></div>
+        <div id="paperBusy" role="status" hidden>
+          <i data-lucide="loader-circle"></i>
+          <span></span>
+        </div>
+        <div id="paperBottom">
+          <select id="paperStyle" aria-label="结构显示方式">
+            <option value="cartoon">丝带</option>
+            <option value="cylinder">圆柱</option>
+            <option value="surface">表面</option>
+            <option value="backbone">骨架</option>
+          </select>
+          <span id="paperHelp">拖动旋转</span>
+          <button id="paperZoomOut" class="icon" aria-label="缩小模型">
+            <i data-lucide="minus"></i>
+          </button>
+          <button id="paperZoomIn" class="icon" aria-label="放大模型"><i data-lucide="plus"></i></button>
+        </div>
+        <form id="paperEvidence" hidden>
+          <b id="paperReason"></b>
+          <p id="paperSnippet"></p>
+          <div id="paperChoices"></div>
+          <div class="paper-submit">
+            <input
+              id="paperId"
+              autocomplete="off"
+              maxlength="12"
+              placeholder="输入 PDB 编号"
+              aria-label="修正 PDB 编号"
+              spellcheck="false"
+            />
+            <button type="submit" class="primary">打开 3D</button>
+          </div>
+          <p id="paperError" role="alert" hidden></p>
+        </form>
+      </div>
     </dialog>
     <template id="licenses">
       <pre><!--licenses--></pre>

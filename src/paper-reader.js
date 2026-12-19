@@ -1,0 +1,383 @@
+import { $, $$, toast } from './util.js'
+import { isPdf } from './pdf.js'
+import { PaperDocument } from './paper-document.js'
+import { paperDock } from './paper-dock.js'
+import { paperSelection } from './paper-select.js'
+
+const phone = matchMedia('(max-width: 820px)')
+function element(type, cls = '', text = '') {
+  const el = document.createElement(type)
+  el.className = cls
+  el.textContent = text
+  return el
+}
+
+export function setupPaperReader({ pause, manual, available }) {
+  const reader = $('#paper'),
+    scroll = $('#paperScroll'),
+    stack = $('#paperPages'),
+    status = $('#paperStatus'),
+    number = $('#paperNumber'),
+    progress = $('#paperProgress'),
+    list = $('#paperList'),
+    hint = $('#paperHint'),
+    filters = $('#paperFilters'),
+    filePicker = $('#paperFile'),
+    empty = $('#paperEmpty'),
+    drop = $('#paperDrop')
+  let doc,
+    file,
+    panels = [],
+    page = 1,
+    zoom = 1,
+    autoJump = true,
+    filter = 'all'
+  const dock = paperDock({
+    getDocument: () => doc,
+    changed: (p) => {
+      label(p)
+      filter = 'all'
+      stats()
+    },
+    remove: (p) => {
+      p.row.remove()
+      p.button.remove()
+      p.rec.panels = p.rec.panels.filter((other) => other !== p)
+      panels = panels.filter((other) => other !== p)
+      stats()
+    }
+  })
+  const marking = paperSelection(
+    (n, r) => {
+      const rec = doc.pages[n - 1]
+      const rect = r.map((v, i) => Math.floor(v * (i % 2 ? rec.height : rec.width)))
+      filter = 'all'
+      const added = doc.select(rec, rect)
+      if (added) dock.open(added)
+    },
+    () => {
+      autoJump = false
+      dock.close()
+      if (phone.matches) rail(false)
+    }
+  )
+
+  function rail(value) {
+    reader.classList.toggle('with-rail', value)
+    $('#paperMenu').setAttribute('aria-expanded', String(value))
+  }
+  $('#paperMenu').onclick = () => rail(!reader.classList.contains('with-rail'))
+  phone.addEventListener('change', () => rail(!phone.matches))
+  function inputPage(n) {
+    page = n
+    if (document.activeElement !== number) number.value = page
+    $('#paperPrev').disabled = page <= 1
+    $('#paperNext').disabled = page >= (doc?.pages.length || 0)
+  }
+  function jump(n) {
+    if (!doc?.pages.length) return
+    autoJump = false
+    const i = Math.max(1, Math.min(Math.trunc(n) || 1, doc.pages.length))
+    const target = doc.pages[i - 1]
+    target.node.scrollIntoView({ block: 'start', inline: 'nearest' })
+    number.value = i
+    inputPage(i)
+  }
+  $('#paperPrev').onclick = () => jump(page - 1)
+  $('#paperNext').onclick = () => jump(page + 1)
+  number.onchange = () => jump(+number.value)
+  number.onkeydown = (e) => {
+    if (e.key === 'Enter') number.blur()
+  }
+  function setZoom(value) {
+    const rec = doc?.pages[page - 1]
+    const top = rec && (scroll.scrollTop - rec.node.offsetTop) / rec.node.offsetHeight
+    zoom = Math.min(2.5, Math.max(0.6, Math.round(value * 10) / 10))
+    stack.style.setProperty('--zoom', zoom)
+    $('#paperFit').textContent = Math.round(100 * zoom) + '%'
+    $('#paperMinus').disabled = zoom <= 0.6
+    $('#paperPlus').disabled = zoom >= 2.5
+    if (rec) scroll.scrollTop = rec.node.offsetTop + top * rec.node.offsetHeight
+    scroll.scrollLeft = (scroll.scrollWidth - scroll.clientWidth) / 2
+  }
+  $('#paperMinus').onclick = () => setZoom(zoom - 0.2)
+  $('#paperPlus').onclick = () => setZoom(zoom + 0.2)
+  $('#paperFit').onclick = () => setZoom(1)
+  for (const name of ['pointerdown', 'wheel', 'touchstart', 'keydown'])
+    scroll.addEventListener(
+      name,
+      () => {
+        autoJump = false
+      },
+      { passive: true }
+    )
+  let scrollFrame
+  scroll.onscroll = () => {
+    if (scrollFrame) return
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = null
+      if (!doc?.pages.length) return
+      const y = scroll.scrollTop + scroll.clientHeight * 0.35
+      let low = 0,
+        high = doc.pages.length - 1
+      while (low < high) {
+        const mid = Math.ceil((low + high) / 2)
+        if (doc.pages[mid].node.offsetTop <= y) low = mid
+        else high = mid - 1
+      }
+      inputPage(low + 1)
+    })
+  }
+  function addPage(info, count) {
+    const node = element('section', 'paper-page')
+    node.dataset.page = info.number
+    node.ariaLabel = '第 ' + info.number + ' 页'
+    node.style.aspectRatio = info.width + ' / ' + info.height
+    stack.append(node)
+    if (info.number === 1) {
+      number.max = count
+      number.disabled = false
+      $('#paperCount').textContent = '/ ' + count
+      $('#paperManual').disabled = false
+      empty.hidden = true
+    }
+    if (info.number === page + 1) $('#paperNext').disabled = false
+    return node
+  }
+
+  function label(p) {
+    const { button, row, match, id, rec } = p
+    const changed = id && id !== match.id
+    const title = (match.figure ? '图 ' + match.figure + ' · ' : '') + (id || '待确认')
+    const detail = changed
+      ? '手动指定'
+      : id
+        ? match.source
+        : match.choices.length
+          ? match.choices.length + ' 个候选'
+          : '补充编号'
+    button.title = '第 ' + rec.number + ' 页 · ' + title + ' · ' + detail
+    button.ariaLabel = (id ? '在原文旋转 ' : '确认结构 ') + button.title
+    button.dataset.pdb = id || ''
+    button.classList.toggle('uncertain', !id)
+    button.querySelector('span').textContent = id ? '3D' : '?'
+    row.dataset.pdb = id || ''
+    row.title = button.title + (match.snippet ? ' · ' + match.snippet : '')
+    row.querySelector('b').textContent = title
+    row.querySelector('small').textContent = '第 ' + rec.number + ' 页 · ' + detail
+  }
+
+  function stats() {
+    const total = panels.length,
+      known = panels.filter((p) => p.id).length
+    $('#paperStats').textContent = total ? known + ' / ' + total + ' 已关联' : ''
+    filters.hidden = !total
+    let visible = 0
+    for (const p of panels) {
+      const hide = filter !== 'all' && (filter === 'linked') !== !!p.id
+      p.row.hidden = hide
+      p.button.hidden = hide
+      if (!hide) visible++
+    }
+    if (total)
+      hint.textContent = !visible ? '此筛选下没有结构图。' : '点原文紫框打开 3D，点问号核对编号。'
+    else if (doc && progress.hidden) hint.textContent = '未识别到独立结构图。请用「框选」标记完整分子。'
+    if (doc && progress.hidden) summary()
+    for (const b of filters.querySelectorAll('button'))
+      b.setAttribute('aria-pressed', String(b.dataset.filter === filter))
+  }
+  for (const b of filters.querySelectorAll('button'))
+    b.onclick = () => {
+      dock.close()
+      marking.stop()
+      filter = b.dataset.filter
+      stats()
+    }
+  function onPanels(rec, added) {
+    for (const p of added) {
+      const [x, y, w, h] = p.rect
+      const button = (p.button = element('button', 'paper-hotspot'))
+      button.append(element('span'))
+      Object.assign(button.style, {
+        left: (x / rec.width) * 100 + '%',
+        top: (y / rec.height) * 100 + '%',
+        width: (w / rec.width) * 100 + '%',
+        height: (h / rec.height) * 100 + '%'
+      })
+      const row = (p.row = element('button', 'paper-row'))
+      const copy = element('span')
+      copy.append(element('b'), element('small'))
+      p.thumbnail.setAttribute('aria-hidden', 'true')
+      row.append(p.thumbnail, copy)
+      label(p)
+      row.onmouseenter = () => button.classList.add('preview')
+      row.onmouseleave = () => button.classList.remove('preview')
+      row.onclick = button.onclick = () => {
+        autoJump = false
+        marking.stop()
+        if (phone.matches) rail(false)
+        if (dock.active === p) {
+          $('#paperDock').scrollIntoView({ block: 'center', inline: 'nearest' })
+          return
+        }
+        if (!p.button.hidden) p.button.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        dock.open(p)
+      }
+      rec.node.append(button)
+      list.append(row)
+      panels.push(p)
+    }
+    if (!added.length) return
+    stats()
+    const first = rec.panels.find((p) => p.id)
+    if (autoJump && first) {
+      autoJump = false
+      // Keep the page heading and caption together when the first view is
+      // already near the top, even if the page above is still unloading.
+      const middle = ((first.rect[1] + first.rect[3] / 2) * rec.node.clientHeight) / rec.height
+      scroll.scrollTop =
+        rec.node.offsetTop +
+        (middle < scroll.clientHeight * 0.64 ? -16 : middle - scroll.clientHeight / 2)
+      first.row.scrollIntoView({ block: 'nearest' })
+      inputPage(rec.number)
+    }
+  }
+
+  function update(phase, n, total) {
+    const text = phase === 'text'
+    progress.max = total * 5
+    progress.value = text ? n : total + 4 * n
+    status.textContent = (text ? '提取图注' : '扫描结构图') + '　' + n + ' / ' + total
+    if (!panels.length && !text) hint.textContent = '正在各页查找结构图…'
+  }
+  function summary() {
+    const failed = doc.pages.filter((p) => p.failed || p.scanFailed).length
+    const linked = panels.filter((p) => p.id).length
+    status.textContent =
+      doc.pages.length +
+      ' 页 · ' +
+      linked +
+      ' 个已关联' +
+      (panels.length > linked ? ' · ' + (panels.length - linked) + ' 个待确认' : '') +
+      (failed ? ' · ' + failed + ' 页未识别' : '')
+  }
+  function clear() {
+    marking.stop()
+    doc?.close()
+    doc = null
+    dock.destroy()
+    stack.replaceChildren()
+    list.replaceChildren()
+    panels = []
+    file = null
+  }
+  reader.addEventListener('close', () => {
+    if (!reader.open) clear()
+  })
+  function dismiss(e) {
+    if (marking.enabled) {
+      marking.stop()
+      e.preventDefault()
+    } else if (dock.escape()) e.preventDefault()
+    else if (phone.matches && reader.classList.contains('with-rail')) {
+      rail(false)
+      e.preventDefault()
+    }
+  }
+  reader.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') dismiss(e)
+  })
+  reader.addEventListener('cancel', dismiss)
+  $('#paperManual').onclick = () => {
+    if (!file || !doc || !available()) return
+    const source = file,
+      start = page
+    reader.close()
+    clear()
+    manual(source, start)
+  }
+
+  async function open(f) {
+    if (!f || !available()) return
+    if ($('#importer').open) $('#importer').close()
+    pause()
+    clear()
+    file = f
+    if (!reader.open) reader.showModal()
+    rail(!phone.matches)
+    $('#paperTitle').textContent = f.name
+    $('#paperTitle').title = f.name
+    status.textContent = '在本机打开…'
+    number.disabled = true
+    inputPage(1)
+    setZoom(1)
+    filter = 'all'
+    stats()
+    $('#paperCount').textContent = ''
+    $('#paperManual').disabled = true
+    $('#paperMark').disabled = true
+    progress.hidden = false
+    progress.value = 0
+    empty.hidden = false
+    empty.textContent = '正在打开 PDF…'
+    hint.textContent = '正在读取页面与图注…'
+    autoJump = true
+    const current = (doc = new PaperDocument({ root: scroll, addPage, onPanels, progress: update }))
+    try {
+      if (!isPdf(f)) throw Error('请选择 PDF 文件。')
+      if (f.size > 64 * 1024 * 1024) throw Error('文件超过 64 MB，请分卷或改用单页截图。')
+      await current.open(f)
+      if (current !== doc) return
+      $('#paperMark').disabled = false
+      summary()
+      if (!panels.length) hint.textContent = '未识别到独立结构图。请用「框选」标记完整分子。'
+      else if (autoJump) panels[0].button.scrollIntoView({ block: 'center', inline: 'nearest' })
+    } catch (e) {
+      if (current !== doc || current.signal.aborted) return
+      status.textContent = '无法打开'
+      empty.textContent = hint.textContent =
+        e.name === 'PasswordException'
+          ? '请先提供未加密的 PDF。'
+          : !isPdf(f) || f.size > 64 * 1024 * 1024
+            ? e.message
+            : '无法读取此 PDF，请检查文件或改用截图。'
+      empty.hidden = false
+      current.close()
+    } finally {
+      if (current === doc) progress.hidden = true
+    }
+  }
+
+  $('#readPaper').onclick = $('#paperAgain').onclick = () => filePicker.click()
+  filePicker.onchange = () => {
+    const f = filePicker.files[0]
+    filePicker.value = ''
+    open(f)
+  }
+  const overUpload = (e) => $('#importer').open && $('#drop').contains(e.target)
+  document.addEventListener('dragover', (e) => {
+    if (!e.dataTransfer.types.includes('Files') || overUpload(e)) return
+    e.preventDefault()
+    if ($('#sheet').open || $('#importer').open || !available()) return
+    if (!reader.open) drop.hidden = false
+    else reader.classList.add('is-dropping')
+  })
+  function hideDrop() {
+    drop.hidden = true
+    reader.classList.remove('is-dropping')
+  }
+  document.addEventListener('dragleave', (e) => {
+    if (!e.relatedTarget) hideDrop()
+  })
+  document.addEventListener('dragend', hideDrop)
+  document.addEventListener('drop', (e) => {
+    hideDrop()
+    if (overUpload(e) || !e.dataTransfer.files.length) return
+    e.preventDefault()
+    if ($('#sheet').open || !available()) return
+    const f = [...e.dataTransfer.files].find(isPdf)
+    if (f) open(f)
+    else if (!reader.open) toast('请拖入 PDF。图片请用「导入论文或图片」。')
+  })
+  return open
+}

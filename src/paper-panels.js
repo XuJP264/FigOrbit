@@ -1,0 +1,221 @@
+import { locatePanels } from './detect.js'
+import { inspectFigure } from './quality.js'
+
+// The reader places real hit targets over the page, so use stricter checks
+// than the manual crop picker. No PDF object, document ID or model is needed.
+function crop({ data: source, width: stride }, [x, y, width, height]) {
+  const data = new Uint8ClampedArray(width * height * 4)
+  for (let j = 0; j < height; j++) {
+    const i = 4 * (x + (y + j) * stride)
+    data.set(source.subarray(i, i + width * 4), j * width * 4)
+  }
+  return { data, width, height }
+}
+
+// The central 95% of colored pixels gives a more stable fill ratio than
+// counting whitespace around external labels. Also measure the most densely
+// occupied strip to reject graphs with many curves running along one axis.
+function profile(counts, total) {
+  const tail = total * 0.025
+  let lo = 0,
+    hi = counts.length - 1,
+    left = 0,
+    right = 0
+  while (left + counts[lo] < tail) left += counts[lo++]
+  while (right + counts[hi] < tail) right += counts[hi--]
+  const size = Math.max(1, Math.round(counts.length * 0.15))
+  let peak = 0,
+    sum = 0
+  for (let i = 0; i < counts.length; i++) {
+    sum += counts[i] - (i < size ? 0 : counts[i - size])
+    peak = Math.max(peak, sum)
+  }
+  return { span: hi - lo + 1, peak: peak / total }
+}
+
+function project({ data, width: w, height: h }) {
+  const rows = new Uint32Array(h),
+    columns = new Uint32Array(w)
+  // Framed close-ups have uninterrupted dark or colored borders in both
+  // directions. Axis lines on a plot may only appear on one side.
+  const edgesX = new Uint32Array(w),
+    edgesY = new Uint32Array(h)
+  let count = 0,
+    corners = 0,
+    edgeX = 0,
+    edgeY = 0
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = 4 * (y * w + x)
+      if (data[i + 3] < 100) continue
+      const r = data[i],
+        g = data[i + 1],
+        b = data[i + 2]
+      const value = Math.max(r, g, b),
+        min = Math.min(r, g, b),
+        chroma = value - min
+      if (min < 220) {
+        if (x < w * 0.15 || x > w * 0.85) edgeX = Math.max(edgeX, ++edgesX[x])
+        if (y < h * 0.15 || y > h * 0.85) edgeY = Math.max(edgeY, ++edgesY[y])
+      }
+      if (value < 42 || chroma < 25 || chroma < 0.14 * value) continue
+      rows[y]++
+      columns[x]++
+      count++
+      if ((x < w * 0.22 || x > w * 0.78) && (y < h * 0.22 || y > h * 0.78)) corners++
+    }
+  const frame = (edgeX > h * 0.81 && edgeY > w * 0.81) || edgeX > h * 0.925 || edgeY > w * 0.955
+  return { rows, columns, count, corners: corners / (count || 1), frame }
+}
+
+// Split elongated connected components at a sustained, near-empty gutter.
+// Require enough ink on both sides so a label cannot cut off a helix.
+function gutter(line, total, minSpan) {
+  const n = line.length,
+    band = Math.max(2, Math.ceil(n * 0.02))
+  let left = 0,
+    valley = 0,
+    best = Infinity,
+    cut = 0
+  for (let i = 0; i < n; i++) {
+    valley += line[i]
+    if (i >= band) {
+      left += line[i - band]
+      valley -= line[i - band]
+    }
+    const mid = i - Math.floor(band / 2)
+    if (mid < minSpan || n - mid < minSpan || left < total * 0.22 || left + valley > total * 0.78)
+      continue
+    if (valley > (0.15 * band * total) / n) continue
+    const cost = valley / total + Math.abs(0.5 - mid / n) * 0.001
+    if (cost < best) {
+      best = cost
+      cut = mid
+    }
+  }
+  return cut
+}
+
+// A cylinder tends to have long runs of constant shading along its axis
+// and contrast on either side. Ribbons tend to twist over the same distance.
+function hasRods({ data, width: w, height: h }) {
+  const radius = Math.max(8, Math.sqrt(w * h) / 14)
+  const edge = Math.ceil(radius),
+    angles = 32
+  const rays = Array.from({ length: angles }, (_, i) => {
+    const a = (i * Math.PI) / angles,
+      x = radius * Math.cos(a),
+      y = radius * Math.sin(a)
+    return [1, -1, 0.5, -0.5, 0.25, -0.25].map((k) => 4 * (Math.round(k * x) + w * Math.round(k * y)))
+  })
+  let tested = 0,
+    hits = 0
+  for (let y = edge; y < h - edge; y++)
+    for (let x = edge + (y % 3); x < w - edge; x += 3) {
+      const i = 4 * (y * w + x),
+        r = data[i],
+        g = data[i + 1],
+        b = data[i + 2]
+      if (data[i + 3] < 100 || Math.max(r, g, b) - Math.min(r, g, b) < 25) continue
+      tested++
+      const near = (offset) => {
+        const j = i + offset
+        return Math.abs(data[j] - r) + Math.abs(data[j + 1] - g) + Math.abs(data[j + 2] - b) < 60
+      }
+      for (let d = 0; d < angles; d++) {
+        if (!rays[d].every(near)) continue
+        const across = rays[(d + angles / 2) % angles]
+        if (!near(across[4]) && !near(across[5])) {
+          hits++
+          break
+        }
+      }
+    }
+  return hits >= 5 && hits > tested * 0.006
+}
+
+function paragraph(items, [x, y, w, h]) {
+  let area = 0
+  for (const item of items) {
+    if (!item.text || item.text.length < 12) continue
+    const l = Math.max(x, item.x),
+      t = Math.max(y, item.y)
+    const r = Math.min(x + w, item.x + item.w),
+      b = Math.min(y + h, item.y + item.h)
+    if (r > l && b > t) area += (r - l) * (b - t)
+  }
+  return area > w * h * 0.12
+}
+
+export function paperPanels(image, items = []) {
+  // Thresholds below target white-background color figures. Keep the
+  // minimum size relative to the page, except for a pixel floor for the
+  // matcher. A manually drawn box can still be used for a missed panel.
+  const short = Math.min(image.width, image.height)
+  const result = []
+  function inspect(rect, depth = 0) {
+    const [x, y, w, h] = rect
+    if (Math.min(w, h) < Math.max(56, short * 0.105) || w * h < short * short * 0.018) return
+    const patch = crop(image, rect)
+    const { rows, columns, count, corners, frame } = project(patch)
+    if (count < w * h * 0.12) return
+    const aspect = Math.max(w, h) / Math.min(w, h)
+    if (aspect > 1.45 && depth < 2) {
+      const vertical = h > w
+      const cut = gutter(vertical ? rows : columns, count, short * 0.115)
+      if (cut) {
+        inspect(vertical ? [x, y, w, cut] : [x, y, cut, h], depth + 1)
+        inspect(vertical ? [x, y + cut, w, h - cut] : [x + cut, y, w - cut, h], depth + 1)
+        return
+      }
+    }
+    if (frame || corners > 0.092 || aspect > 2.05 || paragraph(items, rect)) return
+    const hor = profile(columns, count),
+      ver = profile(rows, count)
+    const peak = Math.max(hor.peak, ver.peak),
+      fill = count / (hor.span * ver.span)
+    if (peak > 0.415 || fill < 0.25) return
+    // Shading and palette tests remove flat diagrams. Color extending
+    // into the corners or touching edges often marks a cropped detail.
+    const { metrics: m, level } = inspectFigure(patch)
+    if (
+      level === 'reject' ||
+      m.edgeCoverage > 0.15 ||
+      m.rampFraction < 0.145 ||
+      m.flatFraction > 0.46 ||
+      m.paletteShare > 0.63 ||
+      m.centerFraction < 0.015 ||
+      (corners > 0.065 && m.flatFraction > 0.23)
+    )
+      return
+    const style =
+      fill > 0.68 || m.coverage > 0.38
+        ? 'surface'
+        : m.flatFraction < 0.3 && m.paletteShare < 0.36 && hasRods(patch)
+          ? 'cylinder'
+          : 'cartoon'
+    // Ordering heuristic for otherwise comparable candidates, not a probability.
+    const score = Math.min(
+      1,
+      0.34 +
+        Math.min(0.26, Math.sqrt(w * h) / short) +
+        Math.min(0.26, m.rampFraction) +
+        Math.min(0.18, m.coverage * 0.6) -
+        corners -
+        m.flatFraction * 0.3 -
+        m.edgeCoverage
+    )
+    result.push({ rect, style, score })
+  }
+  for (const { rect } of locatePanels(image)) inspect(rect)
+  // Align unevenly padded views in one row before sorting left-to-right.
+  result.sort((a, b) => a.rect[1] - b.rect[1])
+  const ordered = []
+  for (let i = 0; i < result.length;) {
+    const [, top, , height] = result[i].rect
+    const start = i++
+    while (i < result.length && result[i].rect[1] < top + height * 0.38) i++
+    ordered.push(...result.slice(start, i).sort((a, b) => a.rect[0] - b.rect[0]))
+  }
+  return ordered
+}

@@ -1,8 +1,8 @@
 # FigOrbit · 论文里的蛋白质，转起来看
 
-[直接打开阅读器](https://xujp264.github.io/FigOrbit/) · [33 秒操作演示](https://xujp264.github.io/FigOrbit/demo/) · [离线下载](https://github.com/XuJP264/FigOrbit/releases/tag/v1.0.0-rc.1) · [English](README.md)
+[点开两页 PDF 试读](https://xujp264.github.io/FigOrbit/#paper) · [打开自己的论文](https://xujp264.github.io/FigOrbit/) · [31 秒整篇 PDF 演示](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [离线下载](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [English](README.md)
 
-先拖动右侧 Cas13d 模型旋转，点 HEPN-1 高亮，再点左侧原图复位。想从导入开始，可以保存[示例论文图 1](data/fig1.png)，选择图 1c 左侧视图，输入 6IV9 后匹配。
+拖入 PDF，点击原文中的紫色 3D 框，按住鼠标旋转。点编号可以查看依据或更正。问号表示需要核对。漏掉的结构可以直接在原页框选。两页试读版由已有的图 1 和图 7 裁剪、重新编排并配文。视频使用原论文。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
@@ -41,7 +41,7 @@
 3. 将左上角的「Cas13d · 图 1」切到「Cas13d · 图 7」。选择 7b 或 7e，在两个不同的 Cas13d 结构之间切换。
 4. 点「导出视图」保存 PNG、MVSJ 或匹配记录 JSON。MVSJ 可以拖入 [Mol* Viewer](https://molstar.org/viewer/)，会重新请求公开坐标。不同渲染器的表面、圆柱、骨架和标签布局会有差别。
 
-**试一篇真实的论文。** 下载 [Zhang et al. 的开放获取 PDF](https://www.nature.com/articles/s41467-019-10507-3.pdf)，点「导入论文或图片」，到第 9 页。点图 7b 中间的结构，核对自动选中的 6IV9，再点「匹配三维结构」。也可以粘贴截图和图注，或手动填写 PDB 编号。
+**试一篇真实的论文。** 下载 [Zhang et al. 的开放获取 PDF](https://www.nature.com/articles/s41467-019-10507-3.pdf)，拖到阅读器，点第 3 页图 1c 左边的结构，拖动旋转。点模型上方的 6IV9 可查看第 9 页图 7b 的依据。需要联合匹配或导出时选「转到手动选图」。
 
 ## 跨论文离线评测
 
@@ -49,7 +49,7 @@
 
 - 30 张模型与表面视图组成 18 对，12 对的首选转角与论文标注相差不超过 15°，中位误差 9.9°。已提供正确的 PDB、选框及表示类别。绝对相机朝向仍待验证。
 - 25 张明确的冷冻电镜密度视图另列，达到同一阈值的有 6/15 对。旧匹配器给 6 张彩色示意图都返回了候选。新版默认拦截这 6 张原始示意图，压缩后仍可能漏检。
-- 现在导入 PDF 后，带圆点的编号有存档线索，点选后可查看页码和附近原文。一篇论文可能提交多个构象。
+- 整篇扫描在 14 篇开发样本的 233 页上找到了 162 个候选区域。59 个自动关联到单一编号，103 个需要核对。[查看覆盖范围与局限](docs/reader.md)。
 
 [评测方法与失败样例](docs/benchmark.md) · [图源与许可](benchmark/README.md) · [逐项结果](benchmark/results.json)
 
@@ -76,6 +76,7 @@ Cas13d 的选区、默认色和分段在 [src/case.js](src/case.js) 可审阅，
 ```bash
 npm ci --ignore-scripts
 npm test
+npm run test:paper
 npm run release
 ```
 

@@ -150,6 +150,7 @@ try {
   console.log('PASS sandbox project download and restore with local storage disabled')
   if (process.env.FIGORBIT_PDF) {
     await $('#open').click()
+    await $('#manualPdf').check()
     await $('#file').setInputFiles(process.env.FIGORBIT_PDF)
     await $('#page:enabled').waitFor()
     assert.equal(await $('#page').inputValue(), '1')

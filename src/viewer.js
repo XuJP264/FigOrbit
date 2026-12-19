@@ -38,12 +38,14 @@ function assignAnchors(groups, r) {
 }
 
 export class MolecularView {
-  constructor() {
-    this.stage = new NGL.Stage('viewport', {
+  constructor(element = $('#viewport'), { inline = false } = {}) {
+    this.element = element
+    this.inline = inline
+    this.stage = new NGL.Stage(element, {
       backgroundColor: 'white',
       cameraType: 'orthographic',
       cameraFov: FOV,
-      quality: 'high',
+      quality: inline ? 'medium' : 'high',
       fogNear: 58,
       fogFar: 100,
       lightIntensity: 1.2,
@@ -56,10 +58,11 @@ export class MolecularView {
     this.v = this.stage.viewer
     if (!this.v.renderer) throw new Error('请在支持 WebGL 的浏览器中打开。')
     this.ctrl = this.stage.viewerControls
-    this.showLabels = true
+    this.showLabels = !inline
     this.focus = -1
-    this.v.signals.rendered.add(() => this.annotate())
+    if (!inline) this.v.signals.rendered.add(() => this.annotate())
     this.ro = new ResizeObserver(() => {
+      if (!element.clientWidth || !element.clientHeight) return
       const h = this.v.height,
         w = this.v.width
       this.stage.handleResize()
@@ -67,8 +70,8 @@ export class MolecularView {
         this.ctrl.distance((this.ctrl.getCameraDistance() * this.fit()) / this.frameDistance)
       if (this.model) this.frameDistance = this.fit()
     })
-    this.ro.observe($('#viewport'))
-    $('#viewport').onkeydown = (e) => {
+    this.ro.observe(element)
+    element.onkeydown = (e) => {
       const move = {
         ArrowLeft: [[0, 1, 0], -0.14],
         ArrowRight: [[0, 1, 0], 0.14],
@@ -80,7 +83,20 @@ export class MolecularView {
       else if (e.key === 'Home') this.home()
       else return
       e.preventDefault()
+      if (inline) e.stopPropagation()
     }
+  }
+
+  dispose() {
+    this.ro.disconnect()
+    this.element.onkeydown = null
+    this.stage.removeAllComponents()
+    if (this.scheme) NGL.ColormakerRegistry.removeScheme(this.scheme)
+    this.stage.dispose()
+    this.v.renderer.forceContextLoss()
+    this.v.wrapper.remove()
+    this.stage.tooltip.remove()
+    this.model = this.component = null
   }
 
   show(model, result, style, index = 0, palette = null) {
@@ -125,7 +141,7 @@ export class MolecularView {
       this.component.addRepresentation(name, {
         sele: '(' + sele + ') and /0',
         colorScheme: this.scheme,
-        quality: 'high',
+        quality: this.inline ? 'medium' : 'high',
         ...opts
       })
     if (this.model.hasProtein) {
@@ -133,7 +149,7 @@ export class MolecularView {
         add('surface', 'protein', {
           surfaceType: 'ms',
           probeRadius: 1.4,
-          scaleFactor: 1.45,
+          scaleFactor: this.inline ? 1 : 1.45,
           smooth: 2,
           useWorker: false
         })
@@ -161,6 +177,10 @@ export class MolecularView {
 
   fit() {
     const { width: w, height: h } = this.v
+    if (this.inline) {
+      const pxPerA = 0.95 * Math.min(w / this.spanX, h / this.spanY)
+      return h / (Math.max(0.01, pxPerA) * heightFactor)
+    }
     const mobile = w < 540
     const pad = mobile ? Math.min(w * 0.3, 116) : Math.min(w * 0.31, 224)
     const pxPerA = Math.min((w - pad) / this.spanX, (h - 100) / this.spanY)
@@ -171,7 +191,7 @@ export class MolecularView {
     if (!this.model) return
     this.pose = index
     const r = this.result.poses[index].r
-    assignAnchors(this.model.groups, r)
+    if (!this.inline) assignAnchors(this.model.groups, r)
     const x = [Infinity, -Infinity],
       y = [Infinity, -Infinity]
     const center = this.result.center
@@ -206,13 +226,9 @@ export class MolecularView {
       1
     )
     this.ctrl.rotate(new NGL.Quaternion().setFromRotationMatrix(m))
+    const offset = this.inline ? 0 : (29 * distance * heightFactor) / this.v.height
     this.ctrl.center(
-      center.map(
-        (v, i) =>
-          v +
-          (r[i] * (x[0] + x[1])) / 2 +
-          r[i + 3] * ((y[0] + y[1]) / 2 - (29 * distance * heightFactor) / this.v.height)
-      )
+      center.map((v, i) => v + (r[i] * (x[0] + x[1])) / 2 + r[i + 3] * ((y[0] + y[1]) / 2 - offset))
     )
     this.ctrl.distance(distance)
   }
