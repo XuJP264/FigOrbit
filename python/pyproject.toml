@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "figorbit"
+version = "1.0.0"
+requires-python = ">=3.10"
+description = "Local Python client for the FigOrbit source checkout"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+figorbit = "figorbit.__main__:main"
+
+[tool.setuptools]
+packages = ["figorbit"]

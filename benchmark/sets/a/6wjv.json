@@ -1,0 +1,43 @@
+{
+  "pdb": "6WJV",
+  "doi": "10.1038/s41467-020-16910-5",
+  "citation": "Yuan et al. (2020), Nature Communications",
+  "title": "Structure of the polymerase ε holoenzyme and atomic model of the leading strand replisome",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-020-16910-5/MediaObjects/41467_2020_16910_Fig2_HTML.png",
+  "figure": "Fig. 2a,b",
+  "size": [
+    1354,
+    1614
+  ],
+  "evidence": "论文将酵母 Pol ε 四亚基全酶对应到 6WJV。图 2a 的正面丝带叠加了透明表面，图 2b 的背面使用丝带表示。两个视图间标有 180°。图 2c 是局部特写，未纳入。",
+  "views": [
+    {
+      "name": "front",
+      "rect": [
+        35,
+        18,
+        549,
+        912
+      ],
+      "surface": true
+    },
+    {
+      "name": "back",
+      "rect": [
+        829,
+        18,
+        525,
+        913
+      ],
+      "surface": false
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      180
+    ]
+  ]
+}

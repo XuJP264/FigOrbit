@@ -1,0 +1,19 @@
+.work/
+tmp/
+node_modules/
+dist/
+.DS_Store
+*.log
+
+benchmark/cache/
+__pycache__/
+*.pyc
+*.figorbit
+
+# Research drafts, local imports and developer credentials
+/paper/
+*.pdf
+*.mvsj
+.env
+.env.*
+*.pem

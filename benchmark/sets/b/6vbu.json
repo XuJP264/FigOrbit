@@ -1,0 +1,71 @@
+{
+  "pdb": "6VBU",
+  "doi": "10.7554/eLife.53322",
+  "citation": "Singh et al. (2020), eLife",
+  "title": "Structure and activation mechanism of the BBSome membrane protein trafficking complex",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://iiif.elifesciences.org/lax/53322%2Felife-53322-fig1-v2.tif/full/full/0/default.jpg",
+  "figure": "Fig. 1a,b",
+  "size": [
+    1409,
+    1648
+  ],
+  "evidence": "论文数据表将牛 BBSome 八亚基复合体的密度图 EMD-21144 对应到 6VBU。另一个条目 6VBV 含 ARL6 与 GTP。图 1a 为密度表面，1b 为同一组视角的丝带模型。两行的左右视图均标出 180°。",
+  "views": [
+    {
+      "name": "a-left",
+      "rect": [
+        49,
+        9,
+        544,
+        774
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "a-right",
+      "rect": [
+        742,
+        9,
+        545,
+        774
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "b-left",
+      "rect": [
+        69,
+        845,
+        542,
+        773
+      ],
+      "surface": false
+    },
+    {
+      "name": "b-right",
+      "rect": [
+        743,
+        845,
+        543,
+        773
+      ],
+      "surface": false
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      180
+    ],
+    [
+      2,
+      3,
+      180
+    ]
+  ],
+  "pdfUrl": "https://cdn.elifesciences.org/articles/53322/elife-53322-v2.pdf"
+}

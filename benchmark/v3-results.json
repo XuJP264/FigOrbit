@@ -1,0 +1,5143 @@
+{
+  "version": "0.3",
+  "baseline": "d6490ec9bf841804c6ca7fd991abb989d566f6511085f1f3aeb9021c791c249b",
+  "hashes": {
+    "src/match.js": "91e269d180af76877e070c1b6deb08a8659bd2b83d987b595dab7cc5e079ed0d",
+    "src/structure.js": "bdedad4a4d362d4f87ae4e8092174020f8f3663dda19c3219614c8d76f2261e2",
+    "src/joint.js": "ce7d4a47c9268e424f808ea87c39556519973a3af632522c691b82e5a16487f8",
+    "src/quality.js": "c76d8e255d36a8d0a8ab87d9ad89e1375247566ae73454a1b4384df940159ba7",
+    "src/colors.js": "38ae5b68425626d8d1e32406d3a8515b97bf525ac79f708547c90b5b099144e1",
+    "benchmark/v3.mjs": "6398224ec45be0b209ff1571da2cea9693230672142a355605004860dc91e0f8",
+    "benchmark/joint.mjs": "572c66e67c1406c94b047b1dba63d7f29f13c0b7fd848d9b11c0b49936fd74fa",
+    "benchmark/quality.mjs": "fd8ac66bf64138e117c4a39eb9538dbdcbe3784745de37dd83effa4feb3ae976"
+  },
+  "replay": {
+    "note": "联合排序使用了标注角度。残差仅衡量与输入约束的一致性，无法验证绝对朝向或旋转轴。共用视图的角度对并非独立样本。",
+    "threshold": 15,
+    "indexing": "0-based view and pose indices",
+    "stats": {
+      "model": {
+        "papers": 12,
+        "components": 12,
+        "warnings": 7,
+        "views": 30,
+        "changed": 11,
+        "before": {
+          "total": 18,
+          "missing": 0,
+          "within": 12,
+          "median": 9.889434602943574
+        },
+        "after": {
+          "total": 18,
+          "missing": 0,
+          "within": 15,
+          "median": 4.090503487204089
+        },
+        "palette": {
+          "supported": 53,
+          "total": 87
+        }
+      },
+      "density": {
+        "papers": 10,
+        "components": 10,
+        "warnings": 9,
+        "views": 25,
+        "changed": 14,
+        "before": {
+          "total": 15,
+          "missing": 0,
+          "within": 6,
+          "median": 15.883156681565822
+        },
+        "after": {
+          "total": 15,
+          "missing": 0,
+          "within": 14,
+          "median": 3.519209175559439
+        },
+        "palette": {
+          "supported": 31,
+          "total": 70
+        }
+      },
+      "all": {
+        "papers": 13,
+        "components": 22,
+        "warnings": 16,
+        "views": 55,
+        "changed": 25,
+        "before": {
+          "total": 33,
+          "missing": 0,
+          "within": 18,
+          "median": 11.996463981335936
+        },
+        "after": {
+          "total": 33,
+          "missing": 0,
+          "within": 29,
+          "median": 3.519209175559439
+        },
+        "palette": {
+          "supported": 84,
+          "total": 157
+        }
+      }
+    },
+    "groups": [
+      {
+        "pdb": "6G1K",
+        "doi": "10.7554/eLife.36615",
+        "figure": "Fig. 2a,b",
+        "density": false,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 3,
+            "name": "b-left",
+            "poseIndex": 2
+          },
+          {
+            "index": 4,
+            "name": "b-middle",
+            "poseIndex": 1
+          },
+          {
+            "index": 5,
+            "name": "b-right",
+            "poseIndex": 2
+          }
+        ],
+        "pairs": [
+          {
+            "a": 3,
+            "b": 4,
+            "reference": 90,
+            "before": {
+              "predicted": 174.74682539533947,
+              "error": 84.74682539533947
+            },
+            "after": {
+              "predicted": 89.99423972744904,
+              "error": 0.005760272550958234
+            }
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "reference": 180,
+            "before": {
+              "predicted": 179.20851826785542,
+              "error": 0.7914817321445753
+            },
+            "after": {
+              "predicted": 179.09522590870978,
+              "error": 0.9047740912902213
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#94c58e",
+            "reliable": true,
+            "support": 5615,
+            "confidence": 0.6507951122515219,
+            "chain": "A"
+          },
+          {
+            "color": "#dfdb94",
+            "reliable": true,
+            "support": 3804,
+            "confidence": 0.8241918940630492,
+            "chain": "B"
+          },
+          {
+            "color": "#e4867c",
+            "reliable": true,
+            "support": 4282,
+            "confidence": 0.876002273862478,
+            "chain": "C"
+          },
+          {
+            "color": "#a7bcd7",
+            "reliable": true,
+            "support": 2633,
+            "confidence": 0.6572112436452832,
+            "chain": "D"
+          }
+        ]
+      },
+      {
+        "pdb": "6I84",
+        "doi": "10.1038/s41467-018-07870-y",
+        "figure": "Fig. 1a–c",
+        "density": false,
+        "warning": "首选组合与标注相差超过 15°，请核对视图和角度。",
+        "views": [
+          {
+            "index": 0,
+            "name": "a-front",
+            "poseIndex": 0
+          },
+          {
+            "index": 1,
+            "name": "b-side",
+            "poseIndex": 1
+          },
+          {
+            "index": 2,
+            "name": "c-top",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 90,
+            "before": {
+              "predicted": 100.03718821841211,
+              "error": 10.037188218412112
+            },
+            "after": {
+              "predicted": 98.91700138857416,
+              "error": 8.917001388574164
+            }
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "reference": 90,
+            "before": {
+              "predicted": 153.97665738918357,
+              "error": 63.97665738918357
+            },
+            "after": {
+              "predicted": 128.05349419136002,
+              "error": 38.053494191360016
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 381,
+            "confidence": 0.18690557340864086,
+            "chain": "M"
+          },
+          {
+            "color": "#dd739e",
+            "reliable": false,
+            "support": 565,
+            "confidence": 0.31611002858451015,
+            "chain": "Q"
+          },
+          {
+            "color": "#1cb4a4",
+            "reliable": false,
+            "support": 129,
+            "confidence": 0.3798449612403101,
+            "chain": "V"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 1175,
+            "confidence": 0.3524241927090224,
+            "chain": "T"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 1153,
+            "confidence": 0.321464522462545,
+            "chain": "N"
+          },
+          {
+            "color": "#56b1df",
+            "reliable": false,
+            "support": 380,
+            "confidence": 0.26245210727969354,
+            "chain": "O"
+          },
+          {
+            "color": "#c0ce52",
+            "reliable": false,
+            "support": 439,
+            "confidence": 0.32975318086312005,
+            "chain": "R"
+          },
+          {
+            "color": "#f07350",
+            "reliable": false,
+            "support": 183,
+            "confidence": 0.2677595628415301,
+            "chain": "S"
+          },
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 38,
+            "confidence": 0.13999999999999999,
+            "chain": "U"
+          },
+          {
+            "color": "#dd739e",
+            "reliable": false,
+            "support": 100,
+            "confidence": 0.31,
+            "chain": "W"
+          },
+          {
+            "color": "#1cb4a4",
+            "reliable": false,
+            "support": 2189,
+            "confidence": 0.2516454373716833,
+            "chain": "A"
+          },
+          {
+            "color": "#ddb270",
+            "reliable": true,
+            "support": 1552,
+            "confidence": 0.5784476101946666,
+            "chain": "B"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 491,
+            "confidence": 0.33734422002578424,
+            "chain": "C"
+          },
+          {
+            "color": "#56b1df",
+            "reliable": false,
+            "support": 729,
+            "confidence": 0.4524537517787777,
+            "chain": "D"
+          },
+          {
+            "color": "#9a259a",
+            "reliable": true,
+            "support": 500,
+            "confidence": 0.5973801169590643,
+            "chain": "E"
+          },
+          {
+            "color": "#f07350",
+            "reliable": false,
+            "support": 210,
+            "confidence": 0.5095238095238095,
+            "chain": "F"
+          },
+          {
+            "color": "#3f3fa3",
+            "reliable": true,
+            "support": 538,
+            "confidence": 0.6100210365270605,
+            "chain": "G"
+          },
+          {
+            "color": "#dd739e",
+            "reliable": false,
+            "support": 146,
+            "confidence": 0.4315068493150685,
+            "chain": "H"
+          },
+          {
+            "color": "#e0b575",
+            "reliable": true,
+            "support": 47,
+            "confidence": 0.58,
+            "chain": "I"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 11,
+            "confidence": 0.22,
+            "chain": "J"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 345,
+            "confidence": 0.31428390608189355,
+            "chain": "K"
+          },
+          {
+            "color": "#56b1df",
+            "reliable": false,
+            "support": 187,
+            "confidence": 0.2727272727272727,
+            "chain": "L"
+          },
+          {
+            "color": "#c0ce52",
+            "reliable": false,
+            "support": 44,
+            "confidence": 0.48,
+            "chain": "P"
+          }
+        ]
+      },
+      {
+        "pdb": "6T8H",
+        "doi": "10.1038/s41467-020-15392-9",
+        "figure": "Fig. 1a",
+        "density": false,
+        "warning": "",
+        "views": [
+          {
+            "index": 0,
+            "name": "right-top",
+            "poseIndex": 0
+          },
+          {
+            "index": 1,
+            "name": "right-bottom",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 90,
+            "before": {
+              "predicted": 97.92586653416487,
+              "error": 7.925866534164868
+            },
+            "after": {
+              "predicted": 97.92586653416487,
+              "error": 7.925866534164868
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#89dc9c",
+            "reliable": true,
+            "support": 2246,
+            "confidence": 0.7973700178845171,
+            "chain": "E"
+          },
+          {
+            "color": "#ebe377",
+            "reliable": true,
+            "support": 2205,
+            "confidence": 0.6610617212292729,
+            "chain": "A"
+          },
+          {
+            "color": "#91afbf",
+            "reliable": true,
+            "support": 2793,
+            "confidence": 0.742594761037384,
+            "chain": "B"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 1282,
+            "confidence": 0.5453013758690524,
+            "chain": "C"
+          },
+          {
+            "color": "#1a8a7a",
+            "reliable": true,
+            "support": 1415,
+            "confidence": 0.8436121097269831,
+            "chain": "D"
+          },
+          {
+            "color": "#cf7014",
+            "reliable": true,
+            "support": 188,
+            "confidence": 0.8297872340425532,
+            "chain": "P"
+          },
+          {
+            "color": "#c66d18",
+            "reliable": true,
+            "support": 197,
+            "confidence": 0.9137055837563451,
+            "chain": "T"
+          }
+        ]
+      },
+      {
+        "pdb": "6VBU",
+        "doi": "10.7554/eLife.53322",
+        "figure": "Fig. 1a,b",
+        "density": false,
+        "warning": "",
+        "views": [
+          {
+            "index": 2,
+            "name": "b-left",
+            "poseIndex": 0
+          },
+          {
+            "index": 3,
+            "name": "b-right",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 2,
+            "b": 3,
+            "reference": 180,
+            "before": {
+              "predicted": 179.29775912142156,
+              "error": 0.7022408785784364
+            },
+            "after": {
+              "predicted": 179.29775912142156,
+              "error": 0.7022408785784364
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 93,
+            "confidence": 0.25806451612903225,
+            "chain": "0"
+          },
+          {
+            "color": "#3555a0",
+            "reliable": true,
+            "support": 1144,
+            "confidence": 0.7759689337721077,
+            "chain": "1"
+          },
+          {
+            "color": "#eb8fb4",
+            "reliable": true,
+            "support": 2013,
+            "confidence": 0.9094284963892252,
+            "chain": "2"
+          },
+          {
+            "color": "#41bcaa",
+            "reliable": true,
+            "support": 972,
+            "confidence": 0.7279357085344151,
+            "chain": "4"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 317,
+            "confidence": 0.3979784831204651,
+            "chain": "5"
+          },
+          {
+            "color": "#259e51",
+            "reliable": true,
+            "support": 1615,
+            "confidence": 0.9506409266409266,
+            "chain": "7"
+          },
+          {
+            "color": "#fbc563",
+            "reliable": true,
+            "support": 916,
+            "confidence": 0.8315128868448788,
+            "chain": "8"
+          },
+          {
+            "color": "#dc222f",
+            "reliable": true,
+            "support": 1816,
+            "confidence": 0.9008796773379011,
+            "chain": "9"
+          }
+        ]
+      },
+      {
+        "pdb": "6VXM",
+        "doi": "10.1038/s41467-020-17538-1",
+        "figure": "Fig. 1a,b",
+        "density": false,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 2,
+            "name": "model-side",
+            "poseIndex": 0
+          },
+          {
+            "index": 3,
+            "name": "model-axial",
+            "poseIndex": 1
+          }
+        ],
+        "pairs": [
+          {
+            "a": 2,
+            "b": 3,
+            "reference": 90,
+            "before": {
+              "predicted": 101.99646398133594,
+              "error": 11.996463981335936
+            },
+            "after": {
+              "predicted": 90.46528985684925,
+              "error": 0.46528985684925317
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#bbbee3",
+            "reliable": true,
+            "support": 1110,
+            "confidence": 0.6026536771806007,
+            "chain": "A"
+          },
+          {
+            "color": "#d0ad76",
+            "reliable": true,
+            "support": 1057,
+            "confidence": 0.9234043478604699,
+            "chain": "B"
+          },
+          {
+            "color": "#c57a79",
+            "reliable": true,
+            "support": 834,
+            "confidence": 0.7907211651397699,
+            "chain": "C"
+          },
+          {
+            "color": "#9bbd91",
+            "reliable": true,
+            "support": 943,
+            "confidence": 0.782927633247122,
+            "chain": "D"
+          },
+          {
+            "color": "#c4dcdf",
+            "reliable": true,
+            "support": 919,
+            "confidence": 0.5531961602171354,
+            "chain": "E"
+          },
+          {
+            "color": "#c6c06a",
+            "reliable": true,
+            "support": 2011,
+            "confidence": 0.9292600745417541,
+            "chain": "F"
+          },
+          {
+            "color": "#d8abc0",
+            "reliable": true,
+            "support": 1707,
+            "confidence": 0.6809137098822932,
+            "chain": "G"
+          }
+        ]
+      },
+      {
+        "pdb": "6WJV",
+        "doi": "10.1038/s41467-020-16910-5",
+        "figure": "Fig. 2a,b",
+        "density": false,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 0,
+            "name": "front",
+            "poseIndex": 1
+          },
+          {
+            "index": 1,
+            "name": "back",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 180,
+            "before": {
+              "predicted": 174.7189755040052,
+              "error": 5.281024495994814
+            },
+            "after": {
+              "predicted": 178.36701154043422,
+              "error": 1.6329884595657802
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 5629,
+            "confidence": 0.35816104185669406,
+            "chain": "A"
+          },
+          {
+            "color": "#f0ad8e",
+            "reliable": true,
+            "support": 818,
+            "confidence": 0.7634334427809742,
+            "chain": "2"
+          },
+          {
+            "color": "#1cb4a4",
+            "reliable": false,
+            "support": 37,
+            "confidence": 0.28,
+            "chain": "3"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 169,
+            "confidence": 0.34911242603550297,
+            "chain": "4"
+          }
+        ]
+      },
+      {
+        "pdb": "7ADO",
+        "doi": "10.7554/eLife.62611",
+        "figure": "Fig. 2B",
+        "density": false,
+        "warning": "",
+        "views": [
+          {
+            "index": 0,
+            "name": "left",
+            "poseIndex": 0
+          },
+          {
+            "index": 1,
+            "name": "middle",
+            "poseIndex": 0
+          },
+          {
+            "index": 2,
+            "name": "right",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 90,
+            "before": {
+              "predicted": 93.20163808243231,
+              "error": 3.2016380824323107
+            },
+            "after": {
+              "predicted": 93.20163808243231,
+              "error": 3.2016380824323107
+            }
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "reference": 90,
+            "before": {
+              "predicted": 99.74168098747504,
+              "error": 9.741680987475036
+            },
+            "after": {
+              "predicted": 99.74168098747504,
+              "error": 9.741680987475036
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#457dba",
+            "reliable": true,
+            "support": 3160,
+            "confidence": 0.9109187050642746,
+            "chain": "A"
+          },
+          {
+            "color": "#eb2242",
+            "reliable": true,
+            "support": 1251,
+            "confidence": 0.7984754271096395,
+            "chain": "B"
+          },
+          {
+            "color": "#e6a46a",
+            "reliable": true,
+            "support": 928,
+            "confidence": 0.8662953531557032,
+            "chain": "C"
+          },
+          {
+            "color": "#35fcf5",
+            "reliable": true,
+            "support": 519,
+            "confidence": 0.6195016232792812,
+            "chain": "D"
+          },
+          {
+            "color": "#f2d287",
+            "reliable": true,
+            "support": 546,
+            "confidence": 0.7867750846474252,
+            "chain": "E"
+          },
+          {
+            "color": "#f2a48d",
+            "reliable": true,
+            "support": 617,
+            "confidence": 0.8577149261587637,
+            "chain": "F"
+          },
+          {
+            "color": "#a9bfd4",
+            "reliable": true,
+            "support": 340,
+            "confidence": 0.985727086533538,
+            "chain": "G"
+          },
+          {
+            "color": "#dfc0be",
+            "reliable": true,
+            "support": 525,
+            "confidence": 0.8265300729361192,
+            "chain": "H"
+          },
+          {
+            "color": "#ade2f4",
+            "reliable": true,
+            "support": 821,
+            "confidence": 0.9578268197796818,
+            "chain": "I"
+          },
+          {
+            "color": "#25fffa",
+            "reliable": true,
+            "support": 115,
+            "confidence": 0.7043478260869566,
+            "chain": "K"
+          }
+        ]
+      },
+      {
+        "pdb": "7AQO",
+        "doi": "10.7554/eLife.61467",
+        "figure": "Fig. 2A,B",
+        "density": false,
+        "warning": "",
+        "views": [
+          {
+            "index": 3,
+            "name": "b-back",
+            "poseIndex": 0
+          },
+          {
+            "index": 4,
+            "name": "b-front",
+            "poseIndex": 0
+          },
+          {
+            "index": 5,
+            "name": "b-side",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 3,
+            "b": 4,
+            "reference": 180,
+            "before": {
+              "predicted": 176.84836433124937,
+              "error": 3.151635668750629
+            },
+            "after": {
+              "predicted": 176.84836433124937,
+              "error": 3.151635668750629
+            }
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "reference": 90,
+            "before": {
+              "predicted": 92.0327266525958,
+              "error": 2.032726652595798
+            },
+            "after": {
+              "predicted": 92.0327266525958,
+              "error": 2.032726652595798
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#e5db84",
+            "reliable": true,
+            "support": 2102,
+            "confidence": 0.8319260803566154,
+            "chain": "G"
+          },
+          {
+            "color": "#4ea94c",
+            "reliable": true,
+            "support": 1083,
+            "confidence": 0.799264882598216,
+            "chain": "H"
+          },
+          {
+            "color": "#8bbdbc",
+            "reliable": true,
+            "support": 628,
+            "confidence": 0.8233935109356894,
+            "chain": "K"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 947,
+            "confidence": 0.42415707364626365,
+            "chain": "L"
+          },
+          {
+            "color": "#e0d586",
+            "reliable": true,
+            "support": 2035,
+            "confidence": 0.8232650095334748,
+            "chain": "A"
+          },
+          {
+            "color": "#46a541",
+            "reliable": true,
+            "support": 1420,
+            "confidence": 0.721715937061824,
+            "chain": "B"
+          },
+          {
+            "color": "#87bec3",
+            "reliable": true,
+            "support": 559,
+            "confidence": 0.7082682298881144,
+            "chain": "E"
+          },
+          {
+            "color": "#f07350",
+            "reliable": false,
+            "support": 515,
+            "confidence": 0.44361550507627606,
+            "chain": "F"
+          },
+          {
+            "color": "#494b96",
+            "reliable": true,
+            "support": 385,
+            "confidence": 0.7718715393133998,
+            "chain": "J"
+          },
+          {
+            "color": "#8888ae",
+            "reliable": true,
+            "support": 394,
+            "confidence": 0.6479837864281222,
+            "chain": "I"
+          },
+          {
+            "color": "#474c9e",
+            "reliable": true,
+            "support": 679,
+            "confidence": 0.7081870619064772,
+            "chain": "C"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 629,
+            "confidence": 0.5202508714044277,
+            "chain": "D"
+          }
+        ]
+      },
+      {
+        "pdb": "8CCY",
+        "doi": "10.1038/s41467-024-45419-4",
+        "figure": "Fig. 3A–B",
+        "density": false,
+        "warning": "",
+        "views": [
+          {
+            "index": 2,
+            "name": "B-left",
+            "poseIndex": 0
+          },
+          {
+            "index": 3,
+            "name": "B-right",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 2,
+            "b": 3,
+            "reference": 180,
+            "before": {
+              "predicted": 175.02063110802413,
+              "error": 4.9793688919758665
+            },
+            "after": {
+              "predicted": 175.02063110802413,
+              "error": 4.9793688919758665
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 7414,
+            "confidence": 0.3984902739714059,
+            "chain": "A"
+          }
+        ]
+      },
+      {
+        "pdb": "8K8T",
+        "doi": "10.1038/s41467-024-48045-2",
+        "figure": "Fig. 1d,e",
+        "density": false,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 3,
+            "name": "model-top",
+            "poseIndex": 1
+          },
+          {
+            "index": 4,
+            "name": "model-side",
+            "poseIndex": 1
+          },
+          {
+            "index": 5,
+            "name": "model-bottom",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 3,
+            "b": 4,
+            "reference": 90,
+            "before": {
+              "predicted": 78.7967270170431,
+              "error": 11.203272982956904
+            },
+            "after": {
+              "predicted": 80.3394366119637,
+              "error": 9.660563388036294
+            }
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "reference": 90,
+            "before": {
+              "predicted": 171.4512723905414,
+              "error": 81.45127239054139
+            },
+            "after": {
+              "predicted": 104.73390023037093,
+              "error": 14.733900230370935
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#00abf0",
+            "reliable": true,
+            "support": 2078,
+            "confidence": 0.9833722887897839,
+            "chain": "C"
+          },
+          {
+            "color": "#00abf2",
+            "reliable": true,
+            "support": 2780,
+            "confidence": 0.9666571999487341,
+            "chain": "D"
+          },
+          {
+            "color": "#fecc1f",
+            "reliable": true,
+            "support": 642,
+            "confidence": 0.9246776134072153,
+            "chain": "K"
+          },
+          {
+            "color": "#fecc1f",
+            "reliable": true,
+            "support": 758,
+            "confidence": 0.8936191116901075,
+            "chain": "L"
+          }
+        ]
+      },
+      {
+        "pdb": "8TQM",
+        "doi": "10.1038/s41467-024-46409-2",
+        "figure": "Fig. 1b–c, e–f",
+        "density": false,
+        "warning": "首选组合与标注相差超过 15°，请核对视图和角度。",
+        "views": [
+          {
+            "index": 0,
+            "name": "e",
+            "poseIndex": 0
+          },
+          {
+            "index": 1,
+            "name": "f",
+            "poseIndex": 1
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 90,
+            "before": {
+              "predicted": 132.8841034951381,
+              "error": 42.884103495138106
+            },
+            "after": {
+              "predicted": 115.97678841607676,
+              "error": 25.976788416076758
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 6181,
+            "confidence": 0.35825021108744687,
+            "chain": "A"
+          }
+        ]
+      },
+      {
+        "pdb": "9EDT",
+        "doi": "10.1038/s41467-025-68142-0",
+        "figure": "Fig. 1B–C",
+        "density": false,
+        "warning": "首选组合与标注相差超过 15°，请核对视图和角度。",
+        "views": [
+          {
+            "index": 3,
+            "name": "C-left",
+            "poseIndex": 1
+          },
+          {
+            "index": 4,
+            "name": "C-middle",
+            "poseIndex": 1
+          },
+          {
+            "index": 5,
+            "name": "C-right",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 3,
+            "b": 4,
+            "reference": 135,
+            "before": {
+              "predicted": 96.96347199486766,
+              "error": 38.03652800513234
+            },
+            "after": {
+              "predicted": 135.51791835419215,
+              "error": 0.5179183541921475
+            }
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "reference": 180,
+            "before": {
+              "predicted": 155.01555726546462,
+              "error": 24.984442734535378
+            },
+            "after": {
+              "predicted": 136.0413057499088,
+              "error": 43.95869425009121
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#f892ce",
+            "reliable": true,
+            "support": 4077,
+            "confidence": 0.6462715499445448,
+            "chain": "D"
+          },
+          {
+            "color": "#dd739e",
+            "reliable": false,
+            "support": 1044,
+            "confidence": 0.48596309437554164,
+            "chain": "G"
+          },
+          {
+            "color": "#1cb4a4",
+            "reliable": false,
+            "support": 1154,
+            "confidence": 0.47314498777653013,
+            "chain": "A"
+          },
+          {
+            "color": "#e72a1e",
+            "reliable": true,
+            "support": 1159,
+            "confidence": 0.7136299237951149,
+            "chain": "B"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 675,
+            "confidence": 0.41932735991923276,
+            "chain": "F"
+          },
+          {
+            "color": "#56b1df",
+            "reliable": false,
+            "support": 2225,
+            "confidence": 0.22552297376049163,
+            "chain": "E"
+          }
+        ]
+      },
+      {
+        "pdb": "6G1K",
+        "doi": "10.7554/eLife.36615",
+        "figure": "Fig. 2a,b",
+        "density": true,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 0,
+            "name": "a-left",
+            "poseIndex": 1
+          },
+          {
+            "index": 1,
+            "name": "a-middle",
+            "poseIndex": 2
+          },
+          {
+            "index": 2,
+            "name": "a-right",
+            "poseIndex": 2
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 90,
+            "before": {
+              "predicted": 96.47737767992584,
+              "error": 6.477377679925837
+            },
+            "after": {
+              "predicted": 95.32754225066476,
+              "error": 5.327542250664763
+            }
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "reference": 180,
+            "before": {
+              "predicted": 165.83183780647497,
+              "error": 14.168162193525035
+            },
+            "after": {
+              "predicted": 165.61037316163677,
+              "error": 14.389626838363228
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 5257,
+            "confidence": 0.5009908329154843,
+            "chain": "A"
+          },
+          {
+            "color": "#dd739e",
+            "reliable": false,
+            "support": 7285,
+            "confidence": 0.4239116239087856,
+            "chain": "B"
+          },
+          {
+            "color": "#98ce90",
+            "reliable": true,
+            "support": 3509,
+            "confidence": 0.5611341196345286,
+            "chain": "C"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 4915,
+            "confidence": 0.4630247082667808,
+            "chain": "D"
+          }
+        ]
+      },
+      {
+        "pdb": "6L7O",
+        "doi": "10.1038/s41467-020-14732-z",
+        "figure": "Fig. 1b",
+        "density": true,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 0,
+            "name": "left",
+            "poseIndex": 0
+          },
+          {
+            "index": 1,
+            "name": "center",
+            "poseIndex": 2
+          },
+          {
+            "index": 2,
+            "name": "right",
+            "poseIndex": 1
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 90,
+            "before": {
+              "predicted": 164.6507358165449,
+              "error": 74.65073581654491
+            },
+            "after": {
+              "predicted": 93.28887819833977,
+              "error": 3.2888781983397735
+            }
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "reference": 90,
+            "before": {
+              "predicted": 157.34661366753286,
+              "error": 67.34661366753286
+            },
+            "after": {
+              "predicted": 94.911691076134,
+              "error": 4.911691076134005
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 581,
+            "confidence": 0.5477926037447568,
+            "chain": "A"
+          },
+          {
+            "color": "#f39696",
+            "reliable": true,
+            "support": 792,
+            "confidence": 0.6302005922874019,
+            "chain": "B"
+          },
+          {
+            "color": "#1cb4a4",
+            "reliable": false,
+            "support": 390,
+            "confidence": 0.34594594594594597,
+            "chain": "C"
+          },
+          {
+            "color": "#7ff4f4",
+            "reliable": true,
+            "support": 778,
+            "confidence": 0.6441309033901627,
+            "chain": "D"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 196,
+            "confidence": 0.3979591836734694,
+            "chain": "E"
+          },
+          {
+            "color": "#7ef47e",
+            "reliable": true,
+            "support": 2801,
+            "confidence": 0.5937132333935504,
+            "chain": "F"
+          },
+          {
+            "color": "#c0ce52",
+            "reliable": false,
+            "support": 694,
+            "confidence": 0.43284393537532045,
+            "chain": "G"
+          },
+          {
+            "color": "#f07350",
+            "reliable": false,
+            "support": 861,
+            "confidence": 0.3629320894414263,
+            "chain": "H"
+          },
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 298,
+            "confidence": 0.42646829724256113,
+            "chain": "I"
+          },
+          {
+            "color": "#dd739e",
+            "reliable": false,
+            "support": 745,
+            "confidence": 0.260596356273076,
+            "chain": "J"
+          },
+          {
+            "color": "#1cb4a4",
+            "reliable": false,
+            "support": 699,
+            "confidence": 0.35500060227236163,
+            "chain": "K"
+          },
+          {
+            "color": "#04fcfc",
+            "reliable": true,
+            "support": 119,
+            "confidence": 0.9411764705882353,
+            "chain": "L"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 552,
+            "confidence": 0.32240943359015006,
+            "chain": "M"
+          },
+          {
+            "color": "#56b1df",
+            "reliable": false,
+            "support": 315,
+            "confidence": 0.3289003289003289,
+            "chain": "N"
+          },
+          {
+            "color": "#c0ce52",
+            "reliable": false,
+            "support": 456,
+            "confidence": 0.5099780145442245,
+            "chain": "O"
+          },
+          {
+            "color": "#80f6f6",
+            "reliable": true,
+            "support": 137,
+            "confidence": 0.6496350364963503,
+            "chain": "P"
+          },
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 353,
+            "confidence": 0.3211871499388399,
+            "chain": "Q"
+          },
+          {
+            "color": "#0ddddd",
+            "reliable": true,
+            "support": 243,
+            "confidence": 0.9094650205761317,
+            "chain": "R"
+          },
+          {
+            "color": "#1cb4a4",
+            "reliable": false,
+            "support": 24,
+            "confidence": 0.36,
+            "chain": "S"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 352,
+            "confidence": 0.39032232517620974,
+            "chain": "V"
+          }
+        ]
+      },
+      {
+        "pdb": "6T8H",
+        "doi": "10.1038/s41467-020-15392-9",
+        "figure": "Fig. 1a",
+        "density": true,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 2,
+            "name": "left-top",
+            "poseIndex": 2
+          },
+          {
+            "index": 3,
+            "name": "left-bottom",
+            "poseIndex": 1
+          }
+        ],
+        "pairs": [
+          {
+            "a": 2,
+            "b": 3,
+            "reference": 90,
+            "before": {
+              "predicted": 101.22689049063575,
+              "error": 11.226890490635753
+            },
+            "after": {
+              "predicted": 91.22127827624482,
+              "error": 1.221278276244817
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#83dc9a",
+            "reliable": true,
+            "support": 1273,
+            "confidence": 0.8017637661787239,
+            "chain": "E"
+          },
+          {
+            "color": "#dd739e",
+            "reliable": false,
+            "support": 1176,
+            "confidence": 0.44275470864130834,
+            "chain": "A"
+          },
+          {
+            "color": "#1cb4a4",
+            "reliable": false,
+            "support": 2951,
+            "confidence": 0.5110704568201136,
+            "chain": "B"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 454,
+            "confidence": 0.32213608957795004,
+            "chain": "C"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 1197,
+            "confidence": 0.4729650610196556,
+            "chain": "D"
+          },
+          {
+            "color": "#56b1df",
+            "reliable": false,
+            "support": 105,
+            "confidence": 0.4857142857142857,
+            "chain": "P"
+          },
+          {
+            "color": "#c0ce52",
+            "reliable": false,
+            "support": 151,
+            "confidence": 0.37748344370860926,
+            "chain": "T"
+          }
+        ]
+      },
+      {
+        "pdb": "6VBU",
+        "doi": "10.7554/eLife.53322",
+        "figure": "Fig. 1a,b",
+        "density": true,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 0,
+            "name": "a-left",
+            "poseIndex": 2
+          },
+          {
+            "index": 1,
+            "name": "a-right",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 180,
+            "before": {
+              "predicted": 164.11684331843418,
+              "error": 15.883156681565822
+            },
+            "after": {
+              "predicted": 178.53124849039943,
+              "error": 1.4687515096005654
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 70,
+            "confidence": 0.5285714285714286,
+            "chain": "0"
+          },
+          {
+            "color": "#28468c",
+            "reliable": true,
+            "support": 1275,
+            "confidence": 0.7301571873600496,
+            "chain": "1"
+          },
+          {
+            "color": "#cc7393",
+            "reliable": true,
+            "support": 2318,
+            "confidence": 0.8666775521847985,
+            "chain": "2"
+          },
+          {
+            "color": "#24b49b",
+            "reliable": true,
+            "support": 1122,
+            "confidence": 0.6748952404143711,
+            "chain": "4"
+          },
+          {
+            "color": "#ac1f25",
+            "reliable": true,
+            "support": 771,
+            "confidence": 0.5572666310604711,
+            "chain": "5"
+          },
+          {
+            "color": "#1d8240",
+            "reliable": true,
+            "support": 1698,
+            "confidence": 0.8425786861695181,
+            "chain": "7"
+          },
+          {
+            "color": "#c0ce52",
+            "reliable": false,
+            "support": 717,
+            "confidence": 0.5392149003260114,
+            "chain": "8"
+          },
+          {
+            "color": "#b41e27",
+            "reliable": true,
+            "support": 2537,
+            "confidence": 0.682364911870071,
+            "chain": "9"
+          }
+        ]
+      },
+      {
+        "pdb": "6VXM",
+        "doi": "10.1038/s41467-020-17538-1",
+        "figure": "Fig. 1a,b",
+        "density": true,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 0,
+            "name": "density-side",
+            "poseIndex": 0
+          },
+          {
+            "index": 1,
+            "name": "density-axial",
+            "poseIndex": 1
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 90,
+            "before": {
+              "predicted": 170.0265858360427,
+              "error": 80.0265858360427
+            },
+            "after": {
+              "predicted": 90.39287284314433,
+              "error": 0.3928728431443318
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 2026,
+            "confidence": 0.39804240481149517,
+            "chain": "A"
+          },
+          {
+            "color": "#dd739e",
+            "reliable": false,
+            "support": 2934,
+            "confidence": 0.4838117587897582,
+            "chain": "B"
+          },
+          {
+            "color": "#1cb4a4",
+            "reliable": false,
+            "support": 2735,
+            "confidence": 0.4320415904459948,
+            "chain": "C"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 2219,
+            "confidence": 0.5324820085050703,
+            "chain": "D"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 1256,
+            "confidence": 0.42540079696043,
+            "chain": "E"
+          },
+          {
+            "color": "#f1e979",
+            "reliable": true,
+            "support": 919,
+            "confidence": 0.7339636846201942,
+            "chain": "F"
+          },
+          {
+            "color": "#afd3a5",
+            "reliable": true,
+            "support": 1344,
+            "confidence": 0.5875,
+            "chain": "G"
+          }
+        ]
+      },
+      {
+        "pdb": "7AQO",
+        "doi": "10.7554/eLife.61467",
+        "figure": "Fig. 2A,B",
+        "density": true,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 0,
+            "name": "a-back",
+            "poseIndex": 1
+          },
+          {
+            "index": 1,
+            "name": "a-front",
+            "poseIndex": 2
+          },
+          {
+            "index": 2,
+            "name": "a-side",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 180,
+            "before": {
+              "predicted": 119.07686019649515,
+              "error": 60.92313980350485
+            },
+            "after": {
+              "predicted": 179.69818278316725,
+              "error": 0.3018172168327453
+            }
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "reference": 90,
+            "before": {
+              "predicted": 138.98662647884592,
+              "error": 48.98662647884592
+            },
+            "after": {
+              "predicted": 93.51920917555944,
+              "error": 3.519209175559439
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#efe48a",
+            "reliable": true,
+            "support": 2528,
+            "confidence": 0.7401150279902142,
+            "chain": "G"
+          },
+          {
+            "color": "#4aaa3f",
+            "reliable": true,
+            "support": 1257,
+            "confidence": 0.7091587346464361,
+            "chain": "H"
+          },
+          {
+            "color": "#61a7a9",
+            "reliable": true,
+            "support": 954,
+            "confidence": 0.7957437275985663,
+            "chain": "K"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 1020,
+            "confidence": 0.49897330297765696,
+            "chain": "L"
+          },
+          {
+            "color": "#e9de82",
+            "reliable": true,
+            "support": 2572,
+            "confidence": 0.7404941098766495,
+            "chain": "A"
+          },
+          {
+            "color": "#3fa93a",
+            "reliable": true,
+            "support": 1637,
+            "confidence": 0.7423689412926596,
+            "chain": "B"
+          },
+          {
+            "color": "#7dc2c7",
+            "reliable": true,
+            "support": 697,
+            "confidence": 0.720454828237583,
+            "chain": "E"
+          },
+          {
+            "color": "#f07350",
+            "reliable": false,
+            "support": 673,
+            "confidence": 0.3334578740892957,
+            "chain": "F"
+          },
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 435,
+            "confidence": 0.4608343541581598,
+            "chain": "J"
+          },
+          {
+            "color": "#dd739e",
+            "reliable": false,
+            "support": 488,
+            "confidence": 0.5202968552021111,
+            "chain": "I"
+          },
+          {
+            "color": "#454c9c",
+            "reliable": true,
+            "support": 799,
+            "confidence": 0.7314433814916049,
+            "chain": "C"
+          },
+          {
+            "color": "#7677a7",
+            "reliable": true,
+            "support": 864,
+            "confidence": 0.7071857424860586,
+            "chain": "D"
+          }
+        ]
+      },
+      {
+        "pdb": "8CCY",
+        "doi": "10.1038/s41467-024-45419-4",
+        "figure": "Fig. 3A–B",
+        "density": true,
+        "warning": "",
+        "views": [
+          {
+            "index": 0,
+            "name": "A-left",
+            "poseIndex": 0
+          },
+          {
+            "index": 1,
+            "name": "A-right",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 180,
+            "before": {
+              "predicted": 175.6075388477488,
+              "error": 4.392461152251201
+            },
+            "after": {
+              "predicted": 175.6075388477488,
+              "error": 4.392461152251201
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 10727,
+            "confidence": 0.38357424178951244,
+            "chain": "A"
+          }
+        ]
+      },
+      {
+        "pdb": "8K8T",
+        "doi": "10.1038/s41467-024-48045-2",
+        "figure": "Fig. 1d,e",
+        "density": true,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 0,
+            "name": "density-top",
+            "poseIndex": 0
+          },
+          {
+            "index": 1,
+            "name": "density-side",
+            "poseIndex": 0
+          },
+          {
+            "index": 2,
+            "name": "density-bottom",
+            "poseIndex": 1
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 90,
+            "before": {
+              "predicted": 99.7796081095194,
+              "error": 9.779608109519401
+            },
+            "after": {
+              "predicted": 99.7796081095194,
+              "error": 9.779608109519401
+            }
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "reference": 90,
+            "before": {
+              "predicted": 152.82554507593613,
+              "error": 62.825545075936134
+            },
+            "after": {
+              "predicted": 94.5850477183382,
+              "error": 4.585047718338203
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#00a5eb",
+            "reliable": true,
+            "support": 2219,
+            "confidence": 0.9096033256299486,
+            "chain": "C"
+          },
+          {
+            "color": "#00a7ef",
+            "reliable": true,
+            "support": 2804,
+            "confidence": 0.8810785504744838,
+            "chain": "D"
+          },
+          {
+            "color": "#f7c42f",
+            "reliable": true,
+            "support": 555,
+            "confidence": 0.7817631338904254,
+            "chain": "K"
+          },
+          {
+            "color": "#fac62b",
+            "reliable": true,
+            "support": 701,
+            "confidence": 0.7924623855089433,
+            "chain": "L"
+          }
+        ]
+      },
+      {
+        "pdb": "8TQM",
+        "doi": "10.1038/s41467-024-46409-2",
+        "figure": "Fig. 1b–c, e–f",
+        "density": true,
+        "warning": "多组视角得分接近，请对照原图确认朝向。",
+        "views": [
+          {
+            "index": 2,
+            "name": "b",
+            "poseIndex": 0
+          },
+          {
+            "index": 3,
+            "name": "c",
+            "poseIndex": 2
+          }
+        ],
+        "pairs": [
+          {
+            "a": 2,
+            "b": 3,
+            "reference": 90,
+            "before": {
+              "predicted": 74.98595386525923,
+              "error": 15.014046134740767
+            },
+            "after": {
+              "predicted": 86.83635597128114,
+              "error": 3.1636440287188634
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#6579dd",
+            "reliable": false,
+            "support": 7488,
+            "confidence": 0.38351446927752886,
+            "chain": "A"
+          }
+        ]
+      },
+      {
+        "pdb": "9EDT",
+        "doi": "10.1038/s41467-025-68142-0",
+        "figure": "Fig. 1B–C",
+        "density": true,
+        "warning": "首选组合与标注相差超过 15°，请核对视图和角度。",
+        "views": [
+          {
+            "index": 0,
+            "name": "B-left",
+            "poseIndex": 1
+          },
+          {
+            "index": 1,
+            "name": "B-middle",
+            "poseIndex": 0
+          },
+          {
+            "index": 2,
+            "name": "B-right",
+            "poseIndex": 0
+          }
+        ],
+        "pairs": [
+          {
+            "a": 0,
+            "b": 1,
+            "reference": 135,
+            "before": {
+              "predicted": 94.78262194644692,
+              "error": 40.21737805355308
+            },
+            "after": {
+              "predicted": 166.23483616796707,
+              "error": 31.234836167967075
+            }
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "reference": 180,
+            "before": {
+              "predicted": 179.75247048618343,
+              "error": 0.2475295138165734
+            },
+            "after": {
+              "predicted": 179.75247048618343,
+              "error": 0.2475295138165734
+            }
+          }
+        ],
+        "colors": [
+          {
+            "color": "#f060a9",
+            "reliable": true,
+            "support": 4599,
+            "confidence": 0.7966957395769854,
+            "chain": "D"
+          },
+          {
+            "color": "#feba1d",
+            "reliable": true,
+            "support": 1407,
+            "confidence": 0.8029730413699665,
+            "chain": "G"
+          },
+          {
+            "color": "#c8625f",
+            "reliable": true,
+            "support": 2245,
+            "confidence": 0.845544056231081,
+            "chain": "A"
+          },
+          {
+            "color": "#f0ad4e",
+            "reliable": false,
+            "support": 2000,
+            "confidence": 0.5479777075428459,
+            "chain": "B"
+          },
+          {
+            "color": "#a78ae1",
+            "reliable": false,
+            "support": 589,
+            "confidence": 0.5358063396331807,
+            "chain": "F"
+          },
+          {
+            "color": "#56b1df",
+            "reliable": false,
+            "support": 3931,
+            "confidence": 0.47280486325835736,
+            "chain": "E"
+          }
+        ]
+      }
+    ]
+  },
+  "quality": {
+    "settings": [
+      {
+        "name": "original",
+        "maxSide": 1800
+      },
+      {
+        "name": "jpeg",
+        "maxSide": 300,
+        "quality": 68
+      }
+    ],
+    "counts": [
+      {
+        "variant": "original",
+        "group": "model",
+        "total": 30,
+        "ok": 28,
+        "warn": 2,
+        "reject": 0
+      },
+      {
+        "variant": "original",
+        "group": "density",
+        "total": 25,
+        "ok": 25,
+        "warn": 0,
+        "reject": 0
+      },
+      {
+        "variant": "original",
+        "group": "schematic",
+        "total": 6,
+        "ok": 0,
+        "warn": 0,
+        "reject": 6
+      },
+      {
+        "variant": "original",
+        "group": "development",
+        "total": 6,
+        "ok": 6,
+        "warn": 0,
+        "reject": 0
+      },
+      {
+        "variant": "jpeg",
+        "group": "model",
+        "total": 30,
+        "ok": 28,
+        "warn": 2,
+        "reject": 0
+      },
+      {
+        "variant": "jpeg",
+        "group": "density",
+        "total": 25,
+        "ok": 25,
+        "warn": 0,
+        "reject": 0
+      },
+      {
+        "variant": "jpeg",
+        "group": "schematic",
+        "total": 6,
+        "ok": 0,
+        "warn": 5,
+        "reject": 1
+      },
+      {
+        "variant": "jpeg",
+        "group": "development",
+        "total": 6,
+        "ok": 6,
+        "warn": 0,
+        "reject": 0
+      }
+    ],
+    "examples": [
+      {
+        "id": "6G1K",
+        "view": "a-left",
+        "group": "density",
+        "rect": [
+          216,
+          0,
+          564,
+          693
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 253208,
+              "coverage": 0.6478360095381372,
+              "centerFraction": 0.14952924078228175,
+              "rampFraction": 0.239467157435784,
+              "edgeCoverage": 0,
+              "flatFraction": 0.1087959306183059,
+              "paletteShare": 0.37213674133518687
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 48285,
+              "coverage": 0.6596311475409836,
+              "centerFraction": 0.15157916537226881,
+              "rampFraction": 0.2629802216009113,
+              "edgeCoverage": 0,
+              "flatFraction": 0.05140312726519623,
+              "paletteShare": 0.2737703220461841
+            }
+          }
+        }
+      },
+      {
+        "id": "6G1K",
+        "view": "a-middle",
+        "group": "density",
+        "rect": [
+          933,
+          63,
+          544,
+          556
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 182963,
+              "coverage": 0.604908352729581,
+              "centerFraction": 0.15005219634570924,
+              "rampFraction": 0.24119084186420206,
+              "edgeCoverage": 0,
+              "flatFraction": 0.31667058366992235,
+              "paletteShare": 0.26089427917119856
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 53619,
+              "coverage": 0.6079251700680273,
+              "centerFraction": 0.15041309983401407,
+              "rampFraction": 0.2542941867621552,
+              "edgeCoverage": 0.01,
+              "flatFraction": 0.12594416158451296,
+              "paletteShare": 0.20718402058971633
+            }
+          }
+        }
+      },
+      {
+        "id": "6G1K",
+        "view": "a-right",
+        "group": "density",
+        "rect": [
+          1525,
+          44,
+          579,
+          594
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 206111,
+              "coverage": 0.5992888004977815,
+              "centerFraction": 0.1591132933225301,
+              "rampFraction": 0.23741576141011397,
+              "edgeCoverage": 0,
+              "flatFraction": 0.3194007112672298,
+              "paletteShare": 0.2702621403030406
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 52942,
+              "coverage": 0.6043607305936073,
+              "centerFraction": 0.15634090136375656,
+              "rampFraction": 0.2542027124022515,
+              "edgeCoverage": 0.01,
+              "flatFraction": 0.10757054890257263,
+              "paletteShare": 0.20728344225756487
+            }
+          }
+        }
+      },
+      {
+        "id": "6G1K",
+        "view": "b-left",
+        "group": "model",
+        "rect": [
+          212,
+          743,
+          570,
+          689
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 137821,
+              "coverage": 0.35093066483334606,
+              "centerFraction": 0.15135574404481175,
+              "rampFraction": 0.29340231169415404,
+              "edgeCoverage": 0,
+              "flatFraction": 0.009113270111231234,
+              "paletteShare": 0.18165591600699457
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 25617,
+              "coverage": 0.34431451612903224,
+              "centerFraction": 0.14884646914158567,
+              "rampFraction": 0.2958582191513448,
+              "edgeCoverage": 0,
+              "flatFraction": 0.0035523285318343287,
+              "paletteShare": 0.16867705039622127
+            }
+          }
+        }
+      },
+      {
+        "id": "6G1K",
+        "view": "b-middle",
+        "group": "model",
+        "rect": [
+          933,
+          810,
+          544,
+          561
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 103519,
+              "coverage": 0.3392019240851421,
+              "centerFraction": 0.1808750084525546,
+              "rampFraction": 0.27451965339696094,
+              "edgeCoverage": 0,
+              "flatFraction": 0.06136071639022788,
+              "paletteShare": 0.13877645649590897
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 28956,
+              "coverage": 0.3316838487972509,
+              "centerFraction": 0.17837408481834507,
+              "rampFraction": 0.2830501450476585,
+              "edgeCoverage": 0,
+              "flatFraction": 0.008046691531979556,
+              "paletteShare": 0.12660588479071694
+            }
+          }
+        }
+      },
+      {
+        "id": "6G1K",
+        "view": "b-right",
+        "group": "model",
+        "rect": [
+          1543,
+          810,
+          552,
+          561
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 116433,
+              "coverage": 0.3759881422924901,
+              "centerFraction": 0.1797170905155755,
+              "rampFraction": 0.2861645753351713,
+              "edgeCoverage": 0,
+              "flatFraction": 0.047477948691522165,
+              "paletteShare": 0.1470459405838551
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 33255,
+              "coverage": 0.3757627118644068,
+              "centerFraction": 0.18171703503232597,
+              "rampFraction": 0.2962862727409412,
+              "edgeCoverage": 0.006666666666666667,
+              "flatFraction": 0.00863028116072771,
+              "paletteShare": 0.14924071568185235
+            }
+          }
+        }
+      },
+      {
+        "id": "6G1K",
+        "view": "Fig. 2c",
+        "group": "schematic",
+        "rect": [
+          0,
+          1590,
+          1210,
+          1092
+        ],
+        "results": {
+          "original": {
+            "level": "reject",
+            "code": "schematic",
+            "reason": "颜色集中且大面积平涂，疑似示意图。请确认选中的是完整三维结构。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 63150,
+              "coverage": 0.19117246389973663,
+              "centerFraction": 0.16169437846397466,
+              "rampFraction": 0.10601741884402217,
+              "edgeCoverage": 0,
+              "flatFraction": 0.6981947743467933,
+              "paletteShare": 0.780633412509897
+            }
+          },
+          "jpeg": {
+            "level": "warn",
+            "code": "flat",
+            "reason": "明暗变化有限，请核对是否为示意图或色块标注。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 16578,
+              "coverage": 0.20391143911439114,
+              "centerFraction": 0.14989745445771505,
+              "rampFraction": 0.18132464712269272,
+              "edgeCoverage": 0,
+              "flatFraction": 0.26679937266256487,
+              "paletteShare": 0.40246109301483896
+            }
+          }
+        }
+      },
+      {
+        "id": "6I84",
+        "view": "a-front",
+        "group": "model",
+        "rect": [
+          54,
+          6,
+          818,
+          639
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 146581,
+              "coverage": 0.28042938423805536,
+              "centerFraction": 0.23576043279824807,
+              "rampFraction": 0.2920637736132241,
+              "edgeCoverage": 0.009389671361502348,
+              "flatFraction": 0.10357413307318138,
+              "paletteShare": 0.22589557991827044
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 22547,
+              "coverage": 0.32118233618233616,
+              "centerFraction": 0.23368962611433894,
+              "rampFraction": 0.28402891737259944,
+              "edgeCoverage": 0.008547008547008548,
+              "flatFraction": 0.0031933294895107995,
+              "paletteShare": 0.09269525879274404
+            }
+          }
+        }
+      },
+      {
+        "id": "6I84",
+        "view": "b-side",
+        "group": "model",
+        "rect": [
+          50,
+          660,
+          884,
+          754
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 178803,
+              "coverage": 0.2682570783873639,
+              "centerFraction": 0.13575275582624452,
+              "rampFraction": 0.2959346319692623,
+              "edgeCoverage": 0.011936339522546418,
+              "flatFraction": 0.11675419316230712,
+              "paletteShare": 0.19810629575566405
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 25457,
+              "coverage": 0.3314713541666667,
+              "centerFraction": 0.15154967199591468,
+              "rampFraction": 0.2697882704167812,
+              "edgeCoverage": 0.0625,
+              "flatFraction": 0.004203166123266685,
+              "paletteShare": 0.12279530188160427
+            }
+          }
+        }
+      },
+      {
+        "id": "6I84",
+        "view": "c-top",
+        "group": "model",
+        "rect": [
+          42,
+          1436,
+          872,
+          748
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 172878,
+              "coverage": 0.2650462395133199,
+              "centerFraction": 0.10348338134406923,
+              "rampFraction": 0.3157024028505651,
+              "edgeCoverage": 0.008027522935779817,
+              "flatFraction": 0.11502331123682596,
+              "paletteShare": 0.19173636900010413
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 25230,
+              "coverage": 0.3272373540856031,
+              "centerFraction": 0.13143083630598493,
+              "rampFraction": 0.27201743955608404,
+              "edgeCoverage": 0.027237354085603113,
+              "flatFraction": 0.003369005152596116,
+              "paletteShare": 0.11791518034086405
+            }
+          }
+        }
+      },
+      {
+        "id": "6L7O",
+        "view": "left",
+        "group": "density",
+        "rect": [
+          0,
+          714,
+          746,
+          462
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 154621,
+              "coverage": 0.44862934206097743,
+              "centerFraction": 0.10820005044592908,
+              "rampFraction": 0.2683012010011577,
+              "edgeCoverage": 0.04112554112554113,
+              "flatFraction": 0.005154539163503017,
+              "paletteShare": 0.1374780915916984
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 26188,
+              "coverage": 0.46931899641577063,
+              "centerFraction": 0.10745379563158698,
+              "rampFraction": 0.2795555216129525,
+              "edgeCoverage": 0.04838709677419355,
+              "flatFraction": 0.0019856422789063695,
+              "paletteShare": 0.10428440507102489
+            }
+          }
+        }
+      },
+      {
+        "id": "6L7O",
+        "view": "center",
+        "group": "density",
+        "rect": [
+          840,
+          721,
+          299,
+          450
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 78916,
+              "coverage": 0.5865180230397622,
+              "centerFraction": 0.1696614121344214,
+              "rampFraction": 0.2777636981093821,
+              "edgeCoverage": 0.02,
+              "flatFraction": 0.050509402402554616,
+              "paletteShare": 0.17104262760403466
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 36238,
+              "coverage": 0.6070016750418761,
+              "centerFraction": 0.16548926541199846,
+              "rampFraction": 0.2933936751476351,
+              "edgeCoverage": 0.05025125628140704,
+              "flatFraction": 0.0058226171422263925,
+              "paletteShare": 0.08195816546167008
+            }
+          }
+        }
+      },
+      {
+        "id": "6L7O",
+        "view": "right",
+        "group": "density",
+        "rect": [
+          1231,
+          721,
+          750,
+          445
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 155184,
+              "coverage": 0.4649707865168539,
+              "centerFraction": 0.11389705124239613,
+              "rampFraction": 0.2606132075471698,
+              "edgeCoverage": 0.02247191011235955,
+              "flatFraction": 0.005206722342509537,
+              "paletteShare": 0.12407851324878853
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 26312,
+              "coverage": 0.4927340823970037,
+              "centerFraction": 0.11576467011249619,
+              "rampFraction": 0.27322134387351776,
+              "edgeCoverage": 0.08426966292134831,
+              "flatFraction": 0.002280328367284889,
+              "paletteShare": 0.09611584068105808
+            }
+          }
+        }
+      },
+      {
+        "id": "6L7O",
+        "view": "Fig. 1a",
+        "group": "schematic",
+        "rect": [
+          0,
+          0,
+          1981,
+          665
+        ],
+        "results": {
+          "original": {
+            "level": "reject",
+            "code": "schematic",
+            "reason": "颜色集中且大面积平涂，疑似示意图。请确认选中的是完整三维结构。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 21671,
+              "coverage": 0.17880363036303631,
+              "centerFraction": 0.15255410456370264,
+              "rampFraction": 0.08804392967560334,
+              "edgeCoverage": 0,
+              "flatFraction": 0.788473074615846,
+              "paletteShare": 0.8921138849153246
+            }
+          },
+          "jpeg": {
+            "level": "warn",
+            "code": "sparse",
+            "reason": "色彩稀疏或选框过长，请检查是否包含图例或多个视图。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 5898,
+              "coverage": 0.19465346534653466,
+              "centerFraction": 0.14530349270939302,
+              "rampFraction": 0.2034587995930824,
+              "edgeCoverage": 0.0033333333333333335,
+              "flatFraction": 0.06052899287894201,
+              "paletteShare": 0.40556120718887756
+            }
+          }
+        }
+      },
+      {
+        "id": "6T8H",
+        "view": "right-top",
+        "group": "model",
+        "rect": [
+          684,
+          0,
+          474,
+          478
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 73766,
+              "coverage": 0.3255742104055223,
+              "centerFraction": 0.15406826993465825,
+              "rampFraction": 0.2792478919827563,
+              "edgeCoverage": 0,
+              "flatFraction": 0.27619770626033674,
+              "paletteShare": 0.24542472141637067
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 33819,
+              "coverage": 0.37956228956228955,
+              "centerFraction": 0.15461722700257252,
+              "rampFraction": 0.27768414205032677,
+              "edgeCoverage": 0.003367003367003367,
+              "flatFraction": 0.019072119222922027,
+              "paletteShare": 0.1468405334279547
+            }
+          }
+        }
+      },
+      {
+        "id": "6T8H",
+        "view": "right-bottom",
+        "group": "model",
+        "rect": [
+          705,
+          544,
+          480,
+          474
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 76855,
+              "coverage": 0.33779447960618847,
+              "centerFraction": 0.20210786546093293,
+              "rampFraction": 0.2888686487541474,
+              "edgeCoverage": 0,
+              "flatFraction": 0.27438683234662675,
+              "paletteShare": 0.21539262247088672
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 34279,
+              "coverage": 0.38602477477477476,
+              "centerFraction": 0.20592782753289185,
+              "rampFraction": 0.28901076460806907,
+              "edgeCoverage": 0,
+              "flatFraction": 0.01829108200355903,
+              "paletteShare": 0.11937337728638525
+            }
+          }
+        }
+      },
+      {
+        "id": "6T8H",
+        "view": "left-top",
+        "group": "density",
+        "rect": [
+          13,
+          0,
+          657,
+          481
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 103195,
+              "coverage": 0.3265488881927238,
+              "centerFraction": 0.13261301419642424,
+              "rampFraction": 0.25796792480255826,
+              "edgeCoverage": 0,
+              "flatFraction": 0.5430108047870537,
+              "paletteShare": 0.3014099520325597
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 23241,
+              "coverage": 0.35213636363636364,
+              "centerFraction": 0.12787745794070823,
+              "rampFraction": 0.2822597994922766,
+              "edgeCoverage": 0.0033333333333333335,
+              "flatFraction": 0.11681941396669679,
+              "paletteShare": 0.18648078826212297
+            }
+          }
+        }
+      },
+      {
+        "id": "6T8H",
+        "view": "left-bottom",
+        "group": "density",
+        "rect": [
+          58,
+          548,
+          632,
+          470
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 112424,
+              "coverage": 0.37848101265822787,
+              "centerFraction": 0.20929694727104534,
+              "rampFraction": 0.25629758770369315,
+              "edgeCoverage": 0.020569620253164556,
+              "flatFraction": 0.5329200170782039,
+              "paletteShare": 0.32997402689817124
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 27192,
+              "coverage": 0.406457399103139,
+              "centerFraction": 0.20936304795528096,
+              "rampFraction": 0.2798984995586937,
+              "edgeCoverage": 0.05333333333333334,
+              "flatFraction": 0.1335319211532804,
+              "paletteShare": 0.17299205648720212
+            }
+          }
+        }
+      },
+      {
+        "id": "6VBU",
+        "view": "a-left",
+        "group": "density",
+        "rect": [
+          49,
+          9,
+          544,
+          774
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 199100,
+              "coverage": 0.47285871713026295,
+              "centerFraction": 0.17276243093922652,
+              "rampFraction": 0.2981717729784028,
+              "edgeCoverage": 0.10723514211886305,
+              "flatFraction": 0.04807634354595681,
+              "paletteShare": 0.17442491210447011
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 31987,
+              "coverage": 0.5053238546603476,
+              "centerFraction": 0.17156970019070247,
+              "rampFraction": 0.2998718229280645,
+              "edgeCoverage": 0.11666666666666667,
+              "flatFraction": 0.023728389658298685,
+              "paletteShare": 0.1419013974427111
+            }
+          }
+        }
+      },
+      {
+        "id": "6VBU",
+        "view": "a-right",
+        "group": "density",
+        "rect": [
+          742,
+          9,
+          545,
+          774
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 191901,
+              "coverage": 0.4549249697745537,
+              "centerFraction": 0.17117159368632784,
+              "rampFraction": 0.3204881683784868,
+              "edgeCoverage": 0,
+              "flatFraction": 0.07537740814274027,
+              "paletteShare": 0.2243917436594911
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 30465,
+              "coverage": 0.48127962085308057,
+              "centerFraction": 0.17561135729525684,
+              "rampFraction": 0.31524700475956013,
+              "edgeCoverage": 0.004739336492890996,
+              "flatFraction": 0.04539635647464303,
+              "paletteShare": 0.18608238962744134
+            }
+          }
+        }
+      },
+      {
+        "id": "6VBU",
+        "view": "b-left",
+        "group": "model",
+        "rect": [
+          69,
+          845,
+          542,
+          773
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 158283,
+              "coverage": 0.3777943794961882,
+              "centerFraction": 0.17750484890986398,
+              "rampFraction": 0.2926846218482086,
+              "edgeCoverage": 0.016817593790426907,
+              "flatFraction": 0.004195017784600999,
+              "paletteShare": 0.09941054945888061
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 26043,
+              "coverage": 0.4133809523809524,
+              "centerFraction": 0.17348231770533348,
+              "rampFraction": 0.2844910340590562,
+              "edgeCoverage": 0.016666666666666666,
+              "flatFraction": 0.002150289905156856,
+              "paletteShare": 0.09357600890834389
+            }
+          }
+        }
+      },
+      {
+        "id": "6VBU",
+        "view": "b-right",
+        "group": "model",
+        "rect": [
+          743,
+          845,
+          543,
+          773
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 155310,
+              "coverage": 0.37001565258410585,
+              "centerFraction": 0.17965359603373898,
+              "rampFraction": 0.296825703431846,
+              "edgeCoverage": 0,
+              "flatFraction": 0.004056403322387483,
+              "paletteShare": 0.1074109844826476
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 25535,
+              "coverage": 0.4033965244865719,
+              "centerFraction": 0.17399647542588603,
+              "rampFraction": 0.2857646367730566,
+              "edgeCoverage": 0,
+              "flatFraction": 0.0018797728607793224,
+              "paletteShare": 0.09939299001370668
+            }
+          }
+        }
+      },
+      {
+        "id": "6VXM",
+        "view": "density-side",
+        "group": "density",
+        "rect": [
+          0,
+          12,
+          526,
+          642
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 192631,
+              "coverage": 0.5704340049512574,
+              "centerFraction": 0.1572228768993568,
+              "rampFraction": 0.28787163021528206,
+              "edgeCoverage": 0,
+              "flatFraction": 0.2764456395907201,
+              "paletteShare": 0.2956066261401332
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 40851,
+              "coverage": 0.5535365853658537,
+              "centerFraction": 0.16858828425252748,
+              "rampFraction": 0.2796259577488923,
+              "edgeCoverage": 0.01,
+              "flatFraction": 0.03644953611906685,
+              "paletteShare": 0.21661648429659006
+            }
+          }
+        }
+      },
+      {
+        "id": "6VXM",
+        "view": "density-axial",
+        "group": "density",
+        "rect": [
+          632,
+          87,
+          538,
+          542
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 139161,
+              "coverage": 0.47723905677718487,
+              "centerFraction": 0.1370714496159125,
+              "rampFraction": 0.29817262020249924,
+              "edgeCoverage": 0,
+              "flatFraction": 0.2538067418314039,
+              "paletteShare": 0.1915982207658755
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 42751,
+              "coverage": 0.47819910514541386,
+              "centerFraction": 0.1320203036186288,
+              "rampFraction": 0.292648125190054,
+              "edgeCoverage": 0,
+              "flatFraction": 0.05106313302612804,
+              "paletteShare": 0.13014900236251783
+            }
+          }
+        }
+      },
+      {
+        "id": "6VXM",
+        "view": "model-side",
+        "group": "model",
+        "rect": [
+          0,
+          682,
+          506,
+          667
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 116638,
+              "coverage": 0.34559202612132667,
+              "centerFraction": 0.16755259863852262,
+              "rampFraction": 0.35312676829163736,
+              "edgeCoverage": 0,
+              "flatFraction": 0.45046211354790033,
+              "paletteShare": 0.2506901695845265
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 20876,
+              "coverage": 0.3052046783625731,
+              "centerFraction": 0.1806859551638245,
+              "rampFraction": 0.32443954780609313,
+              "edgeCoverage": 0.02631578947368421,
+              "flatFraction": 0.09297758191224373,
+              "paletteShare": 0.17738072427668136
+            }
+          }
+        }
+      },
+      {
+        "id": "6VXM",
+        "view": "model-axial",
+        "group": "model",
+        "rect": [
+          779,
+          810,
+          517,
+          516
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 63316,
+              "coverage": 0.23734125020616856,
+              "centerFraction": 0.16095457704213784,
+              "rampFraction": 0.3171868090214164,
+              "edgeCoverage": 0.0038684719535783366,
+              "flatFraction": 0.6403594668014404,
+              "paletteShare": 0.2818718807252511
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 20293,
+              "coverage": 0.226231884057971,
+              "centerFraction": 0.17188192972946337,
+              "rampFraction": 0.3212437786428818,
+              "edgeCoverage": 0,
+              "flatFraction": 0.20356773271571477,
+              "paletteShare": 0.18208249149953185
+            }
+          }
+        }
+      },
+      {
+        "id": "6WJV",
+        "view": "front",
+        "group": "model",
+        "rect": [
+          35,
+          18,
+          549,
+          912
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 259610,
+              "coverage": 0.5185065350078292,
+              "centerFraction": 0.1884942798813605,
+              "rampFraction": 0.2879126381880513,
+              "edgeCoverage": 0.013157894736842105,
+              "flatFraction": 0.1320172566542121,
+              "paletteShare": 0.23588459612495666
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 28609,
+              "coverage": 0.5268692449355433,
+              "centerFraction": 0.1878080324373449,
+              "rampFraction": 0.2895941836485022,
+              "edgeCoverage": 0.03314917127071823,
+              "flatFraction": 0.029885700304100107,
+              "paletteShare": 0.14110944108497325
+            }
+          }
+        }
+      },
+      {
+        "id": "6WJV",
+        "view": "back",
+        "group": "model",
+        "rect": [
+          829,
+          18,
+          525,
+          913
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 134848,
+              "coverage": 0.2813289521723257,
+              "centerFraction": 0.17986177028951114,
+              "rampFraction": 0.2590546392975795,
+              "edgeCoverage": 0.02190580503833516,
+              "flatFraction": 0.21414481490270526,
+              "paletteShare": 0.2615908281917418
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 15631,
+              "coverage": 0.3011753371868979,
+              "centerFraction": 0.17164608790224553,
+              "rampFraction": 0.25071972362612754,
+              "edgeCoverage": 0.03333333333333333,
+              "flatFraction": 0.011963406052076003,
+              "paletteShare": 0.12404836542767578
+            }
+          }
+        }
+      },
+      {
+        "id": "7ADO",
+        "view": "left",
+        "group": "model",
+        "rect": [
+          62,
+          1125,
+          382,
+          864
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 144889,
+              "coverage": 0.4389937221252666,
+              "centerFraction": 0.19998067486144566,
+              "rampFraction": 0.34951583626086175,
+              "edgeCoverage": 0,
+              "flatFraction": 0.24687174319651595,
+              "paletteShare": 0.39533021830504733
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 17745,
+              "coverage": 0.44473684210526315,
+              "centerFraction": 0.1973513665821358,
+              "rampFraction": 0.3512538743307974,
+              "edgeCoverage": 0.0033333333333333335,
+              "flatFraction": 0.1410538179768949,
+              "paletteShare": 0.34573119188503804
+            }
+          }
+        }
+      },
+      {
+        "id": "7ADO",
+        "view": "middle",
+        "group": "model",
+        "rect": [
+          535,
+          1125,
+          418,
+          838
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 152187,
+              "coverage": 0.4344674606890409,
+              "centerFraction": 0.19477353519025936,
+              "rampFraction": 0.32383843560882336,
+              "edgeCoverage": 0,
+              "flatFraction": 0.2546998101020455,
+              "paletteShare": 0.20587829446667585
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 20448,
+              "coverage": 0.4544,
+              "centerFraction": 0.19351525821596244,
+              "rampFraction": 0.3221830985915493,
+              "edgeCoverage": 0.02,
+              "flatFraction": 0.15967331768388107,
+              "paletteShare": 0.17131259780907668
+            }
+          }
+        }
+      },
+      {
+        "id": "7ADO",
+        "view": "right",
+        "group": "model",
+        "rect": [
+          998,
+          1117,
+          431,
+          831
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 144323,
+              "coverage": 0.40295565402151545,
+              "centerFraction": 0.19430721368042517,
+              "rampFraction": 0.2944021396451016,
+              "edgeCoverage": 0,
+              "flatFraction": 0.22716406948303458,
+              "paletteShare": 0.2575958093997492
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 19463,
+              "coverage": 0.4158760683760684,
+              "centerFraction": 0.19118327082155886,
+              "rampFraction": 0.30293377177208036,
+              "edgeCoverage": 0,
+              "flatFraction": 0.10440322663515388,
+              "paletteShare": 0.1748445768894826
+            }
+          }
+        }
+      },
+      {
+        "id": "7ADO",
+        "view": "Fig. 2E",
+        "group": "schematic",
+        "rect": [
+          0,
+          2050,
+          2269,
+          829
+        ],
+        "results": {
+          "original": {
+            "level": "reject",
+            "code": "schematic",
+            "reason": "颜色集中且大面积平涂，疑似示意图。请确认选中的是完整三维结构。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 6593,
+              "coverage": 0.0499469696969697,
+              "centerFraction": 0.10435310177460944,
+              "rampFraction": 0.123464280297285,
+              "edgeCoverage": 0,
+              "flatFraction": 0.804792962232671,
+              "paletteShare": 0.9413013802517822
+            }
+          },
+          "jpeg": {
+            "level": "warn",
+            "code": "sparse",
+            "reason": "色彩稀疏或选框过长，请检查是否包含图例或多个视图。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 1673,
+              "coverage": 0.0506969696969697,
+              "centerFraction": 0.11894799760908548,
+              "rampFraction": 0.22295277943813507,
+              "edgeCoverage": 0,
+              "flatFraction": 0.369994022713688,
+              "paletteShare": 0.7369994022713688
+            }
+          }
+        }
+      },
+      {
+        "id": "7AQO",
+        "view": "a-back",
+        "group": "density",
+        "rect": [
+          82,
+          33,
+          634,
+          705
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 206742,
+              "coverage": 0.46254111014162025,
+              "centerFraction": 0.13864623540451385,
+              "rampFraction": 0.2967128111365857,
+              "edgeCoverage": 0.03829787234042553,
+              "flatFraction": 0.06671600352129707,
+              "paletteShare": 0.20528968472782502
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 37908,
+              "coverage": 0.468,
+              "centerFraction": 0.13028912102986176,
+              "rampFraction": 0.29199641236678275,
+              "edgeCoverage": 0.02666666666666667,
+              "flatFraction": 0.032499736203439905,
+              "paletteShare": 0.143610847314551
+            }
+          }
+        }
+      },
+      {
+        "id": "7AQO",
+        "view": "a-front",
+        "group": "density",
+        "rect": [
+          794,
+          24,
+          730,
+          721
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 210661,
+              "coverage": 0.40024509338247866,
+              "centerFraction": 0.176938303720195,
+              "rampFraction": 0.30061568111800474,
+              "edgeCoverage": 0.008321775312066574,
+              "flatFraction": 0.06534194748909385,
+              "paletteShare": 0.1923991626357038
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 36680,
+              "coverage": 0.41306306306306306,
+              "centerFraction": 0.17767175572519084,
+              "rampFraction": 0.28985823336968375,
+              "edgeCoverage": 0.013333333333333334,
+              "flatFraction": 0.03631406761177754,
+              "paletteShare": 0.13525081788440568
+            }
+          }
+        }
+      },
+      {
+        "id": "7AQO",
+        "view": "a-side",
+        "group": "density",
+        "rect": [
+          1655,
+          24,
+          450,
+          775
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 152806,
+              "coverage": 0.43815340501792116,
+              "centerFraction": 0.18164862636283916,
+              "rampFraction": 0.3048244178893499,
+              "edgeCoverage": 0.11555555555555555,
+              "flatFraction": 0.08644948496786775,
+              "paletteShare": 0.16844233865162364
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 23301,
+              "coverage": 0.4463793103448276,
+              "centerFraction": 0.1763872795159006,
+              "rampFraction": 0.3048796189004764,
+              "edgeCoverage": 0.10344827586206896,
+              "flatFraction": 0.042101197373503284,
+              "paletteShare": 0.12840650615853397
+            }
+          }
+        }
+      },
+      {
+        "id": "7AQO",
+        "view": "b-back",
+        "group": "model",
+        "rect": [
+          82,
+          820,
+          582,
+          653
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 120639,
+              "coverage": 0.3174326265767828,
+              "centerFraction": 0.13759232089125406,
+              "rampFraction": 0.2816253450376744,
+              "edgeCoverage": 0.05819295558958652,
+              "flatFraction": 0.15422873200208886,
+              "paletteShare": 0.1827435572244465
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 25883,
+              "coverage": 0.32313358302122347,
+              "centerFraction": 0.13325348684464708,
+              "rampFraction": 0.26913418073639067,
+              "edgeCoverage": 0.04,
+              "flatFraction": 0.015338252907313681,
+              "paletteShare": 0.15156666537882008
+            }
+          }
+        }
+      },
+      {
+        "id": "7AQO",
+        "view": "b-front",
+        "group": "model",
+        "rect": [
+          816,
+          780,
+          656,
+          702
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 120110,
+              "coverage": 0.2608183934403447,
+              "centerFraction": 0.15954541670135708,
+              "rampFraction": 0.2649487969361419,
+              "edgeCoverage": 0.006097560975609756,
+              "flatFraction": 0.04269419698609608,
+              "paletteShare": 0.15874614936308384
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 22439,
+              "coverage": 0.26713095238095236,
+              "centerFraction": 0.1526806007397834,
+              "rampFraction": 0.2589241944828201,
+              "edgeCoverage": 0,
+              "flatFraction": 0.01368153661036588,
+              "paletteShare": 0.1384642809394358
+            }
+          }
+        }
+      },
+      {
+        "id": "7AQO",
+        "view": "b-side",
+        "group": "model",
+        "rect": [
+          1644,
+          752,
+          418,
+          728
+        ],
+        "results": {
+          "original": {
+            "level": "warn",
+            "code": "clipped",
+            "reason": "较多彩色区域紧贴边缘，请检查结构是否被截断。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 103316,
+              "coverage": 0.33951574741048424,
+              "centerFraction": 0.1737484997483449,
+              "rampFraction": 0.2926361841341128,
+              "edgeCoverage": 0.21770334928229665,
+              "flatFraction": 0.05421231948584924,
+              "paletteShare": 0.15528088582600952
+            }
+          },
+          "jpeg": {
+            "level": "warn",
+            "code": "clipped",
+            "reason": "较多彩色区域紧贴边缘，请检查结构是否被截断。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 17262,
+              "coverage": 0.3345348837209302,
+              "centerFraction": 0.1724018074383038,
+              "rampFraction": 0.2786467385007531,
+              "edgeCoverage": 0.21511627906976744,
+              "flatFraction": 0.01778472946356158,
+              "paletteShare": 0.1256517205422315
+            }
+          }
+        }
+      },
+      {
+        "id": "7AQO",
+        "view": "Fig. 2C",
+        "group": "schematic",
+        "rect": [
+          0,
+          1500,
+          825,
+          620
+        ],
+        "results": {
+          "original": {
+            "level": "reject",
+            "code": "schematic",
+            "reason": "颜色集中且大面积平涂，疑似示意图。请确认选中的是完整三维结构。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 164484,
+              "coverage": 0.32157184750733137,
+              "centerFraction": 0.1712750176308942,
+              "rampFraction": 0.0715753507939982,
+              "edgeCoverage": 0.0532258064516129,
+              "flatFraction": 0.672946912769631,
+              "paletteShare": 0.7514469492473432
+            }
+          },
+          "jpeg": {
+            "level": "warn",
+            "code": "flat",
+            "reason": "明暗变化有限，请核对是否为示意图或色块标注。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 22779,
+              "coverage": 0.3374666666666667,
+              "centerFraction": 0.16888362087887968,
+              "rampFraction": 0.16045480486412925,
+              "edgeCoverage": 0.008888888888888889,
+              "flatFraction": 0.30708108345405855,
+              "paletteShare": 0.43733263093199876
+            }
+          }
+        }
+      },
+      {
+        "id": "8CCY",
+        "view": "A-left",
+        "group": "density",
+        "rect": [
+          0,
+          64,
+          455,
+          573
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 127297,
+              "coverage": 0.48826112805170396,
+              "centerFraction": 0.12309795203343363,
+              "rampFraction": 0.2950815808699341,
+              "edgeCoverage": 0.0017452006980802793,
+              "flatFraction": 0.4279283879431566,
+              "paletteShare": 0.3930336143035578
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 37593,
+              "coverage": 0.5265126050420168,
+              "centerFraction": 0.125023275609821,
+              "rampFraction": 0.30633362594099967,
+              "edgeCoverage": 0.013333333333333334,
+              "flatFraction": 0.06490570052935386,
+              "paletteShare": 0.18527385417497938
+            }
+          }
+        }
+      },
+      {
+        "id": "8CCY",
+        "view": "A-right",
+        "group": "density",
+        "rect": [
+          530,
+          66,
+          465,
+          594
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 126013,
+              "coverage": 0.4562217153615003,
+              "centerFraction": 0.13578757747216558,
+              "rampFraction": 0.2885575297786736,
+              "edgeCoverage": 0,
+              "flatFraction": 0.4410338615857094,
+              "paletteShare": 0.48058533643354256
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 35001,
+              "coverage": 0.49646808510638296,
+              "centerFraction": 0.13853889888860318,
+              "rampFraction": 0.2955344133024771,
+              "edgeCoverage": 0.01,
+              "flatFraction": 0.061912516785234704,
+              "paletteShare": 0.19945144424445016
+            }
+          }
+        }
+      },
+      {
+        "id": "8CCY",
+        "view": "B-left",
+        "group": "model",
+        "rect": [
+          1031,
+          75,
+          457,
+          552
+        ],
+        "results": {
+          "original": {
+            "level": "warn",
+            "code": "clipped",
+            "reason": "较多彩色区域紧贴边缘，请检查结构是否被截断。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 66180,
+              "coverage": 0.2623442108267529,
+              "centerFraction": 0.10157147174372923,
+              "rampFraction": 0.21582048957388938,
+              "edgeCoverage": 0.21663019693654267,
+              "flatFraction": 0.2453913569054095,
+              "paletteShare": 0.3792686612269568
+            }
+          },
+          "jpeg": {
+            "level": "warn",
+            "code": "clipped",
+            "reason": "较多彩色区域紧贴边缘，请检查结构是否被截断。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 24116,
+              "coverage": 0.3241397849462366,
+              "centerFraction": 0.10184110134350638,
+              "rampFraction": 0.23536241499419472,
+              "edgeCoverage": 0.28225806451612906,
+              "flatFraction": 0.006261403217780726,
+              "paletteShare": 0.13472383479847405
+            }
+          }
+        }
+      },
+      {
+        "id": "8CCY",
+        "view": "B-right",
+        "group": "model",
+        "rect": [
+          1573,
+          76,
+          427,
+          576
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 61226,
+              "coverage": 0.2489347514962269,
+              "centerFraction": 0.1062620455362101,
+              "rampFraction": 0.2070362264397478,
+              "edgeCoverage": 0.019097222222222224,
+              "flatFraction": 0.24290334171757097,
+              "paletteShare": 0.39832750792147126
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 20537,
+              "coverage": 0.30836336336336334,
+              "centerFraction": 0.10468909772605542,
+              "rampFraction": 0.24804012270536105,
+              "edgeCoverage": 0.03333333333333333,
+              "flatFraction": 0.0060865754491892686,
+              "paletteShare": 0.1342455081073185
+            }
+          }
+        }
+      },
+      {
+        "id": "8K8T",
+        "view": "density-top",
+        "group": "density",
+        "rect": [
+          151,
+          976,
+          571,
+          239
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 52487,
+              "coverage": 0.3846074932768614,
+              "centerFraction": 0.1200487739821289,
+              "rampFraction": 0.3090098500581096,
+              "edgeCoverage": 0,
+              "flatFraction": 0.23453426562767923,
+              "paletteShare": 0.39444052813077524
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 16252,
+              "coverage": 0.42994708994708997,
+              "centerFraction": 0.12779965542702437,
+              "rampFraction": 0.3178070391336451,
+              "edgeCoverage": 0.023809523809523808,
+              "flatFraction": 0.007445237509229634,
+              "paletteShare": 0.16976372138813683
+            }
+          }
+        }
+      },
+      {
+        "id": "8K8T",
+        "view": "density-side",
+        "group": "density",
+        "rect": [
+          839,
+          930,
+          533,
+          307
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 50810,
+              "coverage": 0.31051573357126705,
+              "centerFraction": 0.08797480810864003,
+              "rampFraction": 0.32434560125959455,
+              "edgeCoverage": 0,
+              "flatFraction": 0.2279275733123401,
+              "paletteShare": 0.5442038968706947
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 17988,
+              "coverage": 0.34658959537572254,
+              "centerFraction": 0.09539693128752502,
+              "rampFraction": 0.32332666221925727,
+              "edgeCoverage": 0.023121387283236993,
+              "flatFraction": 0.008950411385368022,
+              "paletteShare": 0.23037580609295086
+            }
+          }
+        }
+      },
+      {
+        "id": "8K8T",
+        "view": "density-bottom",
+        "group": "density",
+        "rect": [
+          1506,
+          938,
+          494,
+          252
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 45521,
+              "coverage": 0.36566576698155645,
+              "centerFraction": 0.14619626106632103,
+              "rampFraction": 0.30893433799784714,
+              "edgeCoverage": 0,
+              "flatFraction": 0.19008809121065004,
+              "paletteShare": 0.49772632411414514
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 18620,
+              "coverage": 0.4056644880174292,
+              "centerFraction": 0.14430719656283567,
+              "rampFraction": 0.3281954887218045,
+              "edgeCoverage": 0,
+              "flatFraction": 0.01154672395273899,
+              "paletteShare": 0.23732545649838882
+            }
+          }
+        }
+      },
+      {
+        "id": "8K8T",
+        "view": "model-top",
+        "group": "model",
+        "rect": [
+          188,
+          1347,
+          528,
+          246
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 26367,
+              "coverage": 0.2029979674796748,
+              "centerFraction": 0.11973299958281185,
+              "rampFraction": 0.21864451776842264,
+              "edgeCoverage": 0,
+              "flatFraction": 0.2816778548943755,
+              "paletteShare": 0.5122311980885197
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 11954,
+              "coverage": 0.2846190476190476,
+              "centerFraction": 0.1360214154257989,
+              "rampFraction": 0.20336289108248284,
+              "edgeCoverage": 0,
+              "flatFraction": 0.005019240421616195,
+              "paletteShare": 0.28157938765266854
+            }
+          }
+        }
+      },
+      {
+        "id": "8K8T",
+        "view": "model-side",
+        "group": "model",
+        "rect": [
+          854,
+          1309,
+          517,
+          292
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 25844,
+              "coverage": 0.17119313213746323,
+              "centerFraction": 0.136317907444668,
+              "rampFraction": 0.21691688593097044,
+              "edgeCoverage": 0.007736943907156673,
+              "flatFraction": 0.2757313109425785,
+              "paletteShare": 0.5190373007274416
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 11815,
+              "coverage": 0.23303747534516767,
+              "centerFraction": 0.1419382141345747,
+              "rampFraction": 0.20279305966991112,
+              "edgeCoverage": 0.013333333333333334,
+              "flatFraction": 0.004570461278036395,
+              "paletteShare": 0.2573846804909014
+            }
+          }
+        }
+      },
+      {
+        "id": "8K8T",
+        "view": "model-bottom",
+        "group": "model",
+        "rect": [
+          1512,
+          1285,
+          481,
+          294
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 28211,
+              "coverage": 0.19949227092084235,
+              "centerFraction": 0.16879940448761122,
+              "rampFraction": 0.21753925773634397,
+              "edgeCoverage": 0,
+              "flatFraction": 0.2692212257630002,
+              "paletteShare": 0.5900180780546596
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 15281,
+              "coverage": 0.2783424408014572,
+              "centerFraction": 0.18127085923696093,
+              "rampFraction": 0.2009685230024213,
+              "edgeCoverage": 0,
+              "flatFraction": 0.0032720371703422553,
+              "paletteShare": 0.2758327334598521
+            }
+          }
+        }
+      },
+      {
+        "id": "8K8T",
+        "view": "Fig. 1a",
+        "group": "schematic",
+        "rect": [
+          0,
+          0,
+          1550,
+          610
+        ],
+        "results": {
+          "original": {
+            "level": "reject",
+            "code": "schematic",
+            "reason": "颜色集中且大面积平涂，疑似示意图。请确认选中的是完整三维结构。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 137468,
+              "coverage": 0.581567424643046,
+              "centerFraction": 0.1295501498530567,
+              "rampFraction": 0.0036226612738964703,
+              "edgeCoverage": 0.5509677419354839,
+              "flatFraction": 0.942895801204644,
+              "paletteShare": 0.9882736345913231
+            }
+          },
+          "jpeg": {
+            "level": "reject",
+            "code": "schematic",
+            "reason": "颜色集中且大面积平涂，疑似示意图。请确认选中的是完整三维结构。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 20704,
+              "coverage": 0.5848587570621469,
+              "centerFraction": 0.12340610510046368,
+              "rampFraction": 0.06192040185471406,
+              "edgeCoverage": 0.48333333333333334,
+              "flatFraction": 0.6245653013910355,
+              "paletteShare": 0.776468315301391
+            }
+          }
+        }
+      },
+      {
+        "id": "8TQM",
+        "view": "e",
+        "group": "model",
+        "rect": [
+          61,
+          1216,
+          794,
+          578
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 82938,
+              "coverage": 0.18071958372917993,
+              "centerFraction": 0.16513540234874244,
+              "rampFraction": 0.27326436615302996,
+              "edgeCoverage": 0,
+              "flatFraction": 0.016265161928187322,
+              "paletteShare": 0.25540765391014975
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 15546,
+              "coverage": 0.23770642201834863,
+              "centerFraction": 0.1572751833269008,
+              "rampFraction": 0.26399073716711696,
+              "edgeCoverage": 0,
+              "flatFraction": 0.0021870577640550623,
+              "paletteShare": 0.13630515888331404
+            }
+          }
+        }
+      },
+      {
+        "id": "8TQM",
+        "view": "f",
+        "group": "model",
+        "rect": [
+          1107,
+          1190,
+          812,
+          565
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 109083,
+              "coverage": 0.23776755743493613,
+              "centerFraction": 0.1634901863718453,
+              "rampFraction": 0.2068883327374568,
+              "edgeCoverage": 0,
+              "flatFraction": 0.3464517844210372,
+              "paletteShare": 0.5204477324606034
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 17438,
+              "coverage": 0.27811802232854865,
+              "centerFraction": 0.17805941048285354,
+              "rampFraction": 0.23253813510723706,
+              "edgeCoverage": 0,
+              "flatFraction": 0.20111251290285584,
+              "paletteShare": 0.2882784723018695
+            }
+          }
+        }
+      },
+      {
+        "id": "8TQM",
+        "view": "b",
+        "group": "density",
+        "rect": [
+          30,
+          517,
+          688,
+          655
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 111074,
+              "coverage": 0.24648056097993964,
+              "centerFraction": 0.2372742495993662,
+              "rampFraction": 0.27058537551542217,
+              "edgeCoverage": 0,
+              "flatFraction": 0.22007850622107783,
+              "paletteShare": 0.3014296775122891
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 24618,
+              "coverage": 0.28692307692307695,
+              "centerFraction": 0.22950686489560485,
+              "rampFraction": 0.2906003737102933,
+              "edgeCoverage": 0,
+              "flatFraction": 0.03822406369323259,
+              "paletteShare": 0.12039970753107482
+            }
+          }
+        }
+      },
+      {
+        "id": "8TQM",
+        "view": "c",
+        "group": "density",
+        "rect": [
+          779,
+          539,
+          687,
+          505
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 88454,
+              "coverage": 0.2549584216063528,
+              "centerFraction": 0.2610622470436611,
+              "rampFraction": 0.2963009021638366,
+              "edgeCoverage": 0.008733624454148471,
+              "flatFraction": 0.20443394306645263,
+              "paletteShare": 0.35871752549347685
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 19128,
+              "coverage": 0.28850678733031676,
+              "centerFraction": 0.2578419071518193,
+              "rampFraction": 0.3160811375993308,
+              "edgeCoverage": 0.00904977375565611,
+              "flatFraction": 0.043496445002091176,
+              "paletteShare": 0.1092116269343371
+            }
+          }
+        }
+      },
+      {
+        "id": "8TQM",
+        "view": "Fig. 1a",
+        "group": "schematic",
+        "rect": [
+          0,
+          0,
+          2002,
+          500
+        ],
+        "results": {
+          "original": {
+            "level": "reject",
+            "code": "schematic",
+            "reason": "颜色集中且大面积平涂，疑似示意图。请确认选中的是完整三维结构。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 7691,
+              "coverage": 0.08545555555555556,
+              "centerFraction": 0.36068131582369,
+              "rampFraction": 0.06787153816148746,
+              "edgeCoverage": 0,
+              "flatFraction": 0.7040696918476141,
+              "paletteShare": 0.9361591470549994
+            }
+          },
+          "jpeg": {
+            "level": "warn",
+            "code": "sparse",
+            "reason": "色彩稀疏或选框过长，请检查是否包含图例或多个视图。",
+            "canOverride": true,
+            "metrics": {
+              "coloredPixels": 3271,
+              "coverage": 0.14537777777777777,
+              "centerFraction": 0.35677162947110974,
+              "rampFraction": 0.2213390400489147,
+              "edgeCoverage": 0,
+              "flatFraction": 0.024151635585447875,
+              "paletteShare": 0.19596453683888718
+            }
+          }
+        }
+      },
+      {
+        "id": "9EDT",
+        "view": "B-left",
+        "group": "density",
+        "rect": [
+          700,
+          12,
+          402,
+          550
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 107834,
+              "coverage": 0.4877159656264134,
+              "centerFraction": 0.1911178292560788,
+              "rampFraction": 0.2575347293061558,
+              "edgeCoverage": 0.05272727272727273,
+              "flatFraction": 0.3095684107053434,
+              "paletteShare": 0.2117792162026819
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 33950,
+              "coverage": 0.5167427701674278,
+              "centerFraction": 0.18397643593519883,
+              "rampFraction": 0.28103092783505157,
+              "edgeCoverage": 0.11666666666666667,
+              "flatFraction": 0.06762886597938145,
+              "paletteShare": 0.14082474226804123
+            }
+          }
+        }
+      },
+      {
+        "id": "9EDT",
+        "view": "B-middle",
+        "group": "density",
+        "rect": [
+          1118,
+          65,
+          447,
+          504
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 108459,
+              "coverage": 0.48142377756471716,
+              "centerFraction": 0.18657741635087913,
+              "rampFraction": 0.2538747360753833,
+              "edgeCoverage": 0,
+              "flatFraction": 0.3488691579306466,
+              "paletteShare": 0.3291105394665265
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 40282,
+              "coverage": 0.5047869674185463,
+              "centerFraction": 0.18335733081773498,
+              "rampFraction": 0.2785859689191202,
+              "edgeCoverage": 0.006666666666666667,
+              "flatFraction": 0.12184102080333647,
+              "paletteShare": 0.2125515118415173
+            }
+          }
+        }
+      },
+      {
+        "id": "9EDT",
+        "view": "B-right",
+        "group": "density",
+        "rect": [
+          1567,
+          10,
+          456,
+          567
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 121981,
+              "coverage": 0.47178517280856463,
+              "centerFraction": 0.19005418876710306,
+              "rampFraction": 0.278518785712529,
+              "edgeCoverage": 0,
+              "flatFraction": 0.34502094588501486,
+              "paletteShare": 0.21297579131176167
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 35785,
+              "coverage": 0.49495159059474414,
+              "centerFraction": 0.1924549392203437,
+              "rampFraction": 0.2974989520748917,
+              "edgeCoverage": 0.008298755186721992,
+              "flatFraction": 0.07877602347352243,
+              "paletteShare": 0.16750034930836943
+            }
+          }
+        }
+      },
+      {
+        "id": "9EDT",
+        "view": "C-left",
+        "group": "model",
+        "rect": [
+          697,
+          622,
+          376,
+          576
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 65916,
+              "coverage": 0.30435505319148937,
+              "centerFraction": 0.2459038776624795,
+              "rampFraction": 0.2429910795557983,
+              "edgeCoverage": 0.03298611111111111,
+              "flatFraction": 0.05827113295709691,
+              "paletteShare": 0.13216821409066085
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 19939,
+              "coverage": 0.33909863945578234,
+              "centerFraction": 0.23260945884949094,
+              "rampFraction": 0.2723807613220322,
+              "edgeCoverage": 0.02,
+              "flatFraction": 0.002557801293946537,
+              "paletteShare": 0.10687597171372687
+            }
+          }
+        }
+      },
+      {
+        "id": "9EDT",
+        "view": "C-middle",
+        "group": "model",
+        "rect": [
+          1103,
+          647,
+          445,
+          554
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 65311,
+              "coverage": 0.2649211049365189,
+              "centerFraction": 0.26281943317358486,
+              "rampFraction": 0.2446142303746689,
+              "edgeCoverage": 0,
+              "flatFraction": 0.04082007625055504,
+              "paletteShare": 0.18168455543476597
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 21534,
+              "coverage": 0.2978423236514523,
+              "centerFraction": 0.26804123711340205,
+              "rampFraction": 0.27147766323024053,
+              "edgeCoverage": 0,
+              "flatFraction": 0.001718213058419244,
+              "paletteShare": 0.1397325160211758
+            }
+          }
+        }
+      },
+      {
+        "id": "9EDT",
+        "view": "C-right",
+        "group": "model",
+        "rect": [
+          1556,
+          607,
+          462,
+          594
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 68134,
+              "coverage": 0.2482764149430816,
+              "centerFraction": 0.2698652655062084,
+              "rampFraction": 0.23144098394340565,
+              "edgeCoverage": 0,
+              "flatFraction": 0.04651128658232307,
+              "paletteShare": 0.16921067308539056
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 20484,
+              "coverage": 0.2930472103004292,
+              "centerFraction": 0.26864870142550284,
+              "rampFraction": 0.27577621558289395,
+              "edgeCoverage": 0,
+              "flatFraction": 0.0017574692442882249,
+              "paletteShare": 0.10876781878539347
+            }
+          }
+        }
+      },
+      {
+        "id": "6IV9",
+        "view": "1c 正面",
+        "group": "development",
+        "rect": [
+          0,
+          358,
+          529,
+          477
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 64094,
+              "coverage": 0.2540056195582821,
+              "centerFraction": 0.22796205573064562,
+              "rampFraction": 0.2864698723749493,
+              "edgeCoverage": 0,
+              "flatFraction": 0.21371735263831249,
+              "paletteShare": 0.2692139669859893
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 23421,
+              "coverage": 0.2880811808118081,
+              "centerFraction": 0.21830835574911403,
+              "rampFraction": 0.2625421630160967,
+              "edgeCoverage": 0,
+              "flatFraction": 0.020665214978011187,
+              "paletteShare": 0.14081379958157209
+            }
+          }
+        }
+      },
+      {
+        "id": "6IV9",
+        "view": "1c 侧面",
+        "group": "development",
+        "rect": [
+          600,
+          381,
+          425,
+          449
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 50573,
+              "coverage": 0.26502292676536093,
+              "centerFraction": 0.2553931939967967,
+              "rampFraction": 0.30104996737389517,
+              "edgeCoverage": 0,
+              "flatFraction": 0.2041800960987088,
+              "paletteShare": 0.2764518616653155
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 25021,
+              "coverage": 0.2936737089201878,
+              "centerFraction": 0.26054114543783224,
+              "rampFraction": 0.2856000959194277,
+              "edgeCoverage": 0,
+              "flatFraction": 0.03101394828344191,
+              "paletteShare": 0.134487030894049
+            }
+          }
+        }
+      },
+      {
+        "id": "6IV9",
+        "view": "1d 正面",
+        "group": "development",
+        "rect": [
+          1050,
+          356,
+          505,
+          474
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 117582,
+              "coverage": 0.49121443789948616,
+              "centerFraction": 0.19958837236992055,
+              "rampFraction": 0.27101937371366364,
+              "edgeCoverage": 0.008438818565400843,
+              "flatFraction": 0.3152778486503036,
+              "paletteShare": 0.37381572009321157
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 42676,
+              "coverage": 0.5044444444444445,
+              "centerFraction": 0.19987815165432563,
+              "rampFraction": 0.27997000656106474,
+              "edgeCoverage": 0.014184397163120567,
+              "flatFraction": 0.09452619739431999,
+              "paletteShare": 0.2059705689380448
+            }
+          }
+        }
+      },
+      {
+        "id": "6IV9",
+        "view": "1d 侧面",
+        "group": "development",
+        "rect": [
+          1611,
+          380,
+          412,
+          450
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 82219,
+              "coverage": 0.44346817691477886,
+              "centerFraction": 0.21577737505929287,
+              "rampFraction": 0.265546893053917,
+              "edgeCoverage": 0.011111111111111112,
+              "flatFraction": 0.2626278597404493,
+              "paletteShare": 0.4245977207214877
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 37555,
+              "coverage": 0.45521212121212123,
+              "centerFraction": 0.21690853414991346,
+              "rampFraction": 0.2814006124350952,
+              "edgeCoverage": 0.006666666666666667,
+              "flatFraction": 0.10118492877113566,
+              "paletteShare": 0.2609772333910265
+            }
+          }
+        }
+      },
+      {
+        "id": "6IV9",
+        "view": "7b 6IV9",
+        "group": "development",
+        "rect": [
+          625,
+          0,
+          602,
+          585
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 67501,
+              "coverage": 0.19167163585768238,
+              "centerFraction": 0.3098028177360335,
+              "rampFraction": 0.2810032443963793,
+              "edgeCoverage": 0,
+              "flatFraction": 0.20740433475059628,
+              "paletteShare": 0.27263299802965885
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 19490,
+              "coverage": 0.22248858447488584,
+              "centerFraction": 0.29240636223704464,
+              "rampFraction": 0.24838378655720883,
+              "edgeCoverage": 0,
+              "flatFraction": 0.012314007183170857,
+              "paletteShare": 0.15279630579784506
+            }
+          }
+        }
+      },
+      {
+        "id": "6E9F",
+        "view": "7e 6E9F",
+        "group": "development",
+        "rect": [
+          635,
+          600,
+          638,
+          519
+        ],
+        "results": {
+          "original": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 63195,
+              "coverage": 0.19085110623878812,
+              "centerFraction": 0.28951657567845557,
+              "rampFraction": 0.2777909644750376,
+              "edgeCoverage": 0,
+              "flatFraction": 0.19075876256032914,
+              "paletteShare": 0.25981485877047233
+            }
+          },
+          "jpeg": {
+            "level": "ok",
+            "code": "pass",
+            "reason": "选区可用于视角估计。",
+            "canOverride": false,
+            "metrics": {
+              "coloredPixels": 16614,
+              "coverage": 0.2269672131147541,
+              "centerFraction": 0.27458769712290837,
+              "rampFraction": 0.2549055013843746,
+              "edgeCoverage": 0,
+              "flatFraction": 0.00866738894907909,
+              "paletteShare": 0.1444564824846515
+            }
+          }
+        }
+      }
+    ]
+  }
+}

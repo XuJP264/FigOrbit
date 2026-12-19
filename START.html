@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>FigOrbit · 从这里开始</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f6f7fb;
+        color: #1a2137;
+        font:
+          15px/1.7 'Segoe UI',
+          'Microsoft YaHei',
+          sans-serif;
+        margin: 0;
+      }
+      main,
+      nav,
+      footer {
+        width: min(1080px, 91%);
+        margin: auto;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 0 34px;
+      }
+      strong {
+        font-size: 24px;
+        letter-spacing: -0.7px;
+      }
+      nav span,
+      footer,
+      small {
+        color: #57617c;
+        font-size: 13px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 40px;
+        align-items: center;
+        margin: 30px 0 60px;
+      }
+      h1 {
+        font-size: clamp(30px, 3.7vw, 45px);
+        line-height: 1.3;
+        letter-spacing: -1px;
+        margin: 0 0 15px;
+      }
+      p {
+        color: #525e78;
+      }
+      a {
+        color: #5143c6;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible {
+        outline: 3px solid #5545db;
+        outline-offset: 4px;
+      }
+      .button {
+        display: inline-block;
+        background: #5243d6;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 10px;
+        margin: 10px 16px 10px 0;
+      }
+      figure {
+        margin: 0;
+      }
+      img {
+        width: 100%;
+        border-radius: 12px;
+        display: block;
+        box-shadow: 0 12px 32px #39306819;
+      }
+      figcaption {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #69728a;
+      }
+      article {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      article a {
+        background: #fff;
+        border: 1px solid #e4e6f0;
+        padding: 18px 20px;
+        border-radius: 12px;
+        font-size: 17px;
+      }
+      article small {
+        display: block;
+        font-weight: 400;
+        margin-top: 5px;
+      }
+      details {
+        margin-top: 30px;
+        background: white;
+        padding: 16px 20px;
+        border-radius: 12px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      footer {
+        margin: 25px auto;
+        padding: 12px 0 24px;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 780px) {
+        section,
+        article {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        section {
+          margin-top: 0;
+          margin-bottom: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <strong>FigOrbit</strong>
+      <span>1.0　/　公开预览版</span>
+    </nav>
+    <main>
+      <section>
+        <div>
+          <h1>
+            从论文里的视角
+            <br />
+            开始旋转蛋白质
+          </h1>
+          <p>
+            打开示例，拖动模型，再点论文原图复位。要看自己的论文，可直接导入
+            PDF，或粘贴结构截图，选中一个完整视图并核对 PDB 编号。
+          </p>
+          <a class="button" href="dist/FigOrbit.html">打开三维阅读器　→</a>
+          <a href="#extension" onclick="document.getElementById('extension').open = true">
+            安装网页扩展
+          </a>
+          <p>
+            <small>内置 Cas13d 和 TRPC4 可离线使用。选图留在本机，其他编号需联网获取公开坐标。</small>
+          </p>
+        </div>
+        <figure>
+          <a href="dist/FigOrbit.html">
+            <img src="docs/v03.png" alt="TRPC4 的原图、三视图与右侧交互结构" />
+          </a>
+          <figcaption>
+            三视图示例 ·
+            <a href="https://doi.org/10.7554/eLife.36615">Vinayagam et al., Fig. 2b</a>
+            · 原图裁剪，
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          </figcaption>
+        </figure>
+      </section>
+      <article>
+        <a href="dist/FigOrbit-Benchmark.html">
+          真实论文评测　↗
+          <small>查看 13 篇论文中的 55 个视图，比较角度约束与匹配结果。</small>
+        </a>
+        <a href="dist/FigOrbit-Cameras.html">
+          相机真值对照　↗
+          <small>检查 40 对渲染图，了解为什么角度对了，正反面仍可能相反。</small>
+        </a>
+        <a href="https://github.com/XuJP264/FigOrbit">
+          查看开源项目　↗
+          <small>观看操作演示，查看源码、示例数据和 Python 批量处理方法。</small>
+        </a>
+      </article>
+      <details id="extension">
+        <summary>怎样从网页论文里点图打开模型？</summary>
+        <ol>
+          <li>
+            保留已解压的发行目录。在浏览器地址栏输入
+            <code>chrome://extensions</code>
+            或
+            <code>edge://extensions</code>
+            ，开启开发者模式。
+          </li>
+          <li>
+            点「加载已解压的扩展程序」，选择本目录下的
+            <code>dist/extension</code>
+            。
+          </li>
+          <li>
+            打开网页论文，点击工具栏上的 FigOrbit，把鼠标移到插图上点「在 3D
+            中查看」，也可框选区域。在新页核对选区和编号后开始匹配。
+          </li>
+          <li>
+            在「我的项目」下载 .figorbit 文件以便续读。浏览器内置 PDF
+            页面可能限制扩展，建议改用独立阅读器。
+          </li>
+        </ol>
+        <p>当前为开发者安装包，自动化测试使用 Chromium。更多说明见 extension/README.md。</p>
+      </details>
+    </main>
+    <footer>源码采用 MIT 许可　·　图片沿用各自许可　·　Python 批量处理请看 python/README.md</footer>
+  </body>
+</html>

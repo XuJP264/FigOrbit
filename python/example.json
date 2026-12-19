@@ -1,0 +1,20 @@
+[
+  {
+    "pdb": "6G1K",
+    "panels": [
+      {
+        "path": "benchmark/sets/b/6g1k.jpg",
+        "rect": [212, 743, 570, 689]
+      },
+      {
+        "path": "benchmark/sets/b/6g1k.jpg",
+        "rect": [933, 810, 544, 561]
+      },
+      {
+        "path": "benchmark/sets/b/6g1k.jpg",
+        "rect": [1543, 810, 552, 561]
+      }
+    ],
+    "angles": [90, 180]
+  }
+]

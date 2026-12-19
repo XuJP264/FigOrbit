@@ -1,0 +1,111 @@
+{
+  "pdb": "8K8T",
+  "doi": "10.1038/s41467-024-48045-2",
+  "citation": "Wang et al. (2024), Nature Communications",
+  "title": "A conserved N-terminal motif of CUL3 contributes to assembly and E3 ligase activity of CRL3KLHL22",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-024-48045-2/MediaObjects/41467_2024_48045_Fig1_HTML.png",
+  "figure": "Fig. 1d,e",
+  "size": [
+    2000,
+    1601
+  ],
+  "evidence": "野生型复合物对应 8K8T 和 EMD-36961。图 1d 的密度具有二重对称性，含未建模的 RBX1。图 1e 的模型含 CUL3 和 KLHL22，各两条链。两个 90° 标签出现在 d 行，按图注对应到下方模型的相同视图。",
+  "views": [
+    {
+      "name": "density-top",
+      "rect": [
+        151,
+        976,
+        571,
+        239
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "density-side",
+      "rect": [
+        839,
+        930,
+        533,
+        307
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "density-bottom",
+      "rect": [
+        1506,
+        938,
+        494,
+        252
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "model-top",
+      "rect": [
+        188,
+        1347,
+        528,
+        246
+      ],
+      "surface": false
+    },
+    {
+      "name": "model-side",
+      "rect": [
+        854,
+        1309,
+        517,
+        292
+      ],
+      "surface": false
+    },
+    {
+      "name": "model-bottom",
+      "rect": [
+        1512,
+        1285,
+        481,
+        294
+      ],
+      "surface": false
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      90
+    ],
+    [
+      1,
+      2,
+      90
+    ],
+    [
+      3,
+      4,
+      90
+    ],
+    [
+      4,
+      5,
+      90
+    ]
+  ],
+  "control": {
+    "figure": "Fig. 1a",
+    "name": "复合物装配示意图",
+    "rect": [
+      0,
+      0,
+      1550,
+      610
+    ]
+  }
+}

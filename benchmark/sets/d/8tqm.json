@@ -1,0 +1,80 @@
+{
+  "pdb": "8TQM",
+  "doi": "10.1038/s41467-024-46409-2",
+  "citation": "Wu et al. (2024), Nature Communications",
+  "title": "Substrate recognition mechanism of the endoplasmic reticulum-associated ubiquitin ligase Doa10",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-024-46409-2/MediaObjects/41467_2024_46409_Fig1_HTML.png",
+  "figure": "Fig. 1b–c, e–f",
+  "size": [
+    2002,
+    1855
+  ],
+  "evidence": "图 1e、f 是酵母 Doa10 的原子模型，虚线和色块示意未解析部分。b、c 是叠加了去垢剂胶束的密度图。两对视图各自标出 90°。论文数据声明将模型对应到 8TQM 和 EMD-41508。",
+  "views": [
+    {
+      "name": "e",
+      "rect": [
+        61,
+        1216,
+        794,
+        578
+      ],
+      "surface": false
+    },
+    {
+      "name": "f",
+      "rect": [
+        1107,
+        1190,
+        812,
+        565
+      ],
+      "surface": false
+    },
+    {
+      "name": "b",
+      "rect": [
+        30,
+        517,
+        688,
+        655
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "c",
+      "rect": [
+        779,
+        539,
+        687,
+        505
+      ],
+      "surface": true,
+      "density": true
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      90
+    ],
+    [
+      2,
+      3,
+      90
+    ]
+  ],
+  "control": {
+    "figure": "Fig. 1a",
+    "name": "跨膜区拓扑示意图",
+    "rect": [
+      0,
+      0,
+      2002,
+      500
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gz binary
+*.pdf binary
+*.gif binary
+*.mp4 binary
+*.cif -text -diff

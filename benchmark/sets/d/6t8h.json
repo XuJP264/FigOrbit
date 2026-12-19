@@ -1,0 +1,70 @@
+{
+  "pdb": "6T8H",
+  "doi": "10.1038/s41467-020-15392-9",
+  "citation": "Madru et al. (2020), Nature Communications",
+  "title": "Structural basis for the increased processivity of D-family DNA polymerases in complex with PCNA",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-020-15392-9/MediaObjects/41467_2020_15392_Fig1_HTML.png",
+  "figure": "Fig. 1a",
+  "size": [
+    1703,
+    1018
+  ],
+  "evidence": "图 1a 右列是 PolD–PCNA–DNA 三元复合物的两个正交视图，左列是对应的密度图。两列分别标出 90°。数据声明将该复合物的原子模型对应到 6T8H，另两个编号对应晶体结构。图中保留了链名和引线。",
+  "views": [
+    {
+      "name": "right-top",
+      "rect": [
+        684,
+        0,
+        474,
+        478
+      ],
+      "surface": false
+    },
+    {
+      "name": "right-bottom",
+      "rect": [
+        705,
+        544,
+        480,
+        474
+      ],
+      "surface": false
+    },
+    {
+      "name": "left-top",
+      "rect": [
+        13,
+        0,
+        657,
+        481
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "left-bottom",
+      "rect": [
+        58,
+        548,
+        632,
+        470
+      ],
+      "surface": true,
+      "density": true
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      90
+    ],
+    [
+      2,
+      3,
+      90
+    ]
+  ]
+}

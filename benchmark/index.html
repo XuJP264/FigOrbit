@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>FigOrbit · 论文视角评测</title>
+    <!--style-->
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <b class="brand">
+          <!--logo-->
+          FigOrbit
+        </b>
+        <span class="divider"></span>
+        <span class="subtitle">视角评测</span>
+        <span class="spacer"></span>
+        <button id="guide">
+          <i data-lucide="circle-question-mark"></i>
+          评测方法
+        </button>
+        <button id="json" class="accent">
+          <i data-lucide="download"></i>
+          下载数据
+        </button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="headline">
+        <div>
+          <div class="kicker" id="intro"></div>
+          <h1>论文里的旋转角度，能复现吗？</h1>
+          <p id="summaryNote">比较两幅图的相对转角。角度接近时，仍需检查模型的朝向、旋转轴与可见链。</p>
+        </div>
+        <div class="stats">
+          <div>
+            <span>残差 ≤ 15°</span>
+            <strong id="pass"></strong>
+          </div>
+          <div>
+            <span>中位残差</span>
+            <strong id="median"></strong>
+          </div>
+        </div>
+      </section>
+      <div class="bar">
+        <div id="methodTabs" class="tabs">
+          <button id="independent">独立首选</button>
+          <button id="joint">联合推荐</button>
+        </div>
+        <div id="types" class="tabs">
+          <button id="atomic"></button>
+          <button id="density"></button>
+        </div>
+        <span class="spacer"></span>
+        <button id="prev" aria-label="上一对"><i data-lucide="chevron-left"></i></button>
+        <span id="index"></span>
+        <button id="next" aria-label="下一对"><i data-lucide="chevron-right"></i></button>
+      </div>
+      <div class="layout">
+        <aside>
+          <div class="filters">
+            <strong>标注与残差</strong>
+            <select id="filter" aria-label="按当前模式的残差筛选">
+              <option value="all">全部残差</option>
+              <option value="miss">超过 15°</option>
+              <option value="hit">15° 以内</option>
+            </select>
+          </div>
+          <div id="list"></div>
+        </aside>
+        <article>
+          <div class="metadata">
+            <div class="row">
+              <a id="pdb" target="_blank" rel="noopener"></a>
+              <b id="fig"></b>
+              <span class="spacer"></span>
+              <a id="source" target="_blank" rel="noopener">
+                <span></span>
+                <i data-lucide="arrow-up-right"></i>
+              </a>
+            </div>
+            <div id="title" lang="en"></div>
+          </div>
+          <div class="stage">
+            <section>
+              <div class="toolbar">
+                <b>论文原图</b>
+                <div id="sides" class="tabs">
+                  <button id="first"></button>
+                  <button id="second"></button>
+                </div>
+                <span class="spacer"></span>
+                <button id="full" title="查看完整论文图" aria-label="查看完整论文图">
+                  <i data-lucide="expand"></i>
+                </button>
+              </div>
+              <div class="frame paper">
+                <canvas id="crop" role="img" aria-label="论文中当前视图的原始裁剪"></canvas>
+              </div>
+              <div class="tools">
+                <span id="viewInfo"></span>
+                <span class="spacer"></span>
+                <button id="switch">
+                  <i data-lucide="rotate-ccw"></i>
+                  切换视图
+                </button>
+              </div>
+            </section>
+            <section>
+              <div class="toolbar">
+                <b>三维模型</b>
+                <span class="spacer"></span>
+                <select id="style" aria-label="显示方式">
+                  <option value="cartoon">丝带</option>
+                  <option value="cylinder">圆柱</option>
+                  <option value="backbone">骨架</option>
+                  <option value="surface">分子表面</option>
+                </select>
+                <button id="home" title="复位至所选候选" aria-label="复位">
+                  <i data-lucide="rotate-ccw"></i>
+                </button>
+                <button id="export" title="导出当前相机及结构为 MVSJ" aria-label="导出当前视图">
+                  <i data-lucide="download"></i>
+                </button>
+              </div>
+              <div class="frame model">
+                <div
+                  id="viewport"
+                  tabindex="0"
+                  aria-label="拖动或使用方向键旋转，滚轮缩放，Home 复位"
+                ></div>
+                <svg id="labels" hidden></svg>
+                <div id="scale"><span></span></div>
+                <div id="loading" role="status">载入坐标…</div>
+                <span class="hint">拖动旋转 · 滚轮缩放</span>
+              </div>
+              <div class="tools">
+                <span>视角候选</span>
+                <div class="tabs" id="poses"></div>
+                <span class="spacer"></span>
+                <button id="palette" hidden></button>
+                <span id="chains"></span>
+              </div>
+            </section>
+          </div>
+          <div class="comparison" aria-live="polite">
+            <div>
+              <span>论文标注</span>
+              <b id="ref"></b>
+            </div>
+            <div>
+              <span id="combination">首选转角</span>
+              <b id="prediction"></b>
+            </div>
+            <div>
+              <span>角度残差</span>
+              <b id="error"></b>
+            </div>
+            <span class="spacer"></span>
+            <button id="reset">恢复首选</button>
+            <strong id="status"></strong>
+          </div>
+          <div class="explain">
+            <div id="methodInfo"></div>
+            <strong>结构依据</strong>
+            <p id="evidence"></p>
+            <div id="records"></div>
+            <div class="notes">
+              切换 A、B 可试选不同候选。手动选取或拖动不会改变分组统计。联合配色不足的链保留默认色。
+            </div>
+          </div>
+        </article>
+      </div>
+      <footer>
+        原图来自各论文作者，按
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">
+          CC BY 4.0
+        </a>
+        使用。显示副本已转码和裁剪，
+        <a id="orig" target="_blank" rel="noopener">查看出版方原图</a>
+        。坐标来自
+        <a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB PDB</a>
+        。
+      </footer>
+    </main>
+    <dialog id="sheet">
+      <div class="row">
+        <b>如何解读结果</b>
+        <span class="spacer"></span>
+        <button data-close aria-label="关闭"><i data-lucide="x"></i></button>
+      </div>
+      <div class="copy">
+        <p id="scope"></p>
+        <h3>视角的检验范围</h3>
+        <p>
+          使用作者标出的相对旋转角。给定人工核对的
+          PDB、选框和表示类别，用同一套轮廓算法独立匹配每幅图。计算两个首选相机之间的三维转角，取其与标注的差值绝对值。若误差不超过
+          15°，记作角度接近。两幅图可能同时朝错方向，也可能有对称等价解。
+        </p>
+        <p id="baseline"></p>
+        <h3>0.3 联合推荐</h3>
+        <p>
+          联合排序使用同组的已知角度来选择候选，同一张图只分配一个相机。这里的残差衡量对输入约束的符合程度。颜色根据这些候选在原图上投影取样。改选候选时改用默认色，恢复推荐后可重新查看自动配色。
+        </p>
+        <button id="dataV3" class="accent">下载联合结果与选区检查 JSON</button>
+        <h3>如何复核</h3>
+        <p>
+          点放大图标查看带箭头的整图。切换 A、B
+          对照论文裁图与三维模型。可分别替换一个或两个候选，查看当前组合的转角。切到下一对时恢复当前模式的推荐。拖动模型后可导出当前相机为
+          MolViewSpec 文件。外部查看器需要联网读取坐标。
+        </p>
+        <h3>编号与框选</h3>
+        <p id="ids"></p>
+        <p id="regions"></p>
+        <h3>反例测试</h3>
+        <p id="negative"></p>
+        <div id="examples"></div>
+        <p>反例均按 CC BY 4.0 从所列论文裁剪。点击缩略图可打开论文。</p>
+        <p>
+          下载数据包含每张原图的来源、像素选框、坐标与 PDF
+          校验值、检出的编号及页码、候选矩阵和逐对结果。论文 PDF 未打包。点击论文链接可查原文。
+        </p>
+        <details>
+          <summary>软件许可</summary>
+          <pre><!--notices--></pre>
+        </details>
+      </div>
+    </dialog>
+    <dialog id="original">
+      <div class="row">
+        <b id="credit"></b>
+        <span class="spacer"></span>
+        <button data-close aria-label="关闭完整图"><i data-lucide="x"></i></button>
+      </div>
+      <p>选择彩色框，打开相应视图。字母表示当前视图对。</p>
+      <div id="map">
+        <img id="image" alt="完整论文图" />
+        <div id="regionsMap"></div>
+      </div>
+    </dialog>
+    <!--assets-->
+  </body>
+</html>

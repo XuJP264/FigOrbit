@@ -1,0 +1,101 @@
+{
+  "pdb": "9EDT",
+  "doi": "10.1038/s41467-025-68142-0",
+  "citation": "Taheri et al. (2026), Nature Communications",
+  "title": "Cryo-EM structures of the tubulin cofactors reveal the molecular basis of alpha/beta-tubulin biogenesis",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-025-68142-0/MediaObjects/41467_2025_68142_Fig1_HTML.png",
+  "figure": "Fig. 1B–C",
+  "size": [
+    2050,
+    2225
+  ],
+  "evidence": "表 1 将状态 1 对应到 9EDT 和 EMD-47949。图 B 和 C 中的蓝色 TBCE CapGly 结构域在该状态下可见，详见图 E。六链模型包含 DARPin。图注说明 B 的密度与 C 的丝带方向相同，相邻旋转为 135° 和 180°。",
+  "views": [
+    {
+      "name": "B-left",
+      "rect": [
+        700,
+        12,
+        402,
+        550
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "B-middle",
+      "rect": [
+        1118,
+        65,
+        447,
+        504
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "B-right",
+      "rect": [
+        1567,
+        10,
+        456,
+        567
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "C-left",
+      "rect": [
+        697,
+        622,
+        376,
+        576
+      ],
+      "surface": false
+    },
+    {
+      "name": "C-middle",
+      "rect": [
+        1103,
+        647,
+        445,
+        554
+      ],
+      "surface": false
+    },
+    {
+      "name": "C-right",
+      "rect": [
+        1556,
+        607,
+        462,
+        594
+      ],
+      "surface": false
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      135
+    ],
+    [
+      1,
+      2,
+      180
+    ],
+    [
+      3,
+      4,
+      135
+    ],
+    [
+      4,
+      5,
+      180
+    ]
+  ]
+}

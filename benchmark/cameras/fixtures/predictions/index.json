@@ -1,0 +1,170 @@
+[
+  {
+    "filename": "1AO6_x90_0_independent.png",
+    "reference": "1AO6_x90_0.png",
+    "method": "independent",
+    "index": 0,
+    "errorDeg": 1.5507677652284861,
+    "center": [
+      21.995038584190432,
+      5.965621912963912,
+      20.699033360469265
+    ],
+    "halfWidth": 60.35773826001728,
+    "rgbSha256": "b2a48cc33ecac2ab03fd0633773edcacdc028c88041c73fd444c86c489d15682"
+  },
+  {
+    "filename": "1AO6_x90_0_joint.png",
+    "reference": "1AO6_x90_0.png",
+    "method": "joint",
+    "index": 1,
+    "errorDeg": 179.9316079100238,
+    "center": [
+      29.447837253722078,
+      11.105501533430196,
+      29.968527740969318
+    ],
+    "halfWidth": 59.931189934926905,
+    "rgbSha256": "c610b83c2410235e62e30fa7db60c8216066626b688a14ff5ee8dfc5297fd245"
+  },
+  {
+    "filename": "1AO6_x90_1_independent.png",
+    "reference": "1AO6_x90_1.png",
+    "method": "independent",
+    "index": 0,
+    "errorDeg": 0.6393192111815601,
+    "center": [
+      22.223395139655896,
+      5.891978993684259,
+      20.665250549104112
+    ],
+    "halfWidth": 55.6397839521784,
+    "rgbSha256": "ccab9cfead27007565d2b7c08549066e316cab14538ffe0de502a43ce0894d1d"
+  },
+  {
+    "filename": "1AO6_x90_1_joint.png",
+    "reference": "1AO6_x90_1.png",
+    "method": "joint",
+    "index": 1,
+    "errorDeg": 179.60069504779088,
+    "center": [
+      29.399715552706844,
+      11.312761739576537,
+      29.976986226384458
+    ],
+    "halfWidth": 55.54545477403349,
+    "rgbSha256": "1d5091bc27b0ffea6ed4c1eac75895fae393a6a38f9c8aaab6aa43ece535babb"
+  },
+  {
+    "filename": "1AO6_x135_0_independent.png",
+    "reference": "1AO6_x135_0.png",
+    "method": "independent",
+    "index": 0,
+    "errorDeg": 1.931008682968338,
+    "center": [
+      29.71426304376708,
+      11.521345429313376,
+      28.325931405246916
+    ],
+    "halfWidth": 61.98683483042119,
+    "rgbSha256": "f277d89c88e8662613d42f07730fe4c1729c7ac594a3804454fe8c97a44c8fc9"
+  },
+  {
+    "filename": "1AO6_x135_0_joint.png",
+    "reference": "1AO6_x135_0.png",
+    "method": "joint",
+    "index": 1,
+    "errorDeg": 179.09002904331177,
+    "center": [
+      23.57290772170176,
+      5.317859422851456,
+      21.003233958790393
+    ],
+    "halfWidth": 61.803479695478806,
+    "rgbSha256": "9c02b9589ab9703fd3e4a6c4da3580ccff4c3d7e4dcb9cd3af2a4f10f01924f2"
+  },
+  {
+    "filename": "1AO6_x135_1_independent.png",
+    "reference": "1AO6_x135_1.png",
+    "method": "independent",
+    "index": 0,
+    "errorDeg": 1.0455808756809224,
+    "center": [
+      22.099142913095335,
+      8.322894640360825,
+      22.687861210450986
+    ],
+    "halfWidth": 62.13619240268939,
+    "rgbSha256": "9a28cd80bc667c1c1d9cc9f6ea2f987f5cfeb6b69f8e0d13650af0caf41f853a"
+  },
+  {
+    "filename": "1AO6_x135_1_joint.png",
+    "reference": "1AO6_x135_1.png",
+    "method": "joint",
+    "index": 0,
+    "errorDeg": 1.0455808756809224,
+    "center": [
+      22.099142913095335,
+      8.322894640360825,
+      22.687861210450986
+    ],
+    "halfWidth": 62.13619240268939,
+    "rgbSha256": "9a28cd80bc667c1c1d9cc9f6ea2f987f5cfeb6b69f8e0d13650af0caf41f853a"
+  },
+  {
+    "filename": "1GFL_y90_0_independent.png",
+    "reference": "1GFL_y90_0.png",
+    "method": "independent",
+    "index": 0,
+    "errorDeg": 177.01351850472395,
+    "center": [
+      14.440044496701338,
+      67.25980747236548,
+      2.5076421967757954
+    ],
+    "halfWidth": 34.90272839070546,
+    "rgbSha256": "ac6cad0c76fbaf60238dccb00a5eec39038ed4976d1dd8246c5143743b33fade"
+  },
+  {
+    "filename": "1GFL_y90_0_joint.png",
+    "reference": "1GFL_y90_0.png",
+    "method": "joint",
+    "index": 1,
+    "errorDeg": 1.0004968657727062,
+    "center": [
+      13.871959941958307,
+      66.54068209947823,
+      4.824628833274055
+    ],
+    "halfWidth": 34.8882109530329,
+    "rgbSha256": "e7663f6b3ad5c3a3005d2f900f04d34dba4657c9d8559e42db0c4f933dfe9155"
+  },
+  {
+    "filename": "1GFL_y90_1_independent.png",
+    "reference": "1GFL_y90_1.png",
+    "method": "independent",
+    "index": 0,
+    "errorDeg": 178.13714862016423,
+    "center": [
+      14.425500403849398,
+      67.22648366265508,
+      2.716730235106548
+    ],
+    "halfWidth": 41.193896421143805,
+    "rgbSha256": "a04d7d8515a7200fa7885cfc053beb80905dc8e1870b5d7de44e68f55a720561"
+  },
+  {
+    "filename": "1GFL_y90_1_joint.png",
+    "reference": "1GFL_y90_1.png",
+    "method": "joint",
+    "index": 1,
+    "errorDeg": 2.413472191568775,
+    "center": [
+      13.893487012734413,
+      66.60653909791708,
+      4.6839847657505596
+    ],
+    "halfWidth": 41.264274053612944,
+    "rgbSha256": "fbd90127bf037daf9efa2f3af020c74b3fa7f704e0aadc13ee493e4337cc4455"
+  }
+]

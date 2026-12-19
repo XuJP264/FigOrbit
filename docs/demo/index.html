@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>FigOrbit · 用 33 秒看懂论文图转 3D</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f6fc;
+        color: #181d37;
+        font:
+          15px/1.65 'Segoe UI',
+          'Microsoft YaHei',
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1120px;
+        width: 92%;
+        margin: 0 auto;
+        padding-bottom: 42px;
+      }
+      header,
+      section,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      header {
+        padding: 22px 0;
+      }
+      .bold {
+        font-size: 24px;
+        letter-spacing: -0.06em;
+        color: #191932;
+        font-weight: 750;
+      }
+      .bold span {
+        color: #5645d8;
+      }
+      a {
+        text-decoration: none;
+        color: #4733bf;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(22px, 3vw, 34px);
+        line-height: 1.4;
+        letter-spacing: -0.04em;
+      }
+      section {
+        margin: 16px 0 20px;
+      }
+      section a {
+        display: inline-block;
+        padding: 10px 18px;
+        color: white;
+        border-radius: 10px;
+        background: #543fce;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      video {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16/9;
+        border-radius: 14px;
+        background: #171b39;
+        box-shadow: 0 8px 28px #1a0e5417;
+      }
+      nav {
+        margin-top: 18px;
+        gap: 9px;
+      }
+      button {
+        border: 1px solid #dfe0ed;
+        background: white;
+        color: #3c405d;
+        font: inherit;
+        cursor: pointer;
+        border-radius: 10px;
+        padding: 9px 4px;
+        flex: 1;
+      }
+      button:hover,
+      button[aria-current='true'] {
+        color: #412cae;
+        background: #edebff;
+        border-color: #9684fc;
+      }
+      button small {
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        margin-right: 7px;
+      }
+      details {
+        padding: 20px 0;
+      }
+      summary {
+        font-weight: 650;
+        cursor: pointer;
+      }
+      li {
+        margin: 8px 0;
+      }
+      footer {
+        font-size: 13px;
+        line-height: 1.8;
+        color: #555b73;
+      }
+      @media (max-width: 800px) {
+        section {
+          align-items: start;
+          flex-direction: column;
+        }
+        nav {
+          flex-wrap: wrap;
+          justify-content: start;
+        }
+        button {
+          flex: 1 0 29%;
+          font-size: 13px;
+        }
+        button small {
+          display: block;
+          margin: 0;
+        }
+        header {
+          padding-bottom: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="bold" href="https://xujp264.github.io/FigOrbit/">
+          <span>◉</span>
+          FigOrbit
+        </a>
+        <a href="https://github.com/XuJP264/FigOrbit">GitHub ↗</a>
+      </header>
+      <section>
+        <h1>从论文图 1c 到可旋转的 Cas13d</h1>
+        <a href="https://xujp264.github.io/FigOrbit/">打开阅读器，自己试试 →</a>
+      </section>
+      <video
+        controls
+        autoplay
+        muted
+        playsinline
+        preload="metadata"
+        aria-label="FigOrbit 无声操作演示，画面左侧有中文说明，下方提供文字步骤"
+        src="FigOrbit-demo.mp4"
+      ></video>
+      <nav aria-label="跳转到演示步骤">
+        <button data-start="0">
+          <small>00:00</small>
+          导入原图
+        </button>
+        <button data-start="4.17">
+          <small>00:04</small>
+          选图与编号
+        </button>
+        <button data-start="11.42">
+          <small>00:11</small>
+          旋转与复位
+        </button>
+        <button data-start="18.21">
+          <small>00:18</small>
+          高亮结构域
+        </button>
+        <button data-start="26.08">
+          <small>00:26</small>
+          保存项目
+        </button>
+      </nav>
+      <details open>
+        <summary>照着做一次</summary>
+        <ol>
+          <li>
+            先
+            <a href="https://xujp264.github.io/FigOrbit/">打开阅读器</a>
+            ，可以直接拖动内置模型。要复现视频流程，请先保存
+            <a href="https://raw.githubusercontent.com/XuJP264/FigOrbit/main/data/fig1.png">论文图 1</a>
+            ，再点「导入论文或图片」。
+          </li>
+          <li>
+            选中 1c 的左侧结构。在图注栏填写
+            <code>PDB 6IV9</code>
+            ，或直接填入编号，核对选区和表示方式后点「匹配三维结构」。多幅子图请分别选择。
+          </li>
+          <li>按住鼠标左键拖动模型，滚轮缩放，右键平移。点左侧原图或「论文视角」复位。</li>
+          <li>点图例中的结构域，再次点击即可取消高亮。用「编辑标注」修改名称与颜色。</li>
+          <li>
+            点「我的项目」下载 .figorbit
+            文件，在同一菜单里可重新打开。这个文件包含选区图片，分享前请核对授权。
+          </li>
+        </ol>
+      </details>
+      <footer>
+        演示使用 Zhang et al. (2019),
+        <a href="https://doi.org/10.1038/s41467-019-10507-3">Nature Communications, Fig. 1</a>
+        ，按
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        裁剪与缩放。三维图由 6IV9 坐标渲染。视角为估计值，请与原图核对。
+        <br />
+        <a href="FigOrbit-demo.mp4" download>下载演示 MP4</a>
+        ·
+        <a href="https://github.com/XuJP264/FigOrbit/releases/tag/v1.0.0-rc.1">离线版和扩展</a>
+      </footer>
+    </main>
+    <script>
+      const player = document.querySelector('video'),
+        buttons = [...document.querySelectorAll('nav button')]
+      buttons.forEach(
+        (button) =>
+          (button.onclick = () => {
+            player.currentTime = Number(button.dataset.start)
+            player.play().catch(() => {})
+          })
+      )
+      function mark() {
+        const active = buttons.filter((b) => player.currentTime + 0.01 >= Number(b.dataset.start)).pop()
+        buttons.forEach((b) => b.setAttribute('aria-current', String(b === active)))
+      }
+      player.addEventListener('timeupdate', mark)
+      mark()
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        player.autoplay = false
+        player.pause()
+      }
+    </script>
+  </body>
+</html>

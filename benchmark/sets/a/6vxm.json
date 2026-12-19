@@ -1,0 +1,70 @@
+{
+  "pdb": "6VXM",
+  "doi": "10.1038/s41467-020-17538-1",
+  "citation": "Deng et al. (2020), Nature Communications",
+  "title": "Structural mechanism for gating of a eukaryotic mechanosensitive channel of small conductance",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-020-17538-1/MediaObjects/41467_2020_17538_Fig1_HTML.png",
+  "figure": "Fig. 1a,b",
+  "size": [
+    1624,
+    1371
+  ],
+  "evidence": "图 1 的 AtMSL1 七聚体分辨率约为 3.1 Å，与论文三个条目中的 6VXM（3.06 Å，EMD-21444）相符。该通道具有七重对称性。a 为密度，b 为模型，每一行的侧视图和轴向视图间均标有 90°。",
+  "views": [
+    {
+      "name": "density-side",
+      "rect": [
+        0,
+        12,
+        526,
+        642
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "density-axial",
+      "rect": [
+        632,
+        87,
+        538,
+        542
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "model-side",
+      "rect": [
+        0,
+        682,
+        506,
+        667
+      ],
+      "surface": false
+    },
+    {
+      "name": "model-axial",
+      "rect": [
+        779,
+        810,
+        517,
+        516
+      ],
+      "surface": false
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      90
+    ],
+    [
+      2,
+      3,
+      90
+    ]
+  ]
+}

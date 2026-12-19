@@ -1,0 +1,69 @@
+{
+  "pdb": "7ADO",
+  "doi": "10.7554/eLife.62611",
+  "citation": "Miller-Vedam et al. (2020), eLife",
+  "title": "Structural and mechanistic basis of the EMC-dependent biogenesis of distinct transmembrane clients",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://iiif.elifesciences.org/lax/62611%2Felife-62611-fig2-v3.tif/full/full/0/default.jpg",
+  "figure": "Fig. 2B",
+  "size": [
+    2269,
+    2879
+  ],
+  "evidence": "图 2B 展示脂质纳米盘中的人源 EMC。论文数据表将该条件对应到 7ADO 和 EMD-11732。该模型包含十条蛋白链。图注描述为表面渲染。灰色膜带是示意背景。左右两支箭头各标 90°。",
+  "views": [
+    {
+      "name": "left",
+      "rect": [
+        62,
+        1125,
+        382,
+        864
+      ],
+      "surface": true
+    },
+    {
+      "name": "middle",
+      "rect": [
+        535,
+        1125,
+        418,
+        838
+      ],
+      "surface": true
+    },
+    {
+      "name": "right",
+      "rect": [
+        998,
+        1117,
+        431,
+        831
+      ],
+      "surface": true
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      90
+    ],
+    [
+      1,
+      2,
+      90
+    ]
+  ],
+  "pdfUrl": "https://cdn.elifesciences.org/articles/62611/elife-62611-v3.pdf",
+  "control": {
+    "figure": "Fig. 2E",
+    "name": "膜拓扑示意图",
+    "rect": [
+      0,
+      2050,
+      2269,
+      829
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "figorbit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Align interactive molecular views to structural figures in papers, locally in a browser.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "format": "prettier --write src scripts tests",
+    "benchmark": "node benchmark/run.mjs && npm run analyze",
+    "report": "node benchmark/build.mjs",
+    "test:report": "npm run report && node tests/report.mjs",
+    "analyze": "node benchmark/v3.mjs",
+    "quality": "node benchmark/quality.mjs",
+    "joint": "node benchmark/joint.mjs",
+    "test:v3": "npm run build && node tests/v3-browser.mjs",
+    "synthetic": "node benchmark/synthetic.mjs",
+    "extension": "npm run build && node scripts/extension.mjs",
+    "test:extension": "npm run extension && node tests/extension.mjs",
+    "test:product": "npm run build && node tests/product.mjs",
+    "cameras": "node scripts/cameras.mjs",
+    "test:cameras": "npm run cameras && node tests/cameras.mjs",
+    "release": "npm run extension && npm run report && npm run cameras"
+  },
+  "dependencies": {
+    "lucide": "1.94.0",
+    "ngl": "2.5.0",
+    "pdfjs-dist": "5.4.624"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "esbuild": "0.28.2",
+    "molstar": "4.18.0",
+    "playwright": "1.66.1",
+    "pngjs": "6.0.0",
+    "prettier": "3.10.3"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,70 @@
+{
+  "pdb": "8CCY",
+  "doi": "10.1038/s41467-024-45419-4",
+  "citation": "Mycroft-West et al. (2024), Nature Communications",
+  "title": "Structural and mechanistic characterization of bifunctional heparan sulfate N-deacetylase-N-sulfotransferase 1",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-024-45419-4/MediaObjects/41467_2024_45419_Fig3_HTML.png",
+  "figure": "Fig. 3A–B",
+  "size": [
+    2000,
+    1788
+  ],
+  "evidence": "正文和数据声明将图 3 对应到单独的 NDST1，图 A 为 EMD-16564 密度，图 B 为 8CCY 的丝带。另有与纳米抗体结合的条目。两行均标有 180°，外侧结构接近原图边缘。",
+  "views": [
+    {
+      "name": "A-left",
+      "rect": [
+        0,
+        64,
+        455,
+        573
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "A-right",
+      "rect": [
+        530,
+        66,
+        465,
+        594
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "B-left",
+      "rect": [
+        1031,
+        75,
+        457,
+        552
+      ],
+      "surface": false
+    },
+    {
+      "name": "B-right",
+      "rect": [
+        1573,
+        76,
+        427,
+        576
+      ],
+      "surface": false
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      180
+    ],
+    [
+      2,
+      3,
+      180
+    ]
+  ]
+}

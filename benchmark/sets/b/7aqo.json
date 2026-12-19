@@ -1,0 +1,112 @@
+{
+  "pdb": "7AQO",
+  "doi": "10.7554/eLife.61467",
+  "citation": "Schuller et al. (2020), eLife",
+  "title": "Structural insights into the nucleic acid remodeling mechanisms of the yeast THO-Sub2 complex",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://iiif.elifesciences.org/lax:61467%2Felife-61467-fig2-v3.tif/full/full/0/default.jpg",
+  "figure": "Fig. 2A,B",
+  "size": [
+    2109,
+    2120
+  ],
+  "evidence": "论文数据表将酵母 THO-Sub2 二聚体的十二条链对应到 7AQO 和 EMD-11871。图 2A 是密度图，2B 是圆柱表示螺旋的模型。图注明确两行视角相同，背面到正面标 180°，正面到侧面标 90°。两张侧视图的边缘在纵向交错，选框略有重叠。",
+  "views": [
+    {
+      "name": "a-back",
+      "rect": [
+        82,
+        33,
+        634,
+        705
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "a-front",
+      "rect": [
+        794,
+        24,
+        730,
+        721
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "a-side",
+      "rect": [
+        1655,
+        24,
+        450,
+        775
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "b-back",
+      "rect": [
+        82,
+        820,
+        582,
+        653
+      ],
+      "surface": false
+    },
+    {
+      "name": "b-front",
+      "rect": [
+        816,
+        780,
+        656,
+        702
+      ],
+      "surface": false
+    },
+    {
+      "name": "b-side",
+      "rect": [
+        1644,
+        752,
+        418,
+        728
+      ],
+      "surface": false
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      180
+    ],
+    [
+      1,
+      2,
+      90
+    ],
+    [
+      3,
+      4,
+      180
+    ],
+    [
+      4,
+      5,
+      90
+    ]
+  ],
+  "pdfUrl": "https://cdn.elifesciences.org/articles/61467/elife-61467-v3.pdf",
+  "control": {
+    "figure": "Fig. 2C",
+    "name": "几何示意图",
+    "rect": [
+      0,
+      1500,
+      825,
+      620
+    ]
+  }
+}

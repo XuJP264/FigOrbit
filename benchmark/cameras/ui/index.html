@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+    />
+    <title>FigOrbit · 相机朝向评测</title>
+    <style>
+      /* style */
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong class="brand">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2.2" />
+            <ellipse
+              cx="16"
+              cy="16"
+              rx="16"
+              ry="6"
+              transform="rotate(-38 16 16)"
+              stroke="currentColor"
+              stroke-width="2.2"
+            />
+            <circle cx="16" cy="16" r="3.8" fill="currentColor" />
+          </svg>
+          FigOrbit
+        </strong>
+        <span class="subbrand">相机朝向评测</span>
+        <button id="guide">评测方法</button>
+        <button id="download" class="primary">下载数据</button>
+      </nav>
+    </header>
+    <main>
+      <section id="summary" aria-label="总体结果"></section>
+      <div class="work">
+        <aside>
+          <div class="line">
+            <h2>视图对</h2>
+            <span id="count"></span>
+          </div>
+          <div class="filters">
+            <select id="pdb" aria-label="筛选 PDB">
+              <option value="">全部 PDB</option>
+            </select>
+            <select id="filter" aria-label="筛选结果">
+              <option value="">全部结果</option>
+              <option value="render">有预测图</option>
+              <option value="gain">达标图数增加</option>
+              <option value="loss">达标图数减少</option>
+              <option value="fail">联合未全达标</option>
+            </select>
+          </div>
+          <div class="colhead">
+            <span>结构</span>
+            <span>轴 / 角度</span>
+            <span>独立</span>
+            <span>联合</span>
+          </div>
+          <div id="pairs"></div>
+          <p class="foot">两列分别显示 A、B 中较大的绝对角误差。</p>
+        </aside>
+        <article>
+          <div class="line intro">
+            <div>
+              <h1 id="heading"></h1>
+              <p id="title"></p>
+            </div>
+            <div class="steps">
+              <button id="prev" aria-label="上一对">←</button>
+              <button id="next" aria-label="下一对">→</button>
+            </div>
+          </div>
+          <div id="story" role="status"></div>
+          <div id="renders"></div>
+          <div id="metrics"></div>
+          <div id="hues"></div>
+        </article>
+      </div>
+    </main>
+    <dialog id="modal" aria-labelledby="modaltitle">
+      <div class="line">
+        <h2 id="modaltitle"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      /* data */
+    </script>
+    <script>
+      /* script */
+    </script>
+  </body>
+</html>

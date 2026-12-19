@@ -1,0 +1,276 @@
+{
+  "replicates": 20000,
+  "seed": 271828,
+  "cluster": "PDB",
+  "intervals": {
+    "absolutePercent": {
+      "independent": {
+        "estimate": 86.25,
+        "low": 76.25,
+        "high": 95.0
+      },
+      "joint": {
+        "estimate": 86.25,
+        "low": 73.75,
+        "high": 96.25
+      },
+      "delta": {
+        "estimate": 0.0,
+        "low": -7.5,
+        "high": 7.5
+      },
+      "rescued": 8,
+      "lost": 8
+    },
+    "absoluteMedianDeg": {
+      "independent": {
+        "estimate": 3.615530539939122,
+        "low": 1.8595469525783361,
+        "high": 5.65060328894364
+      },
+      "joint": {
+        "estimate": 3.5531568787815284,
+        "low": 1.9529242893992753,
+        "high": 5.236446067923503
+      },
+      "delta": {
+        "estimate": -0.062373661157593574,
+        "low": -1.0802002301998548,
+        "high": 0.7462507044857255
+      }
+    },
+    "bothPercent": {
+      "independent": {
+        "estimate": 75.0,
+        "low": 60.0,
+        "high": 90.0
+      },
+      "joint": {
+        "estimate": 82.5,
+        "low": 67.5,
+        "high": 95.0
+      },
+      "delta": {
+        "estimate": 7.5,
+        "low": -2.5624999999999503,
+        "high": 20.0
+      },
+      "rescued": 7,
+      "lost": 4
+    },
+    "relativeSO3Percent": {
+      "independent": {
+        "estimate": 80.0,
+        "low": 65.0,
+        "high": 92.5
+      },
+      "joint": {
+        "estimate": 95.0,
+        "low": 87.5,
+        "high": 100.0
+      },
+      "delta": {
+        "estimate": 15.0,
+        "low": 2.5,
+        "high": 27.5
+      },
+      "rescued": 7,
+      "lost": 1
+    },
+    "relativeSO3MedianDeg": {
+      "independent": {
+        "estimate": 5.956970627085495,
+        "low": 2.7942093683329263,
+        "high": 7.495472124671746
+      },
+      "joint": {
+        "estimate": 4.437602925351543,
+        "low": 2.680099330724965,
+        "high": 6.481166758564989
+      },
+      "delta": {
+        "estimate": -1.5193677017339517,
+        "low": -2.950095312798218,
+        "high": 0.0
+      }
+    },
+    "residualPercent": {
+      "independent": {
+        "estimate": 87.5,
+        "low": 77.5,
+        "high": 97.5
+      },
+      "joint": {
+        "estimate": 100.0,
+        "low": 100.0,
+        "high": 100.0
+      },
+      "delta": {
+        "estimate": 12.5,
+        "low": 2.5,
+        "high": 22.5
+      },
+      "rescued": 5,
+      "lost": 0
+    },
+    "residualMedianDeg": {
+      "independent": {
+        "estimate": 2.9891022785752384,
+        "low": 1.6039057896084472,
+        "high": 5.518567334880913
+      },
+      "joint": {
+        "estimate": 1.6478906539776048,
+        "low": 1.03259943808888,
+        "high": 3.2793020353124973
+      },
+      "delta": {
+        "estimate": -1.3412116245976335,
+        "low": -3.271346248273062,
+        "high": -0.06811442737812111
+      }
+    }
+  },
+  "byPDB": {
+    "1AO6": {
+      "independent": {
+        "absolute": 7,
+        "both": 3,
+        "relativeSO3": 3,
+        "residual": 4
+      },
+      "joint": {
+        "absolute": 5,
+        "both": 2,
+        "relativeSO3": 3,
+        "residual": 4
+      }
+    },
+    "1CLL": {
+      "independent": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      },
+      "joint": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      }
+    },
+    "1CRN": {
+      "independent": {
+        "absolute": 7,
+        "both": 3,
+        "relativeSO3": 4,
+        "residual": 4
+      },
+      "joint": {
+        "absolute": 7,
+        "both": 3,
+        "relativeSO3": 4,
+        "residual": 4
+      }
+    },
+    "1GFL": {
+      "independent": {
+        "absolute": 4,
+        "both": 1,
+        "relativeSO3": 2,
+        "residual": 2
+      },
+      "joint": {
+        "absolute": 4,
+        "both": 2,
+        "relativeSO3": 4,
+        "residual": 4
+      }
+    },
+    "1LYZ": {
+      "independent": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      },
+      "joint": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      }
+    },
+    "1MBN": {
+      "independent": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      },
+      "joint": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      }
+    },
+    "1TIM": {
+      "independent": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      },
+      "joint": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      }
+    },
+    "1UBQ": {
+      "independent": {
+        "absolute": 6,
+        "both": 2,
+        "relativeSO3": 2,
+        "residual": 3
+      },
+      "joint": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      }
+    },
+    "4HHB": {
+      "independent": {
+        "absolute": 7,
+        "both": 3,
+        "relativeSO3": 3,
+        "residual": 3
+      },
+      "joint": {
+        "absolute": 8,
+        "both": 4,
+        "relativeSO3": 4,
+        "residual": 4
+      }
+    },
+    "4INS": {
+      "independent": {
+        "absolute": 6,
+        "both": 2,
+        "relativeSO3": 2,
+        "residual": 3
+      },
+      "joint": {
+        "absolute": 5,
+        "both": 2,
+        "relativeSO3": 3,
+        "residual": 4
+      }
+    }
+  }
+}

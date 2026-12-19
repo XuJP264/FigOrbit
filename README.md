@@ -1,0 +1,63 @@
+# FigOrbit
+
+**Rotate a protein from a view in a paper.** Select a figure panel, confirm its PDB entry, and inspect an estimated camera pose in your browser.
+
+[**Open the 3D reader**](https://xujp264.github.io/FigOrbit/) · [**Watch the 33-second demo**](https://xujp264.github.io/FigOrbit/demo/) · [Download](https://github.com/XuJP264/FigOrbit/releases/tag/v1.0.0-rc.1) · [中文指南](README.zh-CN.md)
+
+[![Cas13d in FigOrbit. The model rotates, returns to the paper view and highlights HEPN-1.](docs/demo/FigOrbit-demo.gif)](https://xujp264.github.io/FigOrbit/demo/)
+
+*Recorded in the working reader with playback timing adjusted. The figure in the GIF and video is cropped, scaled and highlighted from [Zhang et al., Nature Communications (2019), Fig. 1](https://doi.org/10.1038/s41467-019-10507-3), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The molecular view uses [PDB 6IV9](https://www.rcsb.org/structure/6IV9).*
+
+## Try it in 30 seconds
+
+1. [Open the reader](https://xujp264.github.io/FigOrbit/) on a WebGL-capable desktop browser. Cas13d loads with its source panel alongside it. The interface is currently in Chinese.
+2. Drag the model to rotate. Scroll to zoom. Select **HEPN-1** to isolate that domain. Click the same label again to clear it, or click the original image to return to the proposed paper view.
+3. To reproduce the video, download [Figure 1](https://raw.githubusercontent.com/XuJP264/FigOrbit/main/data/fig1.png), click **导入论文或图片** (import), select the left view in panel **1c**, enter **6IV9** and click **匹配三维结构** (match).
+4. **我的项目** saves a local project with the image crops and current camera. **导出视图** exports PNG, JSON or a MolViewSpec scene that can be opened in [Mol*](https://molstar.org/viewer/).
+
+**中文快速上手**　打开[在线阅读器](https://xujp264.github.io/FigOrbit/)，拖动右侧模型，点 HEPN-1 高亮，再点左侧原图复位。用自己的 PDF 或截图时，先框选一幅完整结构图，核对 PDB 编号后匹配。[看分步视频](https://xujp264.github.io/FigOrbit/demo/)。
+
+## Pick an entry point
+
+| Task | Where to start |
+| --- | --- |
+| Use a local PDF or screenshot | [Standalone HTML](https://github.com/XuJP264/FigOrbit/releases/download/v1.0.0-rc.1/FigOrbit.html) · [Reader guide](docs/reader.md) |
+| Pick figures on a paper's web page | [Chromium extension ZIP](https://github.com/XuJP264/FigOrbit/releases/download/v1.0.0-rc.1/FigOrbit-extension.zip) · [Install locally](extension/README.md) |
+| Use the full offline bundle | [Download the ZIP](https://github.com/XuJP264/FigOrbit/releases/download/v1.0.0-rc.1/FigOrbit-1.0.0.zip), extract it, then open `START.html` |
+| Process local images in batches | [Python client and CLI](python/README.md) · [Example jobs](python/example.json) |
+| Examine published figures | [13-paper benchmark](https://xujp264.github.io/FigOrbit/benchmark/) · [Panel sources and licenses](benchmark/README.md) |
+| Compare estimates with known cameras | [40-pair viewer](https://xujp264.github.io/FigOrbit/cameras/) · [Methods and raw data](benchmark/cameras/README.md) |
+
+The extension is distributed as an unpacked developer build. Unzip it, enable developer mode on the browser's extensions page, choose **Load unpacked** and select the directory containing `manifest.json`. Activate FigOrbit on an article page and choose a figure or a visible region. Use the standalone reader for PDFs.
+
+## What is estimated?
+
+FigOrbit projects backbone coordinates of a known structure across 15,360 candidate orientations and refines promising poses. Optional angle constraints can rerank two or three views of the same model. Visible pixels provide evidence for group colors. Labels attach to modeled coordinates. The two Cas13d examples have curated domains. Other entries normally use chains.
+
+Check the entry, assembly and orientation. Symmetry, occlusion and the wrong conformation can produce plausible but incorrect views. Text extraction needs a PDF text layer or a supplied caption. The reader cannot infer missing atomic coordinates or interpret arbitrary residue arrows. It works best on complete, colored molecular views on white backgrounds.
+
+| Within 15° on 80 independently rendered PyMOL images | Independent selection | Joint selection |
+| --- | ---: | ---: |
+| Individual camera orientation | 69/80 | 69/80 |
+| Both cameras in a pair | 30/40 | 33/40 |
+| Full relative rotation | 32/40 | 38/40 |
+
+Ten structures, four pairs each. Joint selection receives the magnitude of the inter-view turn. It corrected eight individual estimates and lost eight others. These results measure pose selection on controlled renders. The [published panels](docs/benchmark.md) provide angle labels only, so they cannot establish absolute camera accuracy.
+
+## Run from source
+
+Use Node.js 22.14+ with npm. No API key is required.
+
+~~~sh
+npm ci --ignore-scripts
+npm test
+npm start
+~~~
+
+Open [localhost](http://127.0.0.1:4173). To build the reader, unpacked extension, extension ZIP and interactive reports into `dist/`, run `npm run release`. For the complete offline ZIP, run `python scripts/archive.py` from a Git checkout after building. See [verification notes](docs/release.md) and [contributing](CONTRIBUTING.md).
+
+## Privacy and licensing
+
+PDFs, screenshots and captions are processed locally. Opening a structure outside the bundled examples sends its accession to RCSB PDB. A saved `.figorbit` project contains image crops. Check redistribution rights before sharing.
+
+Original code is [MIT licensed](LICENSE). Article images remain under their respective [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms. See [example credits](data/README.md), [article credits](benchmark/README.md) and the [RCSB coordinate data policy](https://www.rcsb.org/pages/usage-policy). The bundled reader includes third-party notices under **数据与开源许可**.

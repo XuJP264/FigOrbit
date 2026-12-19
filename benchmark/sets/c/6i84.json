@@ -1,0 +1,58 @@
+{
+  "pdb": "6I84",
+  "doi": "10.1038/s41467-018-07870-y",
+  "citation": "Farnung et al. (2018), Nature Communications",
+  "title": "Structure of transcribing RNA polymerase II-nucleosome complex",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-018-07870-y/MediaObjects/41467_2018_7870_Fig1_HTML.png",
+  "figure": "Fig. 1a–c",
+  "size": [
+    995,
+    2184
+  ],
+  "evidence": "数据声明将最终的 Pol II–核小体模型对应到 6I84。23 条聚合物链包括组蛋白八聚体、两条 DNA 链及 RNA。图 a 至 c 依次为正面、侧面和顶部，相邻视图各标有 90°。裁剪区保留了部分图例与文字。",
+  "views": [
+    {
+      "name": "a-front",
+      "rect": [
+        54,
+        6,
+        818,
+        639
+      ],
+      "surface": false
+    },
+    {
+      "name": "b-side",
+      "rect": [
+        50,
+        660,
+        884,
+        754
+      ],
+      "surface": false
+    },
+    {
+      "name": "c-top",
+      "rect": [
+        42,
+        1436,
+        872,
+        748
+      ],
+      "surface": false
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      90
+    ],
+    [
+      1,
+      2,
+      90
+    ]
+  ]
+}

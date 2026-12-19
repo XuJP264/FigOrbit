@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>FigOrbit · 蛋白质结构阅读器</title>
+    <!--style-->
+  </head>
+  <body>
+    <header class="site">
+      <nav class="wrap">
+        <button id="brand" aria-label="FigOrbit，回到示例">
+          <svg viewBox="0 0 42 42" width="40" height="40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mark" x1=".15" x2=".93" y1="0" y2="1">
+                <stop stop-color="#8a75ff" />
+                <stop offset="1" stop-color="#4336ce" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#mark)" stroke-width="4.4">
+              <ellipse cx="21" cy="21" rx="19" ry="8.2" transform="rotate(-40 21 21)" />
+              <ellipse cx="21" cy="21" rx="18" ry="8.4" transform="rotate(43 21 21)" />
+            </g>
+            <circle cx="33" cy="10" r="4.7" fill="#5c46ee" stroke="white" stroke-width="1.6" />
+          </svg>
+          FigOrbit
+        </button>
+        <span class="grow"></span>
+        <button id="library" class="plain" title="保存或打开项目" disabled>
+          <i data-lucide="folder-open"></i>
+          我的项目
+        </button>
+        <button id="guide" class="plain">
+          <i data-lucide="circle-question-mark"></i>
+          使用指南
+        </button>
+        <button class="primary" id="open">
+          <i data-lucide="file-up"></i>
+          导入论文
+          <span>或图片</span>
+        </button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div class="meta">
+          <div class="nameline">
+            <h1 id="title">UrCas13d–crRNA 复合物</h1>
+            <a
+              class="pill"
+              id="pdb"
+              href="https://www.rcsb.org/structure/6IV9"
+              target="_blank"
+              rel="noopener"
+            >
+              PDB
+              <b id="pdbId">6IV9</b>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+          <div id="source">
+            <a href="https://doi.org/10.1038/s41467-019-10507-3" target="_blank" rel="noopener">
+              Zhang et al.
+              <em>·</em>
+              Nature Communications
+              <em>·</em>
+              2019
+              <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+          <div id="customSource" hidden></div>
+        </div>
+        <div id="exportWrap">
+          <button class="outline" id="export" aria-expanded="false" disabled>
+            <i data-lucide="download"></i>
+            导出视图
+            <i data-lucide="chevron-down" class="tiny"></i>
+          </button>
+          <div class="menu" id="exportMenu" hidden>
+            <button id="analysis">
+              <i data-lucide="scan-search"></i>
+              匹配记录
+              <small>JSON</small>
+            </button>
+            <button id="png">
+              <i data-lucide="image"></i>
+              当前结构图
+              <small>PNG</small>
+            </button>
+            <button id="mvs">
+              <i data-lucide="box"></i>
+              MolViewSpec 场景
+              <small>MVSJ</small>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="card paper" aria-label="论文图">
+          <div class="card-head">
+            <h2>
+              <i data-lucide="file-image"></i>
+              论文原图
+            </h2>
+            <label id="figureName">
+              <select id="switchFigure" aria-label="切换论文插图">
+                <option value="1">Cas13d · 图 1</option>
+                <option value="trpc">TRPC4 · 三视图</option>
+                <option value="7">Cas13d · 图 7</option>
+              </select>
+              <i data-lucide="chevron-down"></i>
+            </label>
+            <span id="pageName" hidden></span>
+            <button id="expand" class="icon" title="查看完整原图" aria-label="查看完整原图">
+              <i data-lucide="expand"></i>
+            </button>
+          </div>
+          <button id="original" title="点击恢复论文视角" aria-label="点击恢复论文视角">
+            <span id="crop"></span>
+            <span class="hint">
+              <i data-lucide="rotate-ccw"></i>
+              恢复论文视角
+            </span>
+          </button>
+          <div id="strip" aria-label="选择论文子图"></div>
+          <div class="case-actions" id="caseActions" hidden>
+            <button id="another" class="plain">
+              <i data-lucide="scan"></i>
+              重新框选
+            </button>
+            <button id="demo" class="plain">返回示例</button>
+          </div>
+        </section>
+        <section class="card model" id="scene">
+          <div class="card-head">
+            <h2>
+              <i data-lucide="box"></i>
+              三维结构
+            </h2>
+            <div id="styles" class="switch" aria-label="显示方式">
+              <button data-style="cylinder" aria-pressed="true">圆柱</button>
+              <button data-style="cartoon" aria-pressed="false">丝带</button>
+              <button data-style="surface" aria-pressed="false">表面</button>
+              <button data-style="backbone" aria-pressed="false">骨架</button>
+            </div>
+            <button id="full" class="icon" title="全屏" aria-label="全屏">
+              <i data-lucide="maximize"></i>
+            </button>
+          </div>
+          <div id="reviewBar" hidden>
+            <div id="viewTabs" aria-label="当前视图"></div>
+            <span id="relation"></span>
+            <label>
+              <span class="srOnly">匹配方案</span>
+              <select id="solution"></select>
+            </label>
+          </div>
+          <div id="stage">
+            <button id="alertBadge" hidden aria-label="查看匹配提醒"></button>
+            <div
+              id="viewport"
+              tabindex="0"
+              role="region"
+              aria-label="三维结构。方向键旋转，加减号缩放，Home 恢复论文视角。"
+            ></div>
+            <svg id="labels" aria-hidden="true"></svg>
+            <div id="zoom">
+              <button class="icon" id="plus" aria-label="放大" title="放大">
+                <i data-lucide="plus"></i>
+              </button>
+              <button class="icon" id="minus" aria-label="缩小" title="缩小">
+                <i data-lucide="minus"></i>
+              </button>
+            </div>
+            <div id="scale" aria-hidden="true"><span>20 Å</span></div>
+            <div id="loading" role="status">
+              <i data-lucide="loader-circle"></i>
+              <span>正在载入结构</span>
+            </div>
+            <div id="problem" hidden role="alert"></div>
+            <div id="focusInfo" hidden></div>
+          </div>
+          <div id="toolrow">
+            <button id="home">
+              <i data-lucide="rotate-ccw"></i>
+              论文视角
+            </button>
+            <span></span>
+            <button id="play" aria-pressed="false">
+              <i data-lucide="play"></i>
+              自动旋转
+            </button>
+            <span></span>
+            <button id="label" aria-pressed="true">
+              <i data-lucide="tags"></i>
+              标注
+            </button>
+          </div>
+          <div id="info">
+            <span>
+              <i data-lucide="mouse"></i>
+              拖动旋转
+              <em>·</em>
+              滚轮缩放
+              <em>·</em>
+              右键平移
+            </span>
+            <button id="details" class="plain">
+              <i data-lucide="scan-search"></i>
+              <span id="method">匹配详情</span>
+              <i data-lucide="chevron-right" class="tiny"></i>
+            </button>
+          </div>
+        </section>
+        <section class="card parts">
+          <div class="card-head">
+            <h2>
+              <i data-lucide="layers"></i>
+              <span id="partTitle">结构域与 RNA</span>
+            </h2>
+            <button id="edit" class="plain" disabled>编辑标注</button>
+            <button class="plain" id="clear" disabled>取消高亮</button>
+          </div>
+          <div id="legend" aria-label="点选高亮结构域"></div>
+          <div id="colorRow">
+            <button id="colors" class="plain" title="查看各分组的颜色证据"></button>
+            <div id="paint" class="switch" aria-label="配色方式">
+              <button id="estimated" aria-pressed="true">自动取色</button>
+              <button id="default" aria-pressed="false">默认色</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span id="credit">
+          <span id="attribution">图源 Zhang et al. (2019), Fig. 1 &amp; 7，选区展示</span>
+          ·
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">
+            CC BY 4.0
+          </a>
+        </span>
+        <button id="about" class="plain">数据与开源许可</button>
+      </footer>
+    </main>
+    <dialog id="sheet">
+      <div class="dialogHead">
+        <h2 id="heading"></h2>
+        <button class="icon close" aria-label="关闭"><i data-lucide="x"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <dialog id="importer">
+      <div class="dialogHead">
+        <h2>导入论文或图片</h2>
+        <button class="icon close" aria-label="关闭"><i data-lucide="x"></i></button>
+      </div>
+      <input hidden id="file" type="file" accept=".pdf,image/png,image/jpeg,image/webp" />
+      <div id="upload">
+        <button id="drop">
+          <i data-lucide="file-up"></i>
+          <b>拖入 PDF 或结构图</b>
+          <span>点击选择文件，也可以直接粘贴截图</span>
+          <small>PDF · PNG · JPG · WebP</small>
+        </button>
+        <a
+          class="example"
+          target="_blank"
+          rel="noopener"
+          href="https://www.nature.com/articles/s41467-019-10507-3.pdf"
+        >
+          下载示例论文，试试第 9 页的图 7b
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <button id="practice" class="plain">试用 TRPC4 原图 · 三视图与示意图检测</button>
+        <p class="sub">
+          <i data-lucide="lock-keyhole"></i>
+          文件在本地解析。载入新结构时只向 RCSB 发送 PDB 编号。
+        </p>
+      </div>
+      <div id="editor" hidden>
+        <div class="preview">
+          <div class="pages">
+            <button class="icon" id="prev" title="上一页" aria-label="上一页">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <input id="page" type="number" min="1" value="1" aria-label="页码" />
+            <span id="total"></span>
+            <button class="icon" id="next" title="下一页" aria-label="下一页">
+              <i data-lucide="chevron-right"></i>
+            </button>
+            <span class="grow"></span>
+            <button id="pickAgain" class="plain">更换文件</button>
+          </div>
+          <div id="frame">
+            <div id="pageBox">
+              <canvas id="preview"></canvas>
+              <div id="proposals"></div>
+              <div id="fixedRects"></div>
+              <div id="rect" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="fields">
+          <b>
+            <i data-lucide="scan"></i>
+            <span id="pickTitle">选择视图 A</span>
+          </b>
+          <p>点虚线框或拖动框选完整分子。多幅图应为同一构象、相同配色。</p>
+          <div id="pinboard" hidden>
+            <div id="pinned"></div>
+            <div class="pinActions">
+              <button id="pickNext" class="plain">从另一文件选取</button>
+              <button id="undoPin" class="plain">撤回上一幅</button>
+            </div>
+          </div>
+          <button id="entire" class="plain">使用整张图片</button>
+          <label for="caption">图注或正文（选填）</label>
+          <textarea id="caption" placeholder="粘贴含 PDB 编号的文字，自动提取候选"></textarea>
+          <label for="id">PDB 编号</label>
+          <input
+            id="id"
+            type="text"
+            maxlength="12"
+            placeholder="例如 6IV9"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <p id="candidateText"></p>
+          <div id="candidates"></div>
+          <div id="record" hidden>
+            <strong></strong>
+            <span lang="en"></span>
+          </div>
+          <label for="kind">原图显示方式</label>
+          <select id="kind">
+            <option value="cartoon">丝带</option>
+            <option value="cylinder">圆柱</option>
+            <option value="surface">分子表面</option>
+            <option value="backbone">骨架</option>
+          </select>
+          <p id="note"></p>
+          <div id="quality" role="status" hidden>
+            <span id="qualityReason"></span>
+            <label id="overrideRow" hidden>
+              <input id="override" type="checkbox" />
+              <span id="consent">确认为三维结构，仍要尝试</span>
+            </label>
+          </div>
+          <button class="outline" id="pin" disabled>固定 A，继续选择 B</button>
+          <button class="primary" id="apply">
+            <i data-lucide="scan-search"></i>
+            <span id="applyLabel">匹配三维结构</span>
+          </button>
+        </div>
+      </div>
+      <div id="importMessage" role="status" hidden></div>
+    </dialog>
+    <template id="licenses">
+      <pre><!--licenses--></pre>
+    </template>
+    <div id="toast" hidden role="status"></div>
+    <!--engine-->
+    <!--app-->
+  </body>
+</html>

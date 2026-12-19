@@ -1,0 +1,71 @@
+{
+  "pdb": "6L7O",
+  "doi": "10.1038/s41467-020-14732-z",
+  "citation": "Zhang et al. (2020), Nature Communications",
+  "title": "Structural insights into NDH-1 mediated cyclic electron transfer",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "imageUrl": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-020-14732-z/MediaObjects/41467_2020_14732_Fig1_HTML.png",
+  "figure": "Fig. 1b",
+  "size": [
+    1981,
+    1305
+  ],
+  "evidence": "数据声明将结合 Fd 的 NDH-1L 复合物对应到 6L7O 和 EMD-0849，共 20 条蛋白链。三个视图均为分割后的密度图，相邻视图各标有一个 90° 箭头。",
+  "views": [
+    {
+      "name": "left",
+      "rect": [
+        0,
+        714,
+        746,
+        462
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "center",
+      "rect": [
+        840,
+        721,
+        299,
+        450
+      ],
+      "surface": true,
+      "density": true
+    },
+    {
+      "name": "right",
+      "rect": [
+        1231,
+        721,
+        750,
+        445
+      ],
+      "surface": true,
+      "density": true
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      1,
+      90
+    ],
+    [
+      1,
+      2,
+      90
+    ]
+  ],
+  "control": {
+    "figure": "Fig. 1a",
+    "name": "复合物组成示意图",
+    "rect": [
+      0,
+      0,
+      1981,
+      665
+    ]
+  }
+}

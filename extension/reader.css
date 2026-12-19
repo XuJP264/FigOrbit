@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+  color: #282548;
+}
+iframe {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  border: 0;
+}
+p {
+  position: fixed;
+  inset: auto 20px 10px;
+  margin-inline: auto;
+  width: fit-content;
+  background: #f2f0ff;
+  padding: 10px 20px;
+  border: 1px solid #d9d3fa;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px #10033318;
+}
