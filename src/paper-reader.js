@@ -154,11 +154,13 @@ export function setupPaperReader({ pause, manual, available }) {
       : id
         ? match.source
         : match.choices.length
-          ? match.choices.length + ' 个候选'
+          ? (match.reason || '待确认') + ' · ' + match.choices.length + ' 个候选'
           : '补充编号'
     button.title = '第 ' + rec.number + ' 页 · ' + title + ' · ' + detail
     button.ariaLabel = (id ? '在原文旋转 ' : '确认结构 ') + button.title
     button.dataset.pdb = id || ''
+    button.dataset.reason = id ? '' : match.reason || '无存档依据'
+    if (p.supplemental) button.dataset.supplemental = 'true'
     button.classList.toggle('uncertain', !id)
     button.querySelector('span').textContent = id ? '3D' : '?'
     row.dataset.pdb = id || ''

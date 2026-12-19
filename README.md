@@ -4,7 +4,9 @@
 
 [**Try a two-page PDF**](https://xujp264.github.io/FigOrbit/#paper) · [**Open your own PDF**](https://xujp264.github.io/FigOrbit/) · [31-second full-paper demo](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [Offline reader](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [中文指南](README.zh-CN.md)
 
-The sample uses two adapted pages made from the existing [Zhang et al. (2019) figures](data/README.md). The PDF video uses the original paper. Both run through the same scanner. On 14 development papers (233 pages), FigOrbit proposed 162 regions and linked 59 to a single PDB entry. The other 103 required review. These counts measure coverage. Region detection, PDB identity and pose can each be wrong. [Test method and limitations](docs/reader.md).
+The sample uses two adapted pages made from the existing [Zhang et al. (2019) figures](data/README.md). The PDF video uses the original paper. Both run through the same scanner.
+
+[Whole-PDF study](https://xujp264.github.io/FigOrbit/reader-study/) · [Methods and reproducible results](benchmark/reader/README.md). On 162 original regions, automatic coverage rose from 59 to 78 links (36.4% to 48.1%). In a separate 14-paper test, the reader localized 9 of 28 preselected views with unique reference entries. It linked 5 correctly (17.9% end to end). The sample is small and the visual labels are AI-assisted, without independent expert adjudication. Check the proposed ID before interpreting a structure.
 
 [![Cas13d in FigOrbit. The model rotates, returns to the paper view and highlights HEPN-1.](docs/demo/FigOrbit-demo.gif)](https://xujp264.github.io/FigOrbit/demo/)
 

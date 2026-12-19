@@ -1,5 +1,16 @@
 // Keep the reasons for each ID visible. An ID mentioned in the article might
 // belong to a template, a comparison structure or a different conformation.
+import {
+  conflicts,
+  constructMatches,
+  depositModels,
+  distinguish,
+  figureContext,
+  frontReferences,
+  stateModels,
+  stateMatch,
+  tableModels
+} from './paper-evidence.js'
 import { deposits } from './deposits.js'
 import { findIds, normalizeId } from './pdb.js'
 
@@ -10,10 +21,10 @@ const clean = (s) =>
     .replace(/\s+/g, ' ')
     .trim()
 const header =
-  /^(?:fig(?:ure)?\.?|图)\s*([sS]?\d{1,3})(?=\s|[.:|\u4e00-\u9fff]|$)(?!\s*(?:continued|supplement|\)|,))/i
+  /^(?:fig(?:ure)?\.?|video|图)\s*([sS]?\d{1,3})(?=\s|[.:|\u4e00-\u9fff]|$)(?!\s*(?:continued|supplement|\)|,))/i
 const compare = /\b(?:compar\w*|superpos\w*|overlay\w*|versus|alignment|different states)\b|比较|对比/i
 const molecular =
-  /\b(?:structures?|ribbons?|complex(?:es)?|cartoons?|cryo-?EM|architectures?|conformations?|models?|domains?|subunits?|protomers?|surface|atomic|chain|dimer\w*|monomer\w*)\b|结构|模型|复合物/i
+  /\b(?:overview|structures?|ribbons?|complex(?:es)?|cartoons?|cryo-?EM|architectures?|conformations?|models?|domains?|subunits?|protomers?|surface|atomic|chain|dimer\w*|monomer\w*)\b|结构|模型|复合物/i
 const valid = (id) =>
   id && /[a-z]/i.test(id) && !/^\d(?:min|sec|hrs|dpi|kda|rna|dna|mol|amp|bit|dpc|hel|hcl)$/i.test(id)
 // A generic "accession code" may identify a different database.
@@ -45,7 +56,7 @@ function records(text, page, source) {
 
 // PDF text can arrive column by column, with labels and captions drawn
 // separately. Reconstruct horizontal lines, keeping adjacent columns apart.
-function layout(items) {
+function layout(items, gapRatio = 1.2) {
   const rows = []
   for (const it of items
     .map((t) => ({ ...t, middle: t.y + t.h / 2 }))
@@ -62,7 +73,7 @@ function layout(items) {
     let line
     for (const t of row.items.sort((a, b) => a.x - b.x)) {
       const gap = line ? t.x - line.right : Infinity
-      if (!line || gap > Math.max(line.h, t.h) * 1.2) {
+      if (!line || gap > Math.max(line.h, t.h) * gapRatio) {
         line = { ...t, right: t.x + t.w }
         lines.push(line)
       } else {
@@ -72,6 +83,10 @@ function layout(items) {
       }
     }
   }
+  for (const line of lines)
+    line.text = line.text
+      .replace(/^F I G U R E (?=\d)/i, 'Figure ')
+      .replace(/^T A B L E (?=\d)/i, 'Table ')
   return lines
 }
 
@@ -136,7 +151,9 @@ function captions(lines, number) {
         right = Math.max(right, next.right)
       }
     }
-    text = clean(text).replace(/\(\s*([a-z](?:\s*[-–]\s*[a-z])?)\s*\)/gi, '($1)')
+    text = clean(text)
+      .split(/The online version of this article includes|Figure supplement \d/i)[0]
+      .replace(/\(\s*([a-z](?:\s*[-–]\s*[a-z])?)\s*\)/gi, '($1)')
     const label = match[1]
     found.push({
       ...start,
@@ -167,10 +184,13 @@ function nearest(page, [x, y, w, h]) {
 function subfigure(page, cap, [x, y, w, h]) {
   if (!cap) return
   // A single letter near the top left can label a whole row of views.
+  // A chain identifier inside prose can arrive as a single PDF text item.
+  // A panel label starts a line and may precede a protein name.
   const letters = page.items
     .filter(
       (t) =>
         /^[a-z]$/i.test(t.text) &&
+        page.lines.some((l) => l.x === t.x && l.y === t.y) &&
         t.x <= x + 0.25 * w &&
         t.x >= x - w * 1.6 &&
         t.y >= y - 0.32 * h &&
@@ -225,6 +245,9 @@ function aliasIndex(pages) {
       for (const part of c.parts) {
         const found = ids(part.text)
         if (found.length !== 1 || part.end) continue
+        // A plural list can be truncated by intervening citations. Its first
+        // code is not an alias for the protein being compared in this panel.
+        if (/\bPDB\s+(?:entries|IDs|codes|accessions|structures)\b/i.test(part.text)) continue
         const before = part.text
           .split(/\bPDB\b/i)[0]
           .split(/[.;]\s+/)
@@ -280,6 +303,20 @@ function fromNames(models, caption) {
   return found
 }
 
+// Panels can inherit their model through a chain of "As in (b)" references.
+function inheritsPrediction(cap, caption, prediction) {
+  const seen = new Set()
+  let text = caption
+  while (text) {
+    const key = text.match(/^As in \(([a-z])\)/i)?.[1]?.toLowerCase()
+    if (!key || seen.has(key)) return false
+    seen.add(key)
+    text = cap?.parts.find((t) => t.label?.toLowerCase() === key)?.text
+    if (text && prediction.test(text)) return true
+  }
+  return false
+}
+
 export function paperIndex(pages) {
   const byPage = new Map(),
     stored = [],
@@ -289,7 +326,11 @@ export function paperIndex(pages) {
     const items = page.items.filter((t) => t.text?.trim()).map((t) => ({ ...t, text: clean(t.text) }))
     const text = clean(items.map((t) => t.text).join(' '))
     const lines = layout(items)
+    stored.push(...frontReferences(lines, page.number, text))
     const codes = records(text, page.number, '本页提及')
+    const described = [...depositModels(text, page.number), ...stateModels(text, page.number)]
+    models.push(...described)
+    stored.push(...described.map((m) => m.record))
     const entries = deposits(text, page.number)
       .filter((d) => valid(d.id))
       .map((d) => ({ ...d, source: '存档记录' }))
@@ -298,6 +339,16 @@ export function paperIndex(pages) {
     all.push(...codes.map((d) => ({ ...d, source: '全文提及' })))
     byPage.set(page.number, { ...page, items, lines, codes, captions: captions(lines, page.number) })
   }
+  const declared = new Set(stored.map((m) => m.id))
+  for (const page of byPage.values()) {
+    if (!page.lines.some((l) => /^Table\s+\d+/i.test(l.text))) continue
+    const table = tableModels({ ...page, lines: layout(page.items, 0.65) }, declared)
+    models.push(...table)
+    stored.push(...table.map((m) => m.record))
+  }
+  const explicit = models.filter((m) => m.record.source === '存档名称')
+  const depositIds = new Set(stored.map((m) => m.id))
+  const { references, composites } = figureContext(byPage, models, depositIds)
   const depositsOnly = dedup(stored),
     document = dedup([...depositsOnly, ...all])
   const known = new Set(document.map((row) => row.id)),
@@ -329,8 +380,39 @@ export function paperIndex(pages) {
     const state = caption
       .match(/\b(?:binary|ternary|holo|apo|closed|open|bound|unbound)\b/i)?.[0]
       .toLowerCase()
-    const matches = [...names(caption)].flatMap((name) => aliases.get(name) || [])
-    matches.push(...fromNames(models, caption))
+    const heading = cap?.parts.find((part) => !part.label)?.text || ''
+    const scoped = cap?.parts.length > 1 && heading
+    const context = part ? heading + ' ' + part.text : scoped ? heading : caption
+    const matches = [...names(context)].flatMap((name) => aliases.get(name) || [])
+    matches.push(...fromNames(explicit, context))
+    if (
+      !part &&
+      cap?.parts.length > 1 &&
+      /\b(?:cryo-?EM|structure of|architecture of)\b/i.test(heading) &&
+      !compare.test(caption)
+    )
+      matches.push(...fromNames(explicit, caption))
+    const identified = distinguish(models, depositIds, context)
+    if (
+      !part &&
+      heading &&
+      !/\b(?:state\s*\d|class\s*\d|closely resembles|highly resembles)\b/i.test(caption) &&
+      /\b(?:cryo-?EM|ribbon|structure of|structural)\b/i.test(heading)
+    )
+      identified.push(...distinguish(models, depositIds, caption))
+    if (
+      !identified.length &&
+      cap &&
+      !/^Video/i.test(cap.text) &&
+      !/\b(?:mutant|deletion|variant|overlaid|compared|wild[- ]type)\b/i.test(context) &&
+      !/Δ/.test(context)
+    )
+      identified.push(
+        ...(references.get(cap.label + '*') || []).filter((h) => constructMatches(h, models, caption)),
+        ...(references.get(figure) || []),
+        ...(part ? references.get(cap.label) || [] : [])
+      )
+    matches.push(...identified)
     if (state)
       matches.sort(
         (a, b) =>
@@ -338,7 +420,29 @@ export function paperIndex(pages) {
           Number(a.snippet.toLowerCase().includes(state))
       )
     const related = dedup(matches)
-    const direct = dedup([...local, ...panel])
+    const classes = cap ? stateMatch(models, p, rect, caption) : []
+    const sameCaption =
+      !part && cap && !compare.test(cap.text) && !/template|reference|previously/i.test(cap.text)
+        ? captionIds.filter(
+            (c) =>
+              declared.size === 1 &&
+              declared.has(c.id) &&
+              captionIds.length === 1 &&
+              /\baccession (?:number|code)/i.test(cap.text)
+          )
+        : []
+    const primaryCode =
+      !part &&
+      cap &&
+      !compare.test(heading) &&
+      !/template|reference|previously|homolog/i.test(heading) &&
+      captionIds.length === 1 &&
+      declared.size === 1 &&
+      declared.has(captionIds[0].id) &&
+      ids(heading).includes(captionIds[0].id)
+        ? captionIds
+        : []
+    const direct = dedup([...local, ...panel, ...classes, ...sameCaption, ...primaryCode])
     if (
       local.length &&
       !panel.length &&
@@ -347,20 +451,92 @@ export function paperIndex(pages) {
       cap.parts.length === 1
     )
       direct.push(...captionIds)
-    const comparison = compare.test(cap?.text || '')
+    // If the author distinguishes different molecules by panel letter but
+    // those letters are baked into a raster, a name shared with another
+    // figure identifies at most one member. Do not apply it to every box.
+    const differentSubjects =
+      !part &&
+      /\([a-z]\)\s+(?:and|versus|or)\s+(?:two|three|four|five|six|other|[1-9])\b[^.;]{1,80}\([a-z][-–][a-z]\)/i.test(
+        caption
+      )
+    const comparison =
+      differentSubjects ||
+      compare.test(part?.text || cap?.text || '') ||
+      (compare.test(heading) && !related.length)
+    const overlay =
+      /\b(?:superimpos\w*|superpos\w*|overla(?:y(?:s|ed)?|id)(?! (?:a )?(?:density|map))|aligned (?:to|with)|combined model|composite model)\b/i
+    const prediction =
+      /\b(?:AlphaFold\d*|predicted (?:protein )?(?:structure|model)|(?:MD|molecular dynamics) simulations?|schematic model|homology model|docking model|variability analysis|conformational dynamics)\b/i
+    const composite = [...composites].some((name) => (cap?.text || '').toLowerCase().includes(name))
+    const variants = !part && /\bwild[ -]type\b/i.test(caption) && /\bmutant\b/i.test(caption)
+    const mixed =
+      !part &&
+      !classes.length &&
+      /\b(?:highly resembles|closely resembles|different states|state\s*\d|class(?:es)?\s*\d)\b/i.test(
+        caption
+      )
+    const secondary =
+      /\b(?:et al\.|template (?:model|structure|\(PDB)|starting model|previously (?:published|reported|determined)|phasing model)\b/i.test(
+        caption
+      )
+    const combined =
+      !direct.length &&
+      /\b(?:superposition|superimpos\w+|alignment of|overlay of)\b/i.test(cap?.text || '') &&
+      /\b(?:structural changes|transition|conformational changes|movements|motion)\b/i.test(
+        cap?.text || ''
+      )
+    const unsupported =
+      combined ||
+      secondary ||
+      overlay.test(heading) ||
+      variants ||
+      mixed ||
+      composite ||
+      overlay.test(caption) ||
+      prediction.test(caption.replace(/\bpredicted secondary structure[^.]*?\bAlphaFold\d*/gi, '')) ||
+      (!classes.length && /\b(?:focused classification|multiple (?:3D )?classes)\b/i.test(caption)) ||
+      inheritsPrediction(cap, caption, prediction) ||
+      prediction.test(heading)
     let candidates = direct
     if (!direct.length && !comparison) {
-      if (captionIds.length) {
+      if (part && !panel.length && related.length && captionIds.length && !compare.test(heading))
+        candidates = related
+      else if (captionIds.length) {
         if (cap.parts.length === 1 || cap.parts.some((s) => !s.label && ids(s.text).length))
           candidates = captionIds
       } else if (related.length) candidates = related
       else if (
         molecular.test(cap?.text || '') &&
-        !/\b(?:schematic|diagram|secondary structure|close-up|superimposed)\b/i.test(part?.text || '')
+        !/\b(?:schematic|secondary structure|superimposed)\b/i.test(part?.text || '')
       )
-        candidates = depositsOnly
+        candidates = declared.size ? depositsOnly : []
     }
-    const winner = candidates.length === 1 ? candidates[0] : null
+    const incompatible =
+      !direct.length && candidates.length === 1 && conflicts(context, candidates[0].snippet)
+    const winner =
+      !incompatible && !unsupported && (!differentSubjects || local.length) && candidates.length === 1
+        ? candidates[0]
+        : null
+    let reason = ''
+    if (!winner) {
+      if (incompatible) reason = '构象或配体冲突'
+      else if (unsupported)
+        reason = secondary
+          ? '参考模型'
+          : variants || mixed
+            ? '多个构象'
+            : composite
+              ? '组合模型'
+              : combined || overlay.test(context) || overlay.test(caption)
+                ? '结构叠合'
+                : '预测或动态模型'
+      else if (direct.length > 1) reason = '图内编号冲突'
+      else if (!cap) reason = '缺少图注'
+      else if (comparison || captionIds.length > 1) reason = '多结构比较'
+      else if (related.length > 1 || depositIds.size > 1) reason = '多个存档'
+      else if (!depositIds.size && !captionIds.length) reason = '无存档依据'
+      else reason = '图注证据不足'
+    }
     const choices = dedup([
       ...candidates,
       ...local,
@@ -374,6 +550,7 @@ export function paperIndex(pages) {
     return {
       ...(winner || { id: '', page: number, source: choices.length ? '待确认' : '无编号', snippet: '' }),
       choices,
+      reason,
       caption,
       figure
     }

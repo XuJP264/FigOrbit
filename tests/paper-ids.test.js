@@ -174,3 +174,189 @@ test('an explicit caption just above a view works, unrelated text higher up does
   assert.equal(query(2, a).id, '')
   assert.equal(query(3, a).id, '3ABC')
 })
+
+test('state lists survive semicolons and share row labels only when aligned', () => {
+  const deposit = page(
+    7,
+    line(
+      'Models deposited in PDB. The accession codes are EMD-30000 and 2ZBB for class 2; EMD-30001 and 3ZAA for class 1; EMD-30003 and 4ZEE for class 5.',
+      110,
+      750
+    )
+  )
+  const doc = page(
+    1,
+    line('Class 1', 40, 230, 64),
+    line('Class 2', 40, 542, 64),
+    line('Figure 1. Overall structures in multiple 3D classes.', 110, 811)
+  )
+  const q = paperIndex([doc, deposit])
+  assert.equal(q(1, b).id, '3ZAA')
+  const second = q(1, [600, 465, 310, 260])
+  assert.equal(second.id, '2ZBB')
+  assert.match(second.source, /图内类别/)
+  assert.equal(second.page, 7)
+  assert.equal(q(1, [590, 425, 310, 50]).id, '')
+  const caption = page(2, line('Figure 2. Top view of the class 5 model.', 90, 492))
+  assert.equal(paperIndex([caption, deposit])(2, a).id, '4ZEE')
+  const lone = page(1, line('Class 1', 20, 230, 65), line('Figure 1. Overall structures.', 90, 492))
+  assert.equal(paperIndex([lone, deposit])(1, b).id, '')
+})
+
+test('distinguishes a repeated protein with different named partners and ignores EMDs', () => {
+  const dep = page(
+    4,
+    line(
+      'Atomic models deposited in the PDB and EMDB under accession codes 3XYZ (ABCD1 alone model), EMD-12345 (map), 3XYB (ABCD1–Fab7 model), EMD-12500 (map), EMD-12501 (map), EMD-12502 (map), EMD-12503 (map), 3XYC (ABCD1–Fab9 model).',
+      50,
+      800
+    )
+  )
+  const match = (text) => paperIndex([page(1, line('Fig. 1. ' + text, 95, 490)), dep])(1, a)
+  assert.equal(match('Ribbon model of ABCD1–Fab9 complex.').id, '3XYC')
+  assert.equal(match('Ribbon model of ABCD1–Fab8 complex.').id, '')
+  assert.equal(match('Structure of ABCD1 in complex with ATP.').id, '')
+  assert.equal(match('Structure of ABCD1–Fab7 V25A mutant.').id, '')
+  assert.equal(match('Ribbon model of ABCD1–Fab7 complex.').choices.length, 3)
+})
+
+test('reads aligned table headers, respects reference ranges, and does not propagate a state to a sibling', () => {
+  const table = page(
+    3,
+    line('Table 1. Data collection statistics', 90, 105),
+    line('Sample-AB', 220, 140, 120),
+    line('Sample-BA', 500, 140, 120),
+    line('PDB 3YAB', 220, 170, 90),
+    line('PDB 4YBA', 500, 170, 90),
+    line('Map resolution (Å)', 30, 230, 132),
+    line('3.04', 220, 230, 43),
+    line('3.42', 500, 230, 43)
+  )
+  const source = page(5, line('The map has a resolution of 3.0 Å (Fig. 1a).', 40, 800))
+  const draw = page(
+    1,
+    line('a', 90, 165, 14, 20),
+    line('b', 578, 165, 14, 20),
+    line('Figure 1. Structures. (a) Bound complex. (b) Ribbon model.', 95, 490)
+  )
+  const q = paperIndex([source, draw, table])
+  assert.equal(q(1, a).id, '3YAB')
+  assert.equal(q(1, b).id, '')
+  assert.equal(
+    paperIndex([page(1, line('Video 1. Ribbon model.', 95, 490)), source, table])(1, a).id,
+    ''
+  )
+  const merged = page(
+    3,
+    line('Table 1. Data collection statistics', 90, 105),
+    line('Sample-AB', 220, 140, 120),
+    line('PDB 3YAB 4YBA', 220, 170, 220)
+  )
+  assert.equal(paperIndex([draw, merged])(1, a).id, '')
+})
+
+test('rejects overlays, chained prediction panels and referenced templates', () => {
+  const dep = page(5, line('Coordinates were deposited in PDB under accession code 3XYZ.', 110, 800))
+  for (const text of [
+    'Structure of the template (PDB: 2XYZ).',
+    'Ribbon models of two complexes overlaid for clarity (PDB: 2XYZ).',
+    'Superposition of two complexes (PDB: 2XYZ).',
+    'MD simulation of the complex.'
+  ]) {
+    const r = paperIndex([page(1, line('Fig. 1. ' + text, 95, 490)), dep])(1, a)
+    assert(!r.id && r.reason)
+  }
+  const query = (caption) =>
+    paperIndex([
+      page(1, line('c', 95, 165, 15, 20), line('Figure 1. Structure. ' + caption, 95, 490)),
+      dep
+    ])(1, a)
+  assert.equal(query('(a) AlphaFold2 model. (b) As in (a), but tilted. (c) As in (b), rotated.').id, '')
+  assert.doesNotThrow(() => query('(c) As in ('))
+  const holo = page(1, line('Figure 1. Model of holo Pom22.', 100, 490))
+  const apo = page(2, line('Figure 2. Structure of apo Pom22 (PDB ID: 2MNO).', 100, 490))
+  assert.equal(paperIndex([holo, apo, dep])(1, a).id, '')
+})
+
+test('front-page PDB reference lists are preserved without choosing a first hit', () => {
+  const view = page(4, line('F I G U R E 1. Overall structure of a dimer.', 100, 490))
+  const one = page(1, line('PDB reference: kinase, 7qbc', 90, 90))
+  const two = page(
+    1,
+    line('PDB references: kinase, 7qbc,', 90, 90),
+    line('kinase with a partner, 7qcd', 90, 112)
+  )
+  assert.equal(paperIndex([one, view])(4, a).id, '7QBC')
+  assert.equal(paperIndex([two, view])(4, a).id, '')
+})
+
+test('a comparison with numbered peers cannot borrow an ID from the sole named molecule', () => {
+  const comp = page(
+    1,
+    line(
+      'Figure 2. Surface of the Tor22 enzyme and three hydrolases. Tor22 (a) and three related hydrolases (b–d).',
+      80,
+      500
+    )
+  )
+  const known = page(2, line('Figure 1. Structure of Tor22 (PDB ID: 3XYZ).', 90, 500))
+  const m = paperIndex([comp, known])(1, b)
+  assert.equal(m.id, '')
+  assert.equal(m.choices[0].id, '3XYZ')
+  assert.match(m.reason, /比较/)
+})
+
+test('journal metadata can wrap before the species name, and stops before supporting information', () => {
+  const title = page(
+    1,
+    line('PDB reference: aminopeptidase from', 100, 50),
+    line('Arabidopsis thaliana, 7xyz', 100, 75),
+    line('Supporting information: PDB 9ABC', 100, 100)
+  )
+  const r = paperIndex([title, page(2, line('Figure 1. Cartoon diagram of the fold.', 110, 490))])(2, a)
+  assert.equal(r.id, '7XYZ')
+})
+
+test('a plural PDB citation in a sequence comparison cannot create a protein alias', () => {
+  const front = page(
+    1,
+    line('PDB reference: polymerase, 3XYZ Supporting information: available', 90, 90)
+  )
+  const stereo = page(2, line('Figure 3. Stereoview of the TestPCNA1 structure.', 100, 495))
+  const other = page(
+    3,
+    line(
+      'Figure 5. Sequence alignment. (c) TestPCNA1 and other proteins [PDB entries 1ABC (Author, 2004) and 2XYZ].',
+      100,
+      495
+    )
+  )
+  const hit = paperIndex([front, stereo, other])(2, a)
+  assert.equal(hit.id, '3XYZ')
+  assert.match(hit.source, /首页/)
+})
+
+test('a chain letter embedded in an adjacent text line does not label a panel', () => {
+  const r = paperIndex([
+    page(
+      1,
+      line('in subunit', 520, 135, 75),
+      line('B', 598, 135, 11),
+      line(', green.', 609, 135, 60),
+      line('Figure 4. Structural comparison. (a) Domain 1 (PDB 1XYZ). (b) Enzyme (PDB 2XYZ).', 100, 498)
+    )
+  ])(1, b)
+  assert.equal(r.id, '')
+})
+
+test('a label at the start of a line may precede the molecule name', () => {
+  const r = paperIndex([
+    page(
+      1,
+      line('b', 600, 135, 11),
+      line('Abc55', 620, 135, 60),
+      line('Figure 4. Structural comparison. (a) Domain 1 (PDB 1XYZ). (b) Abc55 (PDB 2XYZ).', 100, 498)
+    )
+  ])(1, b)
+  assert.equal(r.id, '2XYZ')
+})

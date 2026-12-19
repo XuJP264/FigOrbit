@@ -87,3 +87,45 @@ test('empty pages, flat blocks, and overplotted traces do not create 3D buttons'
   assert(locatePanels(page(ctx)).length >= 2)
   assert.deepEqual(paperPanels(page(ctx)), [])
 })
+
+test('extra views recover adjacent side views without replacing the primary hit or including the schematic', async () => {
+  const ctx = blank()
+  ctx.drawImage(await loadImage('benchmark/sets/b/7aqo.jpg'), 50, 100, 1100, (1100 * 2120) / 2109)
+  const boxes = paperPanels(page(ctx))
+  assert.equal(boxes.length, 6)
+  assert.equal(panelAt(boxes, 240, 280), boxes[0])
+  assert(!boxes[0].supplemental)
+  assert(boxes.slice(1).every((b) => b.supplemental))
+  const views = [280, 670].flatMap((y) => [240, 650, 1000].map((x) => panelAt(boxes, x, y)))
+  assert(views.every(Boolean))
+  assert.equal(new Set(views).size, 6)
+  assert.equal(panelAt(boxes, 300, 1010), undefined)
+  for (let i = 1; i < boxes.length; i++) {
+    const [x, y, w, h] = boxes[i].rect
+    for (const {
+      rect: [l, t, a, b]
+    } of boxes.slice(0, i)) {
+      const dx = Math.max(0, Math.min(x + w, l + a) - Math.max(x, l))
+      const dy = Math.max(0, Math.min(y + h, t + b) - Math.max(y, t))
+      assert(dx * dy <= Math.min(a * b, w * h) * 0.1)
+    }
+  }
+})
+
+test('a small shaded density above a row of models is recovered with the primary order intact', async () => {
+  const ctx = blank()
+  const figure = await loadImage('benchmark/sets/a/8k8t.png')
+  ctx.drawImage(figure, 50, 100, 1000, (1000 * figure.height) / figure.width)
+  const boxes = paperPanels(page(ctx))
+  assert.equal(panelAt(boxes, 250, 640)?.supplemental, true)
+  assert.deepEqual(
+    boxes.filter((b) => !b.supplemental),
+    [
+      [590, 640],
+      [910, 640],
+      [250, 820],
+      [590, 820],
+      [910, 820]
+    ].map(([x, y]) => panelAt(boxes, x, y))
+  )
+})

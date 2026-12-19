@@ -147,20 +147,69 @@ function paragraph(items, [x, y, w, h]) {
   return area > w * h * 0.12
 }
 
+// A few genuine models miss the standard size, fill or corner checks.
+// Sparse ribbons need many distinct shades. A narrow density map can have
+// fewer shades but should have a dense core and stronger illumination ramps.
+// Keep these proposals separate so they cannot displace a primary button.
+function supplementalView(m, aspect, fill, peak, trimmed) {
+  if (
+    peak > 0.4 ||
+    m.edgeCoverage > (trimmed ? 0.15 : 0.08) ||
+    m.centerFraction < 0.075 ||
+    m.centerFraction > 0.3 ||
+    m.coverage < 0.13
+  )
+    return false
+  const shaded = m.rampFraction >= 0.22 && m.flatFraction < 0.225 && m.paletteShare < 0.3
+  const narrow =
+    aspect >= 1.45 &&
+    fill > 0.55 &&
+    m.rampFraction > 0.28 &&
+    m.flatFraction < 0.32 &&
+    m.paletteShare < 0.55
+  return shaded || narrow
+}
+
+function overlaps([x, y, w, h], [l, t, width, height]) {
+  const dx = Math.min(x + w, l + width) - Math.max(x, l)
+  const dy = Math.min(y + h, t + height) - Math.max(y, t)
+  return dx > 0 && dy > 0 && dx * dy > Math.min(w * h, width * height) * 0.1
+}
+
+// Adjacent panels can spill into the two-tile margin from locatePanels.
+// Trim at most three tiles if color density clearly falls toward
+// the component. An actual cutoff normally stays dense or becomes denser.
+function trimMargin([x, y, w, h], rows, columns, short) {
+  const pad = 3 * Math.max(3, Math.ceil(short / 210))
+  function trim(a, size, reverse) {
+    const at = (i) => a[reverse ? a.length - i - 1 : i] / size
+    if (at(0) < 0.08) return 0
+    let best = 0
+    for (let i = 1; i <= Math.min(pad, a.length * 0.06); i++) if (at(i) < at(best)) best = i
+    return at(best) <= 0.15 && at(0) - at(best) > 0.06 ? best : 0
+  }
+  const left = trim(columns, h),
+    top = trim(rows, w),
+    right = trim(columns, h, true),
+    bottom = trim(rows, w, true)
+  if (left || top || right || bottom) return [x + left, y + top, w - left - right, h - top - bottom]
+}
+
 export function paperPanels(image, items = []) {
   // Thresholds below target white-background color figures. Keep the
   // minimum size relative to the page, except for a pixel floor for the
   // matcher. A manually drawn box can still be used for a missed panel.
   const short = Math.min(image.width, image.height)
-  const result = []
-  function inspect(rect, depth = 0) {
+  const result = [],
+    supplemental = []
+  function inspect(rect, depth = 0, trimmed = false) {
     const [x, y, w, h] = rect
-    if (Math.min(w, h) < Math.max(56, short * 0.105) || w * h < short * short * 0.018) return
+    if (Math.min(w, h) < Math.max(56, short * 0.08) || w * h < short * short * 0.012) return
     const patch = crop(image, rect)
     const { rows, columns, count, corners, frame } = project(patch)
     if (count < w * h * 0.12) return
     const aspect = Math.max(w, h) / Math.min(w, h)
-    if (aspect > 1.45 && depth < 2) {
+    if (!trimmed && aspect > 1.45 && depth < 2) {
       const vertical = h > w
       const cut = gutter(vertical ? rows : columns, count, short * 0.115)
       if (cut) {
@@ -169,25 +218,34 @@ export function paperPanels(image, items = []) {
         return
       }
     }
-    if (frame || corners > 0.092 || aspect > 2.05 || paragraph(items, rect)) return
+    if (frame || corners > 0.135 || aspect > 2.25 || paragraph(items, rect)) return
     const hor = profile(columns, count),
       ver = profile(rows, count)
     const peak = Math.max(hor.peak, ver.peak),
       fill = count / (hor.span * ver.span)
-    if (peak > 0.415 || fill < 0.25) return
+    if (peak > 0.415 || fill < 0.175) return
     // Shading and palette tests remove flat diagrams. Color extending
     // into the corners or touching edges often marks a cropped detail.
     const { metrics: m, level } = inspectFigure(patch)
-    if (
-      level === 'reject' ||
-      m.edgeCoverage > 0.15 ||
-      m.rampFraction < 0.145 ||
-      m.flatFraction > 0.46 ||
-      m.paletteShare > 0.63 ||
-      m.centerFraction < 0.015 ||
-      (corners > 0.065 && m.flatFraction > 0.23)
-    )
-      return
+    if (level === 'reject') return
+    const primary =
+      !trimmed &&
+      Math.min(w, h) >= short * 0.105 &&
+      w * h >= short * short * 0.018 &&
+      aspect <= 2.05 &&
+      corners <= 0.092 &&
+      fill >= 0.25 &&
+      m.edgeCoverage <= 0.15 &&
+      m.rampFraction >= 0.145 &&
+      m.flatFraction <= 0.46 &&
+      m.paletteShare <= 0.63 &&
+      m.centerFraction >= 0.015 &&
+      (corners <= 0.065 || m.flatFraction <= 0.23)
+    if (!primary && !trimmed && fill > 0.35 && m.edgeCoverage > 0.08 && m.edgeCoverage < 0.32) {
+      const inner = trimMargin(rect, rows, columns, short)
+      if (inner) return inspect(inner, depth, true)
+    }
+    if (!primary && !supplementalView(m, aspect, fill, peak, trimmed)) return
     const style =
       fill > 0.68 || m.coverage > 0.38
         ? 'surface'
@@ -205,7 +263,8 @@ export function paperPanels(image, items = []) {
         m.flatFraction * 0.3 -
         m.edgeCoverage
     )
-    result.push({ rect, style, score })
+    if (primary) result.push({ rect, style, score })
+    else supplemental.push({ rect, style, score, supplemental: true })
   }
   for (const { rect } of locatePanels(image)) inspect(rect)
   // Align unevenly padded views in one row before sorting left-to-right.
@@ -216,6 +275,12 @@ export function paperPanels(image, items = []) {
     const start = i++
     while (i < result.length && result[i].rect[1] < top + height * 0.38) i++
     ordered.push(...result.slice(start, i).sort((a, b) => a.rect[0] - b.rect[0]))
+  }
+  // The same drawing can produce several nested components. A larger
+  // proposed crop wins only among the extra, non-primary components.
+  supplemental.sort((a, b) => b.rect[2] * b.rect[3] - a.rect[2] * a.rect[3])
+  for (const panel of supplemental) {
+    if (!ordered.some((p) => overlaps(p.rect, panel.rect))) ordered.push(panel)
   }
   return ordered
 }

@@ -1,6 +1,6 @@
 # FigOrbit · 论文里的蛋白质，转起来看
 
-[点开两页 PDF 试读](https://xujp264.github.io/FigOrbit/#paper) · [打开自己的论文](https://xujp264.github.io/FigOrbit/) · [31 秒整篇 PDF 演示](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [离线下载](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [English](README.md)
+[点开两页 PDF 试读](https://xujp264.github.io/FigOrbit/#paper) · [打开自己的论文](https://xujp264.github.io/FigOrbit/) · [31 秒整篇 PDF 演示](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [离线下载](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [English](README.md) · [逐图查看 PDF 评测](https://xujp264.github.io/FigOrbit/reader-study/)
 
 拖入 PDF，点击原文中的紫色 3D 框，按住鼠标旋转。点编号可以查看依据或更正。问号表示需要核对。漏掉的结构可以直接在原页框选。两页试读版由已有的图 1 和图 7 裁剪、重新编排并配文。视频使用原论文。
 
@@ -49,7 +49,7 @@
 
 - 30 张模型与表面视图组成 18 对，12 对的首选转角与论文标注相差不超过 15°，中位误差 9.9°。已提供正确的 PDB、选框及表示类别。绝对相机朝向仍待验证。
 - 25 张明确的冷冻电镜密度视图另列，达到同一阈值的有 6/15 对。旧匹配器给 6 张彩色示意图都返回了候选。新版默认拦截这 6 张原始示意图，压缩后仍可能漏检。
-- 整篇扫描在 14 篇开发样本的 233 页上找到了 162 个候选区域。59 个自动关联到单一编号，103 个需要核对。[查看覆盖范围与局限](docs/reader.md)。
+- 整篇 PDF 扫描在原有 162 个区域中自动关联了 78 个，覆盖率从 36.4% 提至 48.1%。最终盲测 14 篇论文，28 个有唯一参考编号的预选视图中，成功定位 9 个，正确关联 5 个，全流程命中率为 17.9%。[查看原有 103 个待确认区域](https://xujp264.github.io/FigOrbit/reader-study/#review) · [方法与局限](benchmark/reader/README.md)。
 
 [评测方法与失败样例](docs/benchmark.md) · [图源与许可](benchmark/README.md) · [逐项结果](benchmark/results.json)
 

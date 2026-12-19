@@ -1,0 +1,490 @@
+{
+  "reader": "717f9e84c08eac9396c6dbf58da650949b5507302c67f8960694babdd5e13f1a",
+  "chromium": "161.0.8219.4",
+  "papers": [
+    {
+      "file": "PMC11866408.pdf",
+      "sha256": "9ca6cbf04983dcfdc4ccf2e93e7c2647e7671fc8efc976df749e72794d1f5533",
+      "pages": 7,
+      "boxes": [
+        {
+          "page": 5,
+          "rect": [
+            0.452308,
+            0.388659,
+            0.145385,
+            0.223272
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 3 个候选"
+        }
+      ]
+    },
+    {
+      "file": "PMC11533367.pdf",
+      "sha256": "cccfc9942fa60ec0877a6ced9e49cd32fafea691673a3885010baa9578261009",
+      "pages": 8,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.091539,
+            0.781453,
+            0.215385,
+            0.115771
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 8 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.253077,
+            0.785588,
+            0.226154,
+            0.119905
+          ],
+          "id": "1U7B",
+          "reason": "",
+          "supplemental": false,
+          "source": "同名图注 · 图 5c"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.538462,
+            0.785588,
+            0.226154,
+            0.119905
+          ],
+          "id": "1U7B",
+          "reason": "",
+          "supplemental": false,
+          "source": "同名图注 · 图 5c"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.549231,
+            0.578854,
+            0.387692,
+            0.293562
+          ],
+          "id": "1U7B",
+          "reason": "",
+          "supplemental": false,
+          "source": "同名图注 · 图 5c"
+        },
+        {
+          "page": 7,
+          "rect": [
+            0.21,
+            0.078559,
+            0.226154,
+            0.128175
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 8 个候选"
+        }
+      ]
+    },
+    {
+      "file": "PMC11448925.pdf",
+      "sha256": "8d74c5ef8294edbaa2d5122e0398f455503145a4d3f25e6c5ec57ec7c5dfc773",
+      "pages": 8,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.080769,
+            0.661548,
+            0.220769,
+            0.235676
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 9 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.613846,
+            0.252215,
+            0.199231,
+            0.202599
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 9 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.064615,
+            0.719433,
+            0.258462,
+            0.152983
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 9 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.317692,
+            0.740106,
+            0.177692,
+            0.119905
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 9 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.49,
+            0.731837,
+            0.193846,
+            0.148848
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 9 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.683846,
+            0.715298,
+            0.253077,
+            0.161252
+          ],
+          "id": "1LCI",
+          "reason": "",
+          "supplemental": false,
+          "source": "图 4b 图注"
+        }
+      ]
+    },
+    {
+      "file": "PMC11301756.pdf",
+      "sha256": "7157f95d36ca7babe53cb3953ff62aa1448e7c99140c27e68d3c54ff3f6e9bfd",
+      "pages": 6,
+      "boxes": [
+        {
+          "page": 4,
+          "rect": [
+            0.064615,
+            0.620201,
+            0.425385,
+            0.268754
+          ],
+          "id": "6YAV",
+          "reason": "",
+          "supplemental": false,
+          "source": "首页 PDB 记录"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.500769,
+            0.63674,
+            0.436154,
+            0.243946
+          ],
+          "id": "6YAV",
+          "reason": "",
+          "supplemental": false,
+          "source": "首页 PDB 记录"
+        }
+      ]
+    },
+    {
+      "file": "PMC11134730.pdf",
+      "sha256": "7184401858f8f1c91bc143746d6587f573e4e1ac057db311c530d232bdb9c888",
+      "pages": 9,
+      "boxes": []
+    },
+    {
+      "file": "PMC10910545.pdf",
+      "sha256": "0c5413d4c2cce25eede0e4b5f2f768cb5d725ffde69a0f34ef258bde3036fd09",
+      "pages": 13,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.059231,
+            0.764914,
+            0.263846,
+            0.136444
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 16 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.064615,
+            0.417602,
+            0.430769,
+            0.219138
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": false,
+          "source": "多个存档 · 16 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.156154,
+            0.63674,
+            0.285385,
+            0.215003
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": false,
+          "source": "多个存档 · 16 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.511538,
+            0.669817,
+            0.414615,
+            0.198464
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 16 个候选"
+        },
+        {
+          "page": 7,
+          "rect": [
+            0.075385,
+            0.090963,
+            0.409231,
+            0.376255
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 16 个候选"
+        },
+        {
+          "page": 7,
+          "rect": [
+            0.236923,
+            0.603662,
+            0.156154,
+            0.119905
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": true,
+          "source": "结构叠合 · 16 个候选"
+        }
+      ]
+    },
+    {
+      "file": "PMC10836426.pdf",
+      "sha256": "7910ea25a9bad0f41e11b8da26bfa06b13e7c4acd4857159990ba52d409f4434",
+      "pages": 7,
+      "boxes": [
+        {
+          "page": 5,
+          "rect": [
+            0.484615,
+            0.107501,
+            0.344615,
+            0.25635
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 14 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.172308,
+            0.37212,
+            0.269231,
+            0.272888
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 14 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.586923,
+            0.388659,
+            0.236923,
+            0.359716
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 14 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.236923,
+            0.252215,
+            0.263846,
+            0.239811
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 14 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.516923,
+            0.252215,
+            0.263846,
+            0.239811
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 14 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.231538,
+            0.500295,
+            0.253077,
+            0.202599
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 14 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.516923,
+            0.500295,
+            0.258462,
+            0.202599
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 14 个候选"
+        }
+      ]
+    },
+    {
+      "file": "PMC10416765.pdf",
+      "sha256": "d5c30df34174af598d8380206d052d1f102e611c4d4025462c98e5aa08bd4db1",
+      "pages": 7,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.086154,
+            0.694625,
+            0.21,
+            0.181926
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 6 个候选"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.263846,
+            0.235676,
+            0.204615,
+            0.165387
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 6 个候选"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.554615,
+            0.227407,
+            0.21,
+            0.173656
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 6 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.21,
+            0.376255,
+            0.269231,
+            0.243946
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 6 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.527692,
+            0.38039,
+            0.263846,
+            0.231542
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 6 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.236923,
+            0.653278,
+            0.258462,
+            0.215003
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 6 个候选"
+        }
+      ]
+    }
+  ]
+}

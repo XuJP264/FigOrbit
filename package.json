@@ -15,6 +15,7 @@
     "test:paper": "npm run build && node tests/paper-browser.mjs",
     "format": "prettier --write src scripts tests",
     "benchmark": "node benchmark/run.mjs && npm run analyze",
+    "reader:study": "node benchmark/reader/score.mjs benchmark/reader/baseline.json benchmark/reader/current.json benchmark/reader/results.json dist/reader-data.json && node benchmark/reader/report.mjs dist/reader-data.json dist/reader-study/index.html",
     "report": "node benchmark/build.mjs",
     "test:report": "npm run report && node tests/report.mjs",
     "analyze": "node benchmark/v3.mjs",

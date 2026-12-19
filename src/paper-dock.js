@@ -74,7 +74,7 @@ export function paperDock({ getDocument, changed, remove }) {
     $('#paperReason').textContent = item?.id
       ? item.id + ' · ' + item.source + (item.page ? ' · 第 ' + item.page + ' 页' : '')
       : panel.match.choices.length
-        ? '编号证据不足，请核对后选择'
+        ? (panel.match.reason || '编号证据不足') + '，请核对后选择'
         : '未找到明确编号，请补充 PDB'
     $('#paperSnippet').textContent =
       item?.snippet || panel.match.caption?.slice(0, 200) || '请根据论文图注或数据可用性声明填写。'
