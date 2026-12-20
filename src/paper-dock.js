@@ -1,7 +1,7 @@
 import { $, crop } from './util.js'
 import { drawRanking } from './paper-compare.js'
 import { PaperModel } from './paper-model.js'
-import { normalizeId } from './pdb.js'
+import { structureId, predicted, originLabel } from './alphafold.js'
 
 const pressed = (el, flag) => el.setAttribute('aria-pressed', String(flag))
 const clamp = (v, min, max) => Math.max(min, Math.min(v, max))
@@ -71,12 +71,28 @@ export function paperDock({ getDocument, changed, remove }) {
     $('#paperEdit').disabled = !ready
   }
 
+  function source(id) {
+    const info = $('#paperPrediction'),
+      entry = $('#paperEntry')
+    entry.hidden = !id
+    info.hidden = !predicted(id)
+    if (!id) return
+    entry.href = predicted(id)
+      ? 'https://alphafold.ebi.ac.uk/entry/' + id
+      : 'https://www.rcsb.org/structure/' + id
+    entry.textContent = originLabel(id) + ' · 查看数据库条目 ↗'
+    info.textContent =
+      (id === panel.id && result?.prediction ? result.prediction + '。' : '') +
+      'AlphaFold DB 当前版本的单体预测，仅供参考。无法保证与原图的构象、突变或复合物相同。pLDDT 衡量局部预测置信度。配色来自图像或默认样式。'
+  }
+  input.oninput = () => source(structureId(input.value))
   function describe(item) {
+    source(item?.id || '')
     $('#paperReason').textContent = item?.id
       ? item.id + ' · ' + item.source + (item.page ? ' · 第 ' + item.page + ' 页' : '')
-      : panel.match.choices.length
+      : panel.match.choices.length || panel.match.predictions?.length
         ? (panel.match.reason || '编号证据不足') + '，请核对后选择'
-        : '未找到明确编号，请补充 PDB'
+        : '可补充 PDB 或 UniProt 编号'
     $('#paperSnippet').textContent =
       item?.snippet || panel.match.caption?.slice(0, 200) || '请根据论文图注或数据可用性声明填写。'
   }
@@ -86,8 +102,11 @@ export function paperDock({ getDocument, changed, remove }) {
     error.hidden = !message
     error.textContent = message
     input.value = panel.id
-    const choices = panel.match.choices
-    const active = choices.find((c) => c.id === panel.id)
+    const choices = [...panel.match.choices, ...(panel.match.predictions || [])]
+    const active =
+      !panel.corrected && panel.match.id && panel.match.id === panel.id
+        ? panel.match
+        : choices.find((c) => c.id === panel.id)
     describe(active || (panel.id ? { id: panel.id, source: '手动指定' } : null))
     const list = $('#paperChoices')
     list.replaceChildren()
@@ -95,7 +114,7 @@ export function paperDock({ getDocument, changed, remove }) {
       const b = document.createElement('button')
       b.type = 'button'
       b.title = '第 ' + c.page + ' 页 · ' + c.snippet
-      b.textContent = c.id
+      b.textContent = predicted(c.id) ? '预测 · ' + c.id : c.id
       pressed(b, c.id === panel.id)
       b.onclick = () => {
         input.value = c.id
@@ -119,7 +138,11 @@ export function paperDock({ getDocument, changed, remove }) {
     const { signal } = work
     const target = panel,
       id = target.id
-    $('#paperEdit strong').textContent = id || '核对 PDB'
+    result = null
+    dock.dataset.origin = predicted(id) ? 'af' : id ? 'pdb' : ''
+    $('#paperOrigin').textContent = predicted(id) ? '预测' : id ? '实验' : ''
+    $('#paperEdit strong').textContent = id || '核对结构'
+    $('#paperEdit').title = id ? originLabel(id) + ' · ' + id + ' · 查看依据' : '核对结构编号'
     $('#paperBusy').hidden = !id
     $('#paperBusy span').textContent = '匹配 ' + id + ' 的视角…'
     evidence.hidden = true
@@ -146,7 +169,7 @@ export function paperDock({ getDocument, changed, remove }) {
       dock.dataset.state = 'error'
       edit(
         e.name === 'TypeError' || e.name === 'TimeoutError'
-          ? '未能从 RCSB 获取坐标。请检查网络或更正编号后重试。'
+          ? '未能从 ' + (predicted(id) ? 'AlphaFold DB' : 'RCSB') + ' 获取坐标，请核对编号或网络。'
           : e.message
       )
     } finally {
@@ -171,10 +194,10 @@ export function paperDock({ getDocument, changed, remove }) {
   }
   evidence.onsubmit = (e) => {
     e.preventDefault()
-    const id = normalizeId(input.value)
+    const id = structureId(input.value)
     if (!id) {
       error.hidden = false
-      error.textContent = '请输入有效 PDB 编号，例如 6IV9。'
+      error.textContent = '请输入 PDB（6IV9）、UniProt（P69905）或 AlphaFold（AF-P69905-F1）编号。'
       return
     }
     panel.id = id

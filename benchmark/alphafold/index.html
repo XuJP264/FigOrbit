@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FigOrbit · AlphaFold 预测参考评测</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f7fa;
+      color: #132c40;
+      font:
+        16px/1.65 system-ui,
+        sans-serif;
+    }
+    main,
+    nav {
+      width: min(1010px, 92%);
+      margin: auto;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #dce5ec;
+    }
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding: 17px 0;
+    }
+    a {
+      color: #066b6d;
+      text-underline-offset: 3px;
+    }
+    nav a {
+      text-decoration: none;
+    }
+    nav a:first-child {
+      font-weight: 800;
+      color: #5440ce;
+      font-size: 21px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.3;
+      margin: 10px 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+    main {
+      padding: 34px 0;
+    }
+    section,
+    details {
+      background: white;
+      border: 1px solid #dce5ec;
+      border-radius: 14px;
+      padding: clamp(14px, 3vw, 26px);
+      margin: 16px 0;
+    }
+    small,
+    .note {
+      color: #506677;
+      font-size: 14px;
+    }
+    p {
+      margin: 8px 0;
+    }
+    strong {
+      color: #006e67;
+    }
+    .tag {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: #17655e;
+      font-weight: 700;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stats div {
+      padding: 13px;
+      background: #edf6f5;
+      border-radius: 10px;
+    }
+    .stats b {
+      display: block;
+      font-size: 26px;
+      color: #00665f;
+    }
+    .line {
+      display: grid;
+      grid-template-columns: minmax(125px, 28%) 1fr 86px;
+      gap: 10px;
+      align-items: center;
+      margin: 16px 0;
+    }
+    .line b {
+      text-align: right;
+    }
+    .track {
+      height: 12px;
+      background: #eff2f6;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .fill {
+      background: #008777;
+      height: 100%;
+    }
+    button,
+    input,
+    select {
+      border-radius: 8px;
+      border: 1px solid #ccd7e1;
+      padding: 9px;
+      background: white;
+      color: inherit;
+      font: inherit;
+      max-width: 100%;
+    }
+    button,
+    summary {
+      cursor: pointer;
+    }
+    summary {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    summary small {
+      display: block;
+      margin-top: 5px;
+    }
+    details {
+      margin: 10px 0;
+      padding: 14px 18px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: 6px;
+      padding: 11px 0;
+      border-top: 1px solid #e5eaf0;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    #count {
+      margin: 12px 0;
+    }
+    footer {
+      margin-top: 28px;
+    }
+    @media (max-width: 600px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .stats b {
+        display: inline;
+        margin-right: 10px;
+        font-size: 22px;
+      }
+      .line {
+        font-size: 13px;
+        grid-template-columns: 117px 1fr 67px;
+        gap: 5px;
+      }
+      article {
+        grid-template-columns: 1fr;
+      }
+      input {
+        width: 100%;
+      }
+      nav {
+        font-size: 14px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <a href="../#paper">FigOrbit</a>
+      <a href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/alphafold">方法与记录 ↗</a>
+      <a href="../vision-study/">PDB 评测</a>
+    </nav>
+  </header>
+  <main>
+    <div class="tag">80 篇真实论文 · 1,000 页 · AlphaFold DB</div>
+    <h1>找得到论文里的预测结构吗？</h1>
+    <p>
+      本轮只评估预测参考。要求定位到同一幅图，并选对对应蛋白的 AlphaFold DB
+      编号。预测单体不能替代实验结构，也不一定与作者使用的版本、片段或构象一致。
+    </p>
+    <section>
+      <h2>发布版独立测试 · 最后 16 篇</h2>
+      <div id="stats" class="stats"></div>
+      <p id="outcome"></p>
+      <p class="note">最后一组在发布版冻结后才标注。样本很小，结果不能外推为任意论文的成功率。</p>
+    </section>
+    <section>
+      <h2>前三组 · 开发与复测</h2>
+      <p id="overall"></p>
+      <div id="rates"></div>
+      <p>
+        旧版在这四组中均未正确关联预测参考。第二、三组首测时，模型和规则已固定，参考视图在查看输出前标注。随后修正了多行图注、同源模板和模型加载逻辑。
+      </p>
+      <p class="note">
+        按页一对一匹配，交并比至少 0.50。漏检和待确认均计入失败。没有预选视图的论文保留在清单中。单人 AI
+        标注，未经独立专家核对。
+      </p>
+    </section>
+    <section>
+      <h2>逐篇核对</h2>
+      <div class="row">
+        <select id="group" aria-label="分组">
+          <option value="">全部论文</option>
+          <option value="final">最终独立测试 · 16 篇</option>
+          <option value="development">第一组 · 开发</option>
+          <option value="holdout">第二组 · 25 篇</option>
+          <option value="fresh">第三组 · 16 篇</option>
+        </select>
+        <select id="filter" aria-label="筛选">
+          <option value="">全部结果</option>
+          <option value="target">有预选图</option>
+          <option value="hit">发布版命中</option>
+          <option value="miss">发布版漏检或未命中</option>
+          <option value="extra">发布版额外关联</option>
+        </select>
+        <input id="search" type="search" placeholder="搜论文、编号或 DOI" aria-label="搜索论文或编号" />
+      </div>
+      <div id="count" class="note"></div>
+      <div id="papers"></div>
+    </section>
+    <footer class="note">
+      数据来自 Europe PMC 收录的原文。模型链接指向
+      <a href="https://alphafold.ebi.ac.uk/">AlphaFold DB</a>
+      。
+      <a href="../#paper">回到阅读器 →</a>
+    </footer>
+  </main>
+  <script id="data" type="application/json">
+    <!--data-->
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      { papers, summary } = JSON.parse($('data').textContent),
+      all = summary.all,
+      release = all.release
+    function el(type, text, cls) {
+      const node = document.createElement(type)
+      if (text) node.textContent = text
+      if (cls) node.className = cls
+      return node
+    }
+    function link(text, url) {
+      const a = el('a', text)
+      a.href = url
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+      return a
+    }
+    const last = summary.final
+    $('overall').textContent =
+      '前三组共 64 篇、41 个参考视图。发布版复测命中 15 个（36.6%），其中 6 个来自同一篇论文。这三组参与过调试。'
+    for (const [num, label] of [
+      [last.total, '有唯一参考的视图'],
+      [last.release.found, '定位成功'],
+      [last.release.correct, '定位和编号均正确']
+    ]) {
+      const d = el('div')
+      d.append(el('b', String(num)), label)
+      $('stats').append(d)
+    }
+    $('outcome').textContent =
+      '旧版 ' +
+      last.baseline.hitRate +
+      '%，发布版 ' +
+      last.release.hitRate +
+      '%。另有 ' +
+      last.release.extra +
+      ' 个自动关联在预选视图之外，未计入命中。'
+    for (const [k, label] of [
+      ['development', '开发组'],
+      ['holdout', '第二组'],
+      ['fresh', '第三组']
+    ]) {
+      const s = summary[k]
+      for (const [phase, name] of [
+        ['first', '首测'],
+        ['release', '复测']
+      ]) {
+        const r = s[phase],
+          row = el('div', '', 'line'),
+          track = el('div', '', 'track'),
+          fill = el('div', '', 'fill')
+        fill.style.width = r.hitRate + '%'
+        track.append(fill)
+        row.append(
+          el('span', label + ' · ' + name + ' ' + r.correct + '/' + s.total),
+          track,
+          el('b', r.hitRate + '%')
+        )
+        $('rates').append(row)
+      }
+    }
+    const hit = (t) => t.id === t.release?.id
+    function draw() {
+      const list = $('papers')
+      list.replaceChildren()
+      for (const p of papers) {
+        const extra = p.other.filter((r) => r.phase === 'release')
+        if ($('group').value && p.group !== $('group').value) continue
+        if (
+          !JSON.stringify([p.key, p.title, p.doi, p.views, extra])
+            .toLowerCase()
+            .includes($('search').value.toLowerCase().trim())
+        )
+          continue
+        if (
+          !{
+            '': true,
+            target: p.views.length,
+            hit: p.views.some(hit),
+            miss: p.views.some((t) => !hit(t)),
+            extra: extra.length
+          }[$('filter').value]
+        )
+          continue
+        const d = el('details'),
+          title = el('summary', p.key + ' · ' + p.title),
+          n = p.views.filter(hit).length
+        title.append(
+          el(
+            'small',
+            p.pages +
+              ' 页 · ' +
+              (p.views.length ? '发布版命中 ' + n + ' / ' + p.views.length : '无预选视图') +
+              (extra.length ? ' · 另有 ' + extra.length + ' 个关联' : '')
+          )
+        )
+        d.append(title, link('查看原文 · ' + p.doi, 'https://doi.org/' + p.doi))
+        for (const t of p.views) {
+          const a = el('article'),
+            label = (r) => (!r ? '漏检' : !r.id ? '待确认' : r.id === t.id ? '正确' : '错配 ' + r.id)
+          a.append(
+            el('span', '第 ' + t.page + ' 页 · ' + t.figure),
+            link(t.id, 'https://alphafold.ebi.ac.uk/entry/' + t.id),
+            el(
+              hit(t) ? 'strong' : 'span',
+              (p.group === 'final' ? '旧版 ' + label(t.baseline) : '首测 ' + label(t.first)) +
+                ' · 发布版 ' +
+                label(t.release)
+            )
+          )
+          d.append(a)
+        }
+        for (const t of extra)
+          d.append(
+            el(
+              'p',
+              '预选范围之外 · 第 ' + t.page + ' 页 · ' + t.id + '，请核对图中蛋白和模型组成。',
+              'note'
+            )
+          )
+        list.append(d)
+      }
+      $('count').textContent = '显示 ' + list.children.length + ' / ' + papers.length + ' 篇'
+    }
+    for (const id of ['group', 'filter', 'search']) $(id).oninput = draw
+    $('group').value = 'final'
+    draw()
+  </script>
+</html>

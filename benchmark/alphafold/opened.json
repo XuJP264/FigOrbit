@@ -1,0 +1,104 @@
+[
+  {
+    "key": "A1",
+    "i": 0,
+    "id": "AF-P35579-F1",
+    "ready": true
+  },
+  {
+    "key": "A6",
+    "i": 0,
+    "id": "AF-M9PNN2-F1",
+    "ready": true
+  },
+  {
+    "key": "A6",
+    "i": 1,
+    "id": "AF-M9PNM7-F1",
+    "ready": true
+  },
+  {
+    "key": "A27",
+    "i": 2,
+    "id": "AF-Q96CV9-F1",
+    "ready": true
+  },
+  {
+    "key": "A27",
+    "i": 3,
+    "id": "AF-Q96CV9-F1",
+    "ready": true
+  },
+  {
+    "key": "A27",
+    "i": 5,
+    "id": "AF-Q96CV9-F1",
+    "ready": true
+  },
+  {
+    "key": "C3",
+    "i": 12,
+    "id": "AF-Q9Y6M1-F1",
+    "ready": true
+  },
+  {
+    "key": "C3",
+    "i": 13,
+    "id": "AF-Q12756-F1",
+    "ready": true
+  },
+  {
+    "key": "C3",
+    "i": 16,
+    "id": "AF-Q9UKE5-F1",
+    "ready": true
+  },
+  {
+    "key": "C3",
+    "i": 17,
+    "id": "AF-Q99719-F1",
+    "ready": true
+  },
+  {
+    "key": "C3",
+    "i": 18,
+    "id": "AF-Q9Y6E0-F1",
+    "ready": true
+  },
+  {
+    "key": "C3",
+    "i": 19,
+    "id": "AF-Q9UHX1-F1",
+    "ready": true
+  },
+  {
+    "key": "C12",
+    "i": 1,
+    "id": "AF-O04379-F1",
+    "ready": true
+  },
+  {
+    "key": "D3",
+    "i": 1,
+    "id": "AF-Q96D31-F1",
+    "ready": true
+  },
+  {
+    "key": "E6",
+    "i": 0,
+    "id": "AF-Q9W250-F1",
+    "ready": true
+  },
+  {
+    "key": "E13",
+    "i": 1,
+    "id": "AF-Q9LFS2-F1",
+    "ready": true
+  },
+  {
+    "key": "E22",
+    "i": 4,
+    "id": "AF-O14974-F1",
+    "ready": true
+  }
+]

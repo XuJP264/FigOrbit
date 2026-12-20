@@ -1,4 +1,5 @@
 import { loadPdfJS, pageInfo, pdfOptions } from './pdf.js'
+import { predictionIndex, predictionRows } from './alphafold.js'
 import { paperIndex } from './paper-ids.js'
 import { paperPanels } from './paper-panels.js'
 import { visionPanels, mergePanels } from './paper-vision.js'
@@ -65,7 +66,10 @@ export class PaperDocument {
       if (number % 4 === 0) await yieldFrame()
     }
     this.signal.throwIfAborted()
-    const resolve = (this.resolve = paperIndex(this.pages))
+    const archived = paperIndex(this.pages),
+      predict = predictionIndex(this.pages)
+    const resolve = (this.resolve = (number, rect, optical) =>
+      predict(archived(number, rect, optical), this.pages[number - 1], rect))
     for (const rec of this.pages) {
       this.signal.throwIfAborted()
       rec.scanning = true
@@ -75,12 +79,14 @@ export class PaperDocument {
         if (!source) continue
         const bitmap = source.getContext('2d').getImageData(0, 0, rec.width, rec.height)
         const regions = mergePanels(paperPanels(bitmap, rec.items), visionPanels(bitmap, rec.items))
+        rec.regions = regions
         rec.labels = bitmapLabels(bitmap, regions, rec.items)
         for (const region of regions) {
           const match = resolve(rec.number, region.rect, { vision: region.vision, labels: rec.labels })
           const thumbnail = crop(source, region.rect, 108)
           rec.panels.push({ ...region, match, thumbnail, rec, id: match.id })
         }
+        predictionRows(rec.panels)
         this.onPanels(rec, rec.panels)
       } catch (e) {
         this.signal.throwIfAborted()

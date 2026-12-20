@@ -1,0 +1,288 @@
+[
+  {
+    "key": "E0",
+    "group": "fresh",
+    "doi": "10.1155/jdr/9383849",
+    "pmcid": "PMC12767221",
+    "title": "Genetic Characterization of MODY in Iranian Families Using Multigenerational-Based Whole-Exome Sequencing Approach.",
+    "sha256": "8d008bd8f512457d0ddc425c537214f47318a66ffe6f3820266a6d22ac65f816",
+    "pages": 13,
+    "views": [
+      {
+        "page": 6,
+        "figure": "3b WT",
+        "id": "AF-P35557-F1",
+        "kind": "whole",
+        "rect": [
+          0.14103,
+          0.43029,
+          0.17308,
+          0.10337
+        ]
+      }
+    ]
+  },
+  {
+    "key": "E1",
+    "group": "fresh",
+    "doi": "10.1016/j.identj.2026.109520",
+    "pmcid": "PMC13054423",
+    "title": "A Novel Nonsense Variant in TBX15 Transcription Factor Suggests an Expanded Genetic Spectrum Of Submucous Cleft Palate.",
+    "sha256": "729bebc5a9bb61410823c56d1e9023a271e136939fddaea085003b08965172e7",
+    "pages": 13,
+    "views": [
+      {
+        "page": 6,
+        "figure": "2A WT",
+        "id": "AF-Q96SF7-F1",
+        "kind": "whole",
+        "rect": [
+          0.13141,
+          0.1226,
+          0.32692,
+          0.16827
+        ]
+      }
+    ]
+  },
+  {
+    "key": "E2",
+    "group": "fresh",
+    "doi": "10.1007/s00253-026-13863-5",
+    "pmcid": "PMC13333549",
+    "title": "H&lt;sub&gt;2&lt;/sub&gt;-dependent reduction of rubredoxin by FrhAGB hydrogenase in Thermococcus onnurineus NA1.",
+    "sha256": "3f996b3b3103f02d25abc783729c41b2bcee8b92e8b7c5af7d802b0e7d5f338a",
+    "pages": 8,
+    "views": []
+  },
+  {
+    "key": "E5",
+    "group": "fresh",
+    "doi": "10.1186/s40478-026-02264-4",
+    "pmcid": "PMC13041443",
+    "title": "Kcnq2 R213 knock-in mice reveal variant- and region-specific mechanisms underlying self-limited familial neonatal-infantile epilepsy and early infantile developmental and epileptic encephalopathy.",
+    "sha256": "d77e87285626a3b55fec0eaaf204bf5863ba358898800a0da7f90769eb2c3398",
+    "pages": 17,
+    "views": []
+  },
+  {
+    "key": "E6",
+    "group": "fresh",
+    "doi": "10.1038/s41598-025-10609-7",
+    "pmcid": "PMC12304301",
+    "title": "The Drosophila DEG/ENaC PPK12 is a Na&lt;sup&gt;+&lt;/sup&gt; leak channel with a low Na&lt;sup&gt;+&lt;/sup&gt; affinity.",
+    "sha256": "be62619a2b5314955353f8d6548a5f60aa7d8b10c7ade6d8b47af4f2acce17af",
+    "pages": 10,
+    "views": [
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "AF-Q9W250-F1",
+        "kind": "whole",
+        "rect": [
+          0.4858,
+          0.08413,
+          0.12934,
+          0.19471
+        ]
+      }
+    ]
+  },
+  {
+    "key": "E7",
+    "group": "fresh",
+    "doi": "10.1186/s12870-026-08639-y",
+    "pmcid": "PMC13154507",
+    "title": "Transcriptomic insights into unisexual flower development in Cannabis sativa: conserved MADS-box networks and divergent developmental programs.",
+    "sha256": "8a8aa94b8778ca76a2e4b8877a95acecaaf17f2601157291080c54026e94c587",
+    "pages": 18,
+    "views": []
+  },
+  {
+    "key": "E8",
+    "group": "fresh",
+    "doi": "10.1111/jdi.13988",
+    "pmcid": "PMC10119909",
+    "title": "A novel view of the insulin signaling pathway based on prediction of protein structure by the AI platform AlphaFold.",
+    "sha256": "7fdadf000cda93b4560358936d52fbdeeeabc52ac40fb498cb076ef9ce9b0091",
+    "pages": 5,
+    "views": []
+  },
+  {
+    "key": "E9",
+    "group": "fresh",
+    "doi": "10.1247/csf.24035",
+    "pmcid": "PMC11930778",
+    "title": "Possible roles of CAHS proteins from Tardigrade in osmotic stress tolerance in mammalian cells.",
+    "sha256": "43a5ac0ee154919e6167758bad8409a775bc12a20c1307994fc0edddcac4f728",
+    "pages": 11,
+    "views": [
+      {
+        "page": 9,
+        "figure": "4A",
+        "id": "AF-J7M799-F1",
+        "kind": "whole",
+        "rect": [
+          0.5322,
+          0.07212,
+          0.39322,
+          0.08413
+        ]
+      },
+      {
+        "page": 9,
+        "figure": "4B",
+        "id": "AF-J7M3T1-F1",
+        "kind": "whole",
+        "rect": [
+          0.5322,
+          0.16587,
+          0.38305,
+          0.07452
+        ]
+      },
+      {
+        "page": 9,
+        "figure": "4C",
+        "id": "AF-A0A1D1UQN2-F1",
+        "kind": "whole",
+        "rect": [
+          0.5322,
+          0.25481,
+          0.38305,
+          0.10096
+        ]
+      },
+      {
+        "page": 9,
+        "figure": "4D",
+        "id": "AF-A0A1D1VNN8-F1",
+        "kind": "whole",
+        "rect": [
+          0.5322,
+          0.36298,
+          0.39322,
+          0.09615
+        ]
+      }
+    ]
+  },
+  {
+    "key": "E10",
+    "group": "fresh",
+    "doi": "10.1186/s12887-025-05478-y",
+    "pmcid": "PMC11849161",
+    "title": "Identification and functional analysis of NPR2 truncating mutations in two Chinese families with short stature.",
+    "sha256": "3b5645e8685dd1750afab77d786c01427dec541e51ab7b7485f9b96fa274a522",
+    "pages": 10,
+    "views": [
+      {
+        "page": 6,
+        "figure": "2C WT",
+        "id": "AF-P20594-F1",
+        "kind": "whole",
+        "rect": [
+          0.38782,
+          0.10337,
+          0.13782,
+          0.14183
+        ]
+      },
+      {
+        "page": 6,
+        "figure": "2D WT",
+        "id": "AF-P20594-F1",
+        "kind": "whole",
+        "rect": [
+          0.38462,
+          0.29327,
+          0.13462,
+          0.14663
+        ]
+      }
+    ]
+  },
+  {
+    "key": "E12",
+    "group": "fresh",
+    "doi": "10.1039/d5sc03700j",
+    "pmcid": "PMC12406047",
+    "title": "Targeting the selectivity filter to drastically alter the activity and substrate spectrum of a promiscuous metal transporter.",
+    "sha256": "7f41489b348dacb14ee2959bd6ec527bc108ea5513e487011de417f1a9d01bb7",
+    "pages": 13,
+    "views": []
+  },
+  {
+    "key": "E13",
+    "group": "fresh",
+    "doi": "10.1016/j.xplc.2026.101883",
+    "pmcid": "PMC13589550",
+    "title": "The sperm cell-surface protein GEX3 coordinates with GEX2 and DMP8/9 to mediate sperm-egg adhesion and fusion in Arabidopsis.",
+    "sha256": "4c1d9710b9840252f4fea8133df74571aa6c968e75e864943bc6a61a75318e46",
+    "pages": 10,
+    "views": []
+  },
+  {
+    "key": "E14",
+    "group": "fresh",
+    "doi": "10.1007/s00405-026-10056-8",
+    "pmcid": "PMC13152949",
+    "title": "Clinical phenotypes and cochlear implant outcomes in patients with PTPN11-associated noonan spectrum disorders: Insights from a genetically screened cohort.",
+    "sha256": "0ae89cdf06071e39c8b129f4ad8f30e5043d3ad19deae07d96bb783b44257313",
+    "pages": 12,
+    "views": []
+  },
+  {
+    "key": "E15",
+    "group": "fresh",
+    "doi": "10.1038/s41598-025-04872-x",
+    "pmcid": "PMC12144153",
+    "title": "Identification and functional study of a novel FOXC1 missense mutation in a Chinese family with Axenfeld-Rieger syndrome.",
+    "sha256": "72ce5f9720f85ba3c98ff952d285ab73356b8e21e5e39dda693b4c396cb1d61a",
+    "pages": 9,
+    "views": []
+  },
+  {
+    "key": "E16",
+    "group": "fresh",
+    "doi": "10.1002/mgg3.2008",
+    "pmcid": "PMC9482392",
+    "title": "A case of congenital fiber-type disproportion syndrome presenting dilated cardiomyopathy with ACTA1 mutation.",
+    "sha256": "9d81e0bb8f3a3be8b794eba58b434687c8710a6563b018a365eb824bfe8cc4f3",
+    "pages": 6,
+    "views": [
+      {
+        "page": 5,
+        "figure": "2c",
+        "id": "AF-P68133-F1",
+        "kind": "whole",
+        "rect": [
+          0.63782,
+          0.3125,
+          0.24038,
+          0.20673
+        ]
+      }
+    ]
+  },
+  {
+    "key": "E17",
+    "group": "fresh",
+    "doi": "10.1111/jipb.70059",
+    "pmcid": "PMC12782894",
+    "title": "Modulating the strigolactone pathway to optimize tomato shoot branching for vertical farming.",
+    "sha256": "151ffeb6f213e80bd363fd6602baecd7a0a67083b9e86f52bd4846e8819d7736",
+    "pages": 17,
+    "views": []
+  },
+  {
+    "key": "E19",
+    "group": "fresh",
+    "doi": "10.1073/pnas.2312676121",
+    "pmcid": "PMC10873628",
+    "title": "CURTAIN-A unique web-based tool for exploration and sharing of MS-based proteomics data.",
+    "sha256": "b0b565c8df1dfd839e731c57e05a012b6788adb7667ee42a961d3f7539b6ce53",
+    "pages": 12,
+    "views": []
+  }
+]

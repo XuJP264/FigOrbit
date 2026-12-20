@@ -288,7 +288,7 @@
         <button id="practice" class="plain">试用 TRPC4 原图 · 三视图与示意图检测</button>
         <p class="sub">
           <i data-lucide="lock-keyhole"></i>
-          文件在本地解析。载入新结构时只向 RCSB 发送 PDB 编号。
+          文件在本地解析。打开结构时按编号向 RCSB 或 AlphaFold DB 请求坐标。
         </p>
       </div>
       <div id="editor" hidden>
@@ -438,6 +438,8 @@
               <span>联网比对候选 PDB</span>
             </button>
             <p id="paperCompareInfo" role="status">用三维投影核对候选。仅发送编号到 RCSB。</p>
+            <button type="button" id="paperGene" class="outline" hidden>查询 UniProt</button>
+            <p id="paperGeneInfo" role="status" hidden></p>
             <div id="paperFilters" hidden>
               <button data-filter="all" aria-pressed="true">全部</button>
               <button data-filter="linked" aria-pressed="false">已关联</button>
@@ -452,7 +454,7 @@
             </button>
             <p>
               <i data-lucide="lock-keyhole"></i>
-              PDF 和截图留在本机。点击结构或联网比对时，仅用 PDB 编号请求坐标。
+              PDF 留在本机。打开结构时按编号从 RCSB 或 AlphaFold DB 获取坐标。
             </p>
           </div>
         </aside>
@@ -464,8 +466,9 @@
       </div>
       <div id="paperDock" hidden>
         <div id="paperBar">
-          <button id="paperEdit" title="核对 PDB 及来源">
+          <button id="paperEdit" title="核对结构编号及来源">
             <i data-lucide="box"></i>
+            <span id="paperOrigin"></span>
             <strong></strong>
             <i data-lucide="chevron-down"></i>
           </button>
@@ -514,6 +517,8 @@
         </div>
         <form id="paperEvidence" hidden>
           <b id="paperReason"></b>
+          <p id="paperPrediction" hidden></p>
+          <a id="paperEntry" target="_blank" rel="noopener noreferrer" hidden></a>
           <p id="paperSnippet"></p>
           <div id="paperRanking" hidden></div>
           <div id="paperChoices"></div>
@@ -521,9 +526,9 @@
             <input
               id="paperId"
               autocomplete="off"
-              maxlength="12"
-              placeholder="输入 PDB 编号"
-              aria-label="修正 PDB 编号"
+              maxlength="22"
+              placeholder="PDB / UniProt / AF 编号"
+              aria-label="修正 PDB、UniProt 或 AlphaFold 编号"
               spellcheck="false"
             />
             <button type="submit" class="primary">打开 3D</button>

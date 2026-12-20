@@ -1,4 +1,4 @@
-import { normalizeId } from './pdb.js'
+import { structureId, predicted, loadPrediction } from './alphafold.js'
 import { loadStructure, estimate } from './structure.js'
 import { MolecularView } from './viewer.js'
 import { makeSession } from './workspace.js'
@@ -22,7 +22,7 @@ async function panelView(model, canvas, style, signal) {
     const center = model.structure.center.toArray()
     return {
       result: { center, poses: [{ r: [1, 0, 0, 0, 1, 0, 0, 0, 1], score: 0 }] },
-      warning: '无法估计论文视角，已显示 PDB 默认方向。',
+      warning: '无法估计论文视角，已显示模型默认方向。',
       colors: [],
       aligned: false
     }
@@ -49,10 +49,10 @@ export class PaperModel {
     active.throwIfAborted()
     const display = view.v.renderer.domElement.style
     display.visibility = 'hidden'
-    id = normalizeId(id || '')
-    if (!id) throw Error('请核对 PDB 编号。')
+    id = structureId(id || '')
+    if (!id) throw Error('请核对结构编号。')
     const reuse = view.model?.id === id
-    const model = reuse ? view.model : await loadStructure(id, active)
+    const model = reuse ? view.model : await (predicted(id) ? loadPrediction : loadStructure)(id, active)
     try {
       const { result, aligned, colors, warning } = await panelView(model, canvas, style, active)
       active.throwIfAborted()
@@ -70,6 +70,7 @@ export class PaperModel {
       display.visibility = ''
       return {
         aligned,
+        prediction: model.prediction,
         warning: [warning, mode !== style && mode === 'cartoon' ? '大型结构已改用丝带显示。' : '']
           .filter(Boolean)
           .join(' '),

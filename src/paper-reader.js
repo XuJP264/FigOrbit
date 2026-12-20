@@ -1,6 +1,7 @@
 import { $, $$, toast } from './util.js'
 import { isPdf } from './pdf.js'
 import { PaperDocument } from './paper-document.js'
+import { predicted, originLabel, lookupGene, metadata } from './alphafold.js'
 import { comparePanels } from './paper-compare.js'
 import { paperDock } from './paper-dock.js'
 import { paperSelection } from './paper-select.js'
@@ -152,17 +153,25 @@ export function setupPaperReader({ pause, manual, available }) {
   function label(p) {
     const { button, row, match, id, rec } = p
     const changed = id && id !== match.id
-    const title = (match.figure ? '图 ' + match.figure + ' · ' : '') + (id || '待确认')
+    const title =
+      (id ? originLabel(id) + ' · ' : '') +
+      (match.figure ? '图 ' + match.figure + ' · ' : '') +
+      (id || '待确认')
     const detail = changed
       ? '手动指定'
       : id
         ? match.source
-        : match.choices.length
-          ? (match.reason || '待确认') + ' · ' + match.choices.length + ' 个候选'
-          : '补充编号'
+        : match.predictions?.length
+          ? '预测参考 · ' + match.predictions.length + ' 个候选'
+          : match.choices.length
+            ? (match.reason || '待确认') + ' · ' + match.choices.length + ' 个候选'
+            : '补充编号'
     button.title = '第 ' + rec.number + ' 页 · ' + title + ' · ' + detail
     button.ariaLabel = (id ? '在原文旋转 ' : '确认结构 ') + button.title
-    button.dataset.pdb = id || ''
+    button.dataset.pdb = predicted(id) ? '' : id || ''
+    button.dataset.af = predicted(id) ? id : ''
+    button.dataset.afChoices = match.predictions?.map((c) => c.id).join(',') || ''
+    button.dataset.origin = predicted(id) ? 'af' : id ? 'pdb' : ''
     button.dataset.source = match.source
     button.dataset.vision = p.vision ? 'true' : 'false'
     if (match.mark) button.dataset.mark = match.mark
@@ -175,8 +184,10 @@ export function setupPaperReader({ pause, manual, available }) {
     button.dataset.reason = id ? '' : match.reason || '无存档依据'
     if (p.supplemental) button.dataset.supplemental = 'true'
     button.classList.toggle('uncertain', !id)
-    button.querySelector('span').textContent = id ? '3D' : '?'
-    row.dataset.pdb = id || ''
+    button.querySelector('span').textContent = id ? (predicted(id) ? '预测 3D' : '实验 3D') : '?'
+    row.dataset.pdb = button.dataset.pdb
+    row.dataset.af = button.dataset.af
+    row.dataset.origin = button.dataset.origin
     row.title = button.title + (match.snippet ? ' · ' + match.snippet : '')
     row.querySelector('b').textContent = title
     row.querySelector('small').textContent =
@@ -201,7 +212,9 @@ export function setupPaperReader({ pause, manual, available }) {
       if (!hide) visible++
     }
     if (total)
-      hint.textContent = !visible ? '此筛选下没有结构图。' : '点原文紫框打开 3D，点问号核对编号。'
+      hint.textContent = !visible
+        ? '此筛选下没有结构图。'
+        : '紫色为实验结构，青色为预测参考。点问号核对。'
     else if (doc && progress.hidden) hint.textContent = '未识别到独立结构图。请用「框选」标记完整分子。'
     if (doc && progress.hidden) summary()
     for (const b of filters.querySelectorAll('button'))
@@ -335,7 +348,64 @@ export function setupPaperReader({ pause, manual, available }) {
       }
     }
   }
+  const geneButton = $('#paperGene'),
+    geneInfo = $('#paperGeneInfo')
+  function queries() {
+    const groups = new Map()
+    for (const p of panels) {
+      const g = p.match.gene
+      if (!g || p.manual || p.corrected || p.id) continue
+      const key = g.symbol + ' / ' + g.tax
+      if (!groups.has(key) && groups.size < 8) groups.set(key, [])
+      groups.get(key)?.push(p)
+    }
+    return groups
+  }
+  geneButton.onclick = async () => {
+    if (!doc || geneButton.disabled) return
+    const { signal } = doc,
+      groups = queries()
+    let count = 0,
+      failed = 0
+    geneButton.disabled = true
+    geneButton.dataset.state = 'running'
+    for (const [key, items] of groups) {
+      if (signal.aborted) return
+      geneInfo.textContent = '查询 ' + key
+      try {
+        const id = await lookupGene(items[0].match.gene, signal)
+        if (!id) continue
+        const info = await metadata(id, signal)
+        signal.throwIfAborted()
+        for (const p of items) {
+          if (p.corrected || p.id) continue
+          const entry = { id, source: 'UniProt · ' + key, page: p.rec.number, snippet: info.description }
+          Object.assign(p.match, entry, { predictions: [entry], reason: '' })
+          p.id = id
+          label(p)
+          count++
+          if (dock.active === p) dock.refresh()
+        }
+      } catch {
+        failed++
+      }
+    }
+    if (signal.aborted) return
+    stats()
+    summary()
+    geneInfo.textContent =
+      '新增 ' + count + ' 个预测参考。' + (failed ? failed + ' 项请求失败。' : '仅保留唯一匹配。')
+    geneButton.dataset.state = 'done'
+    const pending = [...queries().keys()]
+    geneButton.disabled = !pending.length
+    if (pending.length)
+      geneInfo.textContent +=
+        ' 再查将向 UniProt 发送基因 / 物种编号 ' + pending.join('、') + '，再向 AlphaFold DB 查询编号。'
+  }
   function clear() {
+    geneButton.hidden = geneInfo.hidden = true
+    geneButton.dataset.state = 'idle'
+    geneButton.disabled = false
     stopCompare()
     compare.disabled = true
     for (const key of ['checked', 'missing', 'before', 'added']) delete compare.dataset[key]
@@ -408,6 +478,12 @@ export function setupPaperReader({ pause, manual, available }) {
       if (current !== doc) return
       $('#paperMark').disabled = false
       compare.disabled = !panels.some((p) => p.match.choices.length)
+      const names = [...queries().keys()]
+      if (names.length) {
+        geneButton.hidden = geneInfo.hidden = false
+        geneInfo.textContent =
+          '将向 UniProt 发送基因 / 物种编号 ' + names.join('、') + '，再向 AlphaFold DB 查询编号。'
+      }
       summary()
       if (!panels.length) hint.textContent = '未识别到独立结构图。请用「框选」标记完整分子。'
       else if (autoJump) panels[0].button.scrollIntoView({ block: 'center', inline: 'nearest' })

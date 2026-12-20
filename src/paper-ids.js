@@ -663,6 +663,8 @@ export function paperIndex(pages) {
       ),
       mark: mark?.text || '',
       heading,
+      fullCaption: cap?.text || '',
+      part: part?.text || '',
       multiple: !!(cap?.parts.length > 1 && !part),
       direct: !!direct.length,
 

@@ -753,3 +753,50 @@ body:has(#paper[open]) {
 #paperRanking > div > div canvas {
   object-fit: contain;
 }
+.paper-hotspot[data-origin='af'] {
+  --ink: #007773;
+}
+#paperDock[data-origin='af'] {
+  outline-color: #007773;
+}
+#paperDock[data-origin='af'] #paperEdit,
+#paperPrediction,
+#paperGene,
+#paperEntry,
+.paper-row[data-origin='af'] b {
+  color: #006764;
+}
+#paperPrediction {
+  background: #e1f6f2;
+  padding: 7px 10px;
+  border-radius: 7px;
+}
+#paperOrigin {
+  font-size: 11px;
+  font-weight: 600;
+  flex: none;
+}
+#paperEdit {
+  min-width: 0;
+}
+#paperEdit strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#paperGene {
+  margin: 4px 0;
+  width: 100%;
+}
+#paperGeneInfo {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.paper-row[data-origin='af'][aria-pressed='true'] {
+  background: #effaf7;
+  border-color: #8bcfc2;
+}
+#paperDock[data-origin='af'] #paperBar {
+  background: #effaf7;
+}
