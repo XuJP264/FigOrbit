@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FigOrbit · 14 篇真实论文盲测</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      font:
+        15px/1.65 'Segoe UI',
+        system-ui,
+        sans-serif;
+      color: #172644;
+      background: #f5f6fa;
+      --violet: #5949cf;
+      --muted: #51617b;
+      --line: #e0e4ee;
+    }
+    body,
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    a {
+      color: #5143bd;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    nav,
+    main {
+      width: min(1104px, 94%);
+      margin: auto;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+    nav,
+    .row,
+    .controls,
+    .numbers,
+    .caption {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding: 13px 0;
+      font-size: 14px;
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 760;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #172644;
+      margin-right: auto;
+    }
+    main {
+      padding: 38px 0 56px;
+    }
+    .kicker {
+      color: var(--violet);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: clamp(25px, 3vw, 36px);
+      letter-spacing: -0.04em;
+      line-height: 1.42;
+      margin: 4px 0 9px;
+    }
+    .lead {
+      max-width: 890px;
+      color: var(--muted);
+    }
+    .sheet,
+    .links {
+      padding: 24px;
+      border: 1px solid #dfe3f0;
+      margin-top: 21px;
+      border-radius: 18px;
+      background: white;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.025em;
+    }
+    .row {
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      font-size: 14px;
+      border-radius: 8px;
+      padding: 7px 12px;
+      border: 1px solid #d9def0;
+      background: white;
+      min-width: 0;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      border-color: var(--violet);
+    }
+    button:focus-visible,
+    select:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #a29bed;
+    }
+    button[aria-pressed='true'] {
+      background: var(--violet);
+      color: white;
+      border-color: var(--violet);
+    }
+    #groups {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    #groups button {
+      padding: 5px 10px;
+      font-size: 13px;
+    }
+    .numbers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .stat {
+      padding: 15px 17px;
+      background: #f4f6fb;
+      border-radius: 11px;
+      display: grid;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .stat b {
+      font-size: 28px;
+      line-height: 1.1;
+      color: #1c2e50;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat:last-child {
+      background: #e4f6f0;
+    }
+    .stat:last-child b {
+      color: #05654f;
+    }
+    #rates {
+      display: grid;
+      gap: 14px;
+      padding: 21px 0 16px;
+    }
+    .rate {
+      display: grid;
+      grid-template-columns: 152px minmax(50px, 1fr) 150px;
+      align-items: center;
+      gap: 16px;
+    }
+    .rate .value {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .rate b {
+      color: var(--violet);
+      margin-left: 15px;
+      font-size: 17px;
+    }
+    .track {
+      background: #eceff6;
+      height: 15px;
+      position: relative;
+      border-radius: 4px;
+    }
+    .track span {
+      height: 100%;
+      display: block;
+      background: #aab4cb;
+      border-radius: 4px;
+    }
+    .rate:nth-child(2) .track span {
+      background: #9584ef;
+    }
+    .rate:last-child .track span {
+      background: var(--violet);
+    }
+    .track:after {
+      content: '';
+      position: absolute;
+      left: 90%;
+      top: -4px;
+      height: 24px;
+      border-left: 2px dashed #d38326;
+    }
+    .caption {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      justify-content: space-between;
+    }
+    #goal {
+      font-weight: 600;
+      color: #995006;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .links p,
+    .sheet p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 7px 0 0;
+    }
+    .strip {
+      display: flex;
+      gap: 3px;
+      margin-top: 16px;
+    }
+    .strip span {
+      flex: 1;
+      height: 18px;
+      border-radius: 3px;
+      background: #15866d;
+    }
+    .strip .wrong {
+      background: #d25d57;
+    }
+    .strip .unknown {
+      background: #d79b4d;
+    }
+    .controls {
+      gap: 8px;
+      margin-top: 13px;
+    }
+    .controls input {
+      flex: 1;
+    }
+    #shown {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 11px 0;
+    }
+    #papers details {
+      border-top: 1px solid var(--line);
+    }
+    summary {
+      cursor: pointer;
+      padding: 14px 0;
+      font-weight: 600;
+    }
+    details summary small {
+      font-weight: 400;
+      display: block;
+      margin-left: 17px;
+      color: var(--muted);
+    }
+    #papers details[open] {
+      padding-bottom: 10px;
+    }
+    #papers article {
+      padding: 14px 16px;
+      background: #f7f8fc;
+      margin: 9px 0;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+    #papers article p {
+      margin: 4px 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    #papers .code {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #2f3b57;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-left: 10px;
+      color: #475976;
+      background: #e2e6ef;
+    }
+    .hit {
+      color: #076448;
+      background: #d4f0e7;
+    }
+    .wrong {
+      color: #982626;
+      background: #ffe4e2;
+    }
+    .pending,
+    .unknown {
+      color: #925514;
+      background: #ffedcc;
+    }
+    .source {
+      font-size: 13px;
+    }
+    footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 710px) {
+      :root {
+        font-size: 14px;
+      }
+      .sheet,
+      .links {
+        padding: 15px;
+        margin-top: 15px;
+      }
+      .links {
+        grid-template-columns: 1fr;
+      }
+      main {
+        padding: 24px 0;
+      }
+      nav {
+        font-size: 13px;
+        gap: 9px;
+      }
+      .brand {
+        font-size: 17px;
+      }
+      .brand svg {
+        width: 24px;
+      }
+      nav button {
+        display: none;
+      }
+      .numbers {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .stat {
+        padding: 12px;
+        font-size: 13px;
+      }
+      .stat b {
+        font-size: 24px;
+      }
+      .rate {
+        grid-template-columns: 1fr auto;
+        gap: 5px;
+        font-size: 13px;
+      }
+      .rate .track {
+        grid-row: 2;
+        grid-column: 1/-1;
+        height: 10px;
+      }
+      .track:after {
+        height: 18px;
+      }
+      .caption {
+        gap: 6px;
+      }
+      .controls input {
+        flex-basis: 100%;
+      }
+      .controls button,
+      .controls select {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+      #papers article {
+        padding: 10px;
+      }
+      #groups button {
+        font-size: 12px;
+        padding: 5px 7px;
+      }
+      .strip {
+        gap: 2px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <a class="brand" href="https://xujp264.github.io/FigOrbit/#paper">
+        <svg
+          viewBox="-18 -18 36 36"
+          width="31"
+          height="31"
+          fill="none"
+          stroke="#6650e1"
+          stroke-width="3"
+        >
+          <ellipse rx="16" ry="7" transform="rotate(45)" />
+          <ellipse rx="16" ry="7" transform="rotate(-45)" />
+          <circle r="3" cx="9" cy="-11" fill="#6650e1" stroke="white" stroke-width="1" />
+        </svg>
+        FigOrbit
+      </a>
+      <a href="https://xujp264.github.io/FigOrbit/reader-study/">上一轮</a>
+      <a href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/vision">方法与数据 ↗</a>
+      <button id="download">导出记录</button>
+    </nav>
+  </header>
+  <main>
+    <div class="kicker">整篇 PDF · 新论文盲测</div>
+    <h1>从论文图片到正确的三维结构</h1>
+    <p class="lead">
+      14 篇论文共 204 页。30 个有唯一参考编号的预选视图，旧版命中 2 个，加入视觉检测与图文识别后命中 4
+      个，开启候选投影比对后命中 6 个。下方可逐图查看漏检、误配与判断依据。
+    </p>
+    <section class="sheet">
+      <div class="row">
+        <h2>全流程命中率</h2>
+        <div id="groups" role="group" aria-label="按期刊分组">
+          <button data-set="all">全部 14 篇</button>
+          <button data-set="G">晶体学 8 篇</button>
+          <button data-set="H">eLife 6 篇</button>
+        </div>
+      </div>
+      <div id="flow" class="numbers"></div>
+      <div id="rates"></div>
+      <div class="caption">
+        <span id="confidence"></span>
+        <span id="goal"></span>
+      </div>
+      <p
+        id="pendingNote"
+        style="font-size: 14px; margin: 15px 0 0; line-height: 1.8; color: var(--muted)"
+      ></p>
+    </section>
+    <section class="links">
+      <div>
+        <h2>全篇自动关联的 37 个编号中，16 个可确认</h2>
+        <div id="strip" class="strip" aria-label="16 个正确，7 个编号不符，14 个无唯一参考"></div>
+        <p>
+          全篇共检出 200 个候选框。37 个自动关联里有 7 个编号错误，另 14 个无唯一参考，包括 7
+          个图表或序列、5 个多结构图和 2 个来源不明的视图。其余 163 个框未自动给出编号。
+        </p>
+      </div>
+      <div>
+        <h2>如何理解两种统计？</h2>
+        <p>
+          上方先选图，再查找阅读器是否命中，漏检也在分母里。左侧统计包含正文中的局部图等全部关联，与预选图有重叠。两种统计均按视图计数。
+        </p>
+        <p>
+          AI 根据图注、原图和存档说明标注，未经过独立专家裁定。只评估定位与 PDB
+          编号，不能推断视角、配色和组装体是否正确。
+        </p>
+      </div>
+    </section>
+    <section class="sheet">
+      <h2>逐图核对</h2>
+      <p>选择论文分组后，下方列表同步更新。轮廓分数仅用于排序，不能当作正确概率。</p>
+      <div class="controls">
+        <button id="targets">预选视图</button>
+        <button id="links">全篇关联</button>
+        <select id="filter" aria-label="筛选结果">
+          <option value="">全部结果</option>
+          <option value="hit">编号正确</option>
+          <option value="wrong">编号不符</option>
+          <option value="unknown">无唯一参考</option>
+          <option value="pending">待确认</option>
+          <option value="miss">未检出</option>
+        </select>
+        <input id="search" type="search" aria-label="搜索记录" placeholder="搜论文、编号或判断依据" />
+        <button id="expand">全部展开</button>
+      </div>
+      <div id="shown" role="status"></div>
+      <div id="papers"></div>
+    </section>
+    <footer>
+      阅读器版本由 SHA-256 固定，论文按原检索顺序收录。
+      <a href="https://github.com/XuJP264/FigOrbit/blob/main/benchmark/vision/sampling.md">抽样记录</a>
+      ·
+      <a href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/vision">评测与复算</a>
+      ·
+      <a href="https://xujp264.github.io/FigOrbit/#paper">到阅读器试用</a>
+    </footer>
+  </main>
+  <script id="data" type="application/json">
+    {"papers":[{"file":"G58.pdf","group":"G","doi":"10.1107/s2059798322001772","title":"Crystal structure of the putative cell-wall lipoglycan biosynthesis protein LmcA from Mycobacterium smegmatis.","pages":15,"views":[{"page":6,"figure":"2b","id":"7N3V","rect":[0.153333,0.532582,0.223333,0.332864],"evidence":"The three rotations in Fig. 2b show the native periplasmic construct. Page 1 distinguishes this from the xenon derivative in Fig. 4.","target":true,"after":{"page":6,"rect":[0.142308,0.534554,0.238462,0.324867],"id":"","reason":"多个存档","source":"待确认","vision":true,"mark":"","projections":[["7SHW",0.7491],["7N3V",0.7353]],"review":"候选过于相似","local":"","localReason":"多个存档"}},{"page":6,"figure":"2b","id":"7N3V","rect":[0.4,0.532582,0.23,0.332864],"evidence":"The three rotations in Fig. 2b show the native periplasmic construct. Page 1 distinguishes this from the xenon derivative in Fig. 4.","target":true,"after":{"page":6,"rect":[0.403846,0.534554,0.230769,0.324867],"id":"","reason":"多个存档","source":"待确认","vision":true,"mark":"a","projections":[["7SHW",0.7948],["7N3V",0.7847]],"review":"候选过于相似","local":"","localReason":"多个存档"}},{"page":6,"figure":"2b","id":"7N3V","rect":[0.636667,0.532582,0.236667,0.330303],"evidence":"The three rotations in Fig. 2b show the native periplasmic construct. Page 1 distinguishes this from the xenon derivative in Fig. 4.","target":true,"after":{"page":6,"rect":[0.619231,0.534554,0.230769,0.324867],"id":"","reason":"多个存档","source":"待确认","vision":true,"mark":"","projections":[["7SHW",0.7868],["7N3V",0.7732]],"review":"候选过于相似","local":"","localReason":"多个存档"}},{"page":8,"figure":"3a","id":"5LGD","rect":[0.066667,0.222763,0.15,0.199718],"evidence":"Left CD36 fold with bound palmitate. The structural homology discussion identifies CD36 as 5LGD.","target":true,"before":{"page":8,"rect":[0.064615,0.190195,0.183077,0.239811],"id":"","reason":"多结构比较","supplemental":false,"source":"多结构比较 · 3 个候选"},"after":{"page":8,"rect":[0.064615,0.190195,0.183077,0.239811],"id":"","reason":"多结构比较","source":"待确认","vision":false,"mark":"","projections":[["7N3V",0.8265],["7SHW",0.8184]],"review":"候选过于相似","local":"","localReason":"多结构比较"}}]},{"file":"G63.pdf","group":"G","doi":"10.1107/s2053230x22000218","title":"Crystal structure of a short-chain dehydrogenase/reductase from Burkholderia phymatum in complex with NAD.","pages":7,"views":[{"page":3,"figure":"1a","id":"5IG2","rect":[0.23,0.46857,0.3,0.396876],"evidence":"The three monomers in the asymmetric unit of BpSDR, identified on p. 1 and Fig. 2a.","target":true,"before":{"page":3,"rect":[0.226154,0.463083,0.312308,0.417602],"id":"5IG2","reason":"","supplemental":false,"source":"首页 PDB 记录"},"after":{"page":3,"rect":[0.226154,0.463083,0.312308,0.417602],"id":"5IG2","reason":"","source":"首页 PDB 记录","vision":true,"mark":"","projections":[["5IG2",0.9079]],"review":"仅有一个候选","local":"5IG2","localReason":""}},{"page":3,"figure":"1b","id":"5IG2","rect":[0.576667,0.437844,0.186667,0.140827],"evidence":"Each of the three possible dimers uses the BpSDR monomers from Fig. 1a. Accession on p. 1 and Fig. 2a.","target":true},{"page":3,"figure":"1b","id":"5IG2","rect":[0.576667,0.576111,0.18,0.15875],"evidence":"Each of the three possible dimers uses the BpSDR monomers from Fig. 1a. Accession on p. 1 and Fig. 2a.","target":true},{"page":3,"figure":"1b","id":"5IG2","rect":[0.56,0.72718,0.2,0.15875],"evidence":"Each of the three possible dimers uses the BpSDR monomers from Fig. 1a. Accession on p. 1 and Fig. 2a.","target":true},{"k":"G63","page":4,"i":3,"rect":[0.065385,0.587714,0.315385,0.2658],"id":"5IG2","kind":"whole","evidence":"Fig. 2b shows BpSDR as a surface, same entry as Fig. 2a.","after":{"page":4,"rect":[0.065385,0.587714,0.315385,0.2658],"id":"5IG2","reason":"","source":"图 2a 图注","vision":true,"mark":"a","projections":[],"review":"坐标或图像不可用","local":"5IG2","localReason":""},"target":false},{"k":"G63","page":5,"i":4,"rect":[0.145385,0.095098,0.328462,0.326639],"id":"","kind":"multi","evidence":"Fig. 3a and its two enlarged cavities superpose five SDRs.","after":{"page":5,"rect":[0.145385,0.095098,0.328462,0.326639],"id":"3TJR","reason":"","source":"三维投影与图注","vision":true,"mark":"","projections":[["3TJR",0.8103],["5IG2",0.8067]],"review":"","local":"","localReason":"多结构比较"},"target":false},{"k":"G63","page":5,"i":5,"rect":[0.581538,0.082693,0.253077,0.148848],"id":"","kind":"multi","evidence":"Fig. 3a and its two enlarged cavities superpose five SDRs.","after":{"page":5,"rect":[0.581538,0.082693,0.253077,0.148848],"id":"3TJR","reason":"","source":"三维投影与图注","vision":true,"mark":"","projections":[["3TJR",0.8071],["5IG2",0.8021]],"review":"","local":"","localReason":"多结构比较"},"target":false},{"k":"G63","page":5,"i":7,"rect":[0.522308,0.252215,0.339231,0.181926],"id":"","kind":"multi","evidence":"Fig. 3a and its two enlarged cavities superpose five SDRs.","after":{"page":5,"rect":[0.522308,0.252215,0.339231,0.181926],"id":"3TJR","reason":"","source":"三维投影与图注","vision":true,"mark":"","projections":[["3TJR",0.7956],["5IG2",0.8022]],"review":"","local":"","localReason":"多结构比较"},"target":false}]},{"file":"G65.pdf","group":"G","doi":"10.1107/s2053230x21012632","title":"Crystal structure of a putative short-chain dehydrogenase/reductase from Paraburkholderia xenovorans.","pages":6,"views":[{"page":3,"figure":"1","id":"5JC8","rect":[0.506667,0.555627,0.423333,0.358469],"evidence":"Tetramer of PxSDR. The sole PDB reference on the title page is 5JC8.","target":true,"after":{"page":3,"rect":[0.526923,0.569994,0.392308,0.342587],"id":"","reason":"图注证据不足","source":"待确认","vision":true,"mark":"","projections":[["5JC8",0.981]],"review":"仅有一个候选","local":"","localReason":"图注证据不足"}},{"page":5,"figure":"3a","id":"","rect":[0.12,0.081936,0.273333,0.320061],"evidence":"The full PxSDR backbone is overlaid with several orthologues in the substrate-cavity orientation.","target":true,"before":{"page":5,"rect":[0.113077,0.082693,0.285385,0.326639],"id":"","reason":"结构叠合","supplemental":false,"source":"结构叠合 · 6 个候选"},"after":{"page":5,"rect":[0.113077,0.082693,0.285385,0.326639],"id":"","reason":"结构叠合","source":"待确认","vision":true,"mark":"","projections":[["6T6N",0.7889],["6IXM",0.778],["3FTP",0.7743],["1IY8",0.7715],["5JC8",0.7651]],"review":"结构叠合","local":"","localReason":"结构叠合"}},{"page":5,"figure":"3b","id":"","rect":[0.526667,0.115222,0.323333,0.289336],"evidence":"Multiple orthologues are superimposed in the cofactor orientation.","target":true,"before":{"page":5,"rect":[0.533077,0.107501,0.323077,0.301831],"id":"","reason":"结构叠合","supplemental":false,"source":"结构叠合 · 6 个候选"},"after":{"page":5,"rect":[0.533077,0.107501,0.323077,0.301831],"id":"","reason":"结构叠合","source":"待确认","vision":true,"mark":"a","projections":[["5JC8",0.7865],["6T6N",0.7843],["6IXM",0.7818],["3FTP",0.7797],["1IY8",0.7791]],"review":"结构叠合","local":"","localReason":"结构叠合"}}]},{"file":"G66.pdf","group":"G","doi":"10.1107/s2053230x21012322","title":"The crystal structure of DynF from the dynemicin-biosynthesis pathway of Micromonospora chersina.","pages":7,"views":[{"page":5,"figure":"3a","id":"6UBL","rect":[0.12,0.199718,0.343333,0.276533],"evidence":"The ribbon representation of DynF has an explicit PDB entry in Fig. 3a.","target":true,"before":{"page":5,"rect":[0.118462,0.198464,0.344615,0.277023],"id":"","reason":"图注证据不足","supplemental":false,"source":"图注证据不足 · 1 个候选"},"after":{"page":5,"rect":[0.118462,0.198464,0.344615,0.277023],"id":"","reason":"图注证据不足","source":"待确认","vision":true,"mark":"","projections":[["6UBL",0.8309]],"review":"仅有一个候选","local":"","localReason":"图注证据不足"}}]},{"file":"G67.pdf","group":"G","doi":"10.1107/s2053230x21009936","title":"Crystal structure of the [2Fe-2S] protein I (Shethna protein I) from Azotobacter vinelandii.","pages":5,"views":[{"page":2,"figure":"1b","id":"5ABR","rect":[0.066667,0.527461,0.423333,0.268852],"evidence":"FeSI homodimer. The title page lists the Azotobacter FeSI structure.","target":true,"after":{"page":2,"rect":[0.065385,0.534554,0.423077,0.2658],"id":"5ABR","reason":"","source":"首页 PDB 记录","vision":true,"mark":"a","projections":[["5ABR",0.8285]],"review":"仅有一个候选","local":"5ABR","localReason":""}},{"page":4,"figure":"3a","id":"","rect":[0.066667,0.138267,0.386667,0.222763],"evidence":"Two overlaid ferredoxins including 1F37.","target":true,"before":{"page":4,"rect":[0.064615,0.140579,0.398462,0.219138],"id":"","reason":"结构叠合","supplemental":false,"source":"结构叠合 · 2 个候选"},"after":{"page":4,"rect":[0.064615,0.140579,0.398462,0.219138],"id":"","reason":"结构叠合","source":"待确认","vision":true,"mark":"","projections":[["1F37",0.7441],["5ABR",0.7502]],"review":"结构叠合","local":"","localReason":"结构叠合"}},{"page":4,"figure":"3b","id":"","rect":[0.443333,0.081936,0.276667,0.273973],"evidence":"Predicted electrostatic surface and a superposition with FeSI.","target":true},{"page":4,"figure":"3c","id":"","rect":[0.703333,0.084496,0.233333,0.26117],"evidence":"FeSI surface and a second model in the same view.","target":true,"after":{"page":4,"rect":[0.703846,0.085647,0.230769,0.253987],"id":"","reason":"结构叠合","source":"待确认","vision":true,"mark":"","projections":[["1F37",0.8279],["5ABR",0.8279]],"review":"结构叠合","local":"","localReason":"结构叠合"}},{"k":"G67","page":3,"i":2,"rect":[0.506154,0.562315,0.430769,0.334908],"id":"5ABR","kind":"density","evidence":"Fig. 2, density around the cluster in chain A of FeSI. Model on p. 1.","after":{"page":3,"rect":[0.506154,0.562315,0.430769,0.334908],"id":"5ABR","reason":"","source":"首页 PDB 记录","vision":true,"mark":"","projections":[["5ABR",0.8289]],"review":"仅有一个候选","local":"5ABR","localReason":""},"target":false}]},{"file":"G68.pdf","group":"G","doi":"10.1107/s2053230x21006853","title":"Crystal structure of the TLDc domain of human NCOA7-AS.","pages":8,"views":[{"page":5,"figure":"2b","id":"4ACJ","rect":[0.173333,0.440405,0.223333,0.186916],"evidence":"The caption explicitly assigns the zebrafish TLDc and the column. Lower row is a second orientation.","target":true,"after":{"page":5,"rect":[0.173077,0.445954,0.223077,0.1772],"id":"","reason":"多结构比较","source":"待确认","vision":true,"mark":"","projections":[["6R82",0.7289],["4ACJ",0.747],["7OBP",0.7449]],"review":"投影匹配不足","local":"","localReason":"多结构比较"}},{"page":5,"figure":"2b","id":"7OBP","rect":[0.39,0.440405,0.22,0.186916],"evidence":"The caption explicitly assigns the human TLDc and the column. Lower row is a second orientation.","target":true,"after":{"page":5,"rect":[0.396154,0.445954,0.215385,0.1772],"id":"","reason":"多结构比较","source":"待确认","vision":true,"mark":"","projections":[["6R82",0.7265],["7OBP",0.749],["4ACJ",0.7321]],"review":"投影匹配不足","local":"","localReason":"多结构比较"}},{"page":5,"figure":"2b","id":"6R82","rect":[0.603333,0.437844,0.22,0.189476],"evidence":"The caption explicitly assigns the fly TLDc and the column. Lower row is a second orientation.","target":true,"before":{"page":5,"rect":[0.635385,0.454814,0.188462,0.144714],"id":"","reason":"多结构比较","supplemental":false,"source":"多结构比较 · 3 个候选"},"after":{"page":5,"rect":[0.635385,0.454814,0.188462,0.144714],"id":"6R82","reason":"","source":"三维投影与图注","vision":true,"mark":"","projections":[["6R82",0.7692],["7OBP",0.779],["4ACJ",0.7776]],"review":"","local":"","localReason":"多结构比较"}},{"page":5,"figure":"2b","id":"4ACJ","rect":[0.176667,0.673409,0.216667,0.171553],"evidence":"The caption explicitly assigns the zebrafish TLDc and the column. Lower row is a second orientation.","target":true,"after":{"page":5,"rect":[0.180769,0.676314,0.207692,0.165387],"id":"6R82","reason":"","source":"三维投影与图注","vision":true,"mark":"","projections":[["6R82",0.7643],["7OBP",0.7756],["4ACJ",0.7651]],"review":"","local":"","localReason":"多结构比较"}},{"k":"G68","page":5,"i":10,"rect":[0.657692,0.286474,0.123077,0.07088],"id":"","kind":"other","evidence":"Fig. 2a is a sequence alignment.","after":{"page":5,"rect":[0.657692,0.286474,0.123077,0.07088],"id":"6R82","reason":"","source":"三维投影与图注","vision":true,"mark":"","projections":[["6R82",0.7272],["7OBP",0.6103],["4ACJ",0.6056]],"review":"","local":"","localReason":"多结构比较"},"target":false},{"k":"G68","page":5,"i":12,"rect":[0.334615,0.34554,0.138462,0.064973],"id":"","kind":"other","evidence":"Fig. 2a is a sequence alignment.","after":{"page":5,"rect":[0.334615,0.34554,0.138462,0.064973],"id":"6R82","reason":"","source":"三维投影与图注","vision":true,"mark":"","projections":[["6R82",0.6241],["7OBP",0.5491],["4ACJ",0.5078]],"review":"","local":"","localReason":"多结构比较"},"target":false},{"k":"G68","page":6,"i":15,"rect":[0.603846,0.398701,0.253846,0.19492],"id":"7OBP","kind":"whole","evidence":"Fig. 3a, blue human domain. Accession in Fig. 2b.","after":{"page":6,"rect":[0.603846,0.398701,0.253846,0.19492],"id":"7OBP","reason":"","source":"首页 PDB 记录","vision":true,"mark":"","projections":[["7OBP",0.7026]],"review":"仅有一个候选","local":"7OBP","localReason":""},"target":false},{"k":"G68","page":6,"i":16,"rect":[0.588462,0.629061,0.269231,0.218547],"id":"6R82","kind":"whole","evidence":"Fig. 3b, red fly domain. Accession in Fig. 2b.","after":{"page":6,"rect":[0.588462,0.629061,0.269231,0.218547],"id":"7OBP","reason":"","source":"首页 PDB 记录","vision":true,"mark":"","projections":[["7OBP",0.6966]],"review":"仅有一个候选","local":"7OBP","localReason":""},"target":false}]},{"file":"G69.pdf","group":"G","doi":"10.1107/s2059798321005040","title":"Crystal structure of the ferredoxin reductase component of carbazole 1,9a-dioxygenase from Janthinobacterium sp. J3.","pages":12,"views":[{"page":4,"figure":"1a","id":"7C3A","rect":[0.063333,0.622199,0.433333,0.243247],"evidence":"Fig. 1a identifies type I CARDO-R. The two types are assigned on p. 1.","target":true,"before":{"page":4,"rect":[0.064615,0.616066,0.441538,0.252215],"id":"","reason":"多个存档","supplemental":false,"source":"多个存档 · 9 个候选"},"after":{"page":4,"rect":[0.064615,0.616066,0.441538,0.252215],"id":"","reason":"多个存档","source":"待确认","vision":true,"mark":"","projections":[["7C3B",0.8155],["7C3A",0.8123]],"review":"候选过于相似","local":"","localReason":"多个存档"}},{"page":4,"figure":"1b","id":"7C3B","rect":[0.496667,0.622199,0.436667,0.243247],"evidence":"Fig. 1b identifies type II CARDO-R, mapped on p. 1.","target":true,"before":{"page":4,"rect":[0.49,0.616066,0.446923,0.243946],"id":"","reason":"多个存档","supplemental":false,"source":"多个存档 · 9 个候选"},"after":{"page":4,"rect":[0.49,0.616066,0.446923,0.243946],"id":"","reason":"多个存档","source":"待确认","vision":true,"mark":"a","projections":[["7C3B",0.8138],["7C3A",0.8042]],"review":"候选过于相似","local":"","localReason":"多个存档"}},{"page":8,"figure":"6a","id":"","rect":[0.516667,0.084496,0.42,0.263731],"evidence":"CARDO-R and BZDO-R (1KRH) superimposed.","target":true,"before":{"page":8,"rect":[0.522308,0.078559,0.414615,0.277023],"id":"","reason":"结构叠合","supplemental":false,"source":"结构叠合 · 9 个候选"},"after":{"page":8,"rect":[0.522308,0.078559,0.414615,0.277023],"id":"","reason":"结构叠合","source":"待确认","vision":true,"mark":"","projections":[["4WQM",0.786],["7C3B",0.7811],["1KRH",0.7883],["2PIA",0.7864],["7C3A",0.7815]],"review":"结构叠合","local":"","localReason":"结构叠合"}},{"page":8,"figure":"6b","id":"","rect":[0.503333,0.36359,0.433333,0.248368],"evidence":"CARDO-R and PDO-R (2PIA) superimposed.","target":true,"before":{"page":8,"rect":[0.506154,0.359716,0.425385,0.243946],"id":"","reason":"结构叠合","supplemental":false,"source":"结构叠合 · 9 个候选"},"after":{"page":8,"rect":[0.506154,0.359716,0.425385,0.243946],"id":"","reason":"结构叠合","source":"待确认","vision":true,"mark":"a","projections":[["4WQM",0.7784],["7C3B",0.776],["2PIA",0.7859],["1KRH",0.776],["7C3A",0.776]],"review":"结构叠合","local":"","localReason":"结构叠合"}}]},{"file":"G70.pdf","group":"G","doi":"10.1107/s2053230x21003289","title":"Engineering and crystal structure of a monomeric FLT3 ligand variant.","pages":7,"views":[{"page":2,"figure":"1b","id":"1ETE","rect":[0.546667,0.696454,0.38,0.135706],"evidence":"The overview of the FL dimer uses 1ETE according to Fig. 1b. Exclude the zoomed interface.","target":true,"after":{"page":2,"rect":[0.55,0.670408,0.384615,0.15948],"id":"","reason":"图注证据不足","source":"待确认","vision":true,"mark":"a","projections":[["1ETE",0.8165],["7NBI",0.7982]],"review":"候选过于相似","local":"","localReason":"图注证据不足"}},{"page":6,"figure":"4a","id":"","rect":[0.336667,0.322622,0.24,0.097299],"evidence":"Inset showing the twofold axis in the comparison between the modified ligand and wild type. The distinct crystal packing panel b is excluded.","target":true,"before":{"page":6,"rect":[0.333846,0.326639,0.242308,0.095098],"id":"","reason":"结构叠合","supplemental":false,"source":"结构叠合 · 4 个候选"},"after":{"page":6,"rect":[0.333846,0.326639,0.242308,0.095098],"id":"","reason":"结构叠合","source":"待确认","vision":true,"mark":"","projections":[["1ETE",0.7893],["7NBI",0.7931]],"review":"结构叠合","local":"","localReason":"结构叠合"}},{"page":6,"figure":"4a","id":"","rect":[0.343333,0.350787,0.58,0.466009],"evidence":"The main ribbon diagram superposes mutant and wild type and shows a receptor surface.","target":true}]},{"file":"H19.pdf","group":"H","doi":"10.7554/elife.87616","title":"Structure of the connexin-43 gap junction channel in a putative closed state.","pages":27,"views":[{"page":3,"figure":"1A","id":"7Z1T","rect":[0.08,0.087576,0.233333,0.221515],"evidence":"The 2.26 Å Cx43 gap junction in Fig. 1A is the digitonin GJC entry 7Z1T. The ribbons in density and the cylinders are separate views.","target":true},{"page":3,"figure":"1A","id":"7Z1T","rect":[0.343333,0.092727,0.16,0.200909],"evidence":"The 2.26 Å Cx43 gap junction in Fig. 1A is the digitonin GJC entry 7Z1T. The ribbons in density and the cylinders are separate views.","target":true},{"page":3,"figure":"1B","id":"7Z1T","rect":[0.083333,0.345152,0.233333,0.17],"evidence":"Fig. 1B shows the axial projections of the same digitonin GJC structure as in A.","target":true},{"page":3,"figure":"1B","id":"7Z1T","rect":[0.326667,0.360606,0.183333,0.139091],"evidence":"Fig. 1B shows the axial projections of the same digitonin GJC structure as in A.","target":true}]},{"file":"H20.pdf","group":"H","doi":"10.7554/elife.87178","title":"Structural and functional properties of the transporter SLC26A6 reveal mechanism of coupled anion exchange.","pages":25,"views":[{"page":6,"figure":"2B","id":"8OPQ","rect":[0.436667,0.087576,0.333333,0.203485],"evidence":"Model of human SLC26A6 dimer. Data availability assigns 8OPQ. A is density only.","target":true,"after":{"page":6,"rect":[0.434615,0.086156,0.346154,0.207962],"id":"8OPQ","reason":"","source":"三维投影与图注","vision":true,"mark":"c","projections":[["8OPQ",0.6904],["7CH1",0.6833]],"review":"","local":"","localReason":"图注证据不足"}},{"page":6,"figure":"2D","id":"","rect":[0.44,0.298788,0.33,0.229242],"evidence":"Full dimer comparison overlaid with another SLC26 structure. Subsequent domain zooms are excluded.","target":true,"after":{"page":6,"rect":[0.442308,0.300059,0.323077,0.219846],"id":"","reason":"结构叠合","source":"待确认","vision":true,"mark":"d","projections":[["7CH1",0.8351],["8OPQ",0.8253]],"review":"结构叠合","local":"","localReason":"结构叠合"}},{"k":"H20","page":4,"i":0,"rect":[0.457692,0.270351,0.2,0.10101],"id":"","kind":"other","evidence":"Experimental traces on a graph, with no 3D structure.","after":{"page":4,"rect":[0.457692,0.270351,0.2,0.10101],"id":"8OPQ","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["8OPQ",0.8573]],"review":"仅有一个候选","local":"8OPQ","localReason":""},"target":false},{"k":"H20","page":4,"i":1,"rect":[0.619231,0.484254,0.161538,0.118835],"id":"","kind":"other","evidence":"Experimental traces on a graph, with no 3D structure.","after":{"page":4,"rect":[0.619231,0.484254,0.161538,0.118835],"id":"8OPQ","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["8OPQ",0.6473]],"review":"仅有一个候选","local":"8OPQ","localReason":""},"target":false},{"k":"H20","page":9,"i":14,"rect":[0.088461,0.294118,0.138462,0.172311],"id":"8OPQ","kind":"partial","evidence":"Fig. 4D identifies the SLC26A6 ion-binding region.","after":{"page":9,"rect":[0.088461,0.294118,0.138462,0.172311],"id":"8OPQ","reason":"","source":"三维投影与图注","vision":true,"mark":"d","projections":[["8OPQ",0.7277],["7CH1",0.7172]],"review":"","local":"","localReason":"图注证据不足"},"target":false},{"k":"H20","page":11,"i":25,"rect":[0.065385,0.103981,0.123077,0.106952],"id":"8OPQ","kind":"partial","evidence":"Fig. 5A shows the SLC26A6 binding site with Arg404.","after":{"page":11,"rect":[0.065385,0.103981,0.123077,0.106952],"id":"8OPQ","reason":"","source":"存档记录","vision":true,"mark":"a","projections":[["8OPQ",0.7378]],"review":"仅有一个候选","local":"8OPQ","localReason":""},"target":false},{"k":"H20","page":11,"i":27,"rect":[0.334615,0.258467,0.230769,0.089127],"id":"","kind":"other","evidence":"Experimental traces on a graph, with no 3D structure.","after":{"page":11,"rect":[0.334615,0.258467,0.230769,0.089127],"id":"8OPQ","reason":"","source":"存档记录","vision":true,"mark":"g","projections":[["8OPQ",0.8135]],"review":"仅有一个候选","local":"8OPQ","localReason":""},"target":false},{"k":"H20","page":12,"i":29,"rect":[0.080769,0.395128,0.1,0.083185],"id":"","kind":"other","evidence":"Fig. 6 schematic of anion interactions.","after":{"page":12,"rect":[0.080769,0.395128,0.1,0.083185],"id":"8OPQ","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["8OPQ",0.5687]],"review":"仅有一个候选","local":"8OPQ","localReason":""},"target":false},{"k":"H20","page":12,"i":30,"rect":[0.080769,0.644682,0.1,0.083185],"id":"","kind":"other","evidence":"Fig. 6 schematic of anion interactions.","after":{"page":12,"rect":[0.080769,0.644682,0.1,0.083185],"id":"8OPQ","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["8OPQ",0.5338]],"review":"仅有一个候选","local":"8OPQ","localReason":""},"target":false}]},{"file":"H23.pdf","group":"H","doi":"10.7554/elife.85641","title":"Structural and functional properties of a plant NRAMP-related aluminum transporter.","pages":25,"views":[{"page":7,"figure":"2B","id":"8ONT","rect":[0.43,0.535758,0.213333,0.206061],"evidence":"Two orientations of SiNRAT with Nb1. Data availability links this complex to 8ONT. Panel A contains density maps.","target":true},{"page":7,"figure":"2B","id":"8ONT","rect":[0.636667,0.533182,0.186667,0.206061],"evidence":"Two orientations of SiNRAT with Nb1. Data availability links this complex to 8ONT. Panel A contains density maps.","target":true},{"page":8,"figure":"3A","id":"8ONT","rect":[0.063333,0.082424,0.213333,0.190606],"evidence":"Entire SiNRAT transporter without nanobody display. Same atomic model as Fig. 2.","target":true,"after":{"page":8,"rect":[0.065385,0.086156,0.215385,0.184195],"id":"","reason":"多结构比较","source":"待确认","vision":true,"mark":"a","projections":[["6D9W",0.7222],["8ONT",0.7369],["8E30",0.7004]],"review":"候选过于相似","local":"","localReason":"多结构比较"}},{"page":8,"figure":"3B","id":"","rect":[0.286667,0.082424,0.243333,0.190606],"evidence":"Superposition with DraNRAMP.","target":true,"after":{"page":8,"rect":[0.288462,0.080214,0.246154,0.190137],"id":"","reason":"结构叠合","source":"待确认","vision":true,"mark":"b","projections":[["6D9W",0.7278],["8ONT",0.7242],["8E30",0.6986]],"review":"结构叠合","local":"","localReason":"结构叠合"}},{"k":"H23","page":7,"i":0,"rect":[0.45,0.53773,0.361538,0.207962],"id":"8ONT","kind":"whole","evidence":"Ribbon views of SiNRAT with the same Nb1, Fig. 2B.","after":{"page":7,"rect":[0.45,0.53773,0.361538,0.207962],"id":"8ONT","reason":"","source":"存档记录","vision":true,"mark":"b","projections":[["8ONT",0.7525]],"review":"仅有一个候选","local":"8ONT","localReason":""},"target":false},{"k":"H23","page":7,"i":1,"rect":[0.088461,0.543672,0.184615,0.196078],"id":"8ONT","kind":"density","evidence":"Fig. 2A density of the complex. 8ONT was refined against this map.","after":{"page":7,"rect":[0.088461,0.543672,0.184615,0.196078],"id":"8ONT","reason":"","source":"存档记录","vision":true,"mark":"a","projections":[["8ONT",0.8809]],"review":"仅有一个候选","local":"8ONT","localReason":""},"target":false},{"k":"H23","page":7,"i":2,"rect":[0.273077,0.53773,0.176923,0.154486],"id":"8ONT","kind":"density","evidence":"Fig. 2A density of the complex. 8ONT was refined against this map.","after":{"page":7,"rect":[0.273077,0.53773,0.176923,0.154486],"id":"8ONT","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["8ONT",0.8752]],"review":"仅有一个候选","local":"8ONT","localReason":""},"target":false}]},{"file":"H25.pdf","group":"H","doi":"10.7554/elife.84006","title":"High-resolution structures with bound Mn2+ and Cd2+ map the metal import pathway in an Nramp transporter.","pages":35,"views":[{"page":5,"figure":"1A","id":"8E60","rect":[0.076667,0.077273,0.276667,0.229242],"evidence":"Occluded WT with Mn, paired with 8E60 in Data availability. The six cartoons in Fig. 2B omit four transmembrane helices.","target":true,"before":{"page":5,"rect":[0.080769,0.070707,0.258462,0.257873],"id":"","reason":"多个存档","supplemental":false,"source":"多个存档 · 12 个候选"},"after":{"page":5,"rect":[0.080769,0.070707,0.258462,0.257873],"id":"","reason":"多个存档","source":"待确认","vision":true,"mark":"","projections":[["8E6H",0.81],["8E5V",0.809],["8E5S",0.8081],["8E6I",0.8081],["8E60",0.8078]],"review":"候选未全部比对","local":"","localReason":"多个存档"}},{"page":11,"figure":"4A","id":"8E60","rect":[0.076667,0.085,0.263333,0.291061],"evidence":"Fig. 4a explicitly maps the residue networks to occluded WT with Mn, accession 8E60.","target":true,"before":{"page":11,"rect":[0.080769,0.070707,0.269231,0.245395],"id":"","reason":"多个存档","supplemental":false,"source":"多个存档 · 12 个候选"},"after":{"page":11,"rect":[0.080769,0.070707,0.269231,0.245395],"id":"","reason":"多个存档","source":"待确认","vision":true,"mark":"","projections":[["8E5S",0.7777],["8E60",0.7776],["8E6I",0.7774],["8E5V",0.776],["8E6H",0.7716]],"review":"候选未全部比对","local":"","localReason":"多个存档"}}]},{"file":"H28.pdf","group":"H","doi":"10.7554/elife.84302","title":"Structures of human dynein in complex with the lissencephaly 1 protein, LIS1.","pages":14,"views":[{"page":3,"figure":"1D","id":"","rect":[0.67,0.092727,0.246667,0.229242],"evidence":"Both dynein–LIS1 structures overlaid. Fig. 1B,C are density-only views.","target":true},{"page":3,"figure":"1E","id":"","rect":[0.073333,0.35803,0.27,0.293636],"evidence":"Overlay of human Phi dynein (5NVU) and the newly solved human complex.","target":true},{"page":3,"figure":"1F","id":"","rect":[0.66,0.35803,0.266667,0.293636],"evidence":"Superposed yeast (7MGM) and human complexes.","target":true}]},{"file":"H29.pdf","group":"H","doi":"10.7554/elife.75039","title":"Structural and functional insights of the human peroxisomal ABC transporter ALDP.","pages":11,"views":[{"page":2,"figure":"1D","id":"7VR1","rect":[0.06,0.285909,0.203333,0.224091],"evidence":"Two orientations of ALDP in the ligand-free state, linked to the new entry 7VR1 in Data availability.","target":true,"after":{"page":2,"rect":[0.065385,0.288176,0.230769,0.225787],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"d","projections":[["7VR1",0.8528]],"review":"仅有一个候选","local":"7VR1","localReason":""}},{"page":2,"figure":"1D","id":"7VR1","rect":[0.29,0.285909,0.163333,0.224091],"evidence":"Two orientations of ALDP in the ligand-free state, linked to the new entry 7VR1 in Data availability.","target":true,"before":{"page":2,"rect":[0.317692,0.282828,0.177692,0.224599],"id":"7VR1","reason":"","supplemental":false,"source":"存档记录"},"after":{"page":2,"rect":[0.317692,0.282828,0.177692,0.224599],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["7VR1",0.8573]],"review":"仅有一个候选","local":"7VR1","localReason":""}},{"page":3,"figure":"2A","id":"","rect":[0.073333,0.32197,0.276667,0.301364],"evidence":"The pairwise structural alignments of ALDP states in Fig. 2A require multiple structures.","target":true,"after":{"page":3,"rect":[0.103846,0.317885,0.253846,0.30303],"id":"","reason":"图注证据不足","source":"待确认","vision":true,"mark":"","projections":[["7VR1",0.825]],"review":"仅有一个候选","local":"","localReason":"图注证据不足"}},{"page":3,"figure":"2A","id":"","rect":[0.36,0.32197,0.233333,0.301364],"evidence":"The pairwise structural alignments of ALDP states in Fig. 2A require multiple structures.","target":true,"after":{"page":3,"rect":[0.365385,0.317885,0.3,0.308972],"id":"","reason":"图注证据不足","source":"待确认","vision":true,"mark":"","projections":[["7VR1",0.8087]],"review":"仅有一个候选","local":"","localReason":"图注证据不足"}},{"k":"H29","page":5,"i":8,"rect":[0.711538,0.074272,0.161538,0.237671],"id":"","kind":"unclear","evidence":"Fig. 3B shows mutations on ALDP but does not identify which of the states illustrated in this figure was used for mapping.","after":{"page":5,"rect":[0.711538,0.074272,0.161538,0.237671],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"a","projections":[["7VR1",0.7136]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":9,"rect":[0.719231,0.686275,0.161538,0.130719],"id":"7SHM","kind":"partial","evidence":"Fig. 3D, ATP-bound column. Fig. 2A and data availability assign these three states.","after":{"page":5,"rect":[0.719231,0.686275,0.161538,0.130719],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["7VR1",0.6591]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":10,"rect":[0.065385,0.062389,0.207692,0.255496],"id":"","kind":"multi","evidence":"Fig. 3A, comparison of apo and ATP-bound states.","after":{"page":5,"rect":[0.065385,0.062389,0.207692,0.255496],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"a","projections":[["7VR1",0.7787]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":11,"rect":[0.288462,0.151515,0.153846,0.160428],"id":"","kind":"multi","evidence":"Fig. 3A, comparison of apo and ATP-bound states.","after":{"page":5,"rect":[0.288462,0.151515,0.153846,0.160428],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["7VR1",0.7326]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":12,"rect":[0.457692,0.074272,0.261538,0.243613],"id":"","kind":"unclear","evidence":"Fig. 3B shows mutations on ALDP but does not identify which of the states illustrated in this figure was used for mapping.","after":{"page":5,"rect":[0.457692,0.074272,0.261538,0.243613],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"b","projections":[["7VR1",0.7129]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":13,"rect":[0.696154,0.383244,0.176923,0.130719],"id":"7SHM","kind":"partial","evidence":"Fig. 3D, ATP-bound column. Fig. 2A and data availability assign these three states.","after":{"page":5,"rect":[0.696154,0.383244,0.176923,0.130719],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["7VR1",0.7461]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":14,"rect":[0.565385,0.567439,0.161538,0.071301],"id":"7VZB","kind":"partial","evidence":"Fig. 3D, C22:0-CoA-bound column. Fig. 2A and data availability assign these three states.","after":{"page":5,"rect":[0.565385,0.567439,0.161538,0.071301],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["7VR1",0.7053]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":15,"rect":[0.519231,0.353535,0.184615,0.154486],"id":"7VZB","kind":"partial","evidence":"Fig. 3D, C22:0-CoA-bound column. Fig. 2A and data availability assign these three states.","after":{"page":5,"rect":[0.519231,0.353535,0.184615,0.154486],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["7VR1",0.7359]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":16,"rect":[0.326923,0.430778,0.115385,0.077243],"id":"7VR1","kind":"partial","evidence":"Fig. 3D, apo column. Fig. 2A and data availability assign these three states.","after":{"page":5,"rect":[0.326923,0.430778,0.115385,0.077243],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["7VR1",0.6632]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":17,"rect":[0.534615,0.686275,0.169231,0.130719],"id":"7VZB","kind":"partial","evidence":"Fig. 3D, C22:0-CoA-bound column. Fig. 2A and data availability assign these three states.","after":{"page":5,"rect":[0.534615,0.686275,0.169231,0.130719],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["7VR1",0.6406]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false},{"k":"H29","page":5,"i":18,"rect":[0.35,0.7041,0.161538,0.112894],"id":"7VR1","kind":"partial","evidence":"Fig. 3D, apo column. Fig. 2A and data availability assign these three states.","after":{"page":5,"rect":[0.35,0.7041,0.161538,0.112894],"id":"7VR1","reason":"","source":"存档记录","vision":true,"mark":"","projections":[["7VR1",0.6092]],"review":"仅有一个候选","local":"7VR1","localReason":""},"target":false}]}],"result":{"before":"3f4d2a2afb60027cf0df85cdbf5343ed32080ae04d1acf14548d605f85f0d9db","current":"c64ccb0bde67ba1f01232fb69a18f49e8b645d36141d784e460ead4cb700e2aa","groups":{"all":{"baseline":{"papers":14,"papersWithLabels":13,"papersWithHit":2,"total":46,"known":30,"unknown":16,"found":15,"foundKnown":9,"assigned":2,"correct":2,"wrong":0,"unsupported":0,"coverage":4.3,"verifiedCoverage":6.7,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":6.7,"bounds":{"endToEnd":{"low":0,"high":16.1,"valid":5000},"confirmedOfAllLinks":null},"byPaper":[{"file":"G58.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G63.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":25,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":25},{"file":"G65.pdf","total":3,"known":1,"unknown":2,"found":2,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G66.pdf","total":1,"known":1,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G67.pdf","total":4,"known":1,"unknown":3,"found":1,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G68.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G69.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G70.pdf","total":3,"known":1,"unknown":2,"found":1,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H19.pdf","total":4,"known":4,"unknown":0,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H20.pdf","total":2,"known":1,"unknown":1,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H23.pdf","total":4,"known":3,"unknown":1,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H25.pdf","total":2,"known":2,"unknown":0,"found":2,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H28.pdf","total":3,"known":0,"unknown":3,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":null,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":null},{"file":"H29.pdf","total":4,"known":2,"unknown":2,"found":1,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":50,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":50}]},"local":{"papers":14,"papersWithLabels":13,"papersWithHit":3,"total":46,"known":30,"unknown":16,"found":32,"foundKnown":21,"assigned":4,"correct":4,"wrong":0,"unsupported":0,"coverage":8.7,"verifiedCoverage":13.3,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":13.3,"bounds":{"endToEnd":{"low":0,"high":32.3,"valid":5000},"confirmedOfAllLinks":null},"byPaper":[{"file":"G58.pdf","total":4,"known":4,"unknown":0,"found":4,"foundKnown":4,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G63.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":25,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":25},{"file":"G65.pdf","total":3,"known":1,"unknown":2,"found":3,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G66.pdf","total":1,"known":1,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G67.pdf","total":4,"known":1,"unknown":3,"found":3,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100},{"file":"G68.pdf","total":4,"known":4,"unknown":0,"found":4,"foundKnown":4,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G69.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G70.pdf","total":3,"known":1,"unknown":2,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H19.pdf","total":4,"known":4,"unknown":0,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H20.pdf","total":2,"known":1,"unknown":1,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H23.pdf","total":4,"known":3,"unknown":1,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H25.pdf","total":2,"known":2,"unknown":0,"found":2,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H28.pdf","total":3,"known":0,"unknown":3,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":null,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":null},{"file":"H29.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":2,"correct":2,"wrong":0,"unsupported":0,"coverage":50,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100}]},"assisted":{"papers":14,"papersWithLabels":13,"papersWithHit":5,"total":46,"known":30,"unknown":16,"found":32,"foundKnown":21,"assigned":7,"correct":6,"wrong":1,"unsupported":0,"coverage":15.2,"verifiedCoverage":23.3,"identifiablePrecision":85.7,"confirmedOfAllLinks":85.7,"endToEnd":20,"bounds":{"endToEnd":{"low":6.1,"high":40,"valid":5000},"confirmedOfAllLinks":{"low":62.5,"high":100,"valid":4986}},"byPaper":[{"file":"G58.pdf","total":4,"known":4,"unknown":0,"found":4,"foundKnown":4,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G63.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":25,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":25},{"file":"G65.pdf","total":3,"known":1,"unknown":2,"found":3,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G66.pdf","total":1,"known":1,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G67.pdf","total":4,"known":1,"unknown":3,"found":3,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100},{"file":"G68.pdf","total":4,"known":4,"unknown":0,"found":4,"foundKnown":4,"assigned":2,"correct":1,"wrong":1,"unsupported":0,"coverage":50,"verifiedCoverage":50,"identifiablePrecision":50,"confirmedOfAllLinks":50,"endToEnd":25},{"file":"G69.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G70.pdf","total":3,"known":1,"unknown":2,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H19.pdf","total":4,"known":4,"unknown":0,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H20.pdf","total":2,"known":1,"unknown":1,"found":2,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":50,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100},{"file":"H23.pdf","total":4,"known":3,"unknown":1,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H25.pdf","total":2,"known":2,"unknown":0,"found":2,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H28.pdf","total":3,"known":0,"unknown":3,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":null,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":null},{"file":"H29.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":2,"correct":2,"wrong":0,"unsupported":0,"coverage":50,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100}]},"diagnostic":{"inCandidates":20,"pending":14,"offered":14,"inPending":13,"firstCorrect":4}},"G":{"baseline":{"papers":8,"papersWithLabels":8,"papersWithHit":1,"total":27,"known":18,"unknown":9,"found":12,"foundKnown":6,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":3.7,"verifiedCoverage":5.6,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":5.6,"bounds":{"endToEnd":{"low":0,"high":15,"valid":5000},"confirmedOfAllLinks":null},"byPaper":[{"file":"G58.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G63.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":25,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":25},{"file":"G65.pdf","total":3,"known":1,"unknown":2,"found":2,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G66.pdf","total":1,"known":1,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G67.pdf","total":4,"known":1,"unknown":3,"found":1,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G68.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G69.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G70.pdf","total":3,"known":1,"unknown":2,"found":1,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0}]},"local":{"papers":8,"papersWithLabels":8,"papersWithHit":2,"total":27,"known":18,"unknown":9,"found":22,"foundKnown":15,"assigned":2,"correct":2,"wrong":0,"unsupported":0,"coverage":7.4,"verifiedCoverage":11.1,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":11.1,"bounds":{"endToEnd":{"low":0,"high":27.8,"valid":5000},"confirmedOfAllLinks":null},"byPaper":[{"file":"G58.pdf","total":4,"known":4,"unknown":0,"found":4,"foundKnown":4,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G63.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":25,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":25},{"file":"G65.pdf","total":3,"known":1,"unknown":2,"found":3,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G66.pdf","total":1,"known":1,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G67.pdf","total":4,"known":1,"unknown":3,"found":3,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100},{"file":"G68.pdf","total":4,"known":4,"unknown":0,"found":4,"foundKnown":4,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G69.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G70.pdf","total":3,"known":1,"unknown":2,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0}]},"assisted":{"papers":8,"papersWithLabels":8,"papersWithHit":3,"total":27,"known":18,"unknown":9,"found":22,"foundKnown":15,"assigned":4,"correct":3,"wrong":1,"unsupported":0,"coverage":14.8,"verifiedCoverage":22.2,"identifiablePrecision":75,"confirmedOfAllLinks":75,"endToEnd":16.7,"bounds":{"endToEnd":{"low":4,"high":31.6,"valid":5000},"confirmedOfAllLinks":{"low":50,"high":100,"valid":4877}},"byPaper":[{"file":"G58.pdf","total":4,"known":4,"unknown":0,"found":4,"foundKnown":4,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G63.pdf","total":4,"known":4,"unknown":0,"found":1,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":25,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":25},{"file":"G65.pdf","total":3,"known":1,"unknown":2,"found":3,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G66.pdf","total":1,"known":1,"unknown":0,"found":1,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G67.pdf","total":4,"known":1,"unknown":3,"found":3,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100},{"file":"G68.pdf","total":4,"known":4,"unknown":0,"found":4,"foundKnown":4,"assigned":2,"correct":1,"wrong":1,"unsupported":0,"coverage":50,"verifiedCoverage":50,"identifiablePrecision":50,"confirmedOfAllLinks":50,"endToEnd":25},{"file":"G69.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"G70.pdf","total":3,"known":1,"unknown":2,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0}]},"diagnostic":{"inCandidates":14,"pending":11,"offered":11,"inPending":10,"firstCorrect":4}},"H":{"baseline":{"papers":6,"papersWithLabels":5,"papersWithHit":1,"total":19,"known":12,"unknown":7,"found":3,"foundKnown":3,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":5.3,"verifiedCoverage":8.3,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":8.3,"bounds":{"endToEnd":{"low":0,"high":28.6,"valid":5000},"confirmedOfAllLinks":null},"byPaper":[{"file":"H19.pdf","total":4,"known":4,"unknown":0,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H20.pdf","total":2,"known":1,"unknown":1,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H23.pdf","total":4,"known":3,"unknown":1,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H25.pdf","total":2,"known":2,"unknown":0,"found":2,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H28.pdf","total":3,"known":0,"unknown":3,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":null,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":null},{"file":"H29.pdf","total":4,"known":2,"unknown":2,"found":1,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":25,"verifiedCoverage":50,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":50}]},"local":{"papers":6,"papersWithLabels":5,"papersWithHit":1,"total":19,"known":12,"unknown":7,"found":10,"foundKnown":6,"assigned":2,"correct":2,"wrong":0,"unsupported":0,"coverage":10.5,"verifiedCoverage":16.7,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":16.7,"bounds":{"endToEnd":{"low":0,"high":57.1,"valid":5000},"confirmedOfAllLinks":null},"byPaper":[{"file":"H19.pdf","total":4,"known":4,"unknown":0,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H20.pdf","total":2,"known":1,"unknown":1,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H23.pdf","total":4,"known":3,"unknown":1,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H25.pdf","total":2,"known":2,"unknown":0,"found":2,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H28.pdf","total":3,"known":0,"unknown":3,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":null,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":null},{"file":"H29.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":2,"correct":2,"wrong":0,"unsupported":0,"coverage":50,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100}]},"assisted":{"papers":6,"papersWithLabels":5,"papersWithHit":2,"total":19,"known":12,"unknown":7,"found":10,"foundKnown":6,"assigned":3,"correct":3,"wrong":0,"unsupported":0,"coverage":15.8,"verifiedCoverage":25,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":25,"bounds":{"endToEnd":{"low":0,"high":72.7,"valid":5000},"confirmedOfAllLinks":null},"byPaper":[{"file":"H19.pdf","total":4,"known":4,"unknown":0,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H20.pdf","total":2,"known":1,"unknown":1,"found":2,"foundKnown":1,"assigned":1,"correct":1,"wrong":0,"unsupported":0,"coverage":50,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100},{"file":"H23.pdf","total":4,"known":3,"unknown":1,"found":2,"foundKnown":1,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H25.pdf","total":2,"known":2,"unknown":0,"found":2,"foundKnown":2,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":0,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":0},{"file":"H28.pdf","total":3,"known":0,"unknown":3,"found":0,"foundKnown":0,"assigned":0,"correct":0,"wrong":0,"unsupported":0,"coverage":0,"verifiedCoverage":null,"identifiablePrecision":null,"confirmedOfAllLinks":null,"endToEnd":null},{"file":"H29.pdf","total":4,"known":2,"unknown":2,"found":4,"foundKnown":2,"assigned":2,"correct":2,"wrong":0,"unsupported":0,"coverage":50,"verifiedCoverage":100,"identifiablePrecision":100,"confirmedOfAllLinks":100,"endToEnd":100}]},"diagnostic":{"inCandidates":6,"pending":3,"offered":3,"inPending":3,"firstCorrect":0}}},"allLinks":{"local":{"assigned":28,"correct":13,"wrong":6,"unsupported":9,"confirmedOfAllLinks":46.4,"identifiablePrecision":68.4,"interval":{"low":28.6,"high":100,"valid":4998}},"assisted":{"assigned":37,"correct":16,"wrong":7,"unsupported":14,"confirmedOfAllLinks":43.2,"identifiablePrecision":69.6,"interval":{"low":33.3,"high":72.2,"valid":4998}},"added":{"assigned":9,"correct":3,"wrong":1,"unsupported":5,"confirmedOfAllLinks":33.3,"identifiablePrecision":75,"interval":{"low":0,"high":100,"valid":4812}}},"scan":{"pages":204,"regions":200,"withMark":41,"matched":190,"multiple":137,"projections":489,"coordinates":42}}}
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      { papers, result } = JSON.parse($('data').textContent)
+    let group = 'all',
+      mode = location.hash === '#links' ? 'links' : 'targets'
+    const el = (tag, text = '', cls = '') => {
+      const n = document.createElement(tag)
+      n.textContent = text
+      n.className = cls
+      return n
+    }
+    function press(button, flag) {
+      button.setAttribute('aria-pressed', String(flag))
+    }
+    for (const id of ['targets', 'links'])
+      $(id).onclick = () => {
+        mode = id
+        $('filter').value = ''
+        $('search').value = ''
+        list()
+      }
+    function draw() {
+      for (const b of $('groups').children) press(b, b.dataset.set === group)
+      const a = result.groups[group],
+        s = a.assisted
+      $('flow').replaceChildren()
+      for (const [name, n] of [
+        ['有唯一参考', s.known],
+        ['成功定位', s.foundKnown],
+        ['自动给出编号', s.assigned],
+        ['编号正确', s.correct]
+      ]) {
+        const box = el('div', '', 'stat')
+        box.append(el('b', n), el('span', name))
+        $('flow').append(box)
+      }
+      $('rates').replaceChildren()
+      for (const [name, o] of [
+        ['旧版', a.baseline],
+        ['新版 · 本地识别', a.local],
+        ['新版 · 加入三维比对', s]
+      ]) {
+        const row = el('div', '', 'rate'),
+          track = el('div', '', 'track'),
+          bar = el('span')
+        bar.style.width = o.endToEnd + '%'
+        track.append(bar)
+        const score = el('div', o.correct + ' / ' + o.known, 'value')
+        score.append(el('b', o.endToEnd.toFixed(1) + '%'))
+        row.append(el('span', name), track, score)
+        $('rates').append(row)
+      }
+      const bounds = s.bounds.endToEnd
+      $('confidence').textContent =
+        '三维比对后，按论文重采样的 95% 区间为 ' + bounds.low + '% 至 ' + bounds.high + '%'
+      $('goal').textContent = '达到 90% 还差 ' + (Math.ceil(s.known * 0.9) - s.correct) + ' 个正确关联'
+      const d = a.diagnostic
+      $('pendingNote').textContent =
+        '复查未命中的视图发现，' +
+        (s.known - s.foundKnown) +
+        ' 个没定位到，' +
+        s.wrong +
+        ' 个编号有误，' +
+        d.pending +
+        ' 个停在待确认。后者中有 ' +
+        d.inPending +
+        ' 个的正确编号已在投影候选里。若对其中有候选的 ' +
+        d.offered +
+        ' 个一律选第一名，只能再答对 ' +
+        d.firstCorrect +
+        ' 个。'
+      list()
+    }
+    const states = {
+      miss: '未检出',
+      pending: '待确认',
+      hit: '编号正确',
+      wrong: '编号不符',
+      unknown: '无唯一参考'
+    }
+    const state = (t) =>
+      !t.id
+        ? 'unknown'
+        : !t.after
+          ? 'miss'
+          : !t.after.id
+            ? 'pending'
+            : t.after.id === t.id
+              ? 'hit'
+              : 'wrong'
+    const code = (v, k = 'id') => (v ? v[k] || '待确认' : '未检出')
+    function list() {
+      press($('targets'), mode === 'targets')
+      press($('links'), mode === 'links')
+      $('papers').replaceChildren()
+      const q = $('search').value.trim().toLowerCase()
+      let count = 0,
+        total = 0
+      for (const p of papers) {
+        if (group !== 'all' && p.group !== group) continue
+        const all = p.views.filter((t) => (mode === 'targets' ? t.target : t.after?.id))
+        total += all.length
+        const rows = all.filter(
+          (t) =>
+            (!$('filter').value || state(t) === $('filter').value) &&
+            [
+              p.title,
+              p.doi,
+              t.id,
+              t.figure,
+              t.after?.id,
+              t.before?.id,
+              t.evidence,
+              t.after?.reason,
+              t.after?.review
+            ]
+              .join(' ')
+              .toLowerCase()
+              .includes(q)
+        )
+        if (!rows.length) continue
+        count += rows.length
+        const detail = el('details'),
+          summary = el('summary', p.title)
+        summary.append(
+          el(
+            'small',
+            p.file.slice(0, -4) +
+              ' · ' +
+              rows.length +
+              ' 个视图 · ' +
+              rows.filter((t) => state(t) === 'hit').length +
+              ' 个命中'
+          )
+        )
+        const link = el('a', p.doi + ' ↗', 'source')
+        link.href = 'https://doi.org/' + p.doi
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        detail.append(summary, link)
+        for (const t of rows) {
+          const b = el('article'),
+            a = t.after
+          b.append(
+            el('strong', '第 ' + t.page + ' 页' + (t.figure ? ' · 图 ' + t.figure : '')),
+            el('span', states[state(t)], 'tag ' + state(t))
+          )
+          const codes = ['参考 ' + (t.id || '无唯一编号')]
+          if (t.target) codes.push('旧版 ' + code(t.before))
+          codes.push('本地 ' + code(a, 'local'), '比对后 ' + code(a))
+          b.append(el('p', codes.join('　'), 'code'), el('p', t.evidence))
+          if (a) {
+            const reasons = [a.source, a.reason, a.mark ? '子图 OCR ' + a.mark : '', a.review].filter(
+              Boolean
+            )
+            b.append(el('p', reasons.join(' · ')))
+            if (a.projections?.length)
+              b.append(
+                el(
+                  'p',
+                  '三维轮廓　' +
+                    a.projections.map(([id, f]) => id + ' ' + (100 * f).toFixed(1) + '%').join('　')
+                )
+              )
+          }
+          detail.append(b)
+        }
+        $('papers').append(detail)
+      }
+      $('shown').textContent = '显示 ' + count + ' / ' + total + ' 个视图'
+      $('expand').disabled = !count
+      for (const d of $('papers').children) d.open = count <= 8
+      toggle()
+    }
+    function toggle() {
+      $('expand').textContent = $('papers').querySelector('details:not([open])')
+        ? '全部展开'
+        : '全部收起'
+    }
+    $('expand').onclick = () => {
+      const open = !!$('papers').querySelector('details:not([open])')
+      for (const d of $('papers').children) d.open = open
+      toggle()
+    }
+    $('papers').addEventListener('toggle', toggle, true)
+    $('filter').onchange = list
+    $('search').oninput = list
+    for (const b of $('groups').children)
+      b.onclick = () => {
+        group = b.dataset.set
+        draw()
+      }
+    for (let i = 0; i < 37; i++)
+      $('strip').append(el('span', '', i < 16 ? '' : i < 23 ? 'wrong' : 'unknown'))
+    $('download').onclick = () => {
+      const a = el('a'),
+        url = URL.createObjectURL(new Blob([$('data').textContent], { type: 'application/json' }))
+      a.download = 'FigOrbit-vision-study.json'
+      a.href = url
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    }
+    draw()
+  </script>
+</html>
