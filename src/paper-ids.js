@@ -11,6 +11,7 @@ import {
   stateMatch,
   tableModels
 } from './paper-evidence.js'
+import { nearbyMark } from './paper-glyphs.js'
 import { deposits } from './deposits.js'
 import { findIds, normalizeId } from './pdb.js'
 
@@ -248,12 +249,24 @@ function aliasIndex(pages) {
         // A plural list can be truncated by intervening citations. Its first
         // code is not an alias for the protein being compared in this panel.
         if (/\bPDB\s+(?:entries|IDs|codes|accessions|structures)\b/i.test(part.text)) continue
+        if (
+          /\b(?:from|using|taken from|borrowed from|docked into|ligand of|substituted from)\s+(?:the\s+)?PDB\b/i.test(
+            part.text
+          )
+        )
+          continue
         const before = part.text
           .split(/\bPDB\b/i)[0]
           .split(/[.;]\s+/)
           .at(-1)
         const tokens = [...names(before)]
-        if (tokens.length !== 1) continue
+        if (
+          tokens.length !== 1 ||
+          /\b(?:with that|versus|compared (?:with|to)|comparison (?:with|to)|as (?:in|seen in)|from the|corresponding to|similar to)\b/i.test(
+            before
+          )
+        )
+          continue
         const token = tokens[0]
         if (!index.has(token)) index.set(token, [])
         index
@@ -325,7 +338,7 @@ export function paperIndex(pages) {
   for (const page of pages) {
     const items = page.items.filter((t) => t.text?.trim()).map((t) => ({ ...t, text: clean(t.text) }))
     const text = clean(items.map((t) => t.text).join(' '))
-    const lines = layout(items)
+    const lines = layout(items, 1.42)
     stored.push(...frontReferences(lines, page.number, text))
     const codes = records(text, page.number, '本页提及')
     const described = [...depositModels(text, page.number), ...stateModels(text, page.number)]
@@ -353,7 +366,7 @@ export function paperIndex(pages) {
     document = dedup([...depositsOnly, ...all])
   const known = new Set(document.map((row) => row.id)),
     aliases = aliasIndex(byPage)
-  return (number, rect) => {
+  return (number, rect, optical = {}) => {
     const p = byPage.get(number)
     if (!p)
       return {
@@ -365,11 +378,33 @@ export function paperIndex(pages) {
         caption: '',
         figure: ''
       }
-    const cap = nearest(p, rect),
-      part = subfigure(p, cap, rect)
+    const cap = nearest(p, rect)
+    let part = subfigure(p, cap, rect)
+    let mark
+    if (!part && optical.labels?.length && cap) {
+      const byLabel = new Map(
+        cap.parts.filter((q) => q.label && !q.end).map((q) => [q.label.toLowerCase(), q])
+      )
+      if (byLabel.size >= 2) {
+        mark = nearbyMark(optical.labels, rect, [...byLabel.keys()])
+        if (mark) part = { ...byLabel.get(mark.text), label: mark.text }
+      }
+    }
     const figure = cap ? cap.label + (part?.label || '') : ''
     const caption = part?.text || cap?.text || ''
     const local = localCodes(p, rect, known)
+    for (const g of optical.labels || []) {
+      if (
+        !known.has(g.text) ||
+        g.x < rect[0] ||
+        g.x + g.w > rect[0] + rect[2] ||
+        g.y < rect[1] - 35 ||
+        g.y > rect[1] + rect[3]
+      )
+        continue
+      if (!local.some((m) => m.id === g.text))
+        local.push(mention(g.text, '图内识别 · ' + g.text, number, '图内编号 OCR'))
+    }
     const panel =
       part && !(part.range && compare.test(cap.text))
         ? records(part.text, number, '图 ' + figure + ' 图注')
@@ -420,7 +455,28 @@ export function paperIndex(pages) {
           Number(a.snippet.toLowerCase().includes(state))
       )
     const related = dedup(matches)
+    // Restrict OCR words to the current view. A candidate label must
+    // independently occur in the text layer, with an unambiguous mapping.
+    const printed = (optical.labels || []).filter(
+      (t) =>
+        t.word &&
+        t.x + t.w * 0.5 >= rect[0] &&
+        t.x + t.w * 0.5 <= rect[0] + rect[2] &&
+        t.y >= rect[1] - Math.min(45, rect[3] * 0.22) &&
+        t.y < rect[1] + rect[3]
+    )
+    const lookup = new Set(printed.map((t) => t.word.toLowerCase()))
+    const visual = []
+    for (const [name, entries] of aliases)
+      if (lookup.has(name.toLowerCase())) {
+        for (const row of entries)
+          if (depositIds.has(row.id)) visual.push({ ...row, source: '图内蛋白名 OCR · ' + name })
+      }
+    for (const model of models)
+      if (model.label && lookup.has(model.label.toLowerCase()) && depositIds.has(model.record.id))
+        visual.push({ ...model.record, source: '图内标签 OCR · ' + model.label })
     const classes = cap ? stateMatch(models, p, rect, caption) : []
+    if (!local.length && !panel.length) classes.push(...visual)
     const sameCaption =
       !part && cap && !compare.test(cap.text) && !/template|reference|previously/i.test(cap.text)
         ? captionIds.filter(
@@ -467,6 +523,10 @@ export function paperIndex(pages) {
       /\b(?:superimpos\w*|superpos\w*|overla(?:y(?:s|ed)?|id)(?! (?:a )?(?:density|map))|aligned (?:to|with)|combined model|composite model)\b/i
     const prediction =
       /\b(?:AlphaFold\d*|predicted (?:protein )?(?:structure|model)|(?:MD|molecular dynamics) simulations?|schematic model|homology model|docking model|variability analysis|conformational dynamics)\b/i
+    const competingStates =
+      !!mark &&
+      depositIds.size > 1 &&
+      /(?:\bleft\b.*\bright\b|\bstate\s*\d\b|\bclass\s*\d\b.*\bclass\s*\d\b)/i.test(caption)
     const composite = [...composites].some((name) => (cap?.text || '').toLowerCase().includes(name))
     const variants = !part && /\bwild[ -]type\b/i.test(caption) && /\bmutant\b/i.test(caption)
     const mixed =
@@ -487,6 +547,11 @@ export function paperIndex(pages) {
       )
     const unsupported =
       combined ||
+      competingStates ||
+      (!!mark && depositIds.size > 1 && !direct.length && captionIds.length > 0 && !panel.length) ||
+      /\b(?:model of .{1,34}oligomerization|oligomeric states of|proposed mechanism)\b/i.test(
+        cap?.text || ''
+      ) ||
       secondary ||
       overlay.test(heading) ||
       variants ||
@@ -511,8 +576,45 @@ export function paperIndex(pages) {
       )
         candidates = declared.size ? depositsOnly : []
     }
+    // A stray reference in another subfigure must not become a paper-wide
+    // label. At the same time a local "Left: ... (PDB ID: ...)" takes
+    // precedence over the newly deposited entry.
+    if (
+      optical.vision &&
+      !part &&
+      cap &&
+      !direct.length &&
+      captionIds.length &&
+      !captionIds.some((t) => t.id === candidates[0]?.id) &&
+      !related.length
+    )
+      candidates = []
+    if (
+      optical.vision &&
+      !part &&
+      cap &&
+      !direct.length &&
+      captionIds.length === 1 &&
+      !comparison &&
+      /\b(?:Left|Right)\s*:\s*.{0,145}\b(?:cryo-?EM|crystal|structure of)\b.{0,155}\bPDB/i.test(
+        caption
+      ) &&
+      !/template|reference model|similar to|using (?:the )?(?:structure|model)/i.test(caption)
+    ) {
+      candidates = captionIds
+    }
+    if (
+      mark &&
+      candidates.length &&
+      !direct.length &&
+      depositIds.size > 1 &&
+      /pocket|close[- ]?up|electrostatic/i.test(caption)
+    )
+      candidates = []
     const incompatible =
-      !direct.length && candidates.length === 1 && conflicts(context, candidates[0].snippet)
+      !direct.length &&
+      candidates.length === 1 &&
+      conflicts(context, candidates[0].snippet, candidates[0].source === '首页 PDB 记录')
     const winner =
       !incompatible && !unsupported && (!differentSubjects || local.length) && candidates.length === 1
         ? candidates[0]
@@ -550,6 +652,20 @@ export function paperIndex(pages) {
     return {
       ...(winner || { id: '', page: number, source: choices.length ? '待确认' : '无编号', snippet: '' }),
       choices,
+      deposits: depositsOnly.map((m) => m.id),
+      captionIds: captionIds.map((m) => m.id),
+      blocked: !!(
+        unsupported ||
+        differentSubjects ||
+        local.length > 1 ||
+        direct.length > 1 ||
+        incompatible
+      ),
+      mark: mark?.text || '',
+      heading,
+      multiple: !!(cap?.parts.length > 1 && !part),
+      direct: !!direct.length,
+
       reason,
       caption,
       figure

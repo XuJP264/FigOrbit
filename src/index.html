@@ -433,6 +433,11 @@
               <span id="paperStats"></span>
             </h2>
             <p id="paperHint">正在读取页面与图注…</p>
+            <button id="paperCompare" class="outline" disabled type="button">
+              <i data-lucide="layers"></i>
+              <span>联网比对候选 PDB</span>
+            </button>
+            <p id="paperCompareInfo" role="status">用三维投影核对候选。仅发送编号到 RCSB。</p>
             <div id="paperFilters" hidden>
               <button data-filter="all" aria-pressed="true">全部</button>
               <button data-filter="linked" aria-pressed="false">已关联</button>
@@ -447,7 +452,7 @@
             </button>
             <p>
               <i data-lucide="lock-keyhole"></i>
-              PDF 留在本机。点击未内置的结构时，仅用编号向 RCSB 请求坐标。
+              PDF 和截图留在本机。点击结构或联网比对时，仅用 PDB 编号请求坐标。
             </p>
           </div>
         </aside>
@@ -510,6 +515,7 @@
         <form id="paperEvidence" hidden>
           <b id="paperReason"></b>
           <p id="paperSnippet"></p>
+          <div id="paperRanking" hidden></div>
           <div id="paperChoices"></div>
           <div class="paper-submit">
             <input

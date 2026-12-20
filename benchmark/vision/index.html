@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FigOrbit · 14 篇真实论文盲测</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      font:
+        15px/1.65 'Segoe UI',
+        system-ui,
+        sans-serif;
+      color: #172644;
+      background: #f5f6fa;
+      --violet: #5949cf;
+      --muted: #51617b;
+      --line: #e0e4ee;
+    }
+    body,
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    a {
+      color: #5143bd;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    nav,
+    main {
+      width: min(1104px, 94%);
+      margin: auto;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+    nav,
+    .row,
+    .controls,
+    .numbers,
+    .caption {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding: 13px 0;
+      font-size: 14px;
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 760;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #172644;
+      margin-right: auto;
+    }
+    main {
+      padding: 38px 0 56px;
+    }
+    .kicker {
+      color: var(--violet);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: clamp(25px, 3vw, 36px);
+      letter-spacing: -0.04em;
+      line-height: 1.42;
+      margin: 4px 0 9px;
+    }
+    .lead {
+      max-width: 890px;
+      color: var(--muted);
+    }
+    .sheet,
+    .links {
+      padding: 24px;
+      border: 1px solid #dfe3f0;
+      margin-top: 21px;
+      border-radius: 18px;
+      background: white;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.025em;
+    }
+    .row {
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      font-size: 14px;
+      border-radius: 8px;
+      padding: 7px 12px;
+      border: 1px solid #d9def0;
+      background: white;
+      min-width: 0;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      border-color: var(--violet);
+    }
+    button:focus-visible,
+    select:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #a29bed;
+    }
+    button[aria-pressed='true'] {
+      background: var(--violet);
+      color: white;
+      border-color: var(--violet);
+    }
+    #groups {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    #groups button {
+      padding: 5px 10px;
+      font-size: 13px;
+    }
+    .numbers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .stat {
+      padding: 15px 17px;
+      background: #f4f6fb;
+      border-radius: 11px;
+      display: grid;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .stat b {
+      font-size: 28px;
+      line-height: 1.1;
+      color: #1c2e50;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat:last-child {
+      background: #e4f6f0;
+    }
+    .stat:last-child b {
+      color: #05654f;
+    }
+    #rates {
+      display: grid;
+      gap: 14px;
+      padding: 21px 0 16px;
+    }
+    .rate {
+      display: grid;
+      grid-template-columns: 152px minmax(50px, 1fr) 150px;
+      align-items: center;
+      gap: 16px;
+    }
+    .rate .value {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .rate b {
+      color: var(--violet);
+      margin-left: 15px;
+      font-size: 17px;
+    }
+    .track {
+      background: #eceff6;
+      height: 15px;
+      position: relative;
+      border-radius: 4px;
+    }
+    .track span {
+      height: 100%;
+      display: block;
+      background: #aab4cb;
+      border-radius: 4px;
+    }
+    .rate:nth-child(2) .track span {
+      background: #9584ef;
+    }
+    .rate:last-child .track span {
+      background: var(--violet);
+    }
+    .track:after {
+      content: '';
+      position: absolute;
+      left: 90%;
+      top: -4px;
+      height: 24px;
+      border-left: 2px dashed #d38326;
+    }
+    .caption {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      justify-content: space-between;
+    }
+    #goal {
+      font-weight: 600;
+      color: #995006;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .links p,
+    .sheet p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 7px 0 0;
+    }
+    .strip {
+      display: flex;
+      gap: 3px;
+      margin-top: 16px;
+    }
+    .strip span {
+      flex: 1;
+      height: 18px;
+      border-radius: 3px;
+      background: #15866d;
+    }
+    .strip .wrong {
+      background: #d25d57;
+    }
+    .strip .unknown {
+      background: #d79b4d;
+    }
+    .controls {
+      gap: 8px;
+      margin-top: 13px;
+    }
+    .controls input {
+      flex: 1;
+    }
+    #shown {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 11px 0;
+    }
+    #papers details {
+      border-top: 1px solid var(--line);
+    }
+    summary {
+      cursor: pointer;
+      padding: 14px 0;
+      font-weight: 600;
+    }
+    details summary small {
+      font-weight: 400;
+      display: block;
+      margin-left: 17px;
+      color: var(--muted);
+    }
+    #papers details[open] {
+      padding-bottom: 10px;
+    }
+    #papers article {
+      padding: 14px 16px;
+      background: #f7f8fc;
+      margin: 9px 0;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+    #papers article p {
+      margin: 4px 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    #papers .code {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #2f3b57;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-left: 10px;
+      color: #475976;
+      background: #e2e6ef;
+    }
+    .hit {
+      color: #076448;
+      background: #d4f0e7;
+    }
+    .wrong {
+      color: #982626;
+      background: #ffe4e2;
+    }
+    .pending,
+    .unknown {
+      color: #925514;
+      background: #ffedcc;
+    }
+    .source {
+      font-size: 13px;
+    }
+    footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 710px) {
+      :root {
+        font-size: 14px;
+      }
+      .sheet,
+      .links {
+        padding: 15px;
+        margin-top: 15px;
+      }
+      .links {
+        grid-template-columns: 1fr;
+      }
+      main {
+        padding: 24px 0;
+      }
+      nav {
+        font-size: 13px;
+        gap: 9px;
+      }
+      .brand {
+        font-size: 17px;
+      }
+      .brand svg {
+        width: 24px;
+      }
+      nav button {
+        display: none;
+      }
+      .numbers {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .stat {
+        padding: 12px;
+        font-size: 13px;
+      }
+      .stat b {
+        font-size: 24px;
+      }
+      .rate {
+        grid-template-columns: 1fr auto;
+        gap: 5px;
+        font-size: 13px;
+      }
+      .rate .track {
+        grid-row: 2;
+        grid-column: 1/-1;
+        height: 10px;
+      }
+      .track:after {
+        height: 18px;
+      }
+      .caption {
+        gap: 6px;
+      }
+      .controls input {
+        flex-basis: 100%;
+      }
+      .controls button,
+      .controls select {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+      #papers article {
+        padding: 10px;
+      }
+      #groups button {
+        font-size: 12px;
+        padding: 5px 7px;
+      }
+      .strip {
+        gap: 2px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <a class="brand" href="https://xujp264.github.io/FigOrbit/#paper">
+        <svg
+          viewBox="-18 -18 36 36"
+          width="31"
+          height="31"
+          fill="none"
+          stroke="#6650e1"
+          stroke-width="3"
+        >
+          <ellipse rx="16" ry="7" transform="rotate(45)" />
+          <ellipse rx="16" ry="7" transform="rotate(-45)" />
+          <circle r="3" cx="9" cy="-11" fill="#6650e1" stroke="white" stroke-width="1" />
+        </svg>
+        FigOrbit
+      </a>
+      <a href="https://xujp264.github.io/FigOrbit/reader-study/">上一轮</a>
+      <a href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/vision">方法与数据 ↗</a>
+      <button id="download">导出记录</button>
+    </nav>
+  </header>
+  <main>
+    <div class="kicker">整篇 PDF · 新论文盲测</div>
+    <h1>从论文图片到正确的三维结构</h1>
+    <p class="lead">
+      14 篇论文共 204 页。30 个有唯一参考编号的预选视图，旧版命中 2 个，加入视觉检测与图文识别后命中 4
+      个，开启候选投影比对后命中 6 个。下方可逐图查看漏检、误配与判断依据。
+    </p>
+    <section class="sheet">
+      <div class="row">
+        <h2>全流程命中率</h2>
+        <div id="groups" role="group" aria-label="按期刊分组">
+          <button data-set="all">全部 14 篇</button>
+          <button data-set="G">晶体学 8 篇</button>
+          <button data-set="H">eLife 6 篇</button>
+        </div>
+      </div>
+      <div id="flow" class="numbers"></div>
+      <div id="rates"></div>
+      <div class="caption">
+        <span id="confidence"></span>
+        <span id="goal"></span>
+      </div>
+      <p
+        id="pendingNote"
+        style="font-size: 14px; margin: 15px 0 0; line-height: 1.8; color: var(--muted)"
+      ></p>
+    </section>
+    <section class="links">
+      <div>
+        <h2>全篇自动关联的 37 个编号中，16 个可确认</h2>
+        <div id="strip" class="strip" aria-label="16 个正确，7 个编号不符，14 个无唯一参考"></div>
+        <p>
+          全篇共检出 200 个候选框。37 个自动关联里有 7 个编号错误，另 14 个无唯一参考，包括 7
+          个图表或序列、5 个多结构图和 2 个来源不明的视图。其余 163 个框未自动给出编号。
+        </p>
+      </div>
+      <div>
+        <h2>如何理解两种统计？</h2>
+        <p>
+          上方先选图，再查找阅读器是否命中，漏检也在分母里。左侧统计包含正文中的局部图等全部关联，与预选图有重叠。两种统计均按视图计数。
+        </p>
+        <p>
+          AI 根据图注、原图和存档说明标注，未经过独立专家裁定。只评估定位与 PDB
+          编号，不能推断视角、配色和组装体是否正确。
+        </p>
+      </div>
+    </section>
+    <section class="sheet">
+      <h2>逐图核对</h2>
+      <p>选择论文分组后，下方列表同步更新。轮廓分数仅用于排序，不能当作正确概率。</p>
+      <div class="controls">
+        <button id="targets">预选视图</button>
+        <button id="links">全篇关联</button>
+        <select id="filter" aria-label="筛选结果">
+          <option value="">全部结果</option>
+          <option value="hit">编号正确</option>
+          <option value="wrong">编号不符</option>
+          <option value="unknown">无唯一参考</option>
+          <option value="pending">待确认</option>
+          <option value="miss">未检出</option>
+        </select>
+        <input id="search" type="search" aria-label="搜索记录" placeholder="搜论文、编号或判断依据" />
+        <button id="expand">全部展开</button>
+      </div>
+      <div id="shown" role="status"></div>
+      <div id="papers"></div>
+    </section>
+    <footer>
+      阅读器版本由 SHA-256 固定，论文按原检索顺序收录。
+      <a href="https://github.com/XuJP264/FigOrbit/blob/main/benchmark/vision/sampling.md">抽样记录</a>
+      ·
+      <a href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/vision">评测与复算</a>
+      ·
+      <a href="https://xujp264.github.io/FigOrbit/#paper">到阅读器试用</a>
+    </footer>
+  </main>
+  <script id="data" type="application/json">
+    <!--results-->
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      { papers, result } = JSON.parse($('data').textContent)
+    let group = 'all',
+      mode = location.hash === '#links' ? 'links' : 'targets'
+    const el = (tag, text = '', cls = '') => {
+      const n = document.createElement(tag)
+      n.textContent = text
+      n.className = cls
+      return n
+    }
+    function press(button, flag) {
+      button.setAttribute('aria-pressed', String(flag))
+    }
+    for (const id of ['targets', 'links'])
+      $(id).onclick = () => {
+        mode = id
+        $('filter').value = ''
+        $('search').value = ''
+        list()
+      }
+    function draw() {
+      for (const b of $('groups').children) press(b, b.dataset.set === group)
+      const a = result.groups[group],
+        s = a.assisted
+      $('flow').replaceChildren()
+      for (const [name, n] of [
+        ['有唯一参考', s.known],
+        ['成功定位', s.foundKnown],
+        ['自动给出编号', s.assigned],
+        ['编号正确', s.correct]
+      ]) {
+        const box = el('div', '', 'stat')
+        box.append(el('b', n), el('span', name))
+        $('flow').append(box)
+      }
+      $('rates').replaceChildren()
+      for (const [name, o] of [
+        ['旧版', a.baseline],
+        ['新版 · 本地识别', a.local],
+        ['新版 · 加入三维比对', s]
+      ]) {
+        const row = el('div', '', 'rate'),
+          track = el('div', '', 'track'),
+          bar = el('span')
+        bar.style.width = o.endToEnd + '%'
+        track.append(bar)
+        const score = el('div', o.correct + ' / ' + o.known, 'value')
+        score.append(el('b', o.endToEnd.toFixed(1) + '%'))
+        row.append(el('span', name), track, score)
+        $('rates').append(row)
+      }
+      const bounds = s.bounds.endToEnd
+      $('confidence').textContent =
+        '三维比对后，按论文重采样的 95% 区间为 ' + bounds.low + '% 至 ' + bounds.high + '%'
+      $('goal').textContent = '达到 90% 还差 ' + (Math.ceil(s.known * 0.9) - s.correct) + ' 个正确关联'
+      const d = a.diagnostic
+      $('pendingNote').textContent =
+        '复查未命中的视图发现，' +
+        (s.known - s.foundKnown) +
+        ' 个没定位到，' +
+        s.wrong +
+        ' 个编号有误，' +
+        d.pending +
+        ' 个停在待确认。后者中有 ' +
+        d.inPending +
+        ' 个的正确编号已在投影候选里。若对其中有候选的 ' +
+        d.offered +
+        ' 个一律选第一名，只能再答对 ' +
+        d.firstCorrect +
+        ' 个。'
+      list()
+    }
+    const states = {
+      miss: '未检出',
+      pending: '待确认',
+      hit: '编号正确',
+      wrong: '编号不符',
+      unknown: '无唯一参考'
+    }
+    const state = (t) =>
+      !t.id
+        ? 'unknown'
+        : !t.after
+          ? 'miss'
+          : !t.after.id
+            ? 'pending'
+            : t.after.id === t.id
+              ? 'hit'
+              : 'wrong'
+    const code = (v, k = 'id') => (v ? v[k] || '待确认' : '未检出')
+    function list() {
+      press($('targets'), mode === 'targets')
+      press($('links'), mode === 'links')
+      $('papers').replaceChildren()
+      const q = $('search').value.trim().toLowerCase()
+      let count = 0,
+        total = 0
+      for (const p of papers) {
+        if (group !== 'all' && p.group !== group) continue
+        const all = p.views.filter((t) => (mode === 'targets' ? t.target : t.after?.id))
+        total += all.length
+        const rows = all.filter(
+          (t) =>
+            (!$('filter').value || state(t) === $('filter').value) &&
+            [
+              p.title,
+              p.doi,
+              t.id,
+              t.figure,
+              t.after?.id,
+              t.before?.id,
+              t.evidence,
+              t.after?.reason,
+              t.after?.review
+            ]
+              .join(' ')
+              .toLowerCase()
+              .includes(q)
+        )
+        if (!rows.length) continue
+        count += rows.length
+        const detail = el('details'),
+          summary = el('summary', p.title)
+        summary.append(
+          el(
+            'small',
+            p.file.slice(0, -4) +
+              ' · ' +
+              rows.length +
+              ' 个视图 · ' +
+              rows.filter((t) => state(t) === 'hit').length +
+              ' 个命中'
+          )
+        )
+        const link = el('a', p.doi + ' ↗', 'source')
+        link.href = 'https://doi.org/' + p.doi
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        detail.append(summary, link)
+        for (const t of rows) {
+          const b = el('article'),
+            a = t.after
+          b.append(
+            el('strong', '第 ' + t.page + ' 页' + (t.figure ? ' · 图 ' + t.figure : '')),
+            el('span', states[state(t)], 'tag ' + state(t))
+          )
+          const codes = ['参考 ' + (t.id || '无唯一编号')]
+          if (t.target) codes.push('旧版 ' + code(t.before))
+          codes.push('本地 ' + code(a, 'local'), '比对后 ' + code(a))
+          b.append(el('p', codes.join('　'), 'code'), el('p', t.evidence))
+          if (a) {
+            const reasons = [a.source, a.reason, a.mark ? '子图 OCR ' + a.mark : '', a.review].filter(
+              Boolean
+            )
+            b.append(el('p', reasons.join(' · ')))
+            if (a.projections?.length)
+              b.append(
+                el(
+                  'p',
+                  '三维轮廓　' +
+                    a.projections.map(([id, f]) => id + ' ' + (100 * f).toFixed(1) + '%').join('　')
+                )
+              )
+          }
+          detail.append(b)
+        }
+        $('papers').append(detail)
+      }
+      $('shown').textContent = '显示 ' + count + ' / ' + total + ' 个视图'
+      $('expand').disabled = !count
+      for (const d of $('papers').children) d.open = count <= 8
+      toggle()
+    }
+    function toggle() {
+      $('expand').textContent = $('papers').querySelector('details:not([open])')
+        ? '全部展开'
+        : '全部收起'
+    }
+    $('expand').onclick = () => {
+      const open = !!$('papers').querySelector('details:not([open])')
+      for (const d of $('papers').children) d.open = open
+      toggle()
+    }
+    $('papers').addEventListener('toggle', toggle, true)
+    $('filter').onchange = list
+    $('search').oninput = list
+    for (const b of $('groups').children)
+      b.onclick = () => {
+        group = b.dataset.set
+        draw()
+      }
+    for (let i = 0; i < 37; i++)
+      $('strip').append(el('span', '', i < 16 ? '' : i < 23 ? 'wrong' : 'unknown'))
+    $('download').onclick = () => {
+      const a = el('a'),
+        url = URL.createObjectURL(new Blob([$('data').textContent], { type: 'application/json' }))
+      a.download = 'FigOrbit-vision-study.json'
+      a.href = url
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    }
+    draw()
+  </script>
+</html>

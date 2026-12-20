@@ -6,7 +6,11 @@
 
 The sample uses two adapted pages made from the existing [Zhang et al. (2019) figures](data/README.md). The PDF video uses the original paper. Both run through the same scanner.
 
-[Whole-PDF study](https://xujp264.github.io/FigOrbit/reader-study/) · [Methods and reproducible results](benchmark/reader/README.md). On 162 original regions, automatic coverage rose from 59 to 78 links (36.4% to 48.1%). In a separate 14-paper test, the reader localized 9 of 28 preselected views with unique reference entries. It linked 5 correctly (17.9% end to end). The sample is small and the visual labels are AI-assisted, without independent expert adjudication. Check the proposed ID before interpreting a structure.
+**New blind study** · [Inspect 14 new papers](https://xujp264.github.io/FigOrbit/vision-study/) · [Protocol, labels and reproducible results](benchmark/vision/README.md) · [Earlier study](https://xujp264.github.io/FigOrbit/reader-study/)
+
+On the same 30 preselected views with unique PDB references, the previous reader linked 2 correctly, local detection and label reading linked 4, and optional projection comparison linked 6 (20.0% end to end). The new reader localized 21 of the 30. Across all 204 pages, 16 of 37 automatic links were confirmed, 7 were wrong and 14 had no unique supporting reference. A single AI reviewer labeled the figures without seeing the predictions. Expert validation is still needed.
+
+Choose **联网比对候选 PDB** after scanning to compare candidate coordinates with the original figures. Click a PDB ID or a question mark to inspect the source and projected outlines. Similarity scores are for ranking only. Check each assignment before using it.
 
 [![Cas13d in FigOrbit. The model rotates, returns to the paper view and highlights HEPN-1.](docs/demo/FigOrbit-demo.gif)](https://xujp264.github.io/FigOrbit/demo/)
 
@@ -38,7 +42,7 @@ The extension is distributed as an unpacked developer build. Unzip it, enable de
 
 FigOrbit projects backbone coordinates of a known structure across 15,360 candidate orientations and refines promising poses. Optional angle constraints can rerank two or three views of the same model. Visible pixels provide evidence for group colors. Labels attach to modeled coordinates. The two Cas13d examples have curated domains. Other entries normally use chains.
 
-Check the entry, assembly and orientation. Symmetry, occlusion and the wrong conformation can produce plausible but incorrect views. Text extraction needs a PDF text layer or a supplied caption. The reader cannot infer missing atomic coordinates or interpret arbitrary residue arrows. It works best on complete, colored molecular views on white backgrounds.
+Check the entry, assembly and orientation. Symmetry, occlusion and the wrong conformation can produce plausible but incorrect views. Local OCR handles isolated panel letters and short labels. Reading body text and captions still requires a PDF text layer or a supplied caption. The reader cannot infer missing atomic coordinates or interpret arbitrary residue arrows. It works best on complete, colored molecular views on white backgrounds.
 
 | Within 15° on 80 independently rendered PyMOL images | Independent selection | Joint selection |
 | --- | ---: | ---: |
@@ -62,6 +66,6 @@ Open [localhost](http://127.0.0.1:4173). To build the reader, unpacked extension
 
 ## Privacy and licensing
 
-PDFs, screenshots and captions are processed locally. Opening a structure outside the bundled examples sends its accession to RCSB PDB. A saved `.figorbit` project contains image crops. Check redistribution rights before sharing.
+PDFs, screenshots and captions are processed locally. Opening an unbundled structure or requesting candidate comparison sends the required accessions to RCSB PDB to download public coordinates. The initial scan runs offline. A saved `.figorbit` project contains image crops. Check redistribution rights before sharing.
 
 Original code is [MIT licensed](LICENSE). Article images remain under their respective [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms. See [example credits](data/README.md), [article credits](benchmark/README.md) and the [RCSB coordinate data policy](https://www.rcsb.org/pages/usage-policy). The bundled reader includes third-party notices under **数据与开源许可**.

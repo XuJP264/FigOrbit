@@ -1,0 +1,686 @@
+{
+  "reader": "3f4d2a2afb60027cf0df85cdbf5343ed32080ae04d1acf14548d605f85f0d9db",
+  "chromium": "161.0.8219.4",
+  "papers": [
+    {
+      "file": "G58.pdf",
+      "sha256": "257a2158514a5eacb93c340a7d56d69e4520021dd31c4d81d5721208116bc6c2",
+      "pages": 15,
+      "boxes": [
+        {
+          "page": 8,
+          "rect": [
+            0.064615,
+            0.190195,
+            0.183077,
+            0.239811
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 3 个候选"
+        },
+        {
+          "page": 8,
+          "rect": [
+            0.323077,
+            0.533373,
+            0.242308,
+            0.289427
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 3 个候选"
+        },
+        {
+          "page": 11,
+          "rect": [
+            0.177692,
+            0.082693,
+            0.220769,
+            0.260484
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 3 个候选"
+        },
+        {
+          "page": 11,
+          "rect": [
+            0.463077,
+            0.645009,
+            0.150769,
+            0.198464
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 3 个候选"
+        },
+        {
+          "page": 11,
+          "rect": [
+            0.673077,
+            0.649144,
+            0.150769,
+            0.190195
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 3 个候选"
+        }
+      ]
+    },
+    {
+      "file": "G63.pdf",
+      "sha256": "7946f280540243e07284bf0ef164d707a93538592f78618eac3c407326d49675",
+      "pages": 7,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.064615,
+            0.694625,
+            0.258462,
+            0.219138
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 6 个候选"
+        },
+        {
+          "page": 3,
+          "rect": [
+            0.226154,
+            0.463083,
+            0.312308,
+            0.417602
+          ],
+          "id": "5IG2",
+          "reason": "",
+          "supplemental": false,
+          "source": "首页 PDB 记录"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.064615,
+            0.3101,
+            0.312308,
+            0.264619
+          ],
+          "id": "",
+          "reason": "图注证据不足",
+          "supplemental": false,
+          "source": "图注证据不足 · 6 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.145385,
+            0.095098,
+            0.328462,
+            0.326639
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 6 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.581538,
+            0.082693,
+            0.253077,
+            0.148848
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 6 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.495385,
+            0.434141,
+            0.42,
+            0.425871
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": true,
+          "source": "多结构比较 · 6 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.522308,
+            0.252215,
+            0.339231,
+            0.181926
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": true,
+          "source": "多结构比较 · 6 个候选"
+        }
+      ]
+    },
+    {
+      "file": "G65.pdf",
+      "sha256": "3f50be4db3717782b1d04daab445e7460f4c02bf87523cdf246473ad8d4d734b",
+      "pages": 6,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.059231,
+            0.702894,
+            0.263846,
+            0.215003
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 6 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.113077,
+            0.082693,
+            0.285385,
+            0.326639
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 6 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.533077,
+            0.107501,
+            0.323077,
+            0.301831
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 6 个候选"
+        }
+      ]
+    },
+    {
+      "file": "G66.pdf",
+      "sha256": "d114ff20700d20c431508733f9eee25c60a9dfe5f8621c70985c23005e32224e",
+      "pages": 7,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.059231,
+            0.702894,
+            0.263846,
+            0.215003
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 1 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.118462,
+            0.198464,
+            0.344615,
+            0.277023
+          ],
+          "id": "",
+          "reason": "图注证据不足",
+          "supplemental": false,
+          "source": "图注证据不足 · 1 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.059231,
+            0.483757,
+            0.484615,
+            0.339043
+          ],
+          "id": "",
+          "reason": "图注证据不足",
+          "supplemental": false,
+          "source": "图注证据不足 · 1 个候选"
+        }
+      ]
+    },
+    {
+      "file": "G67.pdf",
+      "sha256": "ef40b8208890047ffcd7fb3afb9e456b14fef7a23480e00917cbe2f20db698b8",
+      "pages": 5,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.059231,
+            0.75251,
+            0.263846,
+            0.165387
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 2 个候选"
+        },
+        {
+          "page": 3,
+          "rect": [
+            0.506154,
+            0.562315,
+            0.430769,
+            0.334908
+          ],
+          "id": "5ABR",
+          "reason": "",
+          "supplemental": false,
+          "source": "首页 PDB 记录"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.064615,
+            0.140579,
+            0.398462,
+            0.219138
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 2 个候选"
+        }
+      ]
+    },
+    {
+      "file": "G68.pdf",
+      "sha256": "8ff70206ecd0f4d50ba9b79ce6e32acc1f0f25df8d6462260aa73011c117c3cc",
+      "pages": 8,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.059231,
+            0.769049,
+            0.263846,
+            0.148848
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 3 个候选"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.516923,
+            0.533373,
+            0.409231,
+            0.235676
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 3 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.635385,
+            0.454814,
+            0.188462,
+            0.144714
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 3 个候选"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.603077,
+            0.669817,
+            0.188462,
+            0.144714
+          ],
+          "id": "",
+          "reason": "多结构比较",
+          "supplemental": false,
+          "source": "多结构比较 · 3 个候选"
+        }
+      ]
+    },
+    {
+      "file": "G69.pdf",
+      "sha256": "4aba0fb114816b3d01b462983272fe874619507f3b50d84713499edf803de55d",
+      "pages": 12,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.059231,
+            0.773184,
+            0.258462,
+            0.148848
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 9 个候选"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.064615,
+            0.616066,
+            0.441538,
+            0.252215
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": false,
+          "source": "多个存档 · 9 个候选"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.49,
+            0.616066,
+            0.446923,
+            0.243946
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": false,
+          "source": "多个存档 · 9 个候选"
+        },
+        {
+          "page": 7,
+          "rect": [
+            0.064615,
+            0.56645,
+            0.366154,
+            0.223272
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": false,
+          "source": "多个存档 · 9 个候选"
+        },
+        {
+          "page": 7,
+          "rect": [
+            0.500769,
+            0.549911,
+            0.436154,
+            0.25635
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": true,
+          "source": "多个存档 · 9 个候选"
+        },
+        {
+          "page": 7,
+          "rect": [
+            0.059231,
+            0.347312,
+            0.436154,
+            0.202599
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": true,
+          "source": "多个存档 · 9 个候选"
+        },
+        {
+          "page": 8,
+          "rect": [
+            0.522308,
+            0.078559,
+            0.414615,
+            0.277023
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 9 个候选"
+        },
+        {
+          "page": 8,
+          "rect": [
+            0.506154,
+            0.359716,
+            0.425385,
+            0.243946
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 9 个候选"
+        },
+        {
+          "page": 8,
+          "rect": [
+            0.522308,
+            0.616066,
+            0.403846,
+            0.243946
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 9 个候选"
+        },
+        {
+          "page": 10,
+          "rect": [
+            0.059231,
+            0.190195,
+            0.366154,
+            0.363851
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": false,
+          "source": "多个存档 · 9 个候选"
+        },
+        {
+          "page": 10,
+          "rect": [
+            0.624615,
+            0.210868,
+            0.193846,
+            0.111636
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": false,
+          "source": "多个存档 · 9 个候选"
+        },
+        {
+          "page": 10,
+          "rect": [
+            0.253077,
+            0.562315,
+            0.49,
+            0.289427
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": true,
+          "source": "多个存档 · 9 个候选"
+        }
+      ]
+    },
+    {
+      "file": "G70.pdf",
+      "sha256": "02f5d7cedc2aede10ff32247531e5b879610ed6ab4ecd552e05afa3c415fad43",
+      "pages": 7,
+      "boxes": [
+        {
+          "page": 1,
+          "rect": [
+            0.102308,
+            0.735972,
+            0.193846,
+            0.181926
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 4 个候选"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.333846,
+            0.326639,
+            0.242308,
+            0.095098
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 4 个候选"
+        }
+      ]
+    },
+    {
+      "file": "H19.pdf",
+      "sha256": "0302fe2259c0822065f515a448e335051f94276fe35e4d41aa6e1033b290c9f1",
+      "pages": 27,
+      "boxes": []
+    },
+    {
+      "file": "H20.pdf",
+      "sha256": "5148264cafa053076ce61321e1ff0fdf2ee43b72592d376f21b3c5a76dfeffd0",
+      "pages": 25,
+      "boxes": [
+        {
+          "page": 8,
+          "rect": [
+            0.096923,
+            0.120618,
+            0.231538,
+            0.16221
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 3 个候选"
+        },
+        {
+          "page": 8,
+          "rect": [
+            0.096923,
+            0.311943,
+            0.215385,
+            0.191325
+          ],
+          "id": "",
+          "reason": "结构叠合",
+          "supplemental": false,
+          "source": "结构叠合 · 3 个候选"
+        }
+      ]
+    },
+    {
+      "file": "H23.pdf",
+      "sha256": "2e19a26a5ee2bb852be6a8f4a89d9c156908e32f14c5d67c1c90a046d4828f7e",
+      "pages": 25,
+      "boxes": []
+    },
+    {
+      "file": "H25.pdf",
+      "sha256": "0bf996175eb65813875975e7a09d3d99e8b7d21afdeb9180871edec9e291de80",
+      "pages": 35,
+      "boxes": [
+        {
+          "page": 5,
+          "rect": [
+            0.080769,
+            0.070707,
+            0.258462,
+            0.257873
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": false,
+          "source": "多个存档 · 12 个候选"
+        },
+        {
+          "page": 11,
+          "rect": [
+            0.080769,
+            0.070707,
+            0.269231,
+            0.245395
+          ],
+          "id": "",
+          "reason": "多个存档",
+          "supplemental": false,
+          "source": "多个存档 · 12 个候选"
+        },
+        {
+          "page": 15,
+          "rect": [
+            0.683846,
+            0.066548,
+            0.172308,
+            0.16637
+          ],
+          "id": "",
+          "reason": "缺少图注",
+          "supplemental": false,
+          "source": "缺少图注 · 12 个候选"
+        }
+      ]
+    },
+    {
+      "file": "H28.pdf",
+      "sha256": "c96e54c1641e0efb2bcb9693582cc30199125ccfbf88bd9fb080f92be234469f",
+      "pages": 14,
+      "boxes": []
+    },
+    {
+      "file": "H29.pdf",
+      "sha256": "8a4c9159971cf1e6cdf71ab778960a127e77538b27a85bf102df887775521fe5",
+      "pages": 11,
+      "boxes": [
+        {
+          "page": 2,
+          "rect": [
+            0.317692,
+            0.282828,
+            0.177692,
+            0.224599
+          ],
+          "id": "7VR1",
+          "reason": "",
+          "supplemental": false,
+          "source": "存档记录"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+[
+  {
+    "file": "G58.pdf",
+    "group": "G",
+    "title": "Crystal structure of the putative cell-wall lipoglycan biosynthesis protein LmcA from Mycobacterium smegmatis.",
+    "doi": "10.1107/s2059798322001772",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8972800.1/PMC8972800.1.pdf",
+    "pmcid": "PMC8972800",
+    "pages": 15,
+    "sha256": "257a2158514a5eacb93c340a7d56d69e4520021dd31c4d81d5721208116bc6c2",
+    "targets": [
+      {
+        "page": 6,
+        "figure": "2b",
+        "id": "7N3V",
+        "rect": [
+          0.153333,
+          0.532582,
+          0.223333,
+          0.332864
+        ],
+        "evidence": "The three rotations in Fig. 2b show the native periplasmic construct. Page 1 distinguishes this from the xenon derivative in Fig. 4."
+      },
+      {
+        "page": 6,
+        "figure": "2b",
+        "id": "7N3V",
+        "rect": [
+          0.4,
+          0.532582,
+          0.23,
+          0.332864
+        ],
+        "evidence": "The three rotations in Fig. 2b show the native periplasmic construct. Page 1 distinguishes this from the xenon derivative in Fig. 4."
+      },
+      {
+        "page": 6,
+        "figure": "2b",
+        "id": "7N3V",
+        "rect": [
+          0.636667,
+          0.532582,
+          0.236667,
+          0.330303
+        ],
+        "evidence": "The three rotations in Fig. 2b show the native periplasmic construct. Page 1 distinguishes this from the xenon derivative in Fig. 4."
+      },
+      {
+        "page": 8,
+        "figure": "3a",
+        "id": "5LGD",
+        "rect": [
+          0.066667,
+          0.222763,
+          0.15,
+          0.199718
+        ],
+        "evidence": "Left CD36 fold with bound palmitate. The structural homology discussion identifies CD36 as 5LGD."
+      }
+    ]
+  },
+  {
+    "file": "G63.pdf",
+    "group": "G",
+    "title": "Crystal structure of a short-chain dehydrogenase/reductase from Burkholderia phymatum in complex with NAD.",
+    "doi": "10.1107/s2053230x22000218",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8805215.1/PMC8805215.1.pdf",
+    "pmcid": "PMC8805215",
+    "pages": 7,
+    "sha256": "7946f280540243e07284bf0ef164d707a93538592f78618eac3c407326d49675",
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "5IG2",
+        "rect": [
+          0.23,
+          0.46857,
+          0.3,
+          0.396876
+        ],
+        "evidence": "The three monomers in the asymmetric unit of BpSDR, identified on p. 1 and Fig. 2a."
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "5IG2",
+        "rect": [
+          0.576667,
+          0.437844,
+          0.186667,
+          0.140827
+        ],
+        "evidence": "Each of the three possible dimers uses the BpSDR monomers from Fig. 1a. Accession on p. 1 and Fig. 2a."
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "5IG2",
+        "rect": [
+          0.576667,
+          0.576111,
+          0.18,
+          0.15875
+        ],
+        "evidence": "Each of the three possible dimers uses the BpSDR monomers from Fig. 1a. Accession on p. 1 and Fig. 2a."
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "5IG2",
+        "rect": [
+          0.56,
+          0.72718,
+          0.2,
+          0.15875
+        ],
+        "evidence": "Each of the three possible dimers uses the BpSDR monomers from Fig. 1a. Accession on p. 1 and Fig. 2a."
+      }
+    ]
+  },
+  {
+    "file": "G65.pdf",
+    "group": "G",
+    "title": "Crystal structure of a putative short-chain dehydrogenase/reductase from Paraburkholderia xenovorans.",
+    "doi": "10.1107/s2053230x21012632",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8725002.1/PMC8725002.1.pdf",
+    "pmcid": "PMC8725002",
+    "pages": 6,
+    "sha256": "3f50be4db3717782b1d04daab445e7460f4c02bf87523cdf246473ad8d4d734b",
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1",
+        "id": "5JC8",
+        "rect": [
+          0.506667,
+          0.555627,
+          0.423333,
+          0.358469
+        ],
+        "evidence": "Tetramer of PxSDR. The sole PDB reference on the title page is 5JC8."
+      },
+      {
+        "page": 5,
+        "figure": "3a",
+        "id": "",
+        "rect": [
+          0.12,
+          0.081936,
+          0.273333,
+          0.320061
+        ],
+        "evidence": "The full PxSDR backbone is overlaid with several orthologues in the substrate-cavity orientation."
+      },
+      {
+        "page": 5,
+        "figure": "3b",
+        "id": "",
+        "rect": [
+          0.526667,
+          0.115222,
+          0.323333,
+          0.289336
+        ],
+        "evidence": "Multiple orthologues are superimposed in the cofactor orientation."
+      }
+    ]
+  },
+  {
+    "file": "G66.pdf",
+    "group": "G",
+    "title": "The crystal structure of DynF from the dynemicin-biosynthesis pathway of Micromonospora chersina.",
+    "doi": "10.1107/s2053230x21012322",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8725005.1/PMC8725005.1.pdf",
+    "pmcid": "PMC8725005",
+    "pages": 7,
+    "sha256": "d114ff20700d20c431508733f9eee25c60a9dfe5f8621c70985c23005e32224e",
+    "targets": [
+      {
+        "page": 5,
+        "figure": "3a",
+        "id": "6UBL",
+        "rect": [
+          0.12,
+          0.199718,
+          0.343333,
+          0.276533
+        ],
+        "evidence": "The ribbon representation of DynF has an explicit PDB entry in Fig. 3a."
+      }
+    ]
+  },
+  {
+    "file": "G67.pdf",
+    "group": "G",
+    "title": "Crystal structure of the [2Fe-2S] protein I (Shethna protein I) from Azotobacter vinelandii.",
+    "doi": "10.1107/s2053230x21009936",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8561814.1/PMC8561814.1.pdf",
+    "pmcid": "PMC8561814",
+    "pages": 5,
+    "sha256": "ef40b8208890047ffcd7fb3afb9e456b14fef7a23480e00917cbe2f20db698b8",
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "5ABR",
+        "rect": [
+          0.066667,
+          0.527461,
+          0.423333,
+          0.268852
+        ],
+        "evidence": "FeSI homodimer. The title page lists the Azotobacter FeSI structure."
+      },
+      {
+        "page": 4,
+        "figure": "3a",
+        "id": "",
+        "rect": [
+          0.066667,
+          0.138267,
+          0.386667,
+          0.222763
+        ],
+        "evidence": "Two overlaid ferredoxins including 1F37."
+      },
+      {
+        "page": 4,
+        "figure": "3b",
+        "id": "",
+        "rect": [
+          0.443333,
+          0.081936,
+          0.276667,
+          0.273973
+        ],
+        "evidence": "Predicted electrostatic surface and a superposition with FeSI."
+      },
+      {
+        "page": 4,
+        "figure": "3c",
+        "id": "",
+        "rect": [
+          0.703333,
+          0.084496,
+          0.233333,
+          0.26117
+        ],
+        "evidence": "FeSI surface and a second model in the same view."
+      }
+    ]
+  },
+  {
+    "file": "G68.pdf",
+    "group": "G",
+    "title": "Crystal structure of the TLDc domain of human NCOA7-AS.",
+    "doi": "10.1107/s2053230x21006853",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8329711.1/PMC8329711.1.pdf",
+    "pmcid": "PMC8329711",
+    "pages": 8,
+    "sha256": "8ff70206ecd0f4d50ba9b79ce6e32acc1f0f25df8d6462260aa73011c117c3cc",
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "4ACJ",
+        "rect": [
+          0.173333,
+          0.440405,
+          0.223333,
+          0.186916
+        ],
+        "evidence": "The caption explicitly assigns the zebrafish TLDc and the column. Lower row is a second orientation."
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "7OBP",
+        "rect": [
+          0.39,
+          0.440405,
+          0.22,
+          0.186916
+        ],
+        "evidence": "The caption explicitly assigns the human TLDc and the column. Lower row is a second orientation."
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "6R82",
+        "rect": [
+          0.603333,
+          0.437844,
+          0.22,
+          0.189476
+        ],
+        "evidence": "The caption explicitly assigns the fly TLDc and the column. Lower row is a second orientation."
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "4ACJ",
+        "rect": [
+          0.176667,
+          0.673409,
+          0.216667,
+          0.171553
+        ],
+        "evidence": "The caption explicitly assigns the zebrafish TLDc and the column. Lower row is a second orientation."
+      }
+    ]
+  },
+  {
+    "file": "G69.pdf",
+    "group": "G",
+    "title": "Crystal structure of the ferredoxin reductase component of carbazole 1,9a-dioxygenase from Janthinobacterium sp. J3.",
+    "doi": "10.1107/s2059798321005040",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8251347.1/PMC8251347.1.pdf",
+    "pmcid": "PMC8251347",
+    "pages": 12,
+    "sha256": "4aba0fb114816b3d01b462983272fe874619507f3b50d84713499edf803de55d",
+    "targets": [
+      {
+        "page": 4,
+        "figure": "1a",
+        "id": "7C3A",
+        "rect": [
+          0.063333,
+          0.622199,
+          0.433333,
+          0.243247
+        ],
+        "evidence": "Fig. 1a identifies type I CARDO-R. The two types are assigned on p. 1."
+      },
+      {
+        "page": 4,
+        "figure": "1b",
+        "id": "7C3B",
+        "rect": [
+          0.496667,
+          0.622199,
+          0.436667,
+          0.243247
+        ],
+        "evidence": "Fig. 1b identifies type II CARDO-R, mapped on p. 1."
+      },
+      {
+        "page": 8,
+        "figure": "6a",
+        "id": "",
+        "rect": [
+          0.516667,
+          0.084496,
+          0.42,
+          0.263731
+        ],
+        "evidence": "CARDO-R and BZDO-R (1KRH) superimposed."
+      },
+      {
+        "page": 8,
+        "figure": "6b",
+        "id": "",
+        "rect": [
+          0.503333,
+          0.36359,
+          0.433333,
+          0.248368
+        ],
+        "evidence": "CARDO-R and PDO-R (2PIA) superimposed."
+      }
+    ]
+  },
+  {
+    "file": "G70.pdf",
+    "group": "G",
+    "title": "Engineering and crystal structure of a monomeric FLT3 ligand variant.",
+    "doi": "10.1107/s2053230x21003289",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8034431.1/PMC8034431.1.pdf",
+    "pmcid": "PMC8034431",
+    "pages": 7,
+    "sha256": "02f5d7cedc2aede10ff32247531e5b879610ed6ab4ecd552e05afa3c415fad43",
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "1ETE",
+        "rect": [
+          0.546667,
+          0.696454,
+          0.38,
+          0.135706
+        ],
+        "evidence": "The overview of the FL dimer uses 1ETE according to Fig. 1b. Exclude the zoomed interface."
+      },
+      {
+        "page": 6,
+        "figure": "4a",
+        "id": "",
+        "rect": [
+          0.336667,
+          0.322622,
+          0.24,
+          0.097299
+        ],
+        "evidence": "Inset showing the twofold axis in the comparison between the modified ligand and wild type. The distinct crystal packing panel b is excluded."
+      },
+      {
+        "page": 6,
+        "figure": "4a",
+        "id": "",
+        "rect": [
+          0.343333,
+          0.350787,
+          0.58,
+          0.466009
+        ],
+        "evidence": "The main ribbon diagram superposes mutant and wild type and shows a receptor surface."
+      }
+    ]
+  },
+  {
+    "file": "H19.pdf",
+    "group": "H",
+    "title": "Structure of the connexin-43 gap junction channel in a putative closed state.",
+    "doi": "10.7554/elife.87616",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10400079.1/PMC10400079.1.pdf",
+    "pmcid": "PMC10400079",
+    "pages": 27,
+    "sha256": "0302fe2259c0822065f515a448e335051f94276fe35e4d41aa6e1033b290c9f1",
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1A",
+        "id": "7Z1T",
+        "rect": [
+          0.08,
+          0.087576,
+          0.233333,
+          0.221515
+        ],
+        "evidence": "The 2.26 Å Cx43 gap junction in Fig. 1A is the digitonin GJC entry 7Z1T. The ribbons in density and the cylinders are separate views."
+      },
+      {
+        "page": 3,
+        "figure": "1A",
+        "id": "7Z1T",
+        "rect": [
+          0.343333,
+          0.092727,
+          0.16,
+          0.200909
+        ],
+        "evidence": "The 2.26 Å Cx43 gap junction in Fig. 1A is the digitonin GJC entry 7Z1T. The ribbons in density and the cylinders are separate views."
+      },
+      {
+        "page": 3,
+        "figure": "1B",
+        "id": "7Z1T",
+        "rect": [
+          0.083333,
+          0.345152,
+          0.233333,
+          0.17
+        ],
+        "evidence": "Fig. 1B shows the axial projections of the same digitonin GJC structure as in A."
+      },
+      {
+        "page": 3,
+        "figure": "1B",
+        "id": "7Z1T",
+        "rect": [
+          0.326667,
+          0.360606,
+          0.183333,
+          0.139091
+        ],
+        "evidence": "Fig. 1B shows the axial projections of the same digitonin GJC structure as in A."
+      }
+    ]
+  },
+  {
+    "file": "H20.pdf",
+    "group": "H",
+    "title": "Structural and functional properties of the transporter SLC26A6 reveal mechanism of coupled anion exchange.",
+    "doi": "10.7554/elife.87178",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10328499.1/PMC10328499.1.pdf",
+    "pmcid": "PMC10328499",
+    "pages": 25,
+    "sha256": "5148264cafa053076ce61321e1ff0fdf2ee43b72592d376f21b3c5a76dfeffd0",
+    "targets": [
+      {
+        "page": 6,
+        "figure": "2B",
+        "id": "8OPQ",
+        "rect": [
+          0.436667,
+          0.087576,
+          0.333333,
+          0.203485
+        ],
+        "evidence": "Model of human SLC26A6 dimer. Data availability assigns 8OPQ. A is density only."
+      },
+      {
+        "page": 6,
+        "figure": "2D",
+        "id": "",
+        "rect": [
+          0.44,
+          0.298788,
+          0.33,
+          0.229242
+        ],
+        "evidence": "Full dimer comparison overlaid with another SLC26 structure. Subsequent domain zooms are excluded."
+      }
+    ]
+  },
+  {
+    "file": "H23.pdf",
+    "group": "H",
+    "title": "Structural and functional properties of a plant NRAMP-related aluminum transporter.",
+    "doi": "10.7554/elife.85641",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10115441.1/PMC10115441.1.pdf",
+    "pmcid": "PMC10115441",
+    "pages": 25,
+    "sha256": "2e19a26a5ee2bb852be6a8f4a89d9c156908e32f14c5d67c1c90a046d4828f7e",
+    "targets": [
+      {
+        "page": 7,
+        "figure": "2B",
+        "id": "8ONT",
+        "rect": [
+          0.43,
+          0.535758,
+          0.213333,
+          0.206061
+        ],
+        "evidence": "Two orientations of SiNRAT with Nb1. Data availability links this complex to 8ONT. Panel A contains density maps."
+      },
+      {
+        "page": 7,
+        "figure": "2B",
+        "id": "8ONT",
+        "rect": [
+          0.636667,
+          0.533182,
+          0.186667,
+          0.206061
+        ],
+        "evidence": "Two orientations of SiNRAT with Nb1. Data availability links this complex to 8ONT. Panel A contains density maps."
+      },
+      {
+        "page": 8,
+        "figure": "3A",
+        "id": "8ONT",
+        "rect": [
+          0.063333,
+          0.082424,
+          0.213333,
+          0.190606
+        ],
+        "evidence": "Entire SiNRAT transporter without nanobody display. Same atomic model as Fig. 2."
+      },
+      {
+        "page": 8,
+        "figure": "3B",
+        "id": "",
+        "rect": [
+          0.286667,
+          0.082424,
+          0.243333,
+          0.190606
+        ],
+        "evidence": "Superposition with DraNRAMP."
+      }
+    ]
+  },
+  {
+    "file": "H25.pdf",
+    "group": "H",
+    "title": "High-resolution structures with bound Mn2+ and Cd2+ map the metal import pathway in an Nramp transporter.",
+    "doi": "10.7554/elife.84006",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10185341.1/PMC10185341.1.pdf",
+    "pmcid": "PMC10185341",
+    "pages": 35,
+    "sha256": "0bf996175eb65813875975e7a09d3d99e8b7d21afdeb9180871edec9e291de80",
+    "targets": [
+      {
+        "page": 5,
+        "figure": "1A",
+        "id": "8E60",
+        "rect": [
+          0.076667,
+          0.077273,
+          0.276667,
+          0.229242
+        ],
+        "evidence": "Occluded WT with Mn, paired with 8E60 in Data availability. The six cartoons in Fig. 2B omit four transmembrane helices."
+      },
+      {
+        "page": 11,
+        "figure": "4A",
+        "id": "8E60",
+        "rect": [
+          0.076667,
+          0.085,
+          0.263333,
+          0.291061
+        ],
+        "evidence": "Fig. 4a explicitly maps the residue networks to occluded WT with Mn, accession 8E60."
+      }
+    ]
+  },
+  {
+    "file": "H28.pdf",
+    "group": "H",
+    "title": "Structures of human dynein in complex with the lissencephaly 1 protein, LIS1.",
+    "doi": "10.7554/elife.84302",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9889085.1/PMC9889085.1.pdf",
+    "pmcid": "PMC9889085",
+    "pages": 14,
+    "sha256": "c96e54c1641e0efb2bcb9693582cc30199125ccfbf88bd9fb080f92be234469f",
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1D",
+        "id": "",
+        "rect": [
+          0.67,
+          0.092727,
+          0.246667,
+          0.229242
+        ],
+        "evidence": "Both dynein–LIS1 structures overlaid. Fig. 1B,C are density-only views."
+      },
+      {
+        "page": 3,
+        "figure": "1E",
+        "id": "",
+        "rect": [
+          0.073333,
+          0.35803,
+          0.27,
+          0.293636
+        ],
+        "evidence": "Overlay of human Phi dynein (5NVU) and the newly solved human complex."
+      },
+      {
+        "page": 3,
+        "figure": "1F",
+        "id": "",
+        "rect": [
+          0.66,
+          0.35803,
+          0.266667,
+          0.293636
+        ],
+        "evidence": "Superposed yeast (7MGM) and human complexes."
+      }
+    ]
+  },
+  {
+    "file": "H29.pdf",
+    "group": "H",
+    "title": "Structural and functional insights of the human peroxisomal ABC transporter ALDP.",
+    "doi": "10.7554/elife.75039",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9683791.1/PMC9683791.1.pdf",
+    "pmcid": "PMC9683791",
+    "pages": 11,
+    "sha256": "8a4c9159971cf1e6cdf71ab778960a127e77538b27a85bf102df887775521fe5",
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1D",
+        "id": "7VR1",
+        "rect": [
+          0.06,
+          0.285909,
+          0.203333,
+          0.224091
+        ],
+        "evidence": "Two orientations of ALDP in the ligand-free state, linked to the new entry 7VR1 in Data availability."
+      },
+      {
+        "page": 2,
+        "figure": "1D",
+        "id": "7VR1",
+        "rect": [
+          0.29,
+          0.285909,
+          0.163333,
+          0.224091
+        ],
+        "evidence": "Two orientations of ALDP in the ligand-free state, linked to the new entry 7VR1 in Data availability."
+      },
+      {
+        "page": 3,
+        "figure": "2A",
+        "id": "",
+        "rect": [
+          0.073333,
+          0.32197,
+          0.276667,
+          0.301364
+        ],
+        "evidence": "The pairwise structural alignments of ALDP states in Fig. 2A require multiple structures."
+      },
+      {
+        "page": 3,
+        "figure": "2A",
+        "id": "",
+        "rect": [
+          0.36,
+          0.32197,
+          0.233333,
+          0.301364
+        ],
+        "evidence": "The pairwise structural alignments of ALDP states in Fig. 2A require multiple structures."
+      }
+    ]
+  }
+]

@@ -1,0 +1,186 @@
+import weights from './paper-weights.json' with { type: 'json' }
+import { cell, textureMap } from './paper-texture.js'
+
+// Two tiny MLPs. Use shared scratch buffers and no dynamic evaluation or
+// third-party runtime. Outputs are ranking signals, not calibrated confidence.
+function network(layers) {
+  const net = layers.map(({ w, b }) => ({
+    w: w.map((r) => new Float32Array(r)),
+    b,
+    y: new Float32Array(b.length)
+  }))
+  return (input) => {
+    for (const layer of net) {
+      const { w, b, y } = layer
+      for (let k = 0; k < b.length; k++) {
+        let s = b[k]
+        const row = w[k]
+        for (let j = 0; j < row.length; j++) s += input[j] * row[j]
+        y[k] = layer === net.at(-1) ? s : Math.max(0, s)
+      }
+      input = y
+    }
+    return input
+  }
+}
+const classify = network(weights.texture)
+export const recognize = network(weights.glyph)
+function splitLine(lines, span) {
+  const n = lines.length
+  if (n < 25) return
+  let best = 1,
+    cut
+  for (let i = Math.max(10, Math.floor(n * 0.2)); i <= n - 10; i++) {
+    const k = Math.min(i, n - i, 10)
+    let left = 0,
+      right = 0
+    for (let j = 2; j <= k; j++) {
+      left += lines[i - j]
+      right += lines[i + j - 1]
+    }
+    const base = Math.min(left, right) / (k - 1)
+    if (base < span * 0.17) continue
+    const dip = ((lines[i - 1] + lines[i]) * 0.5) / base
+    const cost = dip + 0.12 * Math.abs(i / n - 0.5)
+    if (dip < 0.26 && cost < best) {
+      best = cost
+      cut = i
+    }
+  }
+  return cut
+}
+function cluster(tiles, cols, width, height, output, depth = 0) {
+  let l = Infinity,
+    r = 0,
+    t = Infinity,
+    b = 0,
+    n = 0,
+    ink = 0,
+    colored = 0,
+    shaded = 0
+  for (const point of tiles) {
+    const { x, y, p, a, c, s } = point
+    l = Math.min(l, x)
+    r = Math.max(r, x)
+    t = Math.min(t, y)
+    b = Math.max(b, y)
+    n += p
+    ink += a
+    colored += c
+    shaded += s
+  }
+  const w = r - l + 1,
+    h = b - t + 1,
+    area = w * h,
+    short = Math.min(width, height) / cell
+  if (Math.min(w, h) < short * 0.074 || area < short * short * 0.009 || n < 26) return
+  if (depth < 3 && Math.max(w, h) > 1.26 * Math.min(w, h)) {
+    const vertical = h > w
+    const counts = new Float32Array(vertical ? h : w)
+    for (const q of tiles) counts[vertical ? q.y - t : q.x - l] += q.p
+    const cut = splitLine(counts, vertical ? w : h)
+    if (cut) {
+      const halves = [[], []]
+      for (const q of tiles) halves[+((vertical ? q.y - t : q.x - l) >= cut)].push(q)
+      for (const half of halves) cluster(half, cols, width, height, output, depth + 1)
+      return
+    }
+  }
+  const aspect = Math.max(w / h, h / w),
+    fraction = n / area
+  if (aspect > 2.6 || fraction < 0.18 || ink < area * 9 || shaded < ink * 0.12) return
+  // Thin text, legends and flat blocks can also contain colored tiles.
+  let corner = 0
+  for (const { x, y, p } of tiles)
+    if (Math.min(x - l, r - x) < w * 0.15 && Math.min(y - t, b - y) < h * 0.15) corner += p
+  if (corner > n * 0.13 || n / tiles.length < 0.65 || (colored / ink < 0.035 && shaded / ink < 0.26))
+    return
+  const x = Math.max(0, (l - 0.5) * cell),
+    y = Math.max(0, (t - 0.5) * cell)
+  const rect = [x, y, Math.min(width, (r + 1.5) * cell) - x, Math.min(height, (b + 1.5) * cell) - y]
+  output.push({
+    rect,
+    style: ink / area > 50 ? 'surface' : 'cartoon',
+    score: fraction,
+    vision: true,
+    supplemental: true
+  })
+}
+export function visionPanels(image, items = []) {
+  const { width, height } = image
+  const { features, rows, cols, a, channels } = textureMap(image)
+  const mask = new Float32Array(cols * rows),
+    v = new Float32Array(39)
+  // Mask long PDF text runs only. Short vector labels and raster content
+  // remain available to the glyph recognizer and caption matcher.
+  for (const t of items)
+    if (t.text?.length >= 12) {
+      const x1 = Math.max(0, (t.x / cell) | 0),
+        x2 = Math.min(cols, Math.ceil((t.x + t.w) / cell))
+      for (let y = Math.max(0, (t.y / cell) | 0); y < Math.min(rows, Math.ceil((t.y + t.h) / cell)); y++)
+        mask.fill(-1, y * cols + x1, y * cols + x2)
+    }
+  for (let j = 0; j < mask.length; j++) {
+    if (mask[j] || !features(j, v)) continue
+    const p = 1 / (1 + Math.exp(-classify(v)[0]))
+    if (p > 0.53) mask[j] = p
+  }
+  const proposals = []
+  for (let j = 0; j < mask.length; j++) {
+    if (mask[j] <= 0) continue
+    const stack = [j],
+      group = []
+    while (stack.length) {
+      const k = stack.pop()
+      if (mask[k] <= 0) continue
+      const x = k % cols,
+        y = (k / cols) | 0,
+        offset = k * channels
+      group.push({
+        x,
+        y,
+        p: mask[k],
+        a: a[offset],
+        c: a[offset + 1],
+        s: a[offset + 6] + a[offset + 7] + a[offset + 8]
+      })
+      mask[k] = 0
+      for (let r = Math.max(0, y - 1); r <= Math.min(rows - 1, y + 1); r++)
+        for (let c = Math.max(0, x - 1); c <= Math.min(cols - 1, x + 1); c++)
+          if (mask[r * cols + c] > 0) stack.push(r * cols + c)
+    }
+    if (group.length >= 26) cluster(group, cols, width, height, proposals)
+  }
+  return proposals.sort((a, b) => b.score - a.score)
+}
+
+// Keep existing high-specificity detections and add disjoint learned ones.
+// A small fragment inside a substantially more complete prediction may grow.
+export function mergePanels(classic, learned) {
+  const out = classic.map((b) => ({ ...b }))
+  for (const v of learned) {
+    const [x, y, w, h] = v.rect
+    const hits = out.filter(({ rect: [l, t, a, b] }) => {
+      const dx = Math.min(x + w, l + a) - Math.max(x, l)
+      const dy = Math.min(y + h, t + b) - Math.max(y, t)
+      return dx > 0 && dy > 0 && dx * dy > 0.12 * Math.min(w * h, a * b)
+    })
+    if (!hits.length) out.push(v)
+    else if (hits.length === 1) {
+      const p = hits[0],
+        [l, t, a, b] = p.rect
+      const inside =
+        (Math.min(x + w, l + a) - Math.max(x, l)) * (Math.min(y + h, t + b) - Math.max(y, t))
+      if (
+        p.supplemental &&
+        inside > 0.86 * a * b &&
+        w * h > 1.8 * a * b &&
+        w * h < 4 * a * b &&
+        v.score > 0.36
+      )
+        p.rect = v.rect
+      p.vision = true
+    }
+  }
+  return out
+}

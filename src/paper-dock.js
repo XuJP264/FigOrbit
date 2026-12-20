@@ -1,4 +1,5 @@
 import { $, crop } from './util.js'
+import { drawRanking } from './paper-compare.js'
 import { PaperModel } from './paper-model.js'
 import { normalizeId } from './pdb.js'
 
@@ -103,6 +104,10 @@ export function paperDock({ getDocument, changed, remove }) {
       }
       list.append(b)
     }
+    drawRanking(panel, $('#paperRanking'), (id) => {
+      const idx = choices.findIndex((c) => c.id === id)
+      list.children[idx]?.click()
+    })
     position()
     dock.scrollIntoView({ block: 'nearest', inline: 'nearest' })
     if (!choices.length) input.focus({ preventScroll: true })
@@ -217,6 +222,12 @@ export function paperDock({ getDocument, changed, remove }) {
     open,
     close,
     destroy,
+    refresh() {
+      if (!panel || evidence.hidden) return
+      const previous = input.value
+      edit()
+      if (previous) input.value = previous
+    },
     get active() {
       return panel
     },

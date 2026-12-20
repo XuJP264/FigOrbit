@@ -29,6 +29,10 @@ function model(label, id, page, source, snippet) {
 export function depositModels(text, page) {
   const all = []
   const s = canonical(text)
+  for (const row of s.matchAll(/\b([a-zA-Z][\w-]{1,20}-\d\.\d{1,3}):\s*([1-9]\w{3})\s+and EMD-\d+\b/g)) {
+    if (valid(row[2]) && /accession numbers?/i.test(s.slice(Math.max(0, row.index - 550), row.index)))
+      all.push(model(row[1], row[2], page, '存档分辨率', row[0]))
+  }
   for (const sentence of s.split(/[.!?]\s+(?=[A-Z])/)) {
     if (
       !/\b(?:deposited|submitted|available|assigned)\b/i.test(sentence) ||
@@ -209,6 +213,18 @@ const entity = (t) =>
 // A bare family name is insufficient when two states share it.
 export function distinguish(models, deposits, text) {
   if (!text || deposits.size < 2 || !models.length) return []
+  // An exact, delimited subunit list can be more specific than token
+  // overlap, e.g. A/B versus C/A/B or A/B/D.
+  const literal = models.filter(
+    (m) =>
+      deposits.has(m.record.id) &&
+      /^[\w-]+(?:\/[\w-]+)+$/.test(m.label) &&
+      text
+        .toLowerCase()
+        .split(/[^\w/-]+/)
+        .includes(m.label.toLowerCase())
+  )
+  if (literal.length && new Set(literal.map((m) => m.record.id)).size === 1) return [literal[0].record]
   const wanted = features(text)
   const labels = models
     .filter((m) => deposits.has(m.record.id))
@@ -359,7 +375,7 @@ const opposites = [
   ['monomer', 'dimer'],
   ['nanodisc', 'detergent']
 ]
-export function conflicts(text, source) {
+export function conflicts(text, source, brief = false) {
   if (/\bpreviously (?:reported|published)|reference model|starting model/i.test(source)) return true
   const a = new Set(tokens(text).map((t) => t.toLowerCase()))
   const b = new Set(tokens(source || '').map((t) => t.toLowerCase()))
@@ -367,6 +383,8 @@ export function conflicts(text, source) {
     if ((a.has(x) && b.has(y) && !b.has(x)) || (a.has(y) && b.has(x) && !b.has(y))) return true
   if (b.has('alone') && /\b(?:in complex with|bound to|antibody|nanobody|Fab\d*|nAb\d+)\b/i.test(text))
     return true
+  // A short title in the first-page PDB index often omits small ligands.
+  if (brief) return false
   for (const ligand of text.match(/\b(?:[A-Z]\d{2,4}[A-Z]|ATP|ADP|GTP|GDP|Fab\d+|nAb\d+)\b/g) || [])
     if (
       !b.has(ligand.toLowerCase()) &&

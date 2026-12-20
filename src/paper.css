@@ -684,3 +684,72 @@ body:has(#paper[open]) {
     display: none;
   }
 }
+
+#paperCompare {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  width: 100%;
+  height: 34px;
+  color: #5140ba;
+  font-size: 13px;
+  background: #f4f3ff;
+  border: 1px solid #dbd6ff;
+  border-radius: 8px;
+}
+#paperCompare:disabled {
+  opacity: 0.5;
+}
+#paperCompare:hover:not(:disabled) {
+  background: #eae6ff;
+}
+#paperCompareInfo,
+#paperRanking small {
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 6px;
+  line-height: 1.55;
+}
+#paperRanking > div {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  margin-top: 5px;
+}
+#paperRanking button {
+  display: grid;
+  width: 72px;
+  min-width: 64px;
+  padding: 4px;
+  border: 1px solid #dddaf0;
+  border-radius: 8px;
+  font-size: 12px;
+  justify-items: center;
+}
+#paperRanking button:hover {
+  background: #f4f3ff;
+}
+#paperRanking canvas {
+  width: 55px;
+  height: 55px;
+}
+#paperRanking small {
+  margin: 0;
+}
+.paper-summary {
+  overflow-y: auto;
+  max-height: 50%;
+}
+
+#paperRanking > div > div {
+  min-width: 64px;
+  display: grid;
+  justify-items: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+#paperRanking > div > div canvas {
+  object-fit: contain;
+}

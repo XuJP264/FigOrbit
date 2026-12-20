@@ -1,6 +1,8 @@
 import { loadPdfJS, pageInfo, pdfOptions } from './pdf.js'
 import { paperIndex } from './paper-ids.js'
 import { paperPanels } from './paper-panels.js'
+import { visionPanels, mergePanels } from './paper-vision.js'
+import { bitmapLabels } from './paper-glyphs.js'
 import { crop } from './util.js'
 
 const yieldFrame = () => new Promise((resolve) => setTimeout(resolve, 0))
@@ -72,9 +74,10 @@ export class PaperDocument {
         this.signal.throwIfAborted()
         if (!source) continue
         const bitmap = source.getContext('2d').getImageData(0, 0, rec.width, rec.height)
-        const regions = paperPanels(bitmap, rec.items)
+        const regions = mergePanels(paperPanels(bitmap, rec.items), visionPanels(bitmap, rec.items))
+        rec.labels = bitmapLabels(bitmap, regions, rec.items)
         for (const region of regions) {
-          const match = resolve(rec.number, region.rect)
+          const match = resolve(rec.number, region.rect, { vision: region.vision, labels: rec.labels })
           const thumbnail = crop(source, region.rect, 108)
           rec.panels.push({ ...region, match, thumbnail, rec, id: match.id })
         }
@@ -95,7 +98,7 @@ export class PaperDocument {
 
   select(rec, rect) {
     if (!this.resolve || !rec.image) return
-    const match = this.resolve(rec.number, rect)
+    const match = this.resolve(rec.number, rect, { labels: rec.labels })
     const panel = {
       rec,
       rect,

@@ -131,7 +131,8 @@ try {
   if (process.env.FIGORBIT_PDF) {
     await drop(process.env.FIGORBIT_PDF)
     assert.deepEqual((await ids(3)).slice(0, 4), Array(4).fill('6IV9'))
-    assert.deepEqual(await ids(9), ['5XWY', '6IV9', '6AAY', '5XWP', '6E9F'])
+    // The two additional RNA-only drawings (i,j) have no unique entry.
+    assert.deepEqual((await ids(9)).filter(Boolean), ['5XWY', '6IV9', '6AAY', '5XWP', '6E9F'])
     assert((await $('.paper-raster').count()) < (await $('.paper-page').count()))
     await hotspots(3).first().click()
     await render()

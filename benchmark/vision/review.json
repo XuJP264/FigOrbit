@@ -1,0 +1,422 @@
+[
+  {
+    "k": "G63",
+    "page": 4,
+    "i": 3,
+    "rect": [
+      0.065385,
+      0.587714,
+      0.315385,
+      0.2658
+    ],
+    "id": "5IG2",
+    "kind": "whole",
+    "evidence": "Fig. 2b shows BpSDR as a surface, same entry as Fig. 2a."
+  },
+  {
+    "k": "G63",
+    "page": 5,
+    "i": 4,
+    "rect": [
+      0.145385,
+      0.095098,
+      0.328462,
+      0.326639
+    ],
+    "id": "",
+    "kind": "multi",
+    "evidence": "Fig. 3a and its two enlarged cavities superpose five SDRs."
+  },
+  {
+    "k": "G63",
+    "page": 5,
+    "i": 5,
+    "rect": [
+      0.581538,
+      0.082693,
+      0.253077,
+      0.148848
+    ],
+    "id": "",
+    "kind": "multi",
+    "evidence": "Fig. 3a and its two enlarged cavities superpose five SDRs."
+  },
+  {
+    "k": "G63",
+    "page": 5,
+    "i": 7,
+    "rect": [
+      0.522308,
+      0.252215,
+      0.339231,
+      0.181926
+    ],
+    "id": "",
+    "kind": "multi",
+    "evidence": "Fig. 3a and its two enlarged cavities superpose five SDRs."
+  },
+  {
+    "k": "G67",
+    "page": 3,
+    "i": 2,
+    "rect": [
+      0.506154,
+      0.562315,
+      0.430769,
+      0.334908
+    ],
+    "id": "5ABR",
+    "kind": "density",
+    "evidence": "Fig. 2, density around the cluster in chain A of FeSI. Model on p. 1."
+  },
+  {
+    "k": "G68",
+    "page": 5,
+    "i": 10,
+    "rect": [
+      0.657692,
+      0.286474,
+      0.123077,
+      0.07088
+    ],
+    "id": "",
+    "kind": "other",
+    "evidence": "Fig. 2a is a sequence alignment."
+  },
+  {
+    "k": "G68",
+    "page": 5,
+    "i": 12,
+    "rect": [
+      0.334615,
+      0.34554,
+      0.138462,
+      0.064973
+    ],
+    "id": "",
+    "kind": "other",
+    "evidence": "Fig. 2a is a sequence alignment."
+  },
+  {
+    "k": "G68",
+    "page": 6,
+    "i": 15,
+    "rect": [
+      0.603846,
+      0.398701,
+      0.253846,
+      0.19492
+    ],
+    "id": "7OBP",
+    "kind": "whole",
+    "evidence": "Fig. 3a, blue human domain. Accession in Fig. 2b."
+  },
+  {
+    "k": "G68",
+    "page": 6,
+    "i": 16,
+    "rect": [
+      0.588462,
+      0.629061,
+      0.269231,
+      0.218547
+    ],
+    "id": "6R82",
+    "kind": "whole",
+    "evidence": "Fig. 3b, red fly domain. Accession in Fig. 2b."
+  },
+  {
+    "k": "H20",
+    "page": 4,
+    "i": 0,
+    "rect": [
+      0.457692,
+      0.270351,
+      0.2,
+      0.10101
+    ],
+    "id": "",
+    "kind": "other",
+    "evidence": "Experimental traces on a graph, with no 3D structure."
+  },
+  {
+    "k": "H20",
+    "page": 4,
+    "i": 1,
+    "rect": [
+      0.619231,
+      0.484254,
+      0.161538,
+      0.118835
+    ],
+    "id": "",
+    "kind": "other",
+    "evidence": "Experimental traces on a graph, with no 3D structure."
+  },
+  {
+    "k": "H20",
+    "page": 9,
+    "i": 14,
+    "rect": [
+      0.088461,
+      0.294118,
+      0.138462,
+      0.172311
+    ],
+    "id": "8OPQ",
+    "kind": "partial",
+    "evidence": "Fig. 4D identifies the SLC26A6 ion-binding region."
+  },
+  {
+    "k": "H20",
+    "page": 11,
+    "i": 25,
+    "rect": [
+      0.065385,
+      0.103981,
+      0.123077,
+      0.106952
+    ],
+    "id": "8OPQ",
+    "kind": "partial",
+    "evidence": "Fig. 5A shows the SLC26A6 binding site with Arg404."
+  },
+  {
+    "k": "H20",
+    "page": 11,
+    "i": 27,
+    "rect": [
+      0.334615,
+      0.258467,
+      0.230769,
+      0.089127
+    ],
+    "id": "",
+    "kind": "other",
+    "evidence": "Experimental traces on a graph, with no 3D structure."
+  },
+  {
+    "k": "H20",
+    "page": 12,
+    "i": 29,
+    "rect": [
+      0.080769,
+      0.395128,
+      0.1,
+      0.083185
+    ],
+    "id": "",
+    "kind": "other",
+    "evidence": "Fig. 6 schematic of anion interactions."
+  },
+  {
+    "k": "H20",
+    "page": 12,
+    "i": 30,
+    "rect": [
+      0.080769,
+      0.644682,
+      0.1,
+      0.083185
+    ],
+    "id": "",
+    "kind": "other",
+    "evidence": "Fig. 6 schematic of anion interactions."
+  },
+  {
+    "k": "H23",
+    "page": 7,
+    "i": 0,
+    "rect": [
+      0.45,
+      0.53773,
+      0.361538,
+      0.207962
+    ],
+    "id": "8ONT",
+    "kind": "whole",
+    "evidence": "Ribbon views of SiNRAT with the same Nb1, Fig. 2B."
+  },
+  {
+    "k": "H23",
+    "page": 7,
+    "i": 1,
+    "rect": [
+      0.088461,
+      0.543672,
+      0.184615,
+      0.196078
+    ],
+    "id": "8ONT",
+    "kind": "density",
+    "evidence": "Fig. 2A density of the complex. 8ONT was refined against this map."
+  },
+  {
+    "k": "H23",
+    "page": 7,
+    "i": 2,
+    "rect": [
+      0.273077,
+      0.53773,
+      0.176923,
+      0.154486
+    ],
+    "id": "8ONT",
+    "kind": "density",
+    "evidence": "Fig. 2A density of the complex. 8ONT was refined against this map."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 8,
+    "rect": [
+      0.711538,
+      0.074272,
+      0.161538,
+      0.237671
+    ],
+    "id": "",
+    "kind": "unclear",
+    "evidence": "Fig. 3B shows mutations on ALDP but does not identify which of the states illustrated in this figure was used for mapping."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 9,
+    "rect": [
+      0.719231,
+      0.686275,
+      0.161538,
+      0.130719
+    ],
+    "id": "7SHM",
+    "kind": "partial",
+    "evidence": "Fig. 3D, ATP-bound column. Fig. 2A and data availability assign these three states."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 10,
+    "rect": [
+      0.065385,
+      0.062389,
+      0.207692,
+      0.255496
+    ],
+    "id": "",
+    "kind": "multi",
+    "evidence": "Fig. 3A, comparison of apo and ATP-bound states."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 11,
+    "rect": [
+      0.288462,
+      0.151515,
+      0.153846,
+      0.160428
+    ],
+    "id": "",
+    "kind": "multi",
+    "evidence": "Fig. 3A, comparison of apo and ATP-bound states."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 12,
+    "rect": [
+      0.457692,
+      0.074272,
+      0.261538,
+      0.243613
+    ],
+    "id": "",
+    "kind": "unclear",
+    "evidence": "Fig. 3B shows mutations on ALDP but does not identify which of the states illustrated in this figure was used for mapping."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 13,
+    "rect": [
+      0.696154,
+      0.383244,
+      0.176923,
+      0.130719
+    ],
+    "id": "7SHM",
+    "kind": "partial",
+    "evidence": "Fig. 3D, ATP-bound column. Fig. 2A and data availability assign these three states."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 14,
+    "rect": [
+      0.565385,
+      0.567439,
+      0.161538,
+      0.071301
+    ],
+    "id": "7VZB",
+    "kind": "partial",
+    "evidence": "Fig. 3D, C22:0-CoA-bound column. Fig. 2A and data availability assign these three states."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 15,
+    "rect": [
+      0.519231,
+      0.353535,
+      0.184615,
+      0.154486
+    ],
+    "id": "7VZB",
+    "kind": "partial",
+    "evidence": "Fig. 3D, C22:0-CoA-bound column. Fig. 2A and data availability assign these three states."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 16,
+    "rect": [
+      0.326923,
+      0.430778,
+      0.115385,
+      0.077243
+    ],
+    "id": "7VR1",
+    "kind": "partial",
+    "evidence": "Fig. 3D, apo column. Fig. 2A and data availability assign these three states."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 17,
+    "rect": [
+      0.534615,
+      0.686275,
+      0.169231,
+      0.130719
+    ],
+    "id": "7VZB",
+    "kind": "partial",
+    "evidence": "Fig. 3D, C22:0-CoA-bound column. Fig. 2A and data availability assign these three states."
+  },
+  {
+    "k": "H29",
+    "page": 5,
+    "i": 18,
+    "rect": [
+      0.35,
+      0.7041,
+      0.161538,
+      0.112894
+    ],
+    "id": "7VR1",
+    "kind": "partial",
+    "evidence": "Fig. 3D, apo column. Fig. 2A and data availability assign these three states."
+  }
+]

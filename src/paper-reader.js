@@ -1,6 +1,7 @@
 import { $, $$, toast } from './util.js'
 import { isPdf } from './pdf.js'
 import { PaperDocument } from './paper-document.js'
+import { comparePanels } from './paper-compare.js'
 import { paperDock } from './paper-dock.js'
 import { paperSelection } from './paper-select.js'
 
@@ -24,6 +25,8 @@ export function setupPaperReader({ pause, manual, available }) {
     filters = $('#paperFilters'),
     filePicker = $('#paperFile'),
     empty = $('#paperEmpty'),
+    compare = $('#paperCompare'),
+    comparison = $('#paperCompareInfo'),
     drop = $('#paperDrop')
   let doc,
     file,
@@ -35,6 +38,7 @@ export function setupPaperReader({ pause, manual, available }) {
   const dock = paperDock({
     getDocument: () => doc,
     changed: (p) => {
+      p.corrected = true
       label(p)
       filter = 'all'
       stats()
@@ -159,6 +163,15 @@ export function setupPaperReader({ pause, manual, available }) {
     button.title = '第 ' + rec.number + ' 页 · ' + title + ' · ' + detail
     button.ariaLabel = (id ? '在原文旋转 ' : '确认结构 ') + button.title
     button.dataset.pdb = id || ''
+    button.dataset.source = match.source
+    button.dataset.vision = p.vision ? 'true' : 'false'
+    if (match.mark) button.dataset.mark = match.mark
+    if (match.comparison) {
+      const c = match.comparison
+      button.dataset.projections = JSON.stringify(c.ranked.map((r) => [r.id, +r.fit.toFixed(4)]))
+      button.dataset.review = c.reason
+      button.title += ' · ' + c.ranked.length + ' 个投影'
+    }
     button.dataset.reason = id ? '' : match.reason || '无存档依据'
     if (p.supplemental) button.dataset.supplemental = 'true'
     button.classList.toggle('uncertain', !id)
@@ -166,7 +179,13 @@ export function setupPaperReader({ pause, manual, available }) {
     row.dataset.pdb = id || ''
     row.title = button.title + (match.snippet ? ' · ' + match.snippet : '')
     row.querySelector('b').textContent = title
-    row.querySelector('small').textContent = '第 ' + rec.number + ' 页 · ' + detail
+    row.querySelector('small').textContent =
+      '第 ' +
+      rec.number +
+      ' 页 · ' +
+      detail +
+      (match.mark ? ' · OCR ' + match.mark : '') +
+      (match.comparison?.ranked.length ? ' · 已比对' : '')
   }
 
   function stats() {
@@ -263,7 +282,64 @@ export function setupPaperReader({ pause, manual, available }) {
       (panels.length > linked ? ' · ' + (panels.length - linked) + ' 个待确认' : '') +
       (failed ? ' · ' + failed + ' 页未识别' : '')
   }
+  let comparing
+  function stopCompare() {
+    comparing?.abort()
+    comparing = null
+    compare.dataset.state = 'idle'
+    compare.querySelector('span').textContent = '联网比对候选 PDB'
+  }
+  compare.onclick = async () => {
+    if (comparing) {
+      stopCompare()
+      comparison.textContent = '已停止，保留已完成的结果。'
+      return
+    }
+    if (!doc || doc.signal.aborted) return
+    const job = (comparing = new AbortController())
+    const signal = AbortSignal.any([doc.signal, job.signal])
+    compare.dataset.state = 'running'
+    compare.querySelector('span').textContent = '停止比对'
+    try {
+      const s = await comparePanels(
+        panels,
+        signal,
+        (i, n) => {
+          comparison.textContent = '投影比对 ' + i + ' / ' + n + ' · 仅请求坐标'
+        },
+        (p) => {
+          label(p)
+          if (dock.active === p) dock.refresh()
+          stats()
+        }
+      )
+      if (signal.aborted) return
+      comparison.textContent = !s.total
+        ? '没有可比对的候选编号。'
+        : '已比对 ' +
+          s.checked +
+          ' 个区域，新增 ' +
+          s.linked +
+          ' 个关联。' +
+          (s.missing ? s.missing + ' 个未完整比对。' : '') +
+          '点编号或问号查看。'
+      compare.dataset.checked = s.checked
+      compare.dataset.missing = s.missing
+      compare.dataset.added = s.linked
+    } catch {
+      if (!signal.aborted) comparison.textContent = '比对中断，可重试。'
+    } finally {
+      if (comparing === job) {
+        stopCompare()
+        compare.dataset.state = 'done'
+      }
+    }
+  }
   function clear() {
+    stopCompare()
+    compare.disabled = true
+    for (const key of ['checked', 'missing', 'before', 'added']) delete compare.dataset[key]
+    comparison.textContent = '用三维投影核对候选。仅发送编号到 RCSB。'
     marking.stop()
     doc?.close()
     doc = null
@@ -331,6 +407,7 @@ export function setupPaperReader({ pause, manual, available }) {
       await current.open(f)
       if (current !== doc) return
       $('#paperMark').disabled = false
+      compare.disabled = !panels.some((p) => p.match.choices.length)
       summary()
       if (!panels.length) hint.textContent = '未识别到独立结构图。请用「框选」标记完整分子。'
       else if (autoJump) panels[0].button.scrollIntoView({ block: 'center', inline: 'nearest' })
