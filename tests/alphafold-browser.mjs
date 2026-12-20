@@ -12,6 +12,8 @@ const refs = ['refs', 'fresh', 'final'].flatMap((name) =>
 )
 if (process.env.FIGORBIT_CONTEXT === '1')
   refs.push(...JSON.parse(readFileSync('benchmark/context/refs.json')))
+if (process.env.FIGORBIT_CONTEXT === '1')
+  refs.push(...JSON.parse(readFileSync('benchmark/context/confirm.json')))
 const records = process.argv[2] ? JSON.parse(readFileSync(process.argv[2])).papers : [{ key: 'A6' }]
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
 const outcomes = []

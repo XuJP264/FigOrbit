@@ -1,0 +1,527 @@
+[
+  {
+    "key": "N058",
+    "doi": "10.1186/s12864-025-12309-y",
+    "pmcid": "PMC12771883",
+    "title": "Functional analysis of the FGF2 gene in horn development in sheep and identification of key regulatory variants.",
+    "sha256": "b5f9cfd8a5d9d02c40d059925e098fd39f8dc6f9da0672ef9d6a08f188547bab",
+    "pages": 14,
+    "views": [
+      {
+        "page": 6,
+        "figure": "2B",
+        "gene": "FGF2",
+        "id": "AF-P20003-F1",
+        "kind": "whole",
+        "rect": [
+          0.61494,
+          0.13147,
+          0.23851,
+          0.13362
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N060",
+    "doi": "10.1186/s12920-026-02376-9",
+    "pmcid": "PMC13238036",
+    "title": "Whole-exome sequencing identifies PRSS56 variants in Chinese patients with microphthalmia.",
+    "sha256": "1ab2ee638d5b56ad529f9367bdcaf6ce8c7b9cf506d41b004c8b0e2bc615b72e",
+    "pages": 11,
+    "views": [
+      {
+        "page": 8,
+        "figure": "5A",
+        "gene": "PRSS56",
+        "id": "AF-P0CW18-F1",
+        "kind": "whole",
+        "rect": [
+          0.22989,
+          0.11207,
+          0.49713,
+          0.20043
+        ]
+      },
+      {
+        "page": 8,
+        "figure": "5B WT",
+        "gene": "PRSS56",
+        "id": "AF-P0CW18-F1",
+        "kind": "detail",
+        "rect": [
+          0.14655,
+          0.34698,
+          0.27011,
+          0.10345
+        ]
+      },
+      {
+        "page": 8,
+        "figure": "5D WT",
+        "gene": "PRSS56",
+        "id": "AF-P0CW18-F1",
+        "kind": "detail",
+        "rect": [
+          0.14655,
+          0.62069,
+          0.27011,
+          0.10991
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N061",
+    "doi": "10.1186/s13048-026-02129-3",
+    "pmcid": "PMC13377809",
+    "title": "Two compound heterozygous MEIOSIN (likely) pathogenic variants cause female infertility with premature ovarian insufficiency through the disruption of meiosis-related gene transcription.",
+    "sha256": "7d68381292158cb9353aa20d0e16272a72f69fd9e436b13a722206407074536c",
+    "pages": 9,
+    "views": [
+      {
+        "page": 7,
+        "figure": "2B WT",
+        "gene": "MEIOSIN",
+        "id": "AF-C9JSJ3-F1",
+        "kind": "whole",
+        "rect": [
+          0.50287,
+          0.12284,
+          0.18678,
+          0.11638
+        ]
+      },
+      {
+        "page": 7,
+        "figure": "2B WT zoom",
+        "gene": "MEIOSIN",
+        "id": "AF-C9JSJ3-F1",
+        "kind": "detail",
+        "rect": [
+          0.6954,
+          0.12284,
+          0.18966,
+          0.11638
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N063",
+    "doi": "10.3389/fgene.2025.1588709",
+    "pmcid": "PMC12162546",
+    "title": "Identification and functional characteristics of a novel splice site variant in L1CAM caused X-linked hydrocephalus.",
+    "sha256": "09730b021fcae4dc1256076c90d490666a983c281f361e2c4c31e923a2e3175c",
+    "pages": 9,
+    "views": [
+      {
+        "page": 7,
+        "figure": "5b",
+        "gene": "L1CAM",
+        "id": "AF-P32004-F1",
+        "kind": "whole",
+        "rect": [
+          0.17021,
+          0.50647,
+          0.26444,
+          0.27155
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N065",
+    "doi": "10.1186/s40246-026-00966-3",
+    "pmcid": "PMC13200368",
+    "title": "Prenatal and postnatal manifestations of WBP11-related disorder in Chinese patients: expanding the phenotypic and mutational spectrum.",
+    "sha256": "785d33c69ddc8a0a23e93eb4911e50b12ef01faa19882ec8efa1fdad84d0d710",
+    "pages": 9,
+    "views": [
+      {
+        "page": 6,
+        "figure": "3B WT",
+        "gene": "WBP11",
+        "id": "AF-Q9Y2W2-F1",
+        "kind": "detail",
+        "rect": [
+          0.37931,
+          0.11422,
+          0.1092,
+          0.07328
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N068",
+    "doi": "10.1186/s13048-025-01706-2",
+    "pmcid": "PMC12131602",
+    "title": "A novel mutation in ZP3 causes human ovulatory dysfunction and oocyte maturation arrest.",
+    "sha256": "f97281e89b33475dfa07669d31dcf7bb18bfa05cb67849934d6f657bae675597",
+    "pages": 10,
+    "views": [
+      {
+        "page": 7,
+        "figure": "4 WT",
+        "gene": "ZP3",
+        "id": "AF-P21754-F1",
+        "kind": "whole",
+        "rect": [
+          0.16092,
+          0.11853,
+          0.32471,
+          0.24138
+        ]
+      },
+      {
+        "page": 7,
+        "figure": "4 WT zoom",
+        "gene": "ZP3",
+        "id": "AF-P21754-F1",
+        "kind": "detail",
+        "rect": [
+          0.16379,
+          0.11853,
+          0.19253,
+          0.13147
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N069",
+    "doi": "10.1016/j.bone.2025.117702",
+    "pmcid": "PMC12619066",
+    "title": "A novel variant of NOTCH2 causes skeletal fragility.",
+    "sha256": "1907b21ced918621ed3032e03de4fa43575dc50979f2c60ed050121f095acb6f",
+    "pages": 34,
+    "views": [
+      {
+        "page": 31,
+        "figure": "11A",
+        "gene": "NOTCH2",
+        "id": "AF-Q04721-F1",
+        "kind": "detail",
+        "rect": [
+          0.22129,
+          0.08225,
+          0.20728,
+          0.17532
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N072",
+    "doi": "10.1186/s13195-025-01950-0",
+    "pmcid": "PMC12882160",
+    "title": "Interpretable machine-learning prediction of PSEN1 missense variant pathogenicity based on multi-omics enrichment in six core Alzheimer's disease genes.",
+    "sha256": "056336a9caf3d0a24747eefaa6222145886660381b442c19faee9a2023862703",
+    "pages": 16,
+    "views": [
+      {
+        "page": 6,
+        "figure": "1D left",
+        "gene": "PSEN1",
+        "id": "AF-P49768-F1",
+        "kind": "whole",
+        "rect": [
+          0.2069,
+          0.44181,
+          0.2069,
+          0.13362
+        ]
+      },
+      {
+        "page": 6,
+        "figure": "1D center",
+        "gene": "PSEN1",
+        "id": "AF-P49768-F1",
+        "kind": "whole",
+        "rect": [
+          0.41379,
+          0.44181,
+          0.19828,
+          0.13362
+        ]
+      },
+      {
+        "page": 6,
+        "figure": "1D right",
+        "gene": "PSEN1",
+        "id": "AF-P49768-F1",
+        "kind": "whole",
+        "rect": [
+          0.61207,
+          0.44181,
+          0.18678,
+          0.13362
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N076",
+    "doi": "10.1111/exd.70070",
+    "pmcid": "PMC11891979",
+    "title": "Severe Darier's Disease by Mitochondrial DNA Insertion Causing Nonsense Mutations: In Silico Prediction of a Pathophysiological Mechanism to a Novel Mutation.",
+    "sha256": "51cbf3f7b88ccf0b6e12250694a7051a5e86f3150f45f1aa762ad0fd6d2048cd",
+    "pages": 6,
+    "views": [
+      {
+        "page": 4,
+        "figure": "2A front",
+        "gene": "ATP2A2",
+        "id": "AF-P16615-F1",
+        "kind": "whole",
+        "rect": [
+          0.10169,
+          0.5625,
+          0.12147,
+          0.1444
+        ]
+      },
+      {
+        "page": 4,
+        "figure": "2A back",
+        "gene": "ATP2A2",
+        "id": "AF-P16615-F1",
+        "kind": "whole",
+        "rect": [
+          0.10169,
+          0.71336,
+          0.12147,
+          0.14871
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N079",
+    "doi": "10.3389/fcvm.2025.1699732",
+    "pmcid": "PMC12540471",
+    "title": "A novel LAMP2 initiation codon mutation causes Danon Disease: a case report.",
+    "sha256": "3ae40cf695098e7ebd0446b374f1d207610c4da18a583a7566fb7bcdc788f270",
+    "pages": 6,
+    "views": [
+      {
+        "page": 4,
+        "figure": "3B",
+        "gene": "LAMP2",
+        "id": "AF-P13473-F1",
+        "kind": "whole",
+        "rect": [
+          0.1459,
+          0.55172,
+          0.32523,
+          0.14009
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N080",
+    "doi": "10.1186/s42494-025-00231-5",
+    "pmcid": "PMC12581321",
+    "title": "Expanding clinical phenotype in CACNA1C related disorders: familial mesial temporal lobe epilepsy.",
+    "sha256": "ae8d2beb44c47e60fc758dd3881fcf19a0b74659d737b8773d24e561fef8f94b",
+    "pages": 10,
+    "views": [
+      {
+        "page": 6,
+        "figure": "3 WT",
+        "gene": "CACNA1C",
+        "id": "AF-Q13936-F1",
+        "kind": "detail",
+        "rect": [
+          0.21143,
+          0.58621,
+          0.26857,
+          0.18966
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N083",
+    "doi": "10.3389/fped.2025.1643040",
+    "pmcid": "PMC12367492",
+    "title": "Case Report: New genetic variant and widely different phenotypes observed in twins with Vanishing White Matter disease.",
+    "sha256": "9c4160e8a3890c592c7ac8f27bb1ab0b24206680f1151e133f9c1049be110bb5",
+    "pages": 6,
+    "views": [
+      {
+        "page": 4,
+        "figure": "3A",
+        "gene": "EIF2B3",
+        "id": "AF-Q9NR50-F1",
+        "kind": "detail",
+        "rect": [
+          0.16413,
+          0.25,
+          0.33131,
+          0.14224
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N084",
+    "doi": "10.3389/fgene.2025.1581535",
+    "pmcid": "PMC12213541",
+    "title": "Novel causative RYR2 indel variant with exon and intron involvement inducing exon 13 skipping in a family exhibiting catecholaminergic polymorphic ventricular tachycardia.",
+    "sha256": "f4c6e0b69183a49179c0a3bda9a2852be267f34ba4b848488b02c467c06b8bda",
+    "pages": 7,
+    "views": [],
+    "exclude": "superposition"
+  },
+  {
+    "key": "N085",
+    "doi": "10.1111/cge.14763",
+    "pmcid": "PMC12501752",
+    "title": "A Novel Intronic Variant in the KH3 Domain of HNRNPK Leads to a Mild Form of Au-Kline Syndrome.",
+    "sha256": "9232ad75a4a2dab5076c3ba2976e1adbf835f1836791da2ab172941aee4d2963",
+    "pages": 6,
+    "views": [],
+    "exclude": "AlphaFold used for mutant domain only"
+  },
+  {
+    "key": "N087",
+    "doi": "10.1167/iovs.67.4.36",
+    "pmcid": "PMC13101839",
+    "title": "A Novel CRYBB2 Splicing Mutation Is Associated With Lens Extracellular Matrix Remodeling and Vascular Alterations in Congenital Cataract.",
+    "sha256": "e29977aef1c58079f4bacbde1bce60ec82ad0c6edc9f30ff68568d66e0929de5",
+    "pages": 22,
+    "views": [
+      {
+        "page": 6,
+        "figure": "1E WT",
+        "gene": "CRYBB2",
+        "id": "AF-P43320-F1",
+        "kind": "whole",
+        "rect": [
+          0.18487,
+          0.73377,
+          0.26611,
+          0.14719
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N097",
+    "doi": "10.3390/genes17050565",
+    "pmcid": "PMC13205537",
+    "title": "Identification and Functional Characterization of a Novel De Novo SATB1 Frameshift Variant in a Patient with Epilepsy-Dominant Neurodevelopmental Disorders.",
+    "sha256": "cce74c1b087db4f9b51168c05afd557c768fa93ef251b3fa3cefaa634d44a273",
+    "pages": 12,
+    "views": [
+      {
+        "page": 6,
+        "figure": "2E WT",
+        "gene": "SATB1",
+        "id": "AF-Q01826-F1",
+        "kind": "whole",
+        "rect": [
+          0.50456,
+          0.51509,
+          0.30699,
+          0.07543
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N102",
+    "doi": "10.3390/ijms27010156",
+    "pmcid": "PMC12785307",
+    "title": "Functional Characterization of Glucokinase Variants to Aid Clinical Interpretation of Monogenic Diabetes.",
+    "sha256": "385dca43f721a1147667c4026fb06f18dfe5e6aa57a7e605d74a61b2399389d1",
+    "pages": 19,
+    "views": [],
+    "exclude": "AlphaFold discussed without target figure"
+  },
+  {
+    "key": "N105",
+    "doi": "10.1038/s41598-025-17027-9",
+    "pmcid": "PMC12379207",
+    "title": "Novel COL4A3-COL4A5 variants and digenic inheritance in pediatric Alport syndrome from Southwestern China.",
+    "sha256": "c37c50119be4ee246f3ce2d792694f22b4785488a2166ca79819389b07d809ca",
+    "pages": 13,
+    "views": [],
+    "exclude": "heterotrimer"
+  },
+  {
+    "key": "N106",
+    "doi": "10.3389/fphar.2024.1429177",
+    "pmcid": "PMC11466872",
+    "title": "Unraveling the pathogenic mechanism of a novel filamin a frameshift variant in periventricular nodular heterotopia.",
+    "sha256": "f5b5140c0af5ac846fa1e5902409d21f5cee445d4e8f3e47f2ba0ea979c82aa9",
+    "pages": 10,
+    "views": [
+      {
+        "page": 6,
+        "figure": "3C WT",
+        "gene": "FLNA",
+        "id": "AF-P21333-F1",
+        "kind": "whole",
+        "rect": [
+          0.1459,
+          0.38147,
+          0.31611,
+          0.15302
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N107",
+    "doi": "10.3389/fneur.2025.1584748",
+    "pmcid": "PMC12442324",
+    "title": "Whole mitochondrial genome sequencing in individuals with Leber hereditary optic neuropathy negative for the common pathogenic mitochondrial DNA variants.",
+    "sha256": "bd694bb82605bcc96dcf4509a350e59e528f052bdab4b03bd0d10a81f018b4b1",
+    "pages": 14,
+    "views": [
+      {
+        "page": 11,
+        "figure": "5a",
+        "gene": "MT-ATP6",
+        "id": "AF-P00846-F1",
+        "kind": "whole",
+        "rect": [
+          0.11854,
+          0.48276,
+          0.16109,
+          0.20905
+        ]
+      },
+      {
+        "page": 11,
+        "figure": "5b",
+        "gene": "MT-ATP8",
+        "id": "AF-P03928-F1",
+        "kind": "whole",
+        "rect": [
+          0.34043,
+          0.49784,
+          0.08511,
+          0.20043
+        ]
+      },
+      {
+        "page": 11,
+        "figure": "5c",
+        "gene": "MT-CO2",
+        "id": "AF-P00403-F1",
+        "kind": "whole",
+        "rect": [
+          0.47416,
+          0.48276,
+          0.16413,
+          0.19828
+        ]
+      }
+    ]
+  }
+]

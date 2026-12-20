@@ -1,0 +1,86 @@
+[
+  {
+    "key": "N007",
+    "i": 0,
+    "id": "AF-P00367-F1",
+    "ready": true
+  },
+  {
+    "key": "N007",
+    "i": 1,
+    "id": "AF-P00367-F1",
+    "ready": true
+  },
+  {
+    "key": "N008",
+    "i": 10,
+    "id": "AF-P32004-F1",
+    "ready": true
+  },
+  {
+    "key": "N008",
+    "i": 11,
+    "id": "AF-P32004-F1",
+    "ready": true
+  },
+  {
+    "key": "N015",
+    "i": 7,
+    "id": "AF-P12107-F1",
+    "ready": true
+  },
+  {
+    "key": "N015",
+    "i": 9,
+    "id": "AF-P12107-F1",
+    "ready": true
+  },
+  {
+    "key": "N015",
+    "i": 13,
+    "id": "AF-P12107-F1",
+    "ready": true
+  },
+  {
+    "key": "N034",
+    "i": 6,
+    "id": "AF-P22694-F1",
+    "ready": true
+  },
+  {
+    "key": "N047",
+    "i": 0,
+    "id": "AF-P02511-F1",
+    "ready": true
+  },
+  {
+    "key": "N047",
+    "i": 1,
+    "id": "AF-P02511-F1",
+    "ready": true
+  },
+  {
+    "key": "N049",
+    "i": 1,
+    "id": "AF-Q15029-F1",
+    "ready": true
+  },
+  {
+    "key": "N051",
+    "i": 2,
+    "id": "AF-Q6P1N0-F1",
+    "ready": true
+  },
+  {
+    "key": "N057",
+    "i": 7,
+    "id": "AF-P50443-F1",
+    "ready": true
+  },
+  {
+    "key": "N057",
+    "i": 8,
+    "id": "AF-P50443-F1",
+    "ready": true
+  }
+]

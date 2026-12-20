@@ -6,9 +6,15 @@
 
 The sample uses two adapted pages made from the existing [Zhang et al. (2019) figures](data/README.md). The PDF video uses the original paper. Both run through the same scanner.
 
-**PDFs without PDB accessions** · [AlphaFold evaluation](https://xujp264.github.io/FigOrbit/alphafold-study/) · [Methods and records](benchmark/alphafold/README.md)
+**New · local paper and caption matching** · [Two blind runs](https://xujp264.github.io/FigOrbit/context-study/) · [Protocol and per-view records](benchmark/context/README.md)
 
-The PDF reader recognizes canonical UniProt accessions and AlphaFold DB identifiers. When one gene symbol and species can be inferred, the optional 查询 UniProt button lists the outgoing query. A prediction is a reference monomer. Verify the organism, isoform, version and biological state. On 16 untouched papers the release localized 8 of 11 selected views, offered the right candidate for 3 and automatically identified 0. The preceding 64 development and retest papers yielded 15/41. These results do not establish a general improvement.
+The PDF reader ranks protein identities using body passages, caption evidence, figure references, a [local UniProt mapping](UNIPROT.md) and visual features. Click the identifier to inspect the evidence. For a reproducible example try [page 6, Figure 5A](https://pmc.ncbi.nlm.nih.gov/articles/PMC12411211/). Teal links open canonical predicted references. Always check the protein, organism and state, particularly in mutation or multi-chain comparisons.
+
+Across 20 held-out papers, 16 of 25 preselected reference views were localized, 11 had the correct candidate and 2 opened the correct prediction automatically (8%, previous build 0/25). Both came from one paper. Seven additional links did not match a reference box. The earlier 30-paper run reached 3/41 on first use, then 13/41 after development. The old 11-view set now scores 11/11 in development. None of the retests estimates general accuracy.
+
+**Earlier version · PDFs without PDB accessions** · [AlphaFold evaluation](https://xujp264.github.io/FigOrbit/alphafold-study/) · [Methods and records](benchmark/alphafold/README.md)
+
+The PDF reader recognizes canonical UniProt accessions and AlphaFold DB identifiers. When one gene symbol and species can be inferred, the optional 查询 UniProt button lists the outgoing query. A prediction is a reference monomer. Verify the organism, isoform, version and biological state. On 16 then-untouched papers the earlier release localized 8 of 11 selected views, offered the right candidate for 3 and automatically identified 0. The preceding 64 development and retest papers yielded 15/41. These results do not establish a general improvement.
 
 **Earlier PDB study** · [Inspect 14 new papers](https://xujp264.github.io/FigOrbit/vision-study/) · [Protocol, labels and reproducible results](benchmark/vision/README.md) · [Earlier study](https://xujp264.github.io/FigOrbit/reader-study/)
 

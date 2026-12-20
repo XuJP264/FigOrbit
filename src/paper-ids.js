@@ -379,6 +379,45 @@ export function paperIndex(pages) {
         figure: ''
       }
     let cap = nearest(p, rect)
+    // A publisher may set the figure number alone in smaller type. Rejoin
+    // only its own continuation lines, preserving the original PDB path.
+    if (optical.prediction && !cap) {
+      const [x, y, w, h] = rect
+      const after = p.captions.filter(
+        (c) =>
+          c.y > y + h * 0.75 &&
+          c.y - y - h < p.height * 0.53 &&
+          /^(?:fig(?:ure)?\.?\s*\d+)[.:]?$/i.test(c.text)
+      )
+      const heading = after[0]
+      if (heading) {
+        let bottom = heading.y + heading.h
+        const parts = []
+        for (const line of p.lines) {
+          if (line.y <= heading.y) continue
+          if (line.y - bottom > heading.h * 1.2 || header.test(line.text)) break
+          if (Math.abs(line.x - heading.x) > heading.h * 1.8) continue
+          if (parts.length >= 14 || line.h > heading.h * 1.7) break
+          parts.push(line.text)
+          bottom = line.y + line.h
+        }
+        const text = parts.join(' ')
+        if (text && !records(text, number, '').length)
+          cap = { ...heading, text: heading.text + ' ' + text, parts: sections(text) }
+      }
+      if (!cap) {
+        const beside = p.captions.filter(
+          (c) =>
+            c.x >= x + w * 0.85 &&
+            c.x < x + w + p.width * 0.17 &&
+            c.y < y + h &&
+            c.bottom >= y &&
+            /AlphaFold|protein model|structure/i.test(c.text) &&
+            !c.codes.length
+        )
+        if (beside.length === 1) cap = beside[0]
+      }
+    }
     if (!cap && optical.prediction && p.captions.length === 1) {
       const single = p.captions[0]
       const gap = single.y - rect[1] - rect[3]

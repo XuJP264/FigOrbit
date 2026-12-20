@@ -1,8 +1,10 @@
 // Local entity linking. Names, IDs and page numbers never enter the trained model.
 import genes from './paper-genes.json' with { type: 'json' }
 import model from './context-weights.json' with { type: 'json' }
-import { predictionId } from './alphafold.js'
+import incomplete from './paper-incomplete.json' with { type: 'json' }
+import { predicted, predictionId } from './alphafold.js'
 
+const unavailable = new Set(incomplete.map(predictionId))
 const species = [
   [9606, '人', /\b(?:human|Homo sapiens|proband|patients?|pedigree|consanguineous)\b/i],
   [10090, '小鼠', /\b(?:mouse|mice|murine|Mus musculus)\b/i],
@@ -271,6 +273,47 @@ function geometry(p, row, others) {
   const dir = side(s)
   const pair = topology(p, others, dir >= 2)
   const pos = pair.indexOf(p)
+  const column = topology(p, others, true)
+  const vertical =
+    column.length === 2 &&
+    Math.abs(column[0].rect[2] / column[1].rect[2] - 1) < 0.25 &&
+    Math.abs(column[0].rect[3] / column[1].rect[3] - 1) < 0.3
+  if (
+    dir < 0 &&
+    wild.test(s) &&
+    /\bwild.type\s*\(a1\)/i.test(s) &&
+    /\bb1\b/i.test(s) &&
+    column.length >= 2
+  )
+    return column[0] === p ? '图注分行 · 野生型' : ''
+  if (
+    dir < 0 &&
+    wild.test(s) &&
+    vertical &&
+    pair.length === 1 &&
+    /wild.type.{0,66}(?:mutant|variant)/i.test(s) &&
+    !/mutant.{0,20}and wild/i.test(s)
+  )
+    return column[0] === p ? '推断上侧为参考' : ''
+  if (
+    dir < 0 &&
+    wild.test(s) &&
+    pair.length === 1 &&
+    column.length === 1 &&
+    /location of (?:residue|the .{0,18}substitution)|highlighted in|location of all variants/i.test(s) &&
+    others.some((q) => q.rect[2] * q.rect[3] < 0.6 * w * h)
+  )
+    return '标注位置的整体图'
+  if (
+    dir < 0 &&
+    wild.test(s) &&
+    pair.length === 2 &&
+    /\b(?:ii\)\s+structural model|side.chain structural change|structural models? of the wild|wild.type.{0,35}and.{0,45}mutant|WT.{0,20}wild type.{0,20}MUT)\b/i.test(
+      s
+    )
+  )
+    return pos === 0 ? '推断左侧为参考' : ''
+
   if (dir >= 0 && pair.length === 2) return pos === dir % 2 ? '图注标明野生型位置' : ''
   if (dir >= 2 && p.inset === 'frame') {
     const frames = others.filter((q) => q.inset === 'frame').sort((a, b) => a.rect[1] - b.rect[1])
@@ -315,6 +358,22 @@ function geometry(p, row, others) {
 }
 function looksMolecular(p, r) {
   const [color, shade, edge, white, black, corner, diag] = r.features.slice(-8)
+  if (
+    wild.test(r.cap) &&
+    /three.dimension|tertiary structure|structural models?|predicted model|structural comparison|amino acid|model of|protein structure|protein modelling/i.test(
+      r.cap
+    ) &&
+    color > 0.014 &&
+    shade > 0.006 &&
+    diag > 0.078 &&
+    edge > 0.041 &&
+    edge < 0.42 &&
+    corner < 0.36 &&
+    white + black > 0.36
+  )
+    return true
+  if (r.entry && /3D structure of/i.test(r.cap) && shade > 0.1 && diag > 0.17 && corner < 0.23)
+    return true
   if (p.inset === 'dark') return color > 0.02 && black > 0.48 && diag > 0.03
   return (
     p.inset ||
@@ -330,9 +389,22 @@ function looksMolecular(p, r) {
 function decide(p, rank, group) {
   const [r, other] = rank
   const { cap, focus, entry, direct, named, specific, dominant, lead, method, cited } = r
+  // Scope analyses to explicitly separated native views. A canonical
+  // reference is never evidence for a complex, trajectory or a mutant.
+  const isolated =
+    wild.test(cap) &&
+    /structural models?|protein structure|3D|structural protein modelling|predicted model/i.test(cap)
+  const scoped = isolated
+    ? cap
+        .replace(/AlphaFold\s*3(?:\.0)?\b/gi, 'AlphaFold')
+        .replace(
+          /^FIGURE\s+\d+\s*\|\s*Molecular dynamics simulation analysis[^.]{1,145}\.\s*\(A\)(.+?)\(B\).*$/i,
+          '$1'
+        )
+    : cap
   if (
-    /interaction between|binding energy|MD simulation|RMS[FD]/i.test(cap) ||
-    unsafe.test(cap) ||
+    /interaction between|binding energy|MD simulation|RMS[FD]/i.test(scoped) ||
+    unsafe.test(scoped) ||
     !structure.test(cap) ||
     /alignment with|secondary structure data|protein family|cross.species/i.test(cap)
   )
@@ -356,7 +428,7 @@ function decide(p, rank, group) {
   if (
     !entry &&
     ((!lead && !method) ||
-      !(named || (dominant && af.test(cap))) ||
+      !(named || (dominant && (af.test(cap) || (method && wild.test(cap))))) ||
       !(dominant || method || cited) ||
       (!af.test(cap) &&
         !method &&
@@ -383,13 +455,39 @@ function decide(p, rank, group) {
     !wild.test(cap)
   )
     return ''
-  if (r.score < -0.4 && !p.inset && !direct && !(dominant && named && wild.test(cap))) return ''
+  if (
+    r.score < -0.4 &&
+    !p.inset &&
+    !direct &&
+    !(dominant && (named || af.test(cap)) && wild.test(cap)) &&
+    !(entry && /3D structure of/i.test(cap))
+  )
+    return ''
   return geometry(p, r, group)
 }
 export function linkContext(panels, index) {
   const rows = new Map()
   for (const p of panels) {
     const m = p.match
+    if (!p.manual && p.id && predicted(p.id) && unavailable.has(p.id)) {
+      m.id = p.id = ''
+      m.reason = '未查到完整规范单体，请核对异构体'
+      delete m.gene
+      continue
+    }
+    if (
+      p.id &&
+      predicted(p.id) &&
+      !p.manual &&
+      p.thumbnail &&
+      /结构图注/.test(m.source) &&
+      appearance(p.thumbnail)[0] < 0.005 &&
+      panels.length > 1
+    ) {
+      m.id = p.id = ''
+      m.reason = '图像证据不足'
+      continue
+    }
     if (
       p.id ||
       m.id ||
@@ -408,7 +506,9 @@ export function linkContext(panels, index) {
     const group = [...rows.keys()].filter(
       (q) => q.match.fullCaption === m.fullCaption && looksMolecular(q, rows.get(q)[0])
     )
-    const reason = decide(p, rank, group)
+    const missing = unavailable.has(rank[0].id)
+    const reason = missing ? '' : decide(p, rank, group)
+    if (missing) m.reason = '未查到完整规范单体，请核对异构体'
     const options = rank
       .filter((r) => r.entry || r.named || r.dominant)
       .slice(0, 4)
@@ -423,7 +523,8 @@ export function linkContext(panels, index) {
               : r.named
                 ? '图注提到基因'
                 : '全文主要候选'
-        const source = '本机 AI · ' + name
+        const source =
+          '本机 AI · ' + name + (reason.startsWith('推断') && r === rank[0] ? ' · ' + reason : '')
         const start = r.cap.toUpperCase().indexOf((r.gene || r.id.slice(3, -3)).toUpperCase())
         return {
           id: r.id,

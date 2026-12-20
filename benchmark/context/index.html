@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FigOrbit · 正文和图注能认出蛋白质吗？</title>
+  <style>
+    :root {
+      font:
+        15px/1.65 system-ui,
+        sans-serif;
+      color: #172e3b;
+      background: #f6f8f7;
+      --teal: #006b62;
+      --line: #d9e3e0;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1070px;
+      margin: auto;
+      padding: 0 30px 70px;
+    }
+    a {
+      color: var(--teal);
+      text-underline-offset: 4px;
+    }
+    header,
+    nav,
+    .flex,
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    header b {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+    }
+    header a {
+      text-decoration: none;
+      font-weight: 650;
+    }
+    small,
+    .sub,
+    footer {
+      color: #506875;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: clamp(27px, 4.6vw, 46px);
+      letter-spacing: -1.4px;
+      line-height: 1.26;
+      margin: 13px 0;
+    }
+    h2 {
+      margin: 34px 0 10px;
+      font-size: 22px;
+    }
+    p {
+      margin: 9px 0;
+      max-width: 810px;
+    }
+    .tag {
+      font:
+        650 12px/1.3 ui-monospace,
+        monospace;
+      color: var(--teal);
+      margin-top: 38px;
+      letter-spacing: 1.5px;
+    }
+    nav {
+      justify-content: start;
+      gap: 6px;
+      margin: 28px 0 12px;
+      flex-wrap: wrap;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      padding: 8px 12px;
+      min-width: 0;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: #153c46;
+      border-color: #153c46;
+      color: white;
+    }
+    .panel,
+    details {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 13px;
+    }
+    .panel {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+      padding: 25px 30px;
+      align-items: center;
+    }
+    #rate {
+      font-size: 56px;
+      color: var(--teal);
+      font-weight: 660;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -2px;
+    }
+    #rate span {
+      font-size: 20px;
+      letter-spacing: 0;
+      margin-left: 12px;
+    }
+    #bars > div {
+      display: grid;
+      grid-template-columns: 114px 1fr 50px;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+      min-height: 34px;
+    }
+    #bars b {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .track {
+      height: 10px;
+      background: #eef3f1;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .track i {
+      display: block;
+      background: #92b9b3;
+      height: 100%;
+    }
+    #bars > div:last-child i {
+      background: #00786b;
+    }
+    #diagnosis {
+      grid-column: 1/-1;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin: 0;
+      max-width: none;
+    }
+    #notes {
+      padding: 14px 0 0;
+      color: #64491a;
+      font-size: 14px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+    input {
+      flex: 1 1 200px;
+    }
+    select {
+      max-width: 100%;
+    }
+    details {
+      margin: 9px 0;
+      border-radius: 9px;
+    }
+    summary {
+      padding: 14px 17px;
+      list-style: none;
+      font-size: 14px;
+    }
+    summary::after {
+      content: '＋';
+      color: var(--teal);
+    }
+    details[open] summary::after {
+      content: '−';
+    }
+    summary span {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+    summary strong,
+    summary small {
+      white-space: nowrap;
+    }
+    summary strong {
+      font:
+        600 12px ui-monospace,
+        monospace;
+      color: #556875;
+    }
+    .links {
+      padding: 0 16px 12px;
+      font-size: 13px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 0.85fr 1fr;
+      gap: 9px;
+      padding: 13px 17px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      align-items: center;
+    }
+    article small {
+      display: block;
+      font-size: 12px;
+    }
+    article b {
+      font-weight: 600;
+      color: #93542b;
+    }
+    article.ok b {
+      color: var(--teal);
+    }
+    footer {
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+      padding-top: 15px;
+    }
+    @media (max-width: 700px) {
+      body {
+        padding: 0 14px 45px;
+      }
+      header {
+        padding: 15px 0;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      button {
+        font-size: 13px;
+        padding-inline: 4px;
+      }
+      .panel {
+        grid-template-columns: 1fr;
+        padding: 15px;
+      }
+      #bars > div {
+        grid-template-columns: 100px 1fr 43px;
+        gap: 6px;
+        font-size: 13px;
+      }
+      summary {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 11px;
+      }
+      summary span {
+        min-width: 100%;
+        order: 3;
+      }
+      summary small {
+        margin-left: auto;
+      }
+      article {
+        grid-template-columns: 1fr 1.35fr;
+        overflow-wrap: anywhere;
+        padding: 12px;
+        font-size: 13px;
+      }
+      #rate {
+        font-size: 48px;
+      }
+      #rate span {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <header>
+    <b>
+      FigOrbit
+      <small>/ 图文匹配评测</small>
+    </b>
+    <a href="https://xujp264.github.io/FigOrbit/">打开阅读器 ↗</a>
+  </header>
+  <main>
+    <div class="tag">PAPER READER · 02</div>
+    <h1>正文和图注能认出蛋白质吗？</h1>
+    <p>
+      从论文 PDF 出发，先框出结构图，再找到对应的 AlphaFold
+      预测单体，最后在原页点开。只有三步都成功才算命中。
+    </p>
+    <nav aria-label="选择评测轮次">
+      <button data-id="blind">最终盲测 · 20 篇</button>
+      <button data-id="current">首轮盲测 · 30 篇</button>
+      <button data-id="revised">首轮复测 · 30 篇</button>
+      <button data-id="previous">旧题复测 · 16 篇</button>
+    </nav>
+    <div class="panel" aria-live="polite">
+      <div>
+        <small id="scope"></small>
+        <div id="rate"></div>
+        <div id="compare"></div>
+      </div>
+      <div id="bars"></div>
+      <p id="diagnosis"></p>
+    </div>
+    <div id="notes"></div>
+    <h2>逐篇核对</h2>
+    <p class="sub">
+      展开看页码、图号、参考编号和结果。重叠度为选框与参考框的交并比，最低要求
+      0.50。未过线的图仍在分母中。
+    </p>
+    <div class="filters">
+      <input type="search" placeholder="搜索基因、编号、标题或 DOI" aria-label="搜索论文" id="search" />
+      <select id="filter" aria-label="筛选结果">
+        <option value="">所有论文</option>
+        <option value="success">成功打开</option>
+        <option value="miss">漏检或框偏</option>
+        <option value="absent">缺少正确候选</option>
+        <option value="review">候选待确认</option>
+        <option value="failed">打开失败</option>
+        <option value="empty">无参考视图</option>
+        <option value="extra">有额外链接</option>
+      </select>
+    </div>
+    <div class="sub" id="count" role="status"></div>
+    <div id="papers"></div>
+  </main>
+  <footer>
+    按 DOI 与 PDF 摘要去重。最多每篇 3 个视图。单一 AI
+    评阅者在查看输出前标注，无独立专家复核。先后两轮使用不同的冻结版本，复测数据已用于改进。多幅图可能来自同一篇论文。命中仅代表能打开相应的规范预测单体，不保证重现原图的突变、片段、朝向、配色或构象。
+    <p>
+      <a href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/context">
+        抽样、方法和原始记录 ↗
+      </a>
+      　
+      <a href="https://xujp264.github.io/FigOrbit/alphafold-study/">上次的 80 篇评测 ↗</a>
+    </p>
+  </footer>
+  <script>
+    const { report, lists } = __STUDY_DATA__
+    const $ = (s) => document.getElementById(s)
+    const names = {
+      success: '命中并打开',
+      miss: '漏检或框偏',
+      absent: '未找到正确编号',
+      wrong: '编号错误',
+      review: '候选待确认',
+      failed: '未能打开'
+    }
+    const runs = {
+      blind: ['confirm', 'control'],
+      current: ['first', 'baseline'],
+      revised: ['first', 'baseline'],
+      previous: ['old', 'old']
+    }
+    let id = 'blind'
+    const pct = (n, d) => ((100 * n) / d).toFixed(1) + '%'
+    const el = (tag, s) => {
+      const e = document.createElement(tag)
+      if (s != null) e.textContent = s
+      return e
+    }
+    function show() {
+      const [list, control] = runs[id],
+        run = report[id],
+        s = run.stats,
+        b = report[control].stats
+      document
+        .querySelectorAll('button')
+        .forEach((v) => v.setAttribute('aria-pressed', v.dataset.id === id))
+      $('scope').textContent = s.papers + ' 篇 · ' + s.pages + ' 页 · ' + s.eligible + ' 篇有参考图'
+      $('rate').replaceChildren(
+        pct(s.success, s.views),
+        el('span', s.success + ' / ' + s.views + ' 个视图')
+      )
+      $('compare').textContent =
+        '旧版 ' +
+        b.success +
+        ' / ' +
+        s.views +
+        '　' +
+        (s.success >= b.success ? '+' : '') +
+        (((s.success - b.success) * 100) / s.views).toFixed(1) +
+        ' 个百分点'
+      $('bars').replaceChildren()
+      for (const [title, n] of [
+        ['参考视图', s.views],
+        ['选框达标', s.detected],
+        ['有正确候选', s.candidates],
+        ['自动编号正确', s.success + s.failed],
+        ['点开成功', s.success]
+      ]) {
+        const row = el('div'),
+          bar = el('div'),
+          fill = el('i')
+        bar.className = 'track'
+        fill.style.width = pct(n, s.views)
+        bar.append(fill)
+        row.append(el('span', title), bar, el('b', n))
+        $('bars').append(row)
+      }
+      const losses = ['miss', 'absent', 'review', 'wrong', 'failed']
+        .filter((k) => s[k])
+        .map((k) => names[k] + ' ' + s[k] + ' 个')
+      $('diagnosis').textContent =
+        (losses.length ? losses.join('，') + '。' : '全部预选视图通过。') +
+        '有 ' +
+        s.papersHit +
+        ' 篇至少命中一次。全批自动关联 ' +
+        s.assigned +
+        ' 个区域，其中 ' +
+        s.outside +
+        ' 个没有配对到参考框，均未计入命中。'
+      $('notes').textContent = {
+        blind:
+          '距离 90% 仍有明显差距。两次命中来自同一篇论文。7 个额外链接中，4 个指向突变体区域，1 个位于非结构图，1 个选框偏小，1 个将多链图连到单体。',
+        current:
+          '这是第一版在这批论文上的首次结果。两幅 FAT3 图的编号正确，但数据库只返回了不同异构体。',
+        revised: '阅读器已针对这一批的失败原因修改。这个数字只能用于检查修复效果。',
+        previous: '这 11 个视图参与了开发。旧题全对不能推断新论文也能全对。'
+      }[id]
+      const filter = $('filter').value,
+        query = $('search').value.trim().toLowerCase()
+      $('papers').replaceChildren()
+      for (const r of lists[list]) {
+        const rows = run.rows.filter((v) => v.key === r.key),
+          extra = run.outside.filter((v) => v.key === r.key)
+        if (
+          filter &&
+          !(filter === 'empty'
+            ? !rows.length
+            : filter === 'extra'
+              ? extra.length
+              : rows.some((v) => v.status === filter))
+        )
+          continue
+        if (
+          ![r.key, r.doi, r.title, r.pmcid, ...r.views.flatMap((v) => [v.gene, v.id])]
+            .join(' ')
+            .toLowerCase()
+            .includes(query)
+        )
+          continue
+        const d = el('details'),
+          t = el('summary'),
+          links = el('div'),
+          a = el('a', r.pmcid + ' · 原论文 ↗')
+        t.append(
+          el('strong', r.key),
+          el('span', r.title),
+          el(
+            'small',
+            rows.length
+              ? rows.filter((v) => v.status === 'success').length + ' / ' + rows.length + ' 命中'
+              : '无参考视图'
+          )
+        )
+        a.href = 'https://pmc.ncbi.nlm.nih.gov/articles/' + r.pmcid + '/'
+        a.target = '_blank'
+        a.rel = 'noopener noreferrer'
+        links.className = 'links'
+        links.append(a, '　' + r.pages + ' 页　' + r.doi)
+        d.append(t, links)
+        rows.forEach((v, j) => {
+          const block = el('article'),
+            p = el('div', '第 ' + v.page + ' 页'),
+            target = el('div', v.target),
+            iou = el('div', v.iou === null ? '—' : v.iou.toFixed(2)),
+            status = el('b', names[v.status])
+          const old = report[control].rows.find(
+            (q) => q.key === v.key && q.page === v.page && q.figure === v.figure
+          )
+          p.append(el('small', '图 ' + v.figure))
+          target.append(el('small', r.views[j].gene || '预测参考'))
+          iou.append(el('small', '重叠度'))
+          status.append(el('small', '旧版 · ' + names[old.status]))
+          if (v.status === 'success') block.className = 'ok'
+          block.append(p, target, iou, status)
+          d.append(block)
+        })
+        if (extra.length) {
+          const review = {
+            blind: {
+              N076: '4 个突变体区域也连到了完整的预测参考。',
+              N080: '第 5 页为非结构区域，结构图在第 6 页。',
+              N083: '编号正确，框只覆盖了部分视图，重叠度约为 0.41。',
+              N105: '三链结构被连到其中一个单体。'
+            },
+            previous: { E21: '测序峰图被误认作蛋白结构。' },
+            revised: { N008: '额外选框合并了序列和模型。' },
+            current: {
+              N039: '另有 3 个框未与预选图配对，均未能打开完整单体。',
+              N051: '额外选框落在序列上。'
+            }
+          }
+          const x = el(
+            'div',
+            (review[id]?.[r.key] || '') +
+              ' 未配对链接　' +
+              extra.map((v) => '第 ' + v.page + ' 页 ' + v.id).join('、')
+          )
+          x.className = 'links'
+          d.append(x)
+        }
+        $('papers').append(d)
+      }
+      $('count').textContent = '显示 ' + $('papers').childElementCount + ' / ' + s.papers + ' 篇'
+    }
+    document.querySelectorAll('button').forEach(
+      (b) =>
+        (b.onclick = () => {
+          id = b.dataset.id
+          $('search').value = ''
+          $('filter').value = ''
+          show()
+        })
+    )
+    $('search').oninput = show
+    $('filter').onchange = show
+    show()
+  </script>
+</html>

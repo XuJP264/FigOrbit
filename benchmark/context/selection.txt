@@ -1,0 +1,4 @@
+q='"AlphaFold" AND ("variant" OR "mutation" OR "predicted structure" OR "3D structure" OR "structural model" OR "three-dimensional structure") AND ("wild type" OR "wild-type" OR "protein structure") AND OPEN_ACCESS:Y AND HAS_PDF:Y AND FIRST_PDATE:[2022-01-01 TO 2026-06-30] NOT (PDB OR virus OR pathogen OR toxin OR bacteria OR infection OR cancer OR covid OR microbial OR vaccine OR docking OR antiviral OR parasite OR antibiotic OR SARS) NOT PUB_TYPE:review'
+pattern=r'variant|novel .{0,38}mutation|case report|clinical|biallelic|missense|patient|familial|heterozygous'
+keys=[k for k,v in data.items() if re.search(pattern,v['title'],re.I) and not re.search('^Re:|retract|correction|corrigendum|erratum|meta-analysis|systematic review|virus|bacteri|yeast|rabbit|plants?',v['title'],re.I)][:30]
+Second batch uses [30:50] in the same ordered list.

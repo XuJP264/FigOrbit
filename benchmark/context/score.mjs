@@ -11,10 +11,16 @@ const history = [
   'alphafold/fresh',
   'alphafold/final'
 ].flatMap((s) => load('../' + s))
-const refs = load('refs')
+const refs = load('refs'),
+  confirm = load('confirm')
+assert.equal(
+  digest(readFileSync(dir + 'confirm.json')),
+  '6ea7424d59de6dcdce1d4d6845ab1002ed1de7b937b08862fe7fe2aadd656790'
+)
+const released = 'b51d6437e2b3a85b4fc41bc02c2126c5065bb2d39df089f1d236812991bf7a11'
 for (const field of ['doi', 'sha256']) {
   const used = new Set(history.map((x) => x[field].toLowerCase()))
-  for (const ref of refs) {
+  for (const ref of [...refs, ...confirm]) {
     const val = ref[field].toLowerCase()
     assert(!used.has(val), val)
     used.add(val)
@@ -117,7 +123,12 @@ function score(data, scan, opened, expected) {
 const previous = load('../alphafold/final-current'),
   previousOpen = load('../alphafold/opened')
 const oldRefs = load('../alphafold/final')
+const run = (data, name, expected = released) => score(data, load(name), load(name + '-open'), expected)
 const report = {
+  blind: run(confirm, 'confirm-new'),
+  control: run(confirm, 'confirm-old', previous.html),
+  previous: run(oldRefs, 'previous'),
+  revised: run(refs, 'revised'),
   old: score(
     oldRefs,
     previous,

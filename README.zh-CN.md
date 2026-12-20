@@ -18,11 +18,17 @@
 
 截图来自 [Zhang 等人（2019）图 1](https://doi.org/10.1038/s41467-019-10507-3)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可裁剪和缩放，三维视图由 6IV9 坐标渲染。
 
+## 用正文和图注定位预测参考
+
+拖入[这篇论文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12411211/)的 PDF，在第 6 页图 5A 点第一行青色框，再点编号查看依据。阅读器结合图注、正文图号、蛋白名、物种和缩略图特征，在本机对候选排序。使用 [UniProt 派生索引](UNIPROT.md)。突变体、复合物及同页的其他图表仍可能误配，请核对原图。
+
+[50 篇新论文评测](https://xujp264.github.io/FigOrbit/context-study/) · [逐图记录与复现方法](benchmark/context/README.md)。最终 20 篇独立留出集，25 个预选视图中 16 个框准，11 个有正确候选，自动打开正确预测参考 2 个（8%，旧版 0/25），来自同一篇。另有 7 个链接未配对。首轮 30 篇首测为 3/41，复测为 13/41。旧题复测 11/11。复测包含调试数据。
+
 ## 没有 PDB 编号的 PDF
 
 试试[橡胶草论文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12120880/)的原版 PDF。打开第 3 页图 1e，左右两幅图分别对应 M9PNN2 和 M9PNM7。点击青色框旋转，再点编号查看物种、版本、平均 pLDDT 和原文依据。点问号可输入 UniProt 编号或 AF-P69905-F1 等完整编号。预测单体仅供参考，无法保证原图中的突变、配体、复合物和构象一致。
 
-[80 篇评测](https://xujp264.github.io/FigOrbit/alphafold-study/) · [方法和可复算记录](benchmark/alphafold/README.md)。最终 16 篇独立测试命中 0/11，与旧版持平。前三组 64 篇参与了开发和复测，命中 15/41，不能用来估计新论文表现。
+[上一版 80 篇评测](https://xujp264.github.io/FigOrbit/alphafold-study/) · [方法和可复算记录](benchmark/alphafold/README.md)。最终 16 篇独立测试命中 0/11，与旧版持平。前三组 64 篇参与了开发和复测，命中 15/41，不能用来估计新论文表现。
 
 ## 多视图快速试用
 
