@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FigOrbit · 正文和图注能认出蛋白质吗？</title>
+  <style>
+    :root {
+      font:
+        15px/1.65 system-ui,
+        sans-serif;
+      color: #172e3b;
+      background: #f6f8f7;
+      --teal: #006b62;
+      --line: #d9e3e0;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1070px;
+      margin: auto;
+      padding: 0 30px 70px;
+    }
+    a {
+      color: var(--teal);
+      text-underline-offset: 4px;
+    }
+    header,
+    nav,
+    .flex,
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    header b {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+    }
+    header a {
+      text-decoration: none;
+      font-weight: 650;
+    }
+    small,
+    .sub,
+    footer {
+      color: #506875;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: clamp(27px, 4.6vw, 46px);
+      letter-spacing: -1.4px;
+      line-height: 1.26;
+      margin: 13px 0;
+    }
+    h2 {
+      margin: 34px 0 10px;
+      font-size: 22px;
+    }
+    p {
+      margin: 9px 0;
+      max-width: 810px;
+    }
+    .tag {
+      font:
+        650 12px/1.3 ui-monospace,
+        monospace;
+      color: var(--teal);
+      margin-top: 38px;
+      letter-spacing: 1.5px;
+    }
+    nav {
+      justify-content: start;
+      gap: 6px;
+      margin: 28px 0 12px;
+      flex-wrap: wrap;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      padding: 8px 12px;
+      min-width: 0;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: #153c46;
+      border-color: #153c46;
+      color: white;
+    }
+    .panel,
+    details {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 13px;
+    }
+    .panel {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+      padding: 25px 30px;
+      align-items: center;
+    }
+    #rate {
+      font-size: 56px;
+      color: var(--teal);
+      font-weight: 660;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -2px;
+    }
+    #rate span {
+      font-size: 20px;
+      letter-spacing: 0;
+      margin-left: 12px;
+    }
+    #bars > div {
+      display: grid;
+      grid-template-columns: 114px 1fr 50px;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+      min-height: 34px;
+    }
+    #bars b {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .track {
+      height: 10px;
+      background: #eef3f1;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .track i {
+      display: block;
+      background: #92b9b3;
+      height: 100%;
+    }
+    #bars > div:last-child i {
+      background: #00786b;
+    }
+    #diagnosis {
+      grid-column: 1/-1;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin: 0;
+      max-width: none;
+    }
+    #notes {
+      padding: 14px 0 0;
+      color: #64491a;
+      font-size: 14px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+    input {
+      flex: 1 1 200px;
+    }
+    select {
+      max-width: 100%;
+    }
+    details {
+      margin: 9px 0;
+      border-radius: 9px;
+    }
+    summary {
+      padding: 14px 17px;
+      list-style: none;
+      font-size: 14px;
+    }
+    summary::after {
+      content: '＋';
+      color: var(--teal);
+    }
+    details[open] summary::after {
+      content: '−';
+    }
+    summary span {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+    summary strong,
+    summary small {
+      white-space: nowrap;
+    }
+    summary strong {
+      font:
+        600 12px ui-monospace,
+        monospace;
+      color: #556875;
+    }
+    .links {
+      padding: 0 16px 12px;
+      font-size: 13px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 0.85fr 1fr;
+      gap: 9px;
+      padding: 13px 17px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      align-items: center;
+    }
+    article small {
+      display: block;
+      font-size: 12px;
+    }
+    article b {
+      font-weight: 600;
+      color: #93542b;
+    }
+    article.ok b {
+      color: var(--teal);
+    }
+    footer {
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+      padding-top: 15px;
+    }
+    @media (max-width: 700px) {
+      body {
+        padding: 0 14px 45px;
+      }
+      header {
+        padding: 15px 0;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      button {
+        font-size: 13px;
+        padding-inline: 4px;
+      }
+      .panel {
+        grid-template-columns: 1fr;
+        padding: 15px;
+      }
+      #bars > div {
+        grid-template-columns: 100px 1fr 43px;
+        gap: 6px;
+        font-size: 13px;
+      }
+      summary {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 11px;
+      }
+      summary span {
+        min-width: 100%;
+        order: 3;
+      }
+      summary small {
+        margin-left: auto;
+      }
+      article {
+        grid-template-columns: 1fr 1.35fr;
+        overflow-wrap: anywhere;
+        padding: 12px;
+        font-size: 13px;
+      }
+      #rate {
+        font-size: 48px;
+      }
+      #rate span {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <header>
+    <b>
+      FigOrbit
+      <small>/ 图文匹配评测</small>
+    </b>
+    <a href="https://xujp264.github.io/FigOrbit/">打开阅读器 ↗</a>
+  </header>
+  <main>
+    <div class="tag">PAPER READER · 02</div>
+    <h1>正文和图注能认出蛋白质吗？</h1>
+    <p>
+      从论文 PDF 出发，先框出结构图，再找到对应的 AlphaFold
+      预测单体，最后在原页点开。只有三步都成功才算命中。
+    </p>
+    <nav aria-label="选择评测轮次">
+      <button data-id="blind">最终盲测 · 20 篇</button>
+      <button data-id="current">首轮盲测 · 30 篇</button>
+      <button data-id="revised">首轮复测 · 30 篇</button>
+      <button data-id="previous">旧题复测 · 16 篇</button>
+    </nav>
+    <div class="panel" aria-live="polite">
+      <div>
+        <small id="scope"></small>
+        <div id="rate"></div>
+        <div id="compare"></div>
+      </div>
+      <div id="bars"></div>
+      <p id="diagnosis"></p>
+    </div>
+    <div id="notes"></div>
+    <h2>逐篇核对</h2>
+    <p class="sub">
+      展开看页码、图号、参考编号和结果。重叠度为选框与参考框的交并比，最低要求
+      0.50。未过线的图仍在分母中。
+    </p>
+    <div class="filters">
+      <input type="search" placeholder="搜索基因、编号、标题或 DOI" aria-label="搜索论文" id="search" />
+      <select id="filter" aria-label="筛选结果">
+        <option value="">所有论文</option>
+        <option value="success">成功打开</option>
+        <option value="miss">漏检或框偏</option>
+        <option value="absent">缺少正确候选</option>
+        <option value="review">候选待确认</option>
+        <option value="failed">打开失败</option>
+        <option value="empty">无参考视图</option>
+        <option value="extra">有额外链接</option>
+      </select>
+    </div>
+    <div class="sub" id="count" role="status"></div>
+    <div id="papers"></div>
+  </main>
+  <footer>
+    按 DOI 与 PDF 摘要去重。最多每篇 3 个视图。单一 AI
+    评阅者在查看输出前标注，无独立专家复核。先后两轮使用不同的冻结版本，复测数据已用于改进。多幅图可能来自同一篇论文。命中仅代表能打开相应的规范预测单体，不保证重现原图的突变、片段、朝向、配色或构象。
+    <p>
+      <a href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/context">
+        抽样、方法和原始记录 ↗
+      </a>
+      　
+      <a href="https://xujp264.github.io/FigOrbit/alphafold-study/">上次的 80 篇评测 ↗</a>
+    </p>
+  </footer>
+  <script>
+    const { report, lists } = {"report":{"blind":{"stats":{"papers":20,"pages":243,"eligible":16,"views":25,"boxes":154,"assigned":9,"loaded":9,"outside":7,"detected":16,"candidates":11,"linked":2,"papersHit":1,"miss":9,"absent":5,"review":9,"wrong":0,"failed":0,"success":2},"rows":[{"key":"N058","page":6,"figure":"2B","kind":"whole","target":"AF-P20003-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N060","page":8,"figure":"5A","kind":"whole","target":"AF-P0CW18-F1","box":7,"iou":0.983,"candidate":false,"id":"","status":"absent"},{"key":"N060","page":8,"figure":"5B WT","kind":"detail","target":"AF-P0CW18-F1","box":4,"iou":0.821,"candidate":false,"id":"","status":"absent"},{"key":"N060","page":8,"figure":"5D WT","kind":"detail","target":"AF-P0CW18-F1","box":3,"iou":0.715,"candidate":false,"id":"","status":"absent"},{"key":"N061","page":7,"figure":"2B WT","kind":"whole","target":"AF-C9JSJ3-F1","box":0,"iou":0.514,"candidate":true,"id":"","status":"review"},{"key":"N061","page":7,"figure":"2B WT zoom","kind":"detail","target":"AF-C9JSJ3-F1","box":2,"iou":0.687,"candidate":true,"id":"","status":"review"},{"key":"N063","page":7,"figure":"5b","kind":"whole","target":"AF-P32004-F1","box":5,"iou":0.954,"candidate":false,"id":"","status":"absent"},{"key":"N065","page":6,"figure":"3B WT","kind":"detail","target":"AF-Q9Y2W2-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N068","page":7,"figure":"4 WT","kind":"whole","target":"AF-P21754-F1","box":4,"iou":0.535,"candidate":true,"id":"","status":"review"},{"key":"N068","page":7,"figure":"4 WT zoom","kind":"detail","target":"AF-P21754-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N069","page":31,"figure":"11A","kind":"detail","target":"AF-Q04721-F1","box":9,"iou":0.914,"candidate":true,"id":"","status":"review"},{"key":"N072","page":6,"figure":"1D left","kind":"whole","target":"AF-P49768-F1","box":0,"iou":0.808,"candidate":true,"id":"","status":"review"},{"key":"N072","page":6,"figure":"1D center","kind":"whole","target":"AF-P49768-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N072","page":6,"figure":"1D right","kind":"whole","target":"AF-P49768-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N076","page":4,"figure":"2A front","kind":"whole","target":"AF-P16615-F1","box":5,"iou":0.762,"candidate":true,"id":"AF-P16615-F1","status":"success"},{"key":"N076","page":4,"figure":"2A back","kind":"whole","target":"AF-P16615-F1","box":2,"iou":0.799,"candidate":true,"id":"AF-P16615-F1","status":"success"},{"key":"N079","page":4,"figure":"3B","kind":"whole","target":"AF-P13473-F1","box":6,"iou":0.874,"candidate":true,"id":"","status":"review"},{"key":"N080","page":6,"figure":"3 WT","kind":"detail","target":"AF-Q13936-F1","box":1,"iou":0.961,"candidate":true,"id":"","status":"review"},{"key":"N083","page":4,"figure":"3A","kind":"detail","target":"AF-Q9NR50-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N087","page":6,"figure":"1E WT","kind":"whole","target":"AF-P43320-F1","box":2,"iou":0.564,"candidate":true,"id":"","status":"review"},{"key":"N097","page":6,"figure":"2E WT","kind":"whole","target":"AF-Q01826-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N106","page":6,"figure":"3C WT","kind":"whole","target":"AF-P21333-F1","box":3,"iou":0.819,"candidate":true,"id":"","status":"review"},{"key":"N107","page":11,"figure":"5a","kind":"whole","target":"AF-P00846-F1","box":5,"iou":0.867,"candidate":false,"id":"","status":"absent"},{"key":"N107","page":11,"figure":"5b","kind":"whole","target":"AF-P03928-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N107","page":11,"figure":"5c","kind":"whole","target":"AF-P00403-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"}],"outside":[{"key":"N076","page":4,"box":1,"id":"AF-P16615-F1"},{"key":"N076","page":4,"box":3,"id":"AF-P16615-F1"},{"key":"N076","page":4,"box":4,"id":"AF-P16615-F1"},{"key":"N076","page":4,"box":6,"id":"AF-P16615-F1"},{"key":"N080","page":5,"box":0,"id":"AF-Q13936-F1"},{"key":"N083","page":4,"box":5,"id":"AF-Q9NR50-F1"},{"key":"N105","page":9,"box":0,"id":"AF-P29400-F1"}]},"control":{"stats":{"papers":20,"pages":243,"eligible":16,"views":25,"boxes":143,"assigned":0,"loaded":0,"outside":0,"detected":16,"candidates":1,"linked":0,"papersHit":0,"miss":9,"absent":15,"review":1,"wrong":0,"failed":0,"success":0},"rows":[{"key":"N058","page":6,"figure":"2B","kind":"whole","target":"AF-P20003-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N060","page":8,"figure":"5A","kind":"whole","target":"AF-P0CW18-F1","box":7,"iou":0.983,"candidate":false,"id":"","status":"absent"},{"key":"N060","page":8,"figure":"5B WT","kind":"detail","target":"AF-P0CW18-F1","box":4,"iou":0.821,"candidate":false,"id":"","status":"absent"},{"key":"N060","page":8,"figure":"5D WT","kind":"detail","target":"AF-P0CW18-F1","box":3,"iou":0.715,"candidate":false,"id":"","status":"absent"},{"key":"N061","page":7,"figure":"2B WT","kind":"whole","target":"AF-C9JSJ3-F1","box":0,"iou":0.514,"candidate":false,"id":"","status":"absent"},{"key":"N061","page":7,"figure":"2B WT zoom","kind":"detail","target":"AF-C9JSJ3-F1","box":2,"iou":0.687,"candidate":false,"id":"","status":"absent"},{"key":"N063","page":7,"figure":"5b","kind":"whole","target":"AF-P32004-F1","box":5,"iou":0.954,"candidate":false,"id":"","status":"absent"},{"key":"N065","page":6,"figure":"3B WT","kind":"detail","target":"AF-Q9Y2W2-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N068","page":7,"figure":"4 WT","kind":"whole","target":"AF-P21754-F1","box":2,"iou":0.535,"candidate":false,"id":"","status":"absent"},{"key":"N068","page":7,"figure":"4 WT zoom","kind":"detail","target":"AF-P21754-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N069","page":31,"figure":"11A","kind":"detail","target":"AF-Q04721-F1","box":9,"iou":0.914,"candidate":true,"id":"","status":"review"},{"key":"N072","page":6,"figure":"1D left","kind":"whole","target":"AF-P49768-F1","box":0,"iou":0.808,"candidate":false,"id":"","status":"absent"},{"key":"N072","page":6,"figure":"1D center","kind":"whole","target":"AF-P49768-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N072","page":6,"figure":"1D right","kind":"whole","target":"AF-P49768-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N076","page":4,"figure":"2A front","kind":"whole","target":"AF-P16615-F1","box":5,"iou":0.762,"candidate":false,"id":"","status":"absent"},{"key":"N076","page":4,"figure":"2A back","kind":"whole","target":"AF-P16615-F1","box":2,"iou":0.799,"candidate":false,"id":"","status":"absent"},{"key":"N079","page":4,"figure":"3B","kind":"whole","target":"AF-P13473-F1","box":6,"iou":0.874,"candidate":false,"id":"","status":"absent"},{"key":"N080","page":6,"figure":"3 WT","kind":"detail","target":"AF-Q13936-F1","box":1,"iou":0.961,"candidate":false,"id":"","status":"absent"},{"key":"N083","page":4,"figure":"3A","kind":"detail","target":"AF-Q9NR50-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N087","page":6,"figure":"1E WT","kind":"whole","target":"AF-P43320-F1","box":2,"iou":0.564,"candidate":false,"id":"","status":"absent"},{"key":"N097","page":6,"figure":"2E WT","kind":"whole","target":"AF-Q01826-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N106","page":6,"figure":"3C WT","kind":"whole","target":"AF-P21333-F1","box":3,"iou":0.819,"candidate":false,"id":"","status":"absent"},{"key":"N107","page":11,"figure":"5a","kind":"whole","target":"AF-P00846-F1","box":5,"iou":0.867,"candidate":false,"id":"","status":"absent"},{"key":"N107","page":11,"figure":"5b","kind":"whole","target":"AF-P03928-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N107","page":11,"figure":"5c","kind":"whole","target":"AF-P00403-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"}],"outside":[]},"previous":{"stats":{"papers":16,"pages":183,"eligible":8,"views":11,"boxes":133,"assigned":12,"loaded":12,"outside":1,"detected":11,"candidates":11,"linked":11,"papersHit":8,"miss":0,"absent":0,"review":0,"wrong":0,"failed":0,"success":11},"rows":[{"key":"E20","page":4,"figure":"4 WT","kind":"detail","target":"AF-P05129-F1","box":3,"iou":0.944,"candidate":true,"id":"AF-P05129-F1","status":"success"},{"key":"E21","page":4,"figure":"2d","kind":"whole","target":"AF-Q9NRA1-F1","box":3,"iou":0.682,"candidate":true,"id":"AF-Q9NRA1-F1","status":"success"},{"key":"E23","page":4,"figure":"1B","kind":"whole","target":"AF-Q9C900-F1","box":0,"iou":0.852,"candidate":true,"id":"AF-Q9C900-F1","status":"success"},{"key":"E36","page":6,"figure":"B","kind":"whole","target":"AF-Q9UK17-F1","box":8,"iou":0.865,"candidate":true,"id":"AF-Q9UK17-F1","status":"success"},{"key":"E36","page":6,"figure":"C","kind":"whole","target":"AF-Q9UK17-F1","box":9,"iou":0.891,"candidate":true,"id":"AF-Q9UK17-F1","status":"success"},{"key":"E36","page":6,"figure":"D WT","kind":"detail","target":"AF-Q9UK17-F1","box":7,"iou":0.815,"candidate":true,"id":"AF-Q9UK17-F1","status":"success"},{"key":"E39","page":6,"figure":"3b WT","kind":"detail","target":"AF-P11055-F1","box":8,"iou":0.913,"candidate":true,"id":"AF-P11055-F1","status":"success"},{"key":"E42","page":9,"figure":"4a WT","kind":"whole","target":"AF-Q14524-F1","box":2,"iou":0.557,"candidate":true,"id":"AF-Q14524-F1","status":"success"},{"key":"E47","page":2,"figure":"1 ORF1p","kind":"whole","target":"AF-Q9UN81-F1","box":3,"iou":0.623,"candidate":true,"id":"AF-Q9UN81-F1","status":"success"},{"key":"E48","page":6,"figure":"3D left","kind":"whole","target":"AF-Q9NZN9-F1","box":9,"iou":0.702,"candidate":true,"id":"AF-Q9NZN9-F1","status":"success"},{"key":"E48","page":6,"figure":"3D right","kind":"whole","target":"AF-Q9NZN9-F1","box":8,"iou":0.656,"candidate":true,"id":"AF-Q9NZN9-F1","status":"success"}],"outside":[{"key":"E21","page":4,"box":0,"id":"AF-Q9NRA1-F1"}]},"revised":{"stats":{"papers":30,"pages":274,"eligible":22,"views":41,"boxes":217,"assigned":14,"loaded":14,"outside":1,"detected":25,"candidates":25,"linked":13,"papersHit":8,"miss":16,"absent":0,"review":12,"wrong":0,"failed":0,"success":13},"rows":[{"key":"N002","page":2,"figure":"1G WT zoom","kind":"detail","target":"AF-P02545-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N002","page":2,"figure":"1G WT","kind":"whole","target":"AF-P02545-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N003","page":4,"figure":"2d WT","kind":"whole","target":"AF-Q8NDZ0-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N003","page":4,"figure":"2d WT zoom","kind":"detail","target":"AF-Q8NDZ0-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N007","page":5,"figure":"4A","kind":"whole","target":"AF-P00367-F1","box":0,"iou":0.864,"candidate":true,"id":"AF-P00367-F1","status":"success"},{"key":"N007","page":5,"figure":"4A WT zoom","kind":"detail","target":"AF-P00367-F1","box":1,"iou":0.864,"candidate":true,"id":"AF-P00367-F1","status":"success"},{"key":"N008","page":6,"figure":"3c WT","kind":"detail","target":"AF-P32004-F1","box":11,"iou":0.608,"candidate":true,"id":"AF-P32004-F1","status":"success"},{"key":"N009","page":7,"figure":"3A WT","kind":"detail","target":"AF-Q6Q788-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N009","page":7,"figure":"3B WT","kind":"detail","target":"AF-Q6Q788-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N010","page":5,"figure":"2A WT fragment","kind":"detail","target":"AF-P21817-F1","box":3,"iou":0.822,"candidate":true,"id":"","status":"review"},{"key":"N010","page":5,"figure":"2A WT zoom","kind":"detail","target":"AF-P21817-F1","box":5,"iou":0.844,"candidate":true,"id":"","status":"review"},{"key":"N012","page":5,"figure":"2D","kind":"whole","target":"AF-P35556-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N012","page":5,"figure":"2D WT","kind":"detail","target":"AF-P35556-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N012","page":5,"figure":"2E WT","kind":"whole","target":"AF-P35556-F1","box":8,"iou":0.73,"candidate":true,"id":"","status":"review"},{"key":"N013","page":3,"figure":"2D","kind":"whole","target":"AF-Q8N4Q1-F1","box":6,"iou":0.888,"candidate":true,"id":"","status":"review"},{"key":"N015","page":6,"figure":"5A a1","kind":"whole","target":"AF-P12107-F1","box":7,"iou":0.873,"candidate":true,"id":"AF-P12107-F1","status":"success"},{"key":"N015","page":6,"figure":"5A a2","kind":"detail","target":"AF-P12107-F1","box":9,"iou":0.905,"candidate":true,"id":"AF-P12107-F1","status":"success"},{"key":"N015","page":6,"figure":"5A a3","kind":"detail","target":"AF-P12107-F1","box":13,"iou":0.884,"candidate":true,"id":"AF-P12107-F1","status":"success"},{"key":"N022","page":5,"figure":"4A","kind":"whole","target":"AF-Q01082-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N022","page":5,"figure":"4B WT","kind":"detail","target":"AF-Q01082-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N030","page":7,"figure":"5A WT","kind":"whole","target":"AF-Q5H8C1-F1","box":5,"iou":0.92,"candidate":true,"id":"","status":"review"},{"key":"N032","page":7,"figure":"3F WT","kind":"detail","target":"AF-Q9UM54-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N032","page":7,"figure":"3F WT zoom","kind":"detail","target":"AF-Q9UM54-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N033","page":5,"figure":"6","kind":"whole","target":"AF-Q8IUQ4-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N033","page":5,"figure":"6 WT","kind":"detail","target":"AF-Q8IUQ4-F1","box":2,"iou":0.769,"candidate":true,"id":"","status":"review"},{"key":"N034","page":4,"figure":"2B WT","kind":"whole","target":"AF-P22694-F1","box":6,"iou":0.879,"candidate":true,"id":"AF-P22694-F1","status":"success"},{"key":"N034","page":4,"figure":"2B WT zoom","kind":"detail","target":"AF-P22694-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N036","page":6,"figure":"4C","kind":"whole","target":"AF-Q8NFP9-F1","box":3,"iou":0.871,"candidate":true,"id":"","status":"review"},{"key":"N036","page":6,"figure":"4C WT","kind":"detail","target":"AF-Q8NFP9-F1","box":4,"iou":0.846,"candidate":true,"id":"","status":"review"},{"key":"N039","page":6,"figure":"2b WT 1","kind":"detail","target":"AF-Q8TDW7-F1","box":12,"iou":0.746,"candidate":true,"id":"","status":"review"},{"key":"N039","page":6,"figure":"2b WT 2","kind":"detail","target":"AF-Q8TDW7-F1","box":11,"iou":0.877,"candidate":true,"id":"","status":"review"},{"key":"N039","page":6,"figure":"2b WT 3","kind":"detail","target":"AF-Q8TDW7-F1","box":7,"iou":0.787,"candidate":true,"id":"","status":"review"},{"key":"N045","page":7,"figure":"4A WT","kind":"whole","target":"AF-P08F94-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N047","page":4,"figure":"2A","kind":"whole","target":"AF-P02511-F1","box":0,"iou":0.758,"candidate":true,"id":"AF-P02511-F1","status":"success"},{"key":"N047","page":4,"figure":"2A Arg123","kind":"detail","target":"AF-P02511-F1","box":1,"iou":0.769,"candidate":true,"id":"AF-P02511-F1","status":"success"},{"key":"N049","page":4,"figure":"2D WT","kind":"whole","target":"AF-Q15029-F1","box":1,"iou":0.809,"candidate":true,"id":"AF-Q15029-F1","status":"success"},{"key":"N051","page":3,"figure":"1B","kind":"whole","target":"AF-Q6P1N0-F1","box":2,"iou":0.98,"candidate":true,"id":"AF-Q6P1N0-F1","status":"success"},{"key":"N054","page":5,"figure":"3B WT","kind":"whole","target":"AF-Q8IY17-F1","box":11,"iou":0.86,"candidate":true,"id":"","status":"review"},{"key":"N057","page":7,"figure":"3a ii","kind":"detail","target":"AF-P50443-F1","box":7,"iou":0.728,"candidate":true,"id":"AF-P50443-F1","status":"success"},{"key":"N057","page":7,"figure":"3b ii","kind":"detail","target":"AF-P50443-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N057","page":7,"figure":"3c ii","kind":"detail","target":"AF-P50443-F1","box":8,"iou":0.721,"candidate":true,"id":"AF-P50443-F1","status":"success"}],"outside":[{"key":"N008","page":6,"box":10,"id":"AF-P32004-F1"}]},"old":{"stats":{"papers":16,"pages":183,"eligible":8,"views":11,"boxes":125,"assigned":1,"loaded":1,"outside":1,"detected":8,"candidates":3,"linked":0,"papersHit":0,"miss":3,"absent":5,"review":3,"wrong":0,"failed":0,"success":0},"rows":[{"key":"E20","page":4,"figure":"4 WT","kind":"detail","target":"AF-P05129-F1","box":3,"iou":0.944,"candidate":false,"id":"","status":"absent"},{"key":"E21","page":4,"figure":"2d","kind":"whole","target":"AF-Q9NRA1-F1","box":3,"iou":0.682,"candidate":false,"id":"","status":"absent"},{"key":"E23","page":4,"figure":"1B","kind":"whole","target":"AF-Q9C900-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"E36","page":6,"figure":"B","kind":"whole","target":"AF-Q9UK17-F1","box":8,"iou":0.865,"candidate":false,"id":"","status":"absent"},{"key":"E36","page":6,"figure":"C","kind":"whole","target":"AF-Q9UK17-F1","box":9,"iou":0.891,"candidate":false,"id":"","status":"absent"},{"key":"E36","page":6,"figure":"D WT","kind":"detail","target":"AF-Q9UK17-F1","box":7,"iou":0.815,"candidate":false,"id":"","status":"absent"},{"key":"E39","page":6,"figure":"3b WT","kind":"detail","target":"AF-P11055-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"E42","page":9,"figure":"4a WT","kind":"whole","target":"AF-Q14524-F1","box":2,"iou":0.557,"candidate":true,"id":"","status":"review"},{"key":"E47","page":2,"figure":"1 ORF1p","kind":"whole","target":"AF-Q9UN81-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"E48","page":6,"figure":"3D left","kind":"whole","target":"AF-Q9NZN9-F1","box":9,"iou":0.702,"candidate":true,"id":"","status":"review"},{"key":"E48","page":6,"figure":"3D right","kind":"whole","target":"AF-Q9NZN9-F1","box":8,"iou":0.656,"candidate":true,"id":"","status":"review"}],"outside":[{"key":"E22","page":6,"box":4,"id":"AF-O14974-F1"}]},"retest":{"stats":{"papers":16,"pages":183,"eligible":8,"views":11,"boxes":133,"assigned":11,"loaded":11,"outside":0,"detected":11,"candidates":11,"linked":11,"papersHit":8,"miss":0,"absent":0,"review":0,"wrong":0,"failed":0,"success":11},"rows":[{"key":"E20","page":4,"figure":"4 WT","kind":"detail","target":"AF-P05129-F1","box":3,"iou":0.944,"candidate":true,"id":"AF-P05129-F1","status":"success"},{"key":"E21","page":4,"figure":"2d","kind":"whole","target":"AF-Q9NRA1-F1","box":3,"iou":0.682,"candidate":true,"id":"AF-Q9NRA1-F1","status":"success"},{"key":"E23","page":4,"figure":"1B","kind":"whole","target":"AF-Q9C900-F1","box":0,"iou":0.852,"candidate":true,"id":"AF-Q9C900-F1","status":"success"},{"key":"E36","page":6,"figure":"B","kind":"whole","target":"AF-Q9UK17-F1","box":8,"iou":0.865,"candidate":true,"id":"AF-Q9UK17-F1","status":"success"},{"key":"E36","page":6,"figure":"C","kind":"whole","target":"AF-Q9UK17-F1","box":9,"iou":0.891,"candidate":true,"id":"AF-Q9UK17-F1","status":"success"},{"key":"E36","page":6,"figure":"D WT","kind":"detail","target":"AF-Q9UK17-F1","box":7,"iou":0.815,"candidate":true,"id":"AF-Q9UK17-F1","status":"success"},{"key":"E39","page":6,"figure":"3b WT","kind":"detail","target":"AF-P11055-F1","box":8,"iou":0.913,"candidate":true,"id":"AF-P11055-F1","status":"success"},{"key":"E42","page":9,"figure":"4a WT","kind":"whole","target":"AF-Q14524-F1","box":2,"iou":0.557,"candidate":true,"id":"AF-Q14524-F1","status":"success"},{"key":"E47","page":2,"figure":"1 ORF1p","kind":"whole","target":"AF-Q9UN81-F1","box":3,"iou":0.623,"candidate":true,"id":"AF-Q9UN81-F1","status":"success"},{"key":"E48","page":6,"figure":"3D left","kind":"whole","target":"AF-Q9NZN9-F1","box":9,"iou":0.702,"candidate":true,"id":"AF-Q9NZN9-F1","status":"success"},{"key":"E48","page":6,"figure":"3D right","kind":"whole","target":"AF-Q9NZN9-F1","box":8,"iou":0.656,"candidate":true,"id":"AF-Q9NZN9-F1","status":"success"}],"outside":[]},"baseline":{"stats":{"papers":30,"pages":274,"eligible":22,"views":41,"boxes":217,"assigned":2,"loaded":2,"outside":1,"detected":25,"candidates":5,"linked":1,"papersHit":1,"miss":16,"absent":20,"review":4,"wrong":0,"failed":0,"success":1},"rows":[{"key":"N002","page":2,"figure":"1G WT zoom","kind":"detail","target":"AF-P02545-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N002","page":2,"figure":"1G WT","kind":"whole","target":"AF-P02545-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N003","page":4,"figure":"2d WT","kind":"whole","target":"AF-Q8NDZ0-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N003","page":4,"figure":"2d WT zoom","kind":"detail","target":"AF-Q8NDZ0-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N007","page":5,"figure":"4A","kind":"whole","target":"AF-P00367-F1","box":0,"iou":0.864,"candidate":false,"id":"","status":"absent"},{"key":"N007","page":5,"figure":"4A WT zoom","kind":"detail","target":"AF-P00367-F1","box":1,"iou":0.864,"candidate":false,"id":"","status":"absent"},{"key":"N008","page":6,"figure":"3c WT","kind":"detail","target":"AF-P32004-F1","box":11,"iou":0.608,"candidate":false,"id":"","status":"absent"},{"key":"N009","page":7,"figure":"3A WT","kind":"detail","target":"AF-Q6Q788-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N009","page":7,"figure":"3B WT","kind":"detail","target":"AF-Q6Q788-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N010","page":5,"figure":"2A WT fragment","kind":"detail","target":"AF-P21817-F1","box":3,"iou":0.822,"candidate":true,"id":"","status":"review"},{"key":"N010","page":5,"figure":"2A WT zoom","kind":"detail","target":"AF-P21817-F1","box":5,"iou":0.844,"candidate":true,"id":"","status":"review"},{"key":"N012","page":5,"figure":"2D","kind":"whole","target":"AF-P35556-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N012","page":5,"figure":"2D WT","kind":"detail","target":"AF-P35556-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N012","page":5,"figure":"2E WT","kind":"whole","target":"AF-P35556-F1","box":8,"iou":0.73,"candidate":false,"id":"","status":"absent"},{"key":"N013","page":3,"figure":"2D","kind":"whole","target":"AF-Q8N4Q1-F1","box":6,"iou":0.888,"candidate":false,"id":"","status":"absent"},{"key":"N015","page":6,"figure":"5A a1","kind":"whole","target":"AF-P12107-F1","box":7,"iou":0.873,"candidate":false,"id":"","status":"absent"},{"key":"N015","page":6,"figure":"5A a2","kind":"detail","target":"AF-P12107-F1","box":9,"iou":0.905,"candidate":false,"id":"","status":"absent"},{"key":"N015","page":6,"figure":"5A a3","kind":"detail","target":"AF-P12107-F1","box":13,"iou":0.884,"candidate":false,"id":"","status":"absent"},{"key":"N022","page":5,"figure":"4A","kind":"whole","target":"AF-Q01082-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N022","page":5,"figure":"4B WT","kind":"detail","target":"AF-Q01082-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N030","page":7,"figure":"5A WT","kind":"whole","target":"AF-Q5H8C1-F1","box":5,"iou":0.92,"candidate":false,"id":"","status":"absent"},{"key":"N032","page":7,"figure":"3F WT","kind":"detail","target":"AF-Q9UM54-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N032","page":7,"figure":"3F WT zoom","kind":"detail","target":"AF-Q9UM54-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N033","page":5,"figure":"6","kind":"whole","target":"AF-Q8IUQ4-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N033","page":5,"figure":"6 WT","kind":"detail","target":"AF-Q8IUQ4-F1","box":2,"iou":0.769,"candidate":false,"id":"","status":"absent"},{"key":"N034","page":4,"figure":"2B WT","kind":"whole","target":"AF-P22694-F1","box":6,"iou":0.879,"candidate":false,"id":"","status":"absent"},{"key":"N034","page":4,"figure":"2B WT zoom","kind":"detail","target":"AF-P22694-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N036","page":6,"figure":"4C","kind":"whole","target":"AF-Q8NFP9-F1","box":3,"iou":0.871,"candidate":false,"id":"","status":"absent"},{"key":"N036","page":6,"figure":"4C WT","kind":"detail","target":"AF-Q8NFP9-F1","box":4,"iou":0.846,"candidate":false,"id":"","status":"absent"},{"key":"N039","page":6,"figure":"2b WT 1","kind":"detail","target":"AF-Q8TDW7-F1","box":12,"iou":0.746,"candidate":false,"id":"","status":"absent"},{"key":"N039","page":6,"figure":"2b WT 2","kind":"detail","target":"AF-Q8TDW7-F1","box":11,"iou":0.877,"candidate":false,"id":"","status":"absent"},{"key":"N039","page":6,"figure":"2b WT 3","kind":"detail","target":"AF-Q8TDW7-F1","box":7,"iou":0.787,"candidate":false,"id":"","status":"absent"},{"key":"N045","page":7,"figure":"4A WT","kind":"whole","target":"AF-P08F94-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N047","page":4,"figure":"2A","kind":"whole","target":"AF-P02511-F1","box":0,"iou":0.758,"candidate":true,"id":"","status":"review"},{"key":"N047","page":4,"figure":"2A Arg123","kind":"detail","target":"AF-P02511-F1","box":1,"iou":0.769,"candidate":true,"id":"","status":"review"},{"key":"N049","page":4,"figure":"2D WT","kind":"whole","target":"AF-Q15029-F1","box":1,"iou":0.809,"candidate":false,"id":"","status":"absent"},{"key":"N051","page":3,"figure":"1B","kind":"whole","target":"AF-Q6P1N0-F1","box":2,"iou":0.98,"candidate":true,"id":"AF-Q6P1N0-F1","status":"success"},{"key":"N054","page":5,"figure":"3B WT","kind":"whole","target":"AF-Q8IY17-F1","box":11,"iou":0.86,"candidate":false,"id":"","status":"absent"},{"key":"N057","page":7,"figure":"3a ii","kind":"detail","target":"AF-P50443-F1","box":7,"iou":0.728,"candidate":false,"id":"","status":"absent"},{"key":"N057","page":7,"figure":"3b ii","kind":"detail","target":"AF-P50443-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N057","page":7,"figure":"3c ii","kind":"detail","target":"AF-P50443-F1","box":8,"iou":0.721,"candidate":false,"id":"","status":"absent"}],"outside":[{"key":"N051","page":3,"box":1,"id":"AF-Q6P1N0-F1"}]},"current":{"stats":{"papers":30,"pages":274,"eligible":22,"views":41,"boxes":217,"assigned":9,"loaded":4,"outside":4,"detected":25,"candidates":16,"linked":5,"papersHit":3,"miss":16,"absent":9,"review":11,"wrong":0,"failed":2,"success":3},"rows":[{"key":"N002","page":2,"figure":"1G WT zoom","kind":"detail","target":"AF-P02545-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N002","page":2,"figure":"1G WT","kind":"whole","target":"AF-P02545-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N003","page":4,"figure":"2d WT","kind":"whole","target":"AF-Q8NDZ0-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N003","page":4,"figure":"2d WT zoom","kind":"detail","target":"AF-Q8NDZ0-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N007","page":5,"figure":"4A","kind":"whole","target":"AF-P00367-F1","box":0,"iou":0.864,"candidate":true,"id":"","status":"review"},{"key":"N007","page":5,"figure":"4A WT zoom","kind":"detail","target":"AF-P00367-F1","box":1,"iou":0.864,"candidate":true,"id":"","status":"review"},{"key":"N008","page":6,"figure":"3c WT","kind":"detail","target":"AF-P32004-F1","box":11,"iou":0.608,"candidate":true,"id":"","status":"review"},{"key":"N009","page":7,"figure":"3A WT","kind":"detail","target":"AF-Q6Q788-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N009","page":7,"figure":"3B WT","kind":"detail","target":"AF-Q6Q788-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N010","page":5,"figure":"2A WT fragment","kind":"detail","target":"AF-P21817-F1","box":3,"iou":0.822,"candidate":true,"id":"","status":"review"},{"key":"N010","page":5,"figure":"2A WT zoom","kind":"detail","target":"AF-P21817-F1","box":5,"iou":0.844,"candidate":true,"id":"","status":"review"},{"key":"N012","page":5,"figure":"2D","kind":"whole","target":"AF-P35556-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N012","page":5,"figure":"2D WT","kind":"detail","target":"AF-P35556-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N012","page":5,"figure":"2E WT","kind":"whole","target":"AF-P35556-F1","box":8,"iou":0.73,"candidate":false,"id":"","status":"absent"},{"key":"N013","page":3,"figure":"2D","kind":"whole","target":"AF-Q8N4Q1-F1","box":6,"iou":0.888,"candidate":false,"id":"","status":"absent"},{"key":"N015","page":6,"figure":"5A a1","kind":"whole","target":"AF-P12107-F1","box":7,"iou":0.873,"candidate":false,"id":"","status":"absent"},{"key":"N015","page":6,"figure":"5A a2","kind":"detail","target":"AF-P12107-F1","box":9,"iou":0.905,"candidate":false,"id":"","status":"absent"},{"key":"N015","page":6,"figure":"5A a3","kind":"detail","target":"AF-P12107-F1","box":13,"iou":0.884,"candidate":false,"id":"","status":"absent"},{"key":"N022","page":5,"figure":"4A","kind":"whole","target":"AF-Q01082-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N022","page":5,"figure":"4B WT","kind":"detail","target":"AF-Q01082-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N030","page":7,"figure":"5A WT","kind":"whole","target":"AF-Q5H8C1-F1","box":5,"iou":0.92,"candidate":true,"id":"","status":"review"},{"key":"N032","page":7,"figure":"3F WT","kind":"detail","target":"AF-Q9UM54-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N032","page":7,"figure":"3F WT zoom","kind":"detail","target":"AF-Q9UM54-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N033","page":5,"figure":"6","kind":"whole","target":"AF-Q8IUQ4-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N033","page":5,"figure":"6 WT","kind":"detail","target":"AF-Q8IUQ4-F1","box":2,"iou":0.769,"candidate":false,"id":"","status":"absent"},{"key":"N034","page":4,"figure":"2B WT","kind":"whole","target":"AF-P22694-F1","box":6,"iou":0.879,"candidate":true,"id":"","status":"review"},{"key":"N034","page":4,"figure":"2B WT zoom","kind":"detail","target":"AF-P22694-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N036","page":6,"figure":"4C","kind":"whole","target":"AF-Q8NFP9-F1","box":3,"iou":0.871,"candidate":false,"id":"","status":"absent"},{"key":"N036","page":6,"figure":"4C WT","kind":"detail","target":"AF-Q8NFP9-F1","box":4,"iou":0.846,"candidate":false,"id":"","status":"absent"},{"key":"N039","page":6,"figure":"2b WT 1","kind":"detail","target":"AF-Q8TDW7-F1","box":12,"iou":0.746,"candidate":true,"id":"AF-Q8TDW7-F1","status":"failed"},{"key":"N039","page":6,"figure":"2b WT 2","kind":"detail","target":"AF-Q8TDW7-F1","box":11,"iou":0.877,"candidate":true,"id":"AF-Q8TDW7-F1","status":"failed"},{"key":"N039","page":6,"figure":"2b WT 3","kind":"detail","target":"AF-Q8TDW7-F1","box":7,"iou":0.787,"candidate":true,"id":"","status":"review"},{"key":"N045","page":7,"figure":"4A WT","kind":"whole","target":"AF-P08F94-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N047","page":4,"figure":"2A","kind":"whole","target":"AF-P02511-F1","box":0,"iou":0.758,"candidate":true,"id":"","status":"review"},{"key":"N047","page":4,"figure":"2A Arg123","kind":"detail","target":"AF-P02511-F1","box":1,"iou":0.769,"candidate":true,"id":"AF-P02511-F1","status":"success"},{"key":"N049","page":4,"figure":"2D WT","kind":"whole","target":"AF-Q15029-F1","box":1,"iou":0.809,"candidate":true,"id":"AF-Q15029-F1","status":"success"},{"key":"N051","page":3,"figure":"1B","kind":"whole","target":"AF-Q6P1N0-F1","box":2,"iou":0.98,"candidate":true,"id":"AF-Q6P1N0-F1","status":"success"},{"key":"N054","page":5,"figure":"3B WT","kind":"whole","target":"AF-Q8IY17-F1","box":11,"iou":0.86,"candidate":false,"id":"","status":"absent"},{"key":"N057","page":7,"figure":"3a ii","kind":"detail","target":"AF-P50443-F1","box":7,"iou":0.728,"candidate":true,"id":"","status":"review"},{"key":"N057","page":7,"figure":"3b ii","kind":"detail","target":"AF-P50443-F1","box":null,"iou":null,"candidate":false,"id":"","status":"miss"},{"key":"N057","page":7,"figure":"3c ii","kind":"detail","target":"AF-P50443-F1","box":8,"iou":0.721,"candidate":true,"id":"","status":"review"}],"outside":[{"key":"N039","page":6,"box":6,"id":"AF-Q8TDW7-F1"},{"key":"N039","page":6,"box":8,"id":"AF-Q8TDW7-F1"},{"key":"N039","page":6,"box":9,"id":"AF-Q8TDW7-F1"},{"key":"N051","page":3,"box":1,"id":"AF-Q6P1N0-F1"}]}},"lists":{"confirm":[{"key":"N058","doi":"10.1186/s12864-025-12309-y","pmcid":"PMC12771883","title":"Functional analysis of the FGF2 gene in horn development in sheep and identification of key regulatory variants.","sha256":"b5f9cfd8a5d9d02c40d059925e098fd39f8dc6f9da0672ef9d6a08f188547bab","pages":14,"views":[{"page":6,"figure":"2B","gene":"FGF2","id":"AF-P20003-F1","kind":"whole","rect":[0.61494,0.13147,0.23851,0.13362]}]},{"key":"N060","doi":"10.1186/s12920-026-02376-9","pmcid":"PMC13238036","title":"Whole-exome sequencing identifies PRSS56 variants in Chinese patients with microphthalmia.","sha256":"1ab2ee638d5b56ad529f9367bdcaf6ce8c7b9cf506d41b004c8b0e2bc615b72e","pages":11,"views":[{"page":8,"figure":"5A","gene":"PRSS56","id":"AF-P0CW18-F1","kind":"whole","rect":[0.22989,0.11207,0.49713,0.20043]},{"page":8,"figure":"5B WT","gene":"PRSS56","id":"AF-P0CW18-F1","kind":"detail","rect":[0.14655,0.34698,0.27011,0.10345]},{"page":8,"figure":"5D WT","gene":"PRSS56","id":"AF-P0CW18-F1","kind":"detail","rect":[0.14655,0.62069,0.27011,0.10991]}]},{"key":"N061","doi":"10.1186/s13048-026-02129-3","pmcid":"PMC13377809","title":"Two compound heterozygous MEIOSIN (likely) pathogenic variants cause female infertility with premature ovarian insufficiency through the disruption of meiosis-related gene transcription.","sha256":"7d68381292158cb9353aa20d0e16272a72f69fd9e436b13a722206407074536c","pages":9,"views":[{"page":7,"figure":"2B WT","gene":"MEIOSIN","id":"AF-C9JSJ3-F1","kind":"whole","rect":[0.50287,0.12284,0.18678,0.11638]},{"page":7,"figure":"2B WT zoom","gene":"MEIOSIN","id":"AF-C9JSJ3-F1","kind":"detail","rect":[0.6954,0.12284,0.18966,0.11638]}]},{"key":"N063","doi":"10.3389/fgene.2025.1588709","pmcid":"PMC12162546","title":"Identification and functional characteristics of a novel splice site variant in L1CAM caused X-linked hydrocephalus.","sha256":"09730b021fcae4dc1256076c90d490666a983c281f361e2c4c31e923a2e3175c","pages":9,"views":[{"page":7,"figure":"5b","gene":"L1CAM","id":"AF-P32004-F1","kind":"whole","rect":[0.17021,0.50647,0.26444,0.27155]}]},{"key":"N065","doi":"10.1186/s40246-026-00966-3","pmcid":"PMC13200368","title":"Prenatal and postnatal manifestations of WBP11-related disorder in Chinese patients: expanding the phenotypic and mutational spectrum.","sha256":"785d33c69ddc8a0a23e93eb4911e50b12ef01faa19882ec8efa1fdad84d0d710","pages":9,"views":[{"page":6,"figure":"3B WT","gene":"WBP11","id":"AF-Q9Y2W2-F1","kind":"detail","rect":[0.37931,0.11422,0.1092,0.07328]}]},{"key":"N068","doi":"10.1186/s13048-025-01706-2","pmcid":"PMC12131602","title":"A novel mutation in ZP3 causes human ovulatory dysfunction and oocyte maturation arrest.","sha256":"f97281e89b33475dfa07669d31dcf7bb18bfa05cb67849934d6f657bae675597","pages":10,"views":[{"page":7,"figure":"4 WT","gene":"ZP3","id":"AF-P21754-F1","kind":"whole","rect":[0.16092,0.11853,0.32471,0.24138]},{"page":7,"figure":"4 WT zoom","gene":"ZP3","id":"AF-P21754-F1","kind":"detail","rect":[0.16379,0.11853,0.19253,0.13147]}]},{"key":"N069","doi":"10.1016/j.bone.2025.117702","pmcid":"PMC12619066","title":"A novel variant of NOTCH2 causes skeletal fragility.","sha256":"1907b21ced918621ed3032e03de4fa43575dc50979f2c60ed050121f095acb6f","pages":34,"views":[{"page":31,"figure":"11A","gene":"NOTCH2","id":"AF-Q04721-F1","kind":"detail","rect":[0.22129,0.08225,0.20728,0.17532]}]},{"key":"N072","doi":"10.1186/s13195-025-01950-0","pmcid":"PMC12882160","title":"Interpretable machine-learning prediction of PSEN1 missense variant pathogenicity based on multi-omics enrichment in six core Alzheimer's disease genes.","sha256":"056336a9caf3d0a24747eefaa6222145886660381b442c19faee9a2023862703","pages":16,"views":[{"page":6,"figure":"1D left","gene":"PSEN1","id":"AF-P49768-F1","kind":"whole","rect":[0.2069,0.44181,0.2069,0.13362]},{"page":6,"figure":"1D center","gene":"PSEN1","id":"AF-P49768-F1","kind":"whole","rect":[0.41379,0.44181,0.19828,0.13362]},{"page":6,"figure":"1D right","gene":"PSEN1","id":"AF-P49768-F1","kind":"whole","rect":[0.61207,0.44181,0.18678,0.13362]}]},{"key":"N076","doi":"10.1111/exd.70070","pmcid":"PMC11891979","title":"Severe Darier's Disease by Mitochondrial DNA Insertion Causing Nonsense Mutations: In Silico Prediction of a Pathophysiological Mechanism to a Novel Mutation.","sha256":"51cbf3f7b88ccf0b6e12250694a7051a5e86f3150f45f1aa762ad0fd6d2048cd","pages":6,"views":[{"page":4,"figure":"2A front","gene":"ATP2A2","id":"AF-P16615-F1","kind":"whole","rect":[0.10169,0.5625,0.12147,0.1444]},{"page":4,"figure":"2A back","gene":"ATP2A2","id":"AF-P16615-F1","kind":"whole","rect":[0.10169,0.71336,0.12147,0.14871]}]},{"key":"N079","doi":"10.3389/fcvm.2025.1699732","pmcid":"PMC12540471","title":"A novel LAMP2 initiation codon mutation causes Danon Disease: a case report.","sha256":"3ae40cf695098e7ebd0446b374f1d207610c4da18a583a7566fb7bcdc788f270","pages":6,"views":[{"page":4,"figure":"3B","gene":"LAMP2","id":"AF-P13473-F1","kind":"whole","rect":[0.1459,0.55172,0.32523,0.14009]}]},{"key":"N080","doi":"10.1186/s42494-025-00231-5","pmcid":"PMC12581321","title":"Expanding clinical phenotype in CACNA1C related disorders: familial mesial temporal lobe epilepsy.","sha256":"ae8d2beb44c47e60fc758dd3881fcf19a0b74659d737b8773d24e561fef8f94b","pages":10,"views":[{"page":6,"figure":"3 WT","gene":"CACNA1C","id":"AF-Q13936-F1","kind":"detail","rect":[0.21143,0.58621,0.26857,0.18966]}]},{"key":"N083","doi":"10.3389/fped.2025.1643040","pmcid":"PMC12367492","title":"Case Report: New genetic variant and widely different phenotypes observed in twins with Vanishing White Matter disease.","sha256":"9c4160e8a3890c592c7ac8f27bb1ab0b24206680f1151e133f9c1049be110bb5","pages":6,"views":[{"page":4,"figure":"3A","gene":"EIF2B3","id":"AF-Q9NR50-F1","kind":"detail","rect":[0.16413,0.25,0.33131,0.14224]}]},{"key":"N084","doi":"10.3389/fgene.2025.1581535","pmcid":"PMC12213541","title":"Novel causative RYR2 indel variant with exon and intron involvement inducing exon 13 skipping in a family exhibiting catecholaminergic polymorphic ventricular tachycardia.","sha256":"f4c6e0b69183a49179c0a3bda9a2852be267f34ba4b848488b02c467c06b8bda","pages":7,"views":[],"exclude":"superposition"},{"key":"N085","doi":"10.1111/cge.14763","pmcid":"PMC12501752","title":"A Novel Intronic Variant in the KH3 Domain of HNRNPK Leads to a Mild Form of Au-Kline Syndrome.","sha256":"9232ad75a4a2dab5076c3ba2976e1adbf835f1836791da2ab172941aee4d2963","pages":6,"views":[],"exclude":"AlphaFold used for mutant domain only"},{"key":"N087","doi":"10.1167/iovs.67.4.36","pmcid":"PMC13101839","title":"A Novel CRYBB2 Splicing Mutation Is Associated With Lens Extracellular Matrix Remodeling and Vascular Alterations in Congenital Cataract.","sha256":"e29977aef1c58079f4bacbde1bce60ec82ad0c6edc9f30ff68568d66e0929de5","pages":22,"views":[{"page":6,"figure":"1E WT","gene":"CRYBB2","id":"AF-P43320-F1","kind":"whole","rect":[0.18487,0.73377,0.26611,0.14719]}]},{"key":"N097","doi":"10.3390/genes17050565","pmcid":"PMC13205537","title":"Identification and Functional Characterization of a Novel De Novo SATB1 Frameshift Variant in a Patient with Epilepsy-Dominant Neurodevelopmental Disorders.","sha256":"cce74c1b087db4f9b51168c05afd557c768fa93ef251b3fa3cefaa634d44a273","pages":12,"views":[{"page":6,"figure":"2E WT","gene":"SATB1","id":"AF-Q01826-F1","kind":"whole","rect":[0.50456,0.51509,0.30699,0.07543]}]},{"key":"N102","doi":"10.3390/ijms27010156","pmcid":"PMC12785307","title":"Functional Characterization of Glucokinase Variants to Aid Clinical Interpretation of Monogenic Diabetes.","sha256":"385dca43f721a1147667c4026fb06f18dfe5e6aa57a7e605d74a61b2399389d1","pages":19,"views":[],"exclude":"AlphaFold discussed without target figure"},{"key":"N105","doi":"10.1038/s41598-025-17027-9","pmcid":"PMC12379207","title":"Novel COL4A3-COL4A5 variants and digenic inheritance in pediatric Alport syndrome from Southwestern China.","sha256":"c37c50119be4ee246f3ce2d792694f22b4785488a2166ca79819389b07d809ca","pages":13,"views":[],"exclude":"heterotrimer"},{"key":"N106","doi":"10.3389/fphar.2024.1429177","pmcid":"PMC11466872","title":"Unraveling the pathogenic mechanism of a novel filamin a frameshift variant in periventricular nodular heterotopia.","sha256":"f5b5140c0af5ac846fa1e5902409d21f5cee445d4e8f3e47f2ba0ea979c82aa9","pages":10,"views":[{"page":6,"figure":"3C WT","gene":"FLNA","id":"AF-P21333-F1","kind":"whole","rect":[0.1459,0.38147,0.31611,0.15302]}]},{"key":"N107","doi":"10.3389/fneur.2025.1584748","pmcid":"PMC12442324","title":"Whole mitochondrial genome sequencing in individuals with Leber hereditary optic neuropathy negative for the common pathogenic mitochondrial DNA variants.","sha256":"bd694bb82605bcc96dcf4509a350e59e528f052bdab4b03bd0d10a81f018b4b1","pages":14,"views":[{"page":11,"figure":"5a","gene":"MT-ATP6","id":"AF-P00846-F1","kind":"whole","rect":[0.11854,0.48276,0.16109,0.20905]},{"page":11,"figure":"5b","gene":"MT-ATP8","id":"AF-P03928-F1","kind":"whole","rect":[0.34043,0.49784,0.08511,0.20043]},{"page":11,"figure":"5c","gene":"MT-CO2","id":"AF-P00403-F1","kind":"whole","rect":[0.47416,0.48276,0.16413,0.19828]}]}],"first":[{"key":"N002","doi":"10.1016/j.gendis.2026.102283","pmcid":"PMC13542494","title":"A novel causative LMNA variant in acrogeria syndrome and literature review of genotype-phenotype correlations.","sha256":"4585dfad1142d17a841bb4e235cbf7f494ba1035cf3afe8153fc40fcacd9908f","pages":4,"views":[{"page":2,"figure":"1G WT zoom","gene":"LMNA","id":"AF-P02545-F1","kind":"detail","rect":[0.10057,0.4806,0.34483,0.12716]},{"page":2,"figure":"1G WT","gene":"LMNA","id":"AF-P02545-F1","kind":"whole","rect":[0.48563,0.4806,0.42529,0.12716]}]},{"key":"N003","doi":"10.4103/aja2025122","pmcid":"PMC13623323","title":"A novel hemizygous missense variant in the BEND2 gene is associated with nonobstructive azoospermia.","sha256":"adf7d87cbe93b0c795e161946fc56c5a268ffbfa073f433dabb5d1915a0b2592","pages":7,"views":[{"page":4,"figure":"2d WT","gene":"BEND2","id":"AF-Q8NDZ0-F1","kind":"whole","rect":[0.54366,0.25431,0.10141,0.09052]},{"page":4,"figure":"2d WT zoom","gene":"BEND2","id":"AF-Q8NDZ0-F1","kind":"detail","rect":[0.64789,0.25431,0.07042,0.09052]}]},{"key":"N007","doi":"10.1002/ccr3.72969","pmcid":"PMC13279447","title":"Clinical Report and Genetic Analysis of a Patient With Congenital Hyperinsulinism Hyperammonemia Caused by a Novel Missense Mutation in the Structural Domain of the Isoform of the GLUD1 Gene.","sha256":"32ec1c2e962c0408b60ddcc41c21f49c0f7385244c1272f7c3c97998fff0594a","pages":8,"views":[{"page":5,"figure":"4A","gene":"GLUD1","id":"AF-P00367-F1","kind":"whole","rect":[0.26836,0.04526,0.33051,0.17888]},{"page":5,"figure":"4A WT zoom","gene":"GLUD1","id":"AF-P00367-F1","kind":"detail","rect":[0.22034,0.24784,0.20904,0.11638]}]},{"key":"N008","doi":"10.1002/mgg3.70169","pmcid":"PMC12719231","title":"Accelerated Identification and Preliminary Validation of a Pathogenic Missense Variant in the L1CAM Gene in a Pregnant Woman With Sonographic Anomalies Using AlphaMissense.","sha256":"f51f8bc86b6f1119fc5aa881c2829db7b42e78bc9ec2230801c49299afb889ac","pages":7,"views":[{"page":6,"figure":"3c WT","gene":"L1CAM","id":"AF-P32004-F1","kind":"detail","rect":[0.23729,0.40948,0.24576,0.1875]}]},{"key":"N009","doi":"10.3389/fgene.2026.1796970","pmcid":"PMC13268604","title":"Molecular characterization of a rare heterozygous APOA5 variant in a Chinese family with moderate hypertriglyceridemia.","sha256":"f117a8f2cf2ef6afbfaf6c341ed792f7548cc5859a0d938a10d7488cac2a1822","pages":12,"views":[{"page":7,"figure":"3A WT","gene":"APOA5","id":"AF-Q6Q788-F1","kind":"detail","rect":[0.23708,0.12716,0.25836,0.15948]},{"page":7,"figure":"3B WT","gene":"APOA5","id":"AF-Q6Q788-F1","kind":"detail","rect":[0.23708,0.33405,0.25836,0.16164]}]},{"key":"N010","doi":"10.3390/genes17070735","pmcid":"PMC13409425","title":"Clinical and Genetic Analysis of L-2-Hydroxyglutaric Aciduria Caused by a Novel L2HGDH Mutation with a Concurrent RYR1 Variant.","sha256":"8fdc0f8e7cb24cb768608befe6440252c5633f7a07e3ea9f711192da19fbe2ce","pages":9,"views":[{"page":5,"figure":"2A WT fragment","gene":"RYR1","id":"AF-P21817-F1","kind":"detail","rect":[0.29179,0.34698,0.27356,0.11638]},{"page":5,"figure":"2A WT zoom","gene":"RYR1","id":"AF-P21817-F1","kind":"detail","rect":[0.59574,0.34914,0.21884,0.11422]}]},{"key":"N012","doi":"10.3389/fmed.2026.1828971","pmcid":"PMC13265295","title":"Case Report: A novel variant in fibrillin-2 identified in a congenital contractural arachnodactyly family with phenotypic heterogeneity.","sha256":"5a90d96ba9d4f4f5c97778d67d06c255c5a608530479057bc1c769b3d08c89ab","pages":8,"views":[{"page":5,"figure":"2D","gene":"FBN2","id":"AF-P35556-F1","kind":"whole","rect":[0.15198,0.41595,0.08815,0.06681]},{"page":5,"figure":"2D WT","gene":"FBN2","id":"AF-P35556-F1","kind":"detail","rect":[0.24012,0.41595,0.10334,0.06681]},{"page":5,"figure":"2E WT","gene":"FBN2","id":"AF-P35556-F1","kind":"whole","rect":[0.48024,0.38578,0.15805,0.11207]}]},{"key":"N013","doi":"10.1016/j.xhgg.2026.100615","pmcid":"PMC13147372","title":"Biallelic variants in CHCHD4 are associated with combined OXPHOS defect leading to mitochondrial disease.","sha256":"266eedfcce471652972157fae1198ab5361cdf3aaf00ca839f2aff180990f38b","pages":8,"views":[{"page":3,"figure":"2D","gene":"CHCHD4","id":"AF-Q8N4Q1-F1","kind":"whole","rect":[0.37255,0.20905,0.2521,0.15517]}]},{"key":"N014","doi":"10.1016/j.jdin.2026.05.017","pmcid":"PMC13312200","title":"Genetic mutations in Chinese patients with steatocystoma multiplex and mechanistic investigation of KRT17 p.Arg94Cys.","sha256":"77efbd951735abe4d63ea03445c5739dde9e1fda4bc13a99b61666235bd9b595","pages":4,"views":[],"exclude":"protein interactions"},{"key":"N015","doi":"10.3389/fgene.2025.1642604","pmcid":"PMC12411211","title":"Novel pathogenic splicing mutation in COL11A1 in a patient with Stickler syndrome verified by minigene splicing assay.","sha256":"31794090db63be1946dc9329a5b6c02a7d69bbcc16eaaa6e4752d202269129ce","pages":10,"views":[{"page":6,"figure":"5A a1","gene":"COL11A1","id":"AF-P12107-F1","kind":"whole","rect":[0.14286,0.12716,0.24316,0.09914]},{"page":6,"figure":"5A a2","gene":"COL11A1","id":"AF-P12107-F1","kind":"detail","rect":[0.3921,0.125,0.2462,0.10129]},{"page":6,"figure":"5A a3","gene":"COL11A1","id":"AF-P12107-F1","kind":"detail","rect":[0.67173,0.11853,0.21581,0.1056]}]},{"key":"N021","doi":"10.3389/fmed.2025.1716251","pmcid":"PMC12771770","title":"Identification of a novel TLE6 mutation linked to embryonic arrest and limited rescue by mRNA supplementation.","sha256":"fdb02441e67e0571ff3dc3146d4031caa4b990bea11b95344848d8f0e4623ce7","pages":10,"views":[],"exclude":"superposition"},{"key":"N022","doi":"10.1186/s12887-026-06741-6","pmcid":"PMC13127028","title":"Clinical characterization and structural modeling of a novel de novo SPTBN1 missense variant in a Chinese child.","sha256":"3ecebf02477c8e1ec6783fe70468f9cf61f11d7a226aedda1a824396c9fc2beb","pages":8,"views":[{"page":5,"figure":"4A","gene":"SPTBN1","id":"AF-Q01082-F1","kind":"whole","rect":[0.20115,0.10345,0.24425,0.20474]},{"page":5,"figure":"4B WT","gene":"SPTBN1","id":"AF-Q01082-F1","kind":"detail","rect":[0.45115,0.10345,0.18966,0.09698]}]},{"key":"N029","doi":"10.1182/bloodadvances.2025018101","pmcid":"PMC13276585","title":"Identification of missense variants in the C-domains of von Willebrand factor that cause gain-of-function-like activity.","sha256":"51c0469817cbe1b3cef098f248e2445a075f4f3bad2a73de741e6a93f4f8857a","pages":13,"views":[],"exclude":"dimer"},{"key":"N030","doi":"10.1186/s12920-026-02361-2","pmcid":"PMC13188615","title":"A novel homozygous splicing variant in FREM1 expands the phenotypic spectrum of BNAR syndrome: functional validation and successful PGT-M.","sha256":"eab9ac56ff105bb81cd38b3909c9cb862a80dfd499589a8dc1c7a6b3bde65cfd","pages":11,"views":[{"page":7,"figure":"5A WT","gene":"FREM1","id":"AF-Q5H8C1-F1","kind":"whole","rect":[0.11207,0.57328,0.16092,0.1875]}]},{"key":"N031","doi":"10.1093/nargab/lqaf097","pmcid":"PMC12288871","title":"Utilizing protein structure graph embeddings to predict the pathogenicity of missense variants.","sha256":"62446a661bead77658dad18df4d2b044842533b37d66ed7e8c2f48fa0d35e549","pages":11,"views":[],"exclude":"ESMFold illustration"},{"key":"N032","doi":"10.1186/s12920-026-02363-0","pmcid":"PMC13169900","title":"A novel MYO6 variant identified in a Chinese family with autosomal dominant non-syndromic hearing loss.","sha256":"37c52116fb77a61a4aba410dd2d9816d1ef6dee34b8787e2d830e1b26468dc9b","pages":10,"views":[{"page":7,"figure":"3F WT","gene":"MYO6","id":"AF-Q9UM54-F1","kind":"detail","rect":[0.27011,0.52802,0.16667,0.15517]},{"page":7,"figure":"3F WT zoom","gene":"MYO6","id":"AF-Q9UM54-F1","kind":"detail","rect":[0.25575,0.68966,0.20115,0.12284]}]},{"key":"N033","doi":"10.3389/fnins.2025.1677646","pmcid":"PMC12819744","title":"A novel variant in SIAH1 associated with autosomal dominant Buratti-Harel syndrome.","sha256":"1b89b08628285f78ec461287a9e392f58db2203b57b1bc8e58de171c681723ee","pages":8,"views":[{"page":5,"figure":"6","gene":"SIAH1","id":"AF-Q8IUQ4-F1","kind":"whole","rect":[0.38906,0.58621,0.33131,0.13578]},{"page":5,"figure":"6 WT","gene":"SIAH1","id":"AF-Q8IUQ4-F1","kind":"detail","rect":[0.20669,0.76724,0.27052,0.09052]}]},{"key":"N034","doi":"10.1016/j.gmg.2025.100085","pmcid":"PMC12756693","title":"A novel PRKACB variant associated with bilateral postaxial polydactyly and intrauterine growth restriction: A case report and literature review.","sha256":"a443dfc705b989b7b7f7fb54267649c63e781a182e691dc1df84946b472d1967","pages":7,"views":[{"page":4,"figure":"2B WT","gene":"PRKACB","id":"AF-P22694-F1","kind":"whole","rect":[0.39883,0.07759,0.21994,0.13793]},{"page":4,"figure":"2B WT zoom","gene":"PRKACB","id":"AF-P22694-F1","kind":"detail","rect":[0.65103,0.07759,0.26686,0.13793]}]},{"key":"N036","doi":"10.3389/fnins.2025.1662363","pmcid":"PMC12532778","title":"NBEA gene variant in a child with developmental disorder and epilepsy: a case report.","sha256":"c32ad1ae3bb39112ec0245794b2dd5815a4b97655a7bafcd7b81e31143c5fb6c","pages":8,"views":[{"page":6,"figure":"4C","gene":"NBEA","id":"AF-Q8NFP9-F1","kind":"whole","rect":[0.14894,0.48922,0.32523,0.17888]},{"page":6,"figure":"4C WT","gene":"NBEA","id":"AF-Q8NFP9-F1","kind":"detail","rect":[0.56535,0.43103,0.24924,0.14009]}]},{"key":"N039","doi":"10.1186/s40246-026-00956-5","pmcid":"PMC13173973","title":"Rare variants in FAT3 as possible contributors to non-syndromic orofacial cleft risk.","sha256":"b15f66d9ff6a64dea9458fe22bfa8ea4fe79267e45f6ee53189d8fba0f914c0e","pages":14,"views":[{"page":6,"figure":"2b WT 1","gene":"FAT3","id":"AF-Q8TDW7-F1","kind":"detail","rect":[0.13506,0.23922,0.17816,0.11853]},{"page":6,"figure":"2b WT 2","gene":"FAT3","id":"AF-Q8TDW7-F1","kind":"detail","rect":[0.52586,0.23922,0.17816,0.11853]},{"page":6,"figure":"2b WT 3","gene":"FAT3","id":"AF-Q8TDW7-F1","kind":"detail","rect":[0.13506,0.3944,0.17816,0.12069]}]},{"key":"N040","doi":"10.3390/neurolint18040072","pmcid":"PMC13119278","title":"Long-Term Follow-Up of a Patient with a Novel Homozygous ASTN1 Variant: A Case Report.","sha256":"b3754a02939b6b99b605c89dfbb2b91aa13f3eca4db94f8aa6c6ed236bb2741e","pages":8,"views":[],"exclude":"superposition"},{"key":"N045","doi":"10.3389/fmed.2026.1741795","pmcid":"PMC12920522","title":"Novel compound heterozygous PKHD1 mutations in a Chinese ARPKD pedigree and analysis of genotype-phenotype correlations.","sha256":"e7f45119a84ddd9b2a734b0b2f01cc8fd8b8c3db96c30a831249060d73b69a36","pages":9,"views":[{"page":7,"figure":"4A WT","gene":"PKHD1","id":"AF-P08F94-F1","kind":"whole","rect":[0.21277,0.11207,0.27964,0.1444]}]},{"key":"N046","doi":"10.1007/s12020-025-04456-9","pmcid":"PMC12708757","title":"The functional study of novel KLHL3 missense mutations associated with pseudohypoaldosteronism type II.","sha256":"8e6367a3f0480aa74f22f31d1b1597de63461944aac2e68cb25d536942074473","pages":8,"views":[],"exclude":"mutant and dimer views"},{"key":"N047","doi":"10.3390/genes16101162","pmcid":"PMC12562947","title":"CRYAB Missense Mutation Reveals Shared Pathogenesis of Familial Cardiomyopathy and Arrhythmia.","sha256":"991506cde39d08cfe653d9c8c7c2b873349d0d8017c77031fac387ffba4a8337","pages":12,"views":[{"page":4,"figure":"2A","gene":"CRYAB","id":"AF-P02511-F1","kind":"whole","rect":[0.30091,0.46983,0.3769,0.23922]},{"page":4,"figure":"2A Arg123","gene":"CRYAB","id":"AF-P02511-F1","kind":"detail","rect":[0.69605,0.54957,0.21277,0.06681]}]},{"key":"N048","doi":"10.5455/javar.2025.l994","pmcid":"PMC13037605","title":"Novel mutation sites in the Bubaline MC1R gene.","sha256":"da05a3207aa86619182de59427ef7685dc967bb11b04345a7d8fb612f72d5e9a","pages":9,"views":[],"exclude":"no verified buffalo accession"},{"key":"N049","doi":"10.21037/tp-2024-587","pmcid":"PMC12268581","title":"A novel EFTUD2 splicing variant causing mandibulofacial dysostosis with microcephaly: a case report.","sha256":"218e76fd52ca03325797e17dd50816ee1a0ab758c7eec36bf38236dbdee27c95","pages":8,"views":[{"page":4,"figure":"2D WT","gene":"EFTUD2","id":"AF-Q15029-F1","kind":"whole","rect":[0.53239,0.29095,0.17746,0.15302]}]},{"key":"N051","doi":"10.1021/acschemneuro.4c00570","pmcid":"PMC12498394","title":"Computational Analysis of CC2D1A Missense Mutations: Insight into Protein Structure and Interaction Dynamics.","sha256":"f87d9039d7b94e64dbf2084cbcc333d48e95c8a9396be7e3b5dd33b04bfee349","pages":17,"views":[{"page":3,"figure":"1B","gene":"CC2D1A","id":"AF-Q6P1N0-F1","kind":"whole","rect":[0.33239,0.24784,0.55966,0.28664]}]},{"key":"N054","doi":"10.3389/fgene.2025.1660243","pmcid":"PMC12631215","title":"Case Report: Novel compound heterozygous mutations in PNPLA6 gene associated with Oliver-McFarlane syndrome.","sha256":"8ccce226adea84d3cbd998bb1eff19a2058ca061f7825652103158d4d6974e25","pages":7,"views":[{"page":5,"figure":"3B WT","gene":"PNPLA6","id":"AF-Q8IY17-F1","kind":"whole","rect":[0.13982,0.28879,0.16717,0.15086]}]},{"key":"N056","doi":"10.3389/fneur.2026.1796664","pmcid":"PMC13247433","title":"A homozygous missense variant, p.Ser166Leu in the PRPF40B gene, in a 7.7 Mb region of homozygosity in a consanguineous Turkish family with essential tremor.","sha256":"441f9ee0c63f646a69e6c897625a4eadd262aaf0a37c4b93aae6e1bfb1e27654","pages":9,"views":[],"exclude":"SWISS-MODEL illustration"},{"key":"N057","doi":"10.1038/s41598-025-22794-6","pmcid":"PMC12572108","title":"Clinical and molecular characterization of chondrodysplasias in a cohort of Egyptian patients.","sha256":"d4497416eeb195396c5d76eb17fb2df5575443316daf2217bafce630ea795ae8","pages":10,"views":[{"page":7,"figure":"3a ii","gene":"SLC26A2","id":"AF-P50443-F1","kind":"detail","rect":[0.58192,0.0819,0.15254,0.0819]},{"page":7,"figure":"3b ii","gene":"SLC26A2","id":"AF-P50443-F1","kind":"detail","rect":[0.57062,0.23922,0.15537,0.08836]},{"page":7,"figure":"3c ii","gene":"SLC26A2","id":"AF-P50443-F1","kind":"detail","rect":[0.61299,0.41595,0.12147,0.10991]}]}],"old":[{"key":"E20","group":"final","doi":"10.3389/fgene.2023.1129988","pmcid":"PMC10031122","title":"Novel mutation in exon11 of \u003ci>PRKCG\u003c/i> (SCA14): A case report.","sha256":"f6ccd13fb5877e817412207984619ec5347b6fb851a5e18e03ef5892fa080218","pages":5,"views":[{"page":4,"figure":"4 WT","id":"AF-P05129-F1","kind":"detail","rect":[0.53185,0.12162,0.27389,0.10811]}]},{"key":"E21","group":"final","doi":"10.1155/2023/8814046","pmcid":"PMC10539090","title":"Identification of a Novel Variant of \u003ci>PDGFC\u003c/i> Associated with Nonsyndromic Cleft Lip and Palate in a Chinese Family.","sha256":"dd9ba339ef871a9de4dbc9e4055c50fd107e675a9482b7cccb2186f65649fd95","pages":8,"views":[{"page":4,"figure":"2d","id":"AF-Q9NRA1-F1","kind":"whole","rect":[0.54955,0.72523,0.16817,0.10135]}]},{"key":"E22","group":"final","doi":"10.1186/s12920-024-02009-z","pmcid":"PMC11429181","title":"Functional analysis of a novel nonsense PPP1R12A variant in a Chinese family with infantile epilepsy.","sha256":"e068dcddd2ebb497b2f1577ebbd29014dfebf3d4c5042c5940136ebcd75e95f9","pages":10,"views":[]},{"key":"E23","group":"final","doi":"10.1007/s00497-024-00508-8","pmcid":"PMC11511747","title":"The Arabidopsis KASH protein SINE3 is involved in male and female gametogenesis.","sha256":"11b67c16c3a4f6b10a78b363a5b1f40bb436d3ba9d5ac0f505e6da09b94468c2","pages":14,"views":[{"page":4,"figure":"1B","id":"AF-Q9C900-F1","kind":"whole","rect":[0.59104,0.08559,0.23582,0.13964]}]},{"key":"E24","group":"final","doi":"10.1242/dmm.052098","pmcid":"PMC11911633","title":"Transcriptomic characterization of postnatal muscle maturation.","sha256":"e21b488cbb014e55ef5c34e1e054e86444ed431ac2fc13a4d5213524885a21a5","pages":10,"views":[]},{"key":"E26","group":"final","doi":"10.1101/gad.351238.123","pmcid":"PMC10982689","title":"A maternal-effect \u003ci>Padi6\u003c/i> variant causes nuclear and cytoplasmic abnormalities in oocytes, as well as failure of epigenetic reprogramming and zygotic genome activation in embryos.","sha256":"994f03f734caa076edb7ed2913c0a70f362b0ddd53ac9908a86c3fac87282cea","pages":20,"views":[]},{"key":"E29","group":"final","doi":"10.1186/s12870-023-04118-w","pmcid":"PMC9945404","title":"Genome-wide identification and analysis of the SUPPRESSOR of MAX2 1-LIKE gene family and its interaction with DWARF14 in poplar.","sha256":"210468f00e927f424bf87a0f02e40cd6fc7270fb099508c4bcc4835cad77ad0a","pages":16,"views":[]},{"key":"E30","group":"final","doi":"10.3389/fgene.2023.1240416","pmcid":"PMC10560722","title":"Human \u003ci>SHQ1\u003c/i> variants R335C and A426V lead to severe ribosome biogenesis defects when expressed in yeast.","sha256":"697aecda06c014dfedf5eabf1fe035e747325079c440872cdfabbe283fb5253b","pages":10,"views":[]},{"key":"E32","group":"final","doi":"10.1186/s12863-022-01079-1","pmcid":"PMC9354378","title":"Compendious survey of protein tandem repeats in inbred mouse strains.","sha256":"a6c7933e97ee997c050aaea7ccfc6eef786fe735a0e7dc8892dd1d40202f52dc","pages":6,"views":[]},{"key":"E33","group":"final","doi":"10.1093/nar/gkae1127","pmcid":"PMC11701576","title":"PGxDB: an interactive web-platform for pharmacogenomics research.","sha256":"96c0d3a9727d479ad2dd9c406e95fecf752c2f70c218c62c96ddfd75ef9a3d62","pages":12,"views":[]},{"key":"E36","group":"final","doi":"10.3389/fnmol.2022.919199","pmcid":"PMC9261871","title":"Rare KCND3 Loss-of-Function Mutation Associated With the SCA19/22.","sha256":"3bf2c8dee9ecebc94d3588d8a2aba59cf800b3ecc73f42dee601d9e9ea3f64b8","pages":13,"views":[{"page":6,"figure":"B","id":"AF-Q9UK17-F1","kind":"whole","rect":[0.63235,0.08784,0.26471,0.22297]},{"page":6,"figure":"C","id":"AF-Q9UK17-F1","kind":"whole","rect":[0.12647,0.34009,0.27647,0.24324]},{"page":6,"figure":"D WT","id":"AF-Q9UK17-F1","kind":"detail","rect":[0.44706,0.38063,0.20294,0.17342]}]},{"key":"E39","group":"final","doi":"10.1002/mgg3.2401","pmcid":"PMC10915484","title":"Functional assessment of a novel biallelic MYH3 variation causing CPSKF1B (contractures, pterygia, and spondylocarpotarsal fusion syndrome1B).","sha256":"aa3b87dff777cf721a33f171ff9cefb66c967a90fdf35e447e96030ec1e5bca0","pages":11,"views":[{"page":6,"figure":"3b WT","id":"AF-P11055-F1","kind":"detail","rect":[0.51815,0.24874,0.35644,0.12563]}]},{"key":"E42","group":"final","doi":"10.1155/2022/9716045","pmcid":"PMC9072018","title":"Analysis of a Family with Brugada Syndrome and Sudden Cardiac Death Caused by a Novel Mutation of SCN5A.","sha256":"fb4ee369ec294872b4b70977e5c4f0e37384087d39d5b0ed980c1e7276bdcad0","pages":11,"views":[{"page":9,"figure":"4a WT","id":"AF-Q14524-F1","kind":"whole","rect":[0.11798,0.09565,0.34831,0.31304]}]},{"key":"E45","group":"final","doi":"10.1111/nph.18475","pmcid":"PMC9828246","title":"The carboxy-terminal tail of GLR3.3 is essential for wound-response electrical signaling.","sha256":"471cbdfe8102e9119b052dfa5e64db2496700b8f1a3be68eab4b026ea9f7d431","pages":13,"views":[]},{"key":"E47","group":"final","doi":"10.1186/s13100-023-00303-8","pmcid":"PMC10588031","title":"Co-expression of distinct L1 retrotransposon coiled coils can lead to their entanglement.","sha256":"04294236eec8d6da9a3d32a3c39def5da11bf948ca1b77c6451d9e9e0b443c99","pages":8,"views":[{"page":2,"figure":"1 ORF1p","id":"AF-Q9UN81-F1","kind":"whole","rect":[0.2806,0.17793,0.3791,0.09459]}]},{"key":"E48","group":"final","doi":"10.1016/j.stemcr.2022.08.005","pmcid":"PMC9561542","title":"Investigation of PTC124-mediated translational readthrough in a retinal organoid model of AIPL1-associated Leber congenital amaurosis.","sha256":"baba37aa342718d3977295d85816b08e5d6c7e87225be4c6db7f1ea062b7c0dd","pages":16,"views":[{"page":6,"figure":"3D left","id":"AF-Q9NZN9-F1","kind":"whole","rect":[0.1462,0.38063,0.10526,0.08784]},{"page":6,"figure":"3D right","id":"AF-Q9NZN9-F1","kind":"whole","rect":[0.30409,0.38063,0.08772,0.08784]}]}]}}
+    const $ = (s) => document.getElementById(s)
+    const names = {
+      success: '命中并打开',
+      miss: '漏检或框偏',
+      absent: '未找到正确编号',
+      wrong: '编号错误',
+      review: '候选待确认',
+      failed: '未能打开'
+    }
+    const runs = {
+      blind: ['confirm', 'control'],
+      current: ['first', 'baseline'],
+      revised: ['first', 'baseline'],
+      previous: ['old', 'old']
+    }
+    let id = 'blind'
+    const pct = (n, d) => ((100 * n) / d).toFixed(1) + '%'
+    const el = (tag, s) => {
+      const e = document.createElement(tag)
+      if (s != null) e.textContent = s
+      return e
+    }
+    function show() {
+      const [list, control] = runs[id],
+        run = report[id],
+        s = run.stats,
+        b = report[control].stats
+      document
+        .querySelectorAll('button')
+        .forEach((v) => v.setAttribute('aria-pressed', v.dataset.id === id))
+      $('scope').textContent = s.papers + ' 篇 · ' + s.pages + ' 页 · ' + s.eligible + ' 篇有参考图'
+      $('rate').replaceChildren(
+        pct(s.success, s.views),
+        el('span', s.success + ' / ' + s.views + ' 个视图')
+      )
+      $('compare').textContent =
+        '旧版 ' +
+        b.success +
+        ' / ' +
+        s.views +
+        '　' +
+        (s.success >= b.success ? '+' : '') +
+        (((s.success - b.success) * 100) / s.views).toFixed(1) +
+        ' 个百分点'
+      $('bars').replaceChildren()
+      for (const [title, n] of [
+        ['参考视图', s.views],
+        ['选框达标', s.detected],
+        ['有正确候选', s.candidates],
+        ['自动编号正确', s.success + s.failed],
+        ['点开成功', s.success]
+      ]) {
+        const row = el('div'),
+          bar = el('div'),
+          fill = el('i')
+        bar.className = 'track'
+        fill.style.width = pct(n, s.views)
+        bar.append(fill)
+        row.append(el('span', title), bar, el('b', n))
+        $('bars').append(row)
+      }
+      const losses = ['miss', 'absent', 'review', 'wrong', 'failed']
+        .filter((k) => s[k])
+        .map((k) => names[k] + ' ' + s[k] + ' 个')
+      $('diagnosis').textContent =
+        (losses.length ? losses.join('，') + '。' : '全部预选视图通过。') +
+        '有 ' +
+        s.papersHit +
+        ' 篇至少命中一次。全批自动关联 ' +
+        s.assigned +
+        ' 个区域，其中 ' +
+        s.outside +
+        ' 个没有配对到参考框，均未计入命中。'
+      $('notes').textContent = {
+        blind:
+          '距离 90% 仍有明显差距。两次命中来自同一篇论文。7 个额外链接中，4 个指向突变体区域，1 个位于非结构图，1 个选框偏小，1 个将多链图连到单体。',
+        current:
+          '这是第一版在这批论文上的首次结果。两幅 FAT3 图的编号正确，但数据库只返回了不同异构体。',
+        revised: '阅读器已针对这一批的失败原因修改。这个数字只能用于检查修复效果。',
+        previous: '这 11 个视图参与了开发。旧题全对不能推断新论文也能全对。'
+      }[id]
+      const filter = $('filter').value,
+        query = $('search').value.trim().toLowerCase()
+      $('papers').replaceChildren()
+      for (const r of lists[list]) {
+        const rows = run.rows.filter((v) => v.key === r.key),
+          extra = run.outside.filter((v) => v.key === r.key)
+        if (
+          filter &&
+          !(filter === 'empty'
+            ? !rows.length
+            : filter === 'extra'
+              ? extra.length
+              : rows.some((v) => v.status === filter))
+        )
+          continue
+        if (
+          ![r.key, r.doi, r.title, r.pmcid, ...r.views.flatMap((v) => [v.gene, v.id])]
+            .join(' ')
+            .toLowerCase()
+            .includes(query)
+        )
+          continue
+        const d = el('details'),
+          t = el('summary'),
+          links = el('div'),
+          a = el('a', r.pmcid + ' · 原论文 ↗')
+        t.append(
+          el('strong', r.key),
+          el('span', r.title),
+          el(
+            'small',
+            rows.length
+              ? rows.filter((v) => v.status === 'success').length + ' / ' + rows.length + ' 命中'
+              : '无参考视图'
+          )
+        )
+        a.href = 'https://pmc.ncbi.nlm.nih.gov/articles/' + r.pmcid + '/'
+        a.target = '_blank'
+        a.rel = 'noopener noreferrer'
+        links.className = 'links'
+        links.append(a, '　' + r.pages + ' 页　' + r.doi)
+        d.append(t, links)
+        rows.forEach((v, j) => {
+          const block = el('article'),
+            p = el('div', '第 ' + v.page + ' 页'),
+            target = el('div', v.target),
+            iou = el('div', v.iou === null ? '—' : v.iou.toFixed(2)),
+            status = el('b', names[v.status])
+          const old = report[control].rows.find(
+            (q) => q.key === v.key && q.page === v.page && q.figure === v.figure
+          )
+          p.append(el('small', '图 ' + v.figure))
+          target.append(el('small', r.views[j].gene || '预测参考'))
+          iou.append(el('small', '重叠度'))
+          status.append(el('small', '旧版 · ' + names[old.status]))
+          if (v.status === 'success') block.className = 'ok'
+          block.append(p, target, iou, status)
+          d.append(block)
+        })
+        if (extra.length) {
+          const review = {
+            blind: {
+              N076: '4 个突变体区域也连到了完整的预测参考。',
+              N080: '第 5 页为非结构区域，结构图在第 6 页。',
+              N083: '编号正确，框只覆盖了部分视图，重叠度约为 0.41。',
+              N105: '三链结构被连到其中一个单体。'
+            },
+            previous: { E21: '测序峰图被误认作蛋白结构。' },
+            revised: { N008: '额外选框合并了序列和模型。' },
+            current: {
+              N039: '另有 3 个框未与预选图配对，均未能打开完整单体。',
+              N051: '额外选框落在序列上。'
+            }
+          }
+          const x = el(
+            'div',
+            (review[id]?.[r.key] || '') +
+              ' 未配对链接　' +
+              extra.map((v) => '第 ' + v.page + ' 页 ' + v.id).join('、')
+          )
+          x.className = 'links'
+          d.append(x)
+        }
+        $('papers').append(d)
+      }
+      $('count').textContent = '显示 ' + $('papers').childElementCount + ' / ' + s.papers + ' 篇'
+    }
+    document.querySelectorAll('button').forEach(
+      (b) =>
+        (b.onclick = () => {
+          id = b.dataset.id
+          $('search').value = ''
+          $('filter').value = ''
+          show()
+        })
+    )
+    $('search').oninput = show
+    $('filter').onchange = show
+    show()
+  </script>
+</html>
