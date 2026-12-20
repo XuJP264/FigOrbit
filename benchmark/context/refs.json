@@ -1,0 +1,835 @@
+[
+  {
+    "key": "N002",
+    "doi": "10.1016/j.gendis.2026.102283",
+    "pmcid": "PMC13542494",
+    "title": "A novel causative LMNA variant in acrogeria syndrome and literature review of genotype-phenotype correlations.",
+    "sha256": "4585dfad1142d17a841bb4e235cbf7f494ba1035cf3afe8153fc40fcacd9908f",
+    "pages": 4,
+    "views": [
+      {
+        "page": 2,
+        "figure": "1G WT zoom",
+        "gene": "LMNA",
+        "id": "AF-P02545-F1",
+        "kind": "detail",
+        "rect": [
+          0.10057,
+          0.4806,
+          0.34483,
+          0.12716
+        ]
+      },
+      {
+        "page": 2,
+        "figure": "1G WT",
+        "gene": "LMNA",
+        "id": "AF-P02545-F1",
+        "kind": "whole",
+        "rect": [
+          0.48563,
+          0.4806,
+          0.42529,
+          0.12716
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N003",
+    "doi": "10.4103/aja2025122",
+    "pmcid": "PMC13623323",
+    "title": "A novel hemizygous missense variant in the BEND2 gene is associated with nonobstructive azoospermia.",
+    "sha256": "adf7d87cbe93b0c795e161946fc56c5a268ffbfa073f433dabb5d1915a0b2592",
+    "pages": 7,
+    "views": [
+      {
+        "page": 4,
+        "figure": "2d WT",
+        "gene": "BEND2",
+        "id": "AF-Q8NDZ0-F1",
+        "kind": "whole",
+        "rect": [
+          0.54366,
+          0.25431,
+          0.10141,
+          0.09052
+        ]
+      },
+      {
+        "page": 4,
+        "figure": "2d WT zoom",
+        "gene": "BEND2",
+        "id": "AF-Q8NDZ0-F1",
+        "kind": "detail",
+        "rect": [
+          0.64789,
+          0.25431,
+          0.07042,
+          0.09052
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N007",
+    "doi": "10.1002/ccr3.72969",
+    "pmcid": "PMC13279447",
+    "title": "Clinical Report and Genetic Analysis of a Patient With Congenital Hyperinsulinism Hyperammonemia Caused by a Novel Missense Mutation in the Structural Domain of the Isoform of the GLUD1 Gene.",
+    "sha256": "32ec1c2e962c0408b60ddcc41c21f49c0f7385244c1272f7c3c97998fff0594a",
+    "pages": 8,
+    "views": [
+      {
+        "page": 5,
+        "figure": "4A",
+        "gene": "GLUD1",
+        "id": "AF-P00367-F1",
+        "kind": "whole",
+        "rect": [
+          0.26836,
+          0.04526,
+          0.33051,
+          0.17888
+        ]
+      },
+      {
+        "page": 5,
+        "figure": "4A WT zoom",
+        "gene": "GLUD1",
+        "id": "AF-P00367-F1",
+        "kind": "detail",
+        "rect": [
+          0.22034,
+          0.24784,
+          0.20904,
+          0.11638
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N008",
+    "doi": "10.1002/mgg3.70169",
+    "pmcid": "PMC12719231",
+    "title": "Accelerated Identification and Preliminary Validation of a Pathogenic Missense Variant in the L1CAM Gene in a Pregnant Woman With Sonographic Anomalies Using AlphaMissense.",
+    "sha256": "f51f8bc86b6f1119fc5aa881c2829db7b42e78bc9ec2230801c49299afb889ac",
+    "pages": 7,
+    "views": [
+      {
+        "page": 6,
+        "figure": "3c WT",
+        "gene": "L1CAM",
+        "id": "AF-P32004-F1",
+        "kind": "detail",
+        "rect": [
+          0.23729,
+          0.40948,
+          0.24576,
+          0.1875
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N009",
+    "doi": "10.3389/fgene.2026.1796970",
+    "pmcid": "PMC13268604",
+    "title": "Molecular characterization of a rare heterozygous APOA5 variant in a Chinese family with moderate hypertriglyceridemia.",
+    "sha256": "f117a8f2cf2ef6afbfaf6c341ed792f7548cc5859a0d938a10d7488cac2a1822",
+    "pages": 12,
+    "views": [
+      {
+        "page": 7,
+        "figure": "3A WT",
+        "gene": "APOA5",
+        "id": "AF-Q6Q788-F1",
+        "kind": "detail",
+        "rect": [
+          0.23708,
+          0.12716,
+          0.25836,
+          0.15948
+        ]
+      },
+      {
+        "page": 7,
+        "figure": "3B WT",
+        "gene": "APOA5",
+        "id": "AF-Q6Q788-F1",
+        "kind": "detail",
+        "rect": [
+          0.23708,
+          0.33405,
+          0.25836,
+          0.16164
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N010",
+    "doi": "10.3390/genes17070735",
+    "pmcid": "PMC13409425",
+    "title": "Clinical and Genetic Analysis of L-2-Hydroxyglutaric Aciduria Caused by a Novel L2HGDH Mutation with a Concurrent RYR1 Variant.",
+    "sha256": "8fdc0f8e7cb24cb768608befe6440252c5633f7a07e3ea9f711192da19fbe2ce",
+    "pages": 9,
+    "views": [
+      {
+        "page": 5,
+        "figure": "2A WT fragment",
+        "gene": "RYR1",
+        "id": "AF-P21817-F1",
+        "kind": "detail",
+        "rect": [
+          0.29179,
+          0.34698,
+          0.27356,
+          0.11638
+        ]
+      },
+      {
+        "page": 5,
+        "figure": "2A WT zoom",
+        "gene": "RYR1",
+        "id": "AF-P21817-F1",
+        "kind": "detail",
+        "rect": [
+          0.59574,
+          0.34914,
+          0.21884,
+          0.11422
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N012",
+    "doi": "10.3389/fmed.2026.1828971",
+    "pmcid": "PMC13265295",
+    "title": "Case Report: A novel variant in fibrillin-2 identified in a congenital contractural arachnodactyly family with phenotypic heterogeneity.",
+    "sha256": "5a90d96ba9d4f4f5c97778d67d06c255c5a608530479057bc1c769b3d08c89ab",
+    "pages": 8,
+    "views": [
+      {
+        "page": 5,
+        "figure": "2D",
+        "gene": "FBN2",
+        "id": "AF-P35556-F1",
+        "kind": "whole",
+        "rect": [
+          0.15198,
+          0.41595,
+          0.08815,
+          0.06681
+        ]
+      },
+      {
+        "page": 5,
+        "figure": "2D WT",
+        "gene": "FBN2",
+        "id": "AF-P35556-F1",
+        "kind": "detail",
+        "rect": [
+          0.24012,
+          0.41595,
+          0.10334,
+          0.06681
+        ]
+      },
+      {
+        "page": 5,
+        "figure": "2E WT",
+        "gene": "FBN2",
+        "id": "AF-P35556-F1",
+        "kind": "whole",
+        "rect": [
+          0.48024,
+          0.38578,
+          0.15805,
+          0.11207
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N013",
+    "doi": "10.1016/j.xhgg.2026.100615",
+    "pmcid": "PMC13147372",
+    "title": "Biallelic variants in CHCHD4 are associated with combined OXPHOS defect leading to mitochondrial disease.",
+    "sha256": "266eedfcce471652972157fae1198ab5361cdf3aaf00ca839f2aff180990f38b",
+    "pages": 8,
+    "views": [
+      {
+        "page": 3,
+        "figure": "2D",
+        "gene": "CHCHD4",
+        "id": "AF-Q8N4Q1-F1",
+        "kind": "whole",
+        "rect": [
+          0.37255,
+          0.20905,
+          0.2521,
+          0.15517
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N014",
+    "doi": "10.1016/j.jdin.2026.05.017",
+    "pmcid": "PMC13312200",
+    "title": "Genetic mutations in Chinese patients with steatocystoma multiplex and mechanistic investigation of KRT17 p.Arg94Cys.",
+    "sha256": "77efbd951735abe4d63ea03445c5739dde9e1fda4bc13a99b61666235bd9b595",
+    "pages": 4,
+    "views": [],
+    "exclude": "protein interactions"
+  },
+  {
+    "key": "N015",
+    "doi": "10.3389/fgene.2025.1642604",
+    "pmcid": "PMC12411211",
+    "title": "Novel pathogenic splicing mutation in COL11A1 in a patient with Stickler syndrome verified by minigene splicing assay.",
+    "sha256": "31794090db63be1946dc9329a5b6c02a7d69bbcc16eaaa6e4752d202269129ce",
+    "pages": 10,
+    "views": [
+      {
+        "page": 6,
+        "figure": "5A a1",
+        "gene": "COL11A1",
+        "id": "AF-P12107-F1",
+        "kind": "whole",
+        "rect": [
+          0.14286,
+          0.12716,
+          0.24316,
+          0.09914
+        ]
+      },
+      {
+        "page": 6,
+        "figure": "5A a2",
+        "gene": "COL11A1",
+        "id": "AF-P12107-F1",
+        "kind": "detail",
+        "rect": [
+          0.3921,
+          0.125,
+          0.2462,
+          0.10129
+        ]
+      },
+      {
+        "page": 6,
+        "figure": "5A a3",
+        "gene": "COL11A1",
+        "id": "AF-P12107-F1",
+        "kind": "detail",
+        "rect": [
+          0.67173,
+          0.11853,
+          0.21581,
+          0.1056
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N021",
+    "doi": "10.3389/fmed.2025.1716251",
+    "pmcid": "PMC12771770",
+    "title": "Identification of a novel TLE6 mutation linked to embryonic arrest and limited rescue by mRNA supplementation.",
+    "sha256": "fdb02441e67e0571ff3dc3146d4031caa4b990bea11b95344848d8f0e4623ce7",
+    "pages": 10,
+    "views": [],
+    "exclude": "superposition"
+  },
+  {
+    "key": "N022",
+    "doi": "10.1186/s12887-026-06741-6",
+    "pmcid": "PMC13127028",
+    "title": "Clinical characterization and structural modeling of a novel de novo SPTBN1 missense variant in a Chinese child.",
+    "sha256": "3ecebf02477c8e1ec6783fe70468f9cf61f11d7a226aedda1a824396c9fc2beb",
+    "pages": 8,
+    "views": [
+      {
+        "page": 5,
+        "figure": "4A",
+        "gene": "SPTBN1",
+        "id": "AF-Q01082-F1",
+        "kind": "whole",
+        "rect": [
+          0.20115,
+          0.10345,
+          0.24425,
+          0.20474
+        ]
+      },
+      {
+        "page": 5,
+        "figure": "4B WT",
+        "gene": "SPTBN1",
+        "id": "AF-Q01082-F1",
+        "kind": "detail",
+        "rect": [
+          0.45115,
+          0.10345,
+          0.18966,
+          0.09698
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N029",
+    "doi": "10.1182/bloodadvances.2025018101",
+    "pmcid": "PMC13276585",
+    "title": "Identification of missense variants in the C-domains of von Willebrand factor that cause gain-of-function-like activity.",
+    "sha256": "51c0469817cbe1b3cef098f248e2445a075f4f3bad2a73de741e6a93f4f8857a",
+    "pages": 13,
+    "views": [],
+    "exclude": "dimer"
+  },
+  {
+    "key": "N030",
+    "doi": "10.1186/s12920-026-02361-2",
+    "pmcid": "PMC13188615",
+    "title": "A novel homozygous splicing variant in FREM1 expands the phenotypic spectrum of BNAR syndrome: functional validation and successful PGT-M.",
+    "sha256": "eab9ac56ff105bb81cd38b3909c9cb862a80dfd499589a8dc1c7a6b3bde65cfd",
+    "pages": 11,
+    "views": [
+      {
+        "page": 7,
+        "figure": "5A WT",
+        "gene": "FREM1",
+        "id": "AF-Q5H8C1-F1",
+        "kind": "whole",
+        "rect": [
+          0.11207,
+          0.57328,
+          0.16092,
+          0.1875
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N031",
+    "doi": "10.1093/nargab/lqaf097",
+    "pmcid": "PMC12288871",
+    "title": "Utilizing protein structure graph embeddings to predict the pathogenicity of missense variants.",
+    "sha256": "62446a661bead77658dad18df4d2b044842533b37d66ed7e8c2f48fa0d35e549",
+    "pages": 11,
+    "views": [],
+    "exclude": "ESMFold illustration"
+  },
+  {
+    "key": "N032",
+    "doi": "10.1186/s12920-026-02363-0",
+    "pmcid": "PMC13169900",
+    "title": "A novel MYO6 variant identified in a Chinese family with autosomal dominant non-syndromic hearing loss.",
+    "sha256": "37c52116fb77a61a4aba410dd2d9816d1ef6dee34b8787e2d830e1b26468dc9b",
+    "pages": 10,
+    "views": [
+      {
+        "page": 7,
+        "figure": "3F WT",
+        "gene": "MYO6",
+        "id": "AF-Q9UM54-F1",
+        "kind": "detail",
+        "rect": [
+          0.27011,
+          0.52802,
+          0.16667,
+          0.15517
+        ]
+      },
+      {
+        "page": 7,
+        "figure": "3F WT zoom",
+        "gene": "MYO6",
+        "id": "AF-Q9UM54-F1",
+        "kind": "detail",
+        "rect": [
+          0.25575,
+          0.68966,
+          0.20115,
+          0.12284
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N033",
+    "doi": "10.3389/fnins.2025.1677646",
+    "pmcid": "PMC12819744",
+    "title": "A novel variant in SIAH1 associated with autosomal dominant Buratti-Harel syndrome.",
+    "sha256": "1b89b08628285f78ec461287a9e392f58db2203b57b1bc8e58de171c681723ee",
+    "pages": 8,
+    "views": [
+      {
+        "page": 5,
+        "figure": "6",
+        "gene": "SIAH1",
+        "id": "AF-Q8IUQ4-F1",
+        "kind": "whole",
+        "rect": [
+          0.38906,
+          0.58621,
+          0.33131,
+          0.13578
+        ]
+      },
+      {
+        "page": 5,
+        "figure": "6 WT",
+        "gene": "SIAH1",
+        "id": "AF-Q8IUQ4-F1",
+        "kind": "detail",
+        "rect": [
+          0.20669,
+          0.76724,
+          0.27052,
+          0.09052
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N034",
+    "doi": "10.1016/j.gmg.2025.100085",
+    "pmcid": "PMC12756693",
+    "title": "A novel PRKACB variant associated with bilateral postaxial polydactyly and intrauterine growth restriction: A case report and literature review.",
+    "sha256": "a443dfc705b989b7b7f7fb54267649c63e781a182e691dc1df84946b472d1967",
+    "pages": 7,
+    "views": [
+      {
+        "page": 4,
+        "figure": "2B WT",
+        "gene": "PRKACB",
+        "id": "AF-P22694-F1",
+        "kind": "whole",
+        "rect": [
+          0.39883,
+          0.07759,
+          0.21994,
+          0.13793
+        ]
+      },
+      {
+        "page": 4,
+        "figure": "2B WT zoom",
+        "gene": "PRKACB",
+        "id": "AF-P22694-F1",
+        "kind": "detail",
+        "rect": [
+          0.65103,
+          0.07759,
+          0.26686,
+          0.13793
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N036",
+    "doi": "10.3389/fnins.2025.1662363",
+    "pmcid": "PMC12532778",
+    "title": "NBEA gene variant in a child with developmental disorder and epilepsy: a case report.",
+    "sha256": "c32ad1ae3bb39112ec0245794b2dd5815a4b97655a7bafcd7b81e31143c5fb6c",
+    "pages": 8,
+    "views": [
+      {
+        "page": 6,
+        "figure": "4C",
+        "gene": "NBEA",
+        "id": "AF-Q8NFP9-F1",
+        "kind": "whole",
+        "rect": [
+          0.14894,
+          0.48922,
+          0.32523,
+          0.17888
+        ]
+      },
+      {
+        "page": 6,
+        "figure": "4C WT",
+        "gene": "NBEA",
+        "id": "AF-Q8NFP9-F1",
+        "kind": "detail",
+        "rect": [
+          0.56535,
+          0.43103,
+          0.24924,
+          0.14009
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N039",
+    "doi": "10.1186/s40246-026-00956-5",
+    "pmcid": "PMC13173973",
+    "title": "Rare variants in FAT3 as possible contributors to non-syndromic orofacial cleft risk.",
+    "sha256": "b15f66d9ff6a64dea9458fe22bfa8ea4fe79267e45f6ee53189d8fba0f914c0e",
+    "pages": 14,
+    "views": [
+      {
+        "page": 6,
+        "figure": "2b WT 1",
+        "gene": "FAT3",
+        "id": "AF-Q8TDW7-F1",
+        "kind": "detail",
+        "rect": [
+          0.13506,
+          0.23922,
+          0.17816,
+          0.11853
+        ]
+      },
+      {
+        "page": 6,
+        "figure": "2b WT 2",
+        "gene": "FAT3",
+        "id": "AF-Q8TDW7-F1",
+        "kind": "detail",
+        "rect": [
+          0.52586,
+          0.23922,
+          0.17816,
+          0.11853
+        ]
+      },
+      {
+        "page": 6,
+        "figure": "2b WT 3",
+        "gene": "FAT3",
+        "id": "AF-Q8TDW7-F1",
+        "kind": "detail",
+        "rect": [
+          0.13506,
+          0.3944,
+          0.17816,
+          0.12069
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N040",
+    "doi": "10.3390/neurolint18040072",
+    "pmcid": "PMC13119278",
+    "title": "Long-Term Follow-Up of a Patient with a Novel Homozygous ASTN1 Variant: A Case Report.",
+    "sha256": "b3754a02939b6b99b605c89dfbb2b91aa13f3eca4db94f8aa6c6ed236bb2741e",
+    "pages": 8,
+    "views": [],
+    "exclude": "superposition"
+  },
+  {
+    "key": "N045",
+    "doi": "10.3389/fmed.2026.1741795",
+    "pmcid": "PMC12920522",
+    "title": "Novel compound heterozygous PKHD1 mutations in a Chinese ARPKD pedigree and analysis of genotype-phenotype correlations.",
+    "sha256": "e7f45119a84ddd9b2a734b0b2f01cc8fd8b8c3db96c30a831249060d73b69a36",
+    "pages": 9,
+    "views": [
+      {
+        "page": 7,
+        "figure": "4A WT",
+        "gene": "PKHD1",
+        "id": "AF-P08F94-F1",
+        "kind": "whole",
+        "rect": [
+          0.21277,
+          0.11207,
+          0.27964,
+          0.1444
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N046",
+    "doi": "10.1007/s12020-025-04456-9",
+    "pmcid": "PMC12708757",
+    "title": "The functional study of novel KLHL3 missense mutations associated with pseudohypoaldosteronism type II.",
+    "sha256": "8e6367a3f0480aa74f22f31d1b1597de63461944aac2e68cb25d536942074473",
+    "pages": 8,
+    "views": [],
+    "exclude": "mutant and dimer views"
+  },
+  {
+    "key": "N047",
+    "doi": "10.3390/genes16101162",
+    "pmcid": "PMC12562947",
+    "title": "CRYAB Missense Mutation Reveals Shared Pathogenesis of Familial Cardiomyopathy and Arrhythmia.",
+    "sha256": "991506cde39d08cfe653d9c8c7c2b873349d0d8017c77031fac387ffba4a8337",
+    "pages": 12,
+    "views": [
+      {
+        "page": 4,
+        "figure": "2A",
+        "gene": "CRYAB",
+        "id": "AF-P02511-F1",
+        "kind": "whole",
+        "rect": [
+          0.30091,
+          0.46983,
+          0.3769,
+          0.23922
+        ]
+      },
+      {
+        "page": 4,
+        "figure": "2A Arg123",
+        "gene": "CRYAB",
+        "id": "AF-P02511-F1",
+        "kind": "detail",
+        "rect": [
+          0.69605,
+          0.54957,
+          0.21277,
+          0.06681
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N048",
+    "doi": "10.5455/javar.2025.l994",
+    "pmcid": "PMC13037605",
+    "title": "Novel mutation sites in the Bubaline MC1R gene.",
+    "sha256": "da05a3207aa86619182de59427ef7685dc967bb11b04345a7d8fb612f72d5e9a",
+    "pages": 9,
+    "views": [],
+    "exclude": "no verified buffalo accession"
+  },
+  {
+    "key": "N049",
+    "doi": "10.21037/tp-2024-587",
+    "pmcid": "PMC12268581",
+    "title": "A novel EFTUD2 splicing variant causing mandibulofacial dysostosis with microcephaly: a case report.",
+    "sha256": "218e76fd52ca03325797e17dd50816ee1a0ab758c7eec36bf38236dbdee27c95",
+    "pages": 8,
+    "views": [
+      {
+        "page": 4,
+        "figure": "2D WT",
+        "gene": "EFTUD2",
+        "id": "AF-Q15029-F1",
+        "kind": "whole",
+        "rect": [
+          0.53239,
+          0.29095,
+          0.17746,
+          0.15302
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N051",
+    "doi": "10.1021/acschemneuro.4c00570",
+    "pmcid": "PMC12498394",
+    "title": "Computational Analysis of CC2D1A Missense Mutations: Insight into Protein Structure and Interaction Dynamics.",
+    "sha256": "f87d9039d7b94e64dbf2084cbcc333d48e95c8a9396be7e3b5dd33b04bfee349",
+    "pages": 17,
+    "views": [
+      {
+        "page": 3,
+        "figure": "1B",
+        "gene": "CC2D1A",
+        "id": "AF-Q6P1N0-F1",
+        "kind": "whole",
+        "rect": [
+          0.33239,
+          0.24784,
+          0.55966,
+          0.28664
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N054",
+    "doi": "10.3389/fgene.2025.1660243",
+    "pmcid": "PMC12631215",
+    "title": "Case Report: Novel compound heterozygous mutations in PNPLA6 gene associated with Oliver-McFarlane syndrome.",
+    "sha256": "8ccce226adea84d3cbd998bb1eff19a2058ca061f7825652103158d4d6974e25",
+    "pages": 7,
+    "views": [
+      {
+        "page": 5,
+        "figure": "3B WT",
+        "gene": "PNPLA6",
+        "id": "AF-Q8IY17-F1",
+        "kind": "whole",
+        "rect": [
+          0.13982,
+          0.28879,
+          0.16717,
+          0.15086
+        ]
+      }
+    ]
+  },
+  {
+    "key": "N056",
+    "doi": "10.3389/fneur.2026.1796664",
+    "pmcid": "PMC13247433",
+    "title": "A homozygous missense variant, p.Ser166Leu in the PRPF40B gene, in a 7.7 Mb region of homozygosity in a consanguineous Turkish family with essential tremor.",
+    "sha256": "441f9ee0c63f646a69e6c897625a4eadd262aaf0a37c4b93aae6e1bfb1e27654",
+    "pages": 9,
+    "views": [],
+    "exclude": "SWISS-MODEL illustration"
+  },
+  {
+    "key": "N057",
+    "doi": "10.1038/s41598-025-22794-6",
+    "pmcid": "PMC12572108",
+    "title": "Clinical and molecular characterization of chondrodysplasias in a cohort of Egyptian patients.",
+    "sha256": "d4497416eeb195396c5d76eb17fb2df5575443316daf2217bafce630ea795ae8",
+    "pages": 10,
+    "views": [
+      {
+        "page": 7,
+        "figure": "3a ii",
+        "gene": "SLC26A2",
+        "id": "AF-P50443-F1",
+        "kind": "detail",
+        "rect": [
+          0.58192,
+          0.0819,
+          0.15254,
+          0.0819
+        ]
+      },
+      {
+        "page": 7,
+        "figure": "3b ii",
+        "gene": "SLC26A2",
+        "id": "AF-P50443-F1",
+        "kind": "detail",
+        "rect": [
+          0.57062,
+          0.23922,
+          0.15537,
+          0.08836
+        ]
+      },
+      {
+        "page": 7,
+        "figure": "3c ii",
+        "gene": "SLC26A2",
+        "id": "AF-P50443-F1",
+        "kind": "detail",
+        "rect": [
+          0.61299,
+          0.41595,
+          0.12147,
+          0.10991
+        ]
+      }
+    ]
+  }
+]

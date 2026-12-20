@@ -93,8 +93,17 @@ export function paperDock({ getDocument, changed, remove }) {
       : panel.match.choices.length || panel.match.predictions?.length
         ? (panel.match.reason || '编号证据不足') + '，请核对后选择'
         : '可补充 PDB 或 UniProt 编号'
-    $('#paperSnippet').textContent =
-      item?.snippet || panel.match.caption?.slice(0, 200) || '请根据论文图注或数据可用性声明填写。'
+    const context = item?.context
+    $('#paperContext').hidden = !context
+    $('#paperClue').textContent = context
+      ? [context.clue, context.reason || '候选待核对'].join(' · ')
+      : ''
+    $('#paperBody').textContent = context?.body
+      ? '文中第 ' + item.page + ' 页 · …' + context.body + '…'
+      : ''
+    $('#paperSnippet').textContent = context
+      ? '图 ' + panel.match.figure + ' 图注 · …' + item.snippet + '…'
+      : item?.snippet || panel.match.caption?.slice(0, 200) || '请根据论文图注或数据可用性声明填写。'
   }
 
   function edit(message = '') {

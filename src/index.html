@@ -454,7 +454,7 @@
             </button>
             <p>
               <i data-lucide="lock-keyhole"></i>
-              PDF 留在本机。打开结构时按编号从 RCSB 或 AlphaFold DB 获取坐标。
+              在本机结合正文和图注识别。打开结构时仅按编号获取坐标。
             </p>
           </div>
         </aside>
@@ -519,6 +519,22 @@
           <b id="paperReason"></b>
           <p id="paperPrediction" hidden></p>
           <a id="paperEntry" target="_blank" rel="noopener noreferrer" hidden></a>
+          <div id="paperContext" hidden>
+            <b id="paperClue"></b>
+            <p id="paperBody"></p>
+            <small>
+              本机图文推断 · 基因映射改编自
+              <a href="https://www.uniprot.org/" target="_blank" rel="noopener noreferrer">UniProt</a>
+              ·
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC BY 4.0
+              </a>
+            </small>
+          </div>
           <p id="paperSnippet"></p>
           <div id="paperRanking" hidden></div>
           <div id="paperChoices"></div>

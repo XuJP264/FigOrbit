@@ -10,6 +10,8 @@ const url = process.env.FIGORBIT_READER_URL || new URL('../dist/FigOrbit.html', 
 const refs = ['refs', 'fresh', 'final'].flatMap((name) =>
   JSON.parse(readFileSync('benchmark/alphafold/' + name + '.json'))
 )
+if (process.env.FIGORBIT_CONTEXT === '1')
+  refs.push(...JSON.parse(readFileSync('benchmark/context/refs.json')))
 const records = process.argv[2] ? JSON.parse(readFileSync(process.argv[2])).papers : [{ key: 'A6' }]
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
 const outcomes = []
@@ -59,7 +61,12 @@ try {
           await $('#paperEntry').getAttribute('href'),
           'https://alphafold.ebi.ac.uk/entry/' + id
         )
-        if (key === 'A6' && !boxes) {
+        if (boxes?.[i]?.context) {
+          assert.ok(await $('#paperContext').isVisible())
+          assert.ok((await $('#paperBody').textContent()).length > 12)
+          assert.match(await $('#paperSnippet').textContent(), /图注/)
+        }
+        if ((key === 'A6' && !boxes) || boxes?.[i]?.context) {
           await p.setViewportSize({ width: 380, height: 810 })
           assert.ok(await $('#paperEvidence').evaluate((e) => e.scrollWidth <= e.clientWidth + 1))
           await p.setViewportSize({ width: 1310, height: 890 })

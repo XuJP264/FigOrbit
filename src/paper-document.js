@@ -1,5 +1,7 @@
 import { loadPdfJS, pageInfo, pdfOptions } from './pdf.js'
 import { predictionIndex, predictionRows } from './alphafold.js'
+import { contextIndex, linkContext } from './paper-context.js'
+import { contextInsets } from './paper-insets.js'
 import { paperIndex } from './paper-ids.js'
 import { paperPanels } from './paper-panels.js'
 import { visionPanels, mergePanels } from './paper-vision.js'
@@ -67,7 +69,8 @@ export class PaperDocument {
     }
     this.signal.throwIfAborted()
     const archived = paperIndex(this.pages),
-      predict = predictionIndex(this.pages)
+      predict = predictionIndex(this.pages),
+      context = contextIndex(this.pages)
     const resolve = (this.resolve = (number, rect, optical) =>
       predict(archived(number, rect, optical), this.pages[number - 1], rect))
     for (const rec of this.pages) {
@@ -78,15 +81,21 @@ export class PaperDocument {
         this.signal.throwIfAborted()
         if (!source) continue
         const bitmap = source.getContext('2d').getImageData(0, 0, rec.width, rec.height)
-        const regions = mergePanels(paperPanels(bitmap, rec.items), visionPanels(bitmap, rec.items))
+        let regions = mergePanels(paperPanels(bitmap, rec.items), visionPanels(bitmap, rec.items))
+        if (context.enabled) regions = contextInsets(bitmap, rec.items, regions)
         rec.regions = regions
         rec.labels = bitmapLabels(bitmap, regions, rec.items)
         for (const region of regions) {
-          const match = resolve(rec.number, region.rect, { vision: region.vision, labels: rec.labels })
+          const match = resolve(rec.number, region.rect, {
+            prediction: context.enabled,
+            vision: region.vision,
+            labels: rec.labels
+          })
           const thumbnail = crop(source, region.rect, 108)
           rec.panels.push({ ...region, match, thumbnail, rec, id: match.id })
         }
         predictionRows(rec.panels)
+        if (context.enabled) linkContext(rec.panels, context)
         this.onPanels(rec, rec.panels)
       } catch (e) {
         this.signal.throwIfAborted()

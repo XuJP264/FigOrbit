@@ -378,7 +378,18 @@ export function paperIndex(pages) {
         caption: '',
         figure: ''
       }
-    const cap = nearest(p, rect)
+    let cap = nearest(p, rect)
+    if (!cap && optical.prediction && p.captions.length === 1) {
+      const single = p.captions[0]
+      const gap = single.y - rect[1] - rect[3]
+      if (
+        gap > -rect[3] * 0.2 &&
+        gap < p.height * 0.45 &&
+        !single.codes.length &&
+        /AlphaFold|tertiary structure|protein model|structure/i.test(single.text)
+      )
+        cap = single
+    }
     let part = subfigure(p, cap, rect)
     let mark
     if (!part && optical.labels?.length && cap) {

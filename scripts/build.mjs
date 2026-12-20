@@ -35,6 +35,7 @@ const libraries = [
 ]
 const notices =
   read('LICENSE', 'utf8') +
+  read('UNIPROT.md', 'utf8') +
   '\n\n' +
   libraries.map((file) => file + '\n' + read('node_modules/' + file, 'utf8')).join('\n\n')
 const main = await bundled('src/main.js')

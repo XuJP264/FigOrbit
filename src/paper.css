@@ -800,3 +800,16 @@ body:has(#paper[open]) {
 #paperDock[data-origin='af'] #paperBar {
   background: #effaf7;
 }
+#paperContext {
+  padding: 10px 12px;
+  margin-top: 12px;
+  border-left: 3px solid #008884;
+  background: #f2f7f7;
+  border-radius: 4px;
+  color: #155b59;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#paperContext a {
+  color: inherit;
+}
