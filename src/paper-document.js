@@ -1,9 +1,11 @@
+import { planPage } from './paper-caption.js'
 import { loadPdfJS, pageInfo, pdfOptions } from './pdf.js'
 import { predictionIndex, predictionRows } from './alphafold.js'
 import { contextIndex, linkContext } from './paper-context.js'
 import { contextInsets } from './paper-insets.js'
 import { paperIndex } from './paper-ids.js'
-import { paperPanels } from './paper-panels.js'
+import { locatePanels } from './detect.js'
+import { paperPanels, captionPanels } from './paper-panels.js'
 import { visionPanels, mergePanels } from './paper-vision.js'
 import { bitmapLabels } from './paper-glyphs.js'
 import { crop } from './util.js'
@@ -81,7 +83,15 @@ export class PaperDocument {
         this.signal.throwIfAborted()
         if (!source) continue
         const bitmap = source.getContext('2d').getImageData(0, 0, rec.width, rec.height)
-        let regions = mergePanels(paperPanels(bitmap, rec.items), visionPanels(bitmap, rec.items))
+        const components = locatePanels(bitmap)
+        let regions = mergePanels(
+          paperPanels(bitmap, rec.items, components),
+          visionPanels(bitmap, rec.items)
+        )
+        if (!context.enabled && components.length && rec.items.some((t) => /Fig|图/i.test(t.text)))
+          captionPanels(bitmap, regions, components, (rect) =>
+            archived(rec.number, rect, { vision: true })
+          )
         if (context.enabled) regions = contextInsets(bitmap, rec.items, regions)
         rec.regions = regions
         rec.labels = bitmapLabels(bitmap, regions, rec.items)
@@ -96,6 +106,7 @@ export class PaperDocument {
         }
         predictionRows(rec.panels)
         if (context.enabled) linkContext(rec.panels, context)
+        planPage(rec.panels)
         this.onPanels(rec, rec.panels)
       } catch (e) {
         this.signal.throwIfAborted()

@@ -23,6 +23,7 @@ const assets = {
     '6G1K': read('data/6g1k.cif.gz').toString('base64')
   },
   pdf: compressed('node_modules/pdfjs-dist/build/pdf.min.mjs'),
+  jpeg2000: compressed('node_modules/pdfjs-dist/wasm/openjpeg_nowasm_fallback.js'),
   pdfWorker: compressed('node_modules/pdfjs-dist/build/pdf.worker.min.mjs'),
   matcher: await bundled('src/worker.js')
 }
@@ -31,6 +32,8 @@ const libraries = [
   'three/LICENSE',
   'lucide/LICENSE',
   'pdfjs-dist/LICENSE',
+  'pdfjs-dist/wasm/LICENSE_OPENJPEG',
+  'pdfjs-dist/wasm/LICENSE_PDFJS_OPENJPEG',
   'molstar/LICENSE'
 ]
 const notices =

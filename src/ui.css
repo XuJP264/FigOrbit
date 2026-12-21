@@ -2000,3 +2000,83 @@ html:lang(en) #info {
 #startup ~ main {
   display: none;
 }
+
+#startPaper {
+  margin: 22px 0 4px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #dcd8fa;
+  border-radius: 16px;
+  padding: 24px 26px;
+  background: linear-gradient(112deg, #f2f0ff, #fff 92%);
+}
+@media (min-width: 901px) {
+  #startPaper {
+    padding-block: 17px;
+    margin-top: 14px;
+  }
+  #startPaper:not([hidden]) + .intro {
+    margin-block: 17px;
+  }
+  #startPaper:not([hidden]) ~ .workspace {
+    min-height: clamp(542px, calc(100svh - 309px), 870px);
+  }
+}
+.start-copy h2 {
+  display: block;
+  font-size: clamp(19px, 1.75vw, 25px);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.start-copy p {
+  margin-top: 7px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.start-actions {
+  display: flex;
+  gap: 10px;
+}
+.start-actions #readPaper {
+  color: white;
+  display: inline-flex;
+  gap: 7px;
+  font-size: 14px;
+}
+.start-actions .outline {
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  #startPaper {
+    padding: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 16px;
+  }
+}
+@media (max-width: 540px) {
+  #startPaper {
+    padding: 14px;
+  }
+  .start-copy p {
+    font-size: 13px;
+  }
+  .start-actions {
+    width: 100%;
+    gap: 6px;
+  }
+  .start-actions #readPaper,
+  .start-actions button {
+    flex: 1;
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .start-actions .lucide {
+    display: none;
+  }
+}

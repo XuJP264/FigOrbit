@@ -1,14 +1,15 @@
 import { estimate, loadStructure } from './structure.js'
 import { candidateIds, rankCandidates, projection } from './paper-rank.js'
 
-// A user explicitly starts one run per document. Downloads contain just
+// Runs on a single clicked panel or the optional whole document. Requests contain just
 // accessions. Reuse the backbone, release the heavyweight NGL structures.
-export async function comparePanels(panels, signal, progress, refresh) {
+export async function comparePanels(panels, signal, progress, refresh, shared) {
   const cache = new Map()
   const jobs = panels
     .filter((p) => !p.manual && !p.corrected && candidateIds(p.match).length)
     .sort((a, b) => Number(!!a.id) - Number(!!b.id) || Number(a.match.blocked) - Number(b.match.blocked))
   async function coordinates(id) {
+    if (shared?.has(id)) return shared.get(id)
     if (!cache.has(id)) {
       if (cache.size >= 16) return
       cache.set(
@@ -17,10 +18,15 @@ export async function comparePanels(panels, signal, progress, refresh) {
           const model = await loadStructure(id, signal)
           try {
             const step = Math.ceil(model.points.length / 4000)
-            return {
+            const em = model.structure.extraData?.cif?.categories?.em_3d_reconstruction
+            const resolution = em?.getField('resolution')?.float(0) || model.structure.header?.resolution
+            const cloud = {
+              resolution,
               points: model.points.filter((_, i) => i % step === 0),
               title: String(model.structure.title || '').slice(0, 360)
             }
+            if (shared && shared.size < 16) shared.set(id, cloud)
+            return cloud
           } finally {
             model.structure.dispose()
           }
@@ -49,7 +55,7 @@ export async function comparePanels(panels, signal, progress, refresh) {
           try {
             const pose = await estimate(pointCloud, p.thumbnail, p.style, signal)
             const v = projection(pointCloud.points, pose, p.style === 'surface')
-            return { id, title: pointCloud.title, ...v }
+            return { id, title: pointCloud.title, resolution: pointCloud.resolution, ...v }
           } catch {
             signal.throwIfAborted()
           }
@@ -74,6 +80,58 @@ export async function comparePanels(panels, signal, progress, refresh) {
     refresh(p)
   }
   return { checked, linked, missing, total: jobs.length }
+}
+
+// Resolution is a useful discriminator only if the caption names a
+// single experimental resolution and all candidates supplied a value.
+function resolutionMatch(caption, rows, count) {
+  const values = new Set(
+    [...(caption || '').matchAll(/\b(\d\.\d{1,3})\s*Å\s*(?:resolution|cryo-?EM|map)/gi)].map((m) =>
+      Number(m[1])
+    )
+  )
+  if (values.size !== 1 || rows.length !== count || rows.some((r) => !(r.resolution > 0))) return
+  const matched = rows.filter((r) => Math.abs(r.resolution - [...values][0]) < 0.005)
+  if (matched.length === 1 && matched[0].fit >= 0.28) return matched[0]
+}
+
+// Rank only this figure's candidates. Never count a preview as an automatic
+// assignment, even when the user chooses to inspect it repeatedly.
+export async function clickSuggestion(panel, signal, shared) {
+  if (panel.suggestion) return panel.suggestion
+  const ids = panel.compareIds
+  if (!ids?.length) return
+  const m = panel.match
+  let comparison = m.comparison
+  if (!comparison || !ids.every((id) => comparison.ranked.some((r) => r.id === id))) {
+    const match = {
+      ...m,
+      choices: m.choices.filter((c) => ids.includes(c.id)),
+      captionIds: ids.filter((id) => m.captionIds.includes(id)),
+      deposits: ids.filter((id) => !m.captionIds.includes(id))
+    }
+    await comparePanels(
+      [{ ...panel, match }],
+      signal,
+      () => {},
+      () => {},
+      shared
+    )
+    signal.throwIfAborted()
+    comparison = match.comparison
+    m.comparison = comparison
+  }
+  const ranked = comparison?.ranked.filter((r) => ids.includes(r.id) && !r.conflict) || []
+  const resolution = resolutionMatch(m.fullCaption, ranked, ids.length)
+  const first = resolution || ranked.find((r) => r.fit >= 0.45)
+  if (!first) return
+  panel.suggestion = {
+    ...m.choices.find((c) => c.id === first.id),
+    source: resolution ? '图注与实验分辨率' : '图注与外形推测',
+    caption: m.caption,
+    figure: m.figure
+  }
+  return panel.suggestion
 }
 
 export function drawRanking(panel, el, select) {

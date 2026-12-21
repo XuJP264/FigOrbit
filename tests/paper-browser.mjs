@@ -140,7 +140,13 @@ try {
     assert.match(await $('#paperReason').textContent(), /Fig\. 7b.*Page 9/)
     await click('#paperReturn')
     await click('[data-filter=uncertain]')
-    await $('.paper-row:visible').first().click()
+    await $('.paper-row[data-action=info]:visible').first().click()
+    await $('#paperNotice').waitFor()
+    assert(
+      await $('#paperEvidence').isHidden(),
+      'Unmatched figures should explain the issue without prompting for IDs'
+    )
+    await click('#paperInspect')
     await $('#paperEvidence').waitFor()
     assert.equal(await $('#paperId').inputValue(), '')
     await $('#paperId').fill('INVALID')

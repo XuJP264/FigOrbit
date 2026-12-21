@@ -1,13 +1,16 @@
 import { inflate } from './util.js'
 
 // Share the worker bundle between the full-document reader and the crop editor.
-let modulePromise
+let modulePromise, decoderURL
 export function loadPdfJS() {
   if (!modulePromise)
     modulePromise = (async () => {
       const url = async (data) => URL.createObjectURL(await inflate(data, 'text/javascript'))
       const pdf = await import(await url(assets.pdf))
       pdf.GlobalWorkerOptions.workerSrc = await url(assets.pdfWorker)
+      // PDF.js appends a filename to wasmUrl even for its JavaScript JPX
+      // fallback. Keep it in the fragment of the embedded module's blob URL.
+      decoderURL = (await url(assets.jpeg2000)) + '#/'
       return pdf
     })().catch((e) => {
       modulePromise = undefined
@@ -22,6 +25,7 @@ export const pdfOptions = (data) => ({
   isEvalSupported: false,
   useSystemFonts: true,
   useWasm: false,
+  wasmUrl: decoderURL,
   enableXfa: false
 })
 

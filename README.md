@@ -1,6 +1,6 @@
 # FigOrbit
 
-**Rotate a protein directly on a PDF page.** Drop a paper into FigOrbit. Click a purple **PDB 3D** frame for a PDB structure or a teal **AF 3D** frame for an AlphaFold DB prediction. Drag to rotate in place. Click a question mark to review candidate PDB entries and their sources.
+**Rotate a protein directly on a PDF page.** Drop in a paper, click a **3D** box and drag. Purple opens a PDB structure. Teal opens an AlphaFold DB prediction. Amber **Preview 3D** automatically tries the best supported candidate and labels the result as tentative. Click the identifier to see the caption, check the evidence or switch models.
 
 [**Try a two-page PDF**](https://xujp264.github.io/FigOrbit/#paper) · [**Open your own PDF**](https://xujp264.github.io/FigOrbit/) · [31-second full-paper demo](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [Offline reader](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [中文指南](README.zh-CN.md)
 
@@ -8,7 +8,11 @@ Use **Copy demo link** to share the built-in example in [English](https://xujp26
 
 The sample uses two adapted pages made from the existing [Zhang et al. (2019) figures](data/README.md). The PDF video uses the original paper. Both run through the same scanner.
 
-**New · local paper and caption matching** · [Two blind runs](https://xujp264.github.io/FigOrbit/context-study/) · [Protocol and per-view records](benchmark/context/README.md)
+For a real example, open the [TLDc paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8329711/) as a PDF and try Figure 2b on page 5. The caption gives the left, middle and right structures separately. Each opens in place. For repeated copies of the same protein, the reader can show one representative chain when the caption and shape support that view. Use the chain button to switch back to all chains.
+
+The [one-click regression test](benchmark/vision/click-replay.json) revisits 14 papers used during development. All 30 preselected views with a unique reference opened the expected ID, including 15 tentative previews. The test excludes ambiguous views and extra detections. It cannot estimate accuracy on new papers.
+
+**Earlier study · local paper and caption matching** · [Two blind runs](https://xujp264.github.io/FigOrbit/context-study/) · [Protocol and per-view records](benchmark/context/README.md)
 
 The PDF reader ranks protein identities using body passages, caption evidence, figure references, a [local UniProt mapping](UNIPROT.md) and visual features. Click the identifier to inspect the evidence. For a reproducible example try [page 6, Figure 5A](https://pmc.ncbi.nlm.nih.gov/articles/PMC12411211/). Teal links open canonical predicted references. Always check the protein, organism and state, particularly in mutation or multi-chain comparisons.
 
@@ -20,9 +24,9 @@ The PDF reader recognizes canonical UniProt accessions and AlphaFold DB identifi
 
 **Earlier PDB study** · [Inspect 14 new papers](https://xujp264.github.io/FigOrbit/vision-study/) · [Protocol, labels and reproducible results](benchmark/vision/README.md) · [Earlier study](https://xujp264.github.io/FigOrbit/reader-study/)
 
-On the same 30 preselected views with unique PDB references, the previous reader linked 2 correctly, local detection and label reading linked 4, and optional projection comparison linked 6 (20.0% end to end). The new reader localized 21 of the 30. Across all 204 pages, 16 of 37 automatic links were confirmed, 7 were wrong and 14 had no unique supporting reference. A single AI reviewer labeled the figures without seeing the predictions. Expert validation is still needed.
+On the same 30 preselected views with unique PDB references, the previous reader linked 2 correctly, local detection and label reading linked 4, and optional projection comparison linked 6 (20.0% end to end). That version localized 21 of the 30. Across all 204 pages, 16 of 37 automatic links were confirmed, 7 were wrong and 14 had no unique supporting reference. A single AI reviewer labeled the figures without seeing the predictions. Expert validation is still needed.
 
-Choose **Compare PDBs online** after scanning to compare candidate coordinates with the original figures. Click a PDB ID or a question mark to inspect the source and projected outlines. Similarity scores are for ranking only. Check each assignment before using it.
+The current reader can compare candidates automatically when you click a figure. **Compare PDBs online** is an optional batch operation. Open the ID menu to inspect the source and projected outlines. Similarity scores only rank candidates. Check assignments before scientific use.
 
 [![Cas13d in FigOrbit. The model rotates, returns to the paper view and highlights HEPN-1.](docs/demo/FigOrbit-demo.gif)](https://xujp264.github.io/FigOrbit/demo/)
 
@@ -78,6 +82,6 @@ Open [localhost](http://127.0.0.1:4173). To build the reader, unpacked extension
 
 ## Privacy and licensing
 
-PDFs, screenshots and captions are processed locally. Opening a structure requests coordinates by identifier from RCSB PDB or AlphaFold DB unless bundled. The optional gene lookup sends gene symbols and taxonomy IDs to UniProt and accessions to AlphaFold DB. The initial scan runs offline. A saved `.figorbit` project contains image crops. Check redistribution rights before sharing.
+PDFs, screenshots and captions are processed locally. Opening a structure requests coordinates by identifier from RCSB PDB or AlphaFold DB unless bundled. Clicking a tentative preview can request up to five candidate PDB identifiers for comparison. The optional gene lookup sends gene symbols and taxonomy IDs to UniProt and accessions to AlphaFold DB. The initial scan runs offline. A saved `.figorbit` project contains image crops. Check redistribution rights before sharing.
 
 Original code is [MIT licensed](LICENSE). Article images remain under their respective [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms. See [example credits](data/README.md), [article credits](benchmark/README.md) and the [RCSB coordinate data policy](https://www.rcsb.org/pages/usage-policy). The bundled reader includes third-party notices under **Data & licenses**.

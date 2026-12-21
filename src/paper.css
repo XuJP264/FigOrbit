@@ -258,6 +258,8 @@ body:has(#paper[open]) {
   font-weight: 600;
 }
 #paperList {
+  display: flex;
+  flex-direction: column;
   min-height: 0;
   flex: 1;
   overflow: auto;
@@ -265,6 +267,7 @@ body:has(#paper[open]) {
   scrollbar-width: thin;
 }
 .paper-row {
+  flex-shrink: 0;
   width: 100%;
   display: flex;
   gap: 12px;
@@ -840,4 +843,90 @@ html:lang(en) .paper-row b {
 }
 html:lang(en) .paper-hotspot span {
   white-space: nowrap;
+}
+
+.click-guide {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  margin: 14px 0 8px;
+  color: #4833b3;
+  font-weight: 600;
+}
+#paperRail .paper-foot {
+  max-height: 38%;
+  overflow-y: auto;
+}
+#paperRail #paperCompare {
+  margin: 0 0 8px;
+  background: white;
+  border-color: var(--line);
+  color: var(--sub);
+}
+#paperCompareInfo {
+  margin-bottom: 10px;
+}
+.paper-hotspot.unavailable {
+  --ink: #6b7185;
+  border-color: transparent;
+}
+.paper-hotspot.unavailable:not(:hover, :focus-visible, .preview) span {
+  opacity: 0;
+}
+.paper-row[data-action='info'] {
+  order: 1;
+}
+#paperChain {
+  color: var(--accent);
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 4px 6px;
+  background: var(--faint);
+}
+.paper-row[data-action='info'] b {
+  color: var(--muted);
+}
+#paperNotice {
+  position: absolute;
+  inset: 36px 0 0;
+  background: white;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--sub);
+}
+#paperNotice .plain {
+  color: var(--accent);
+  white-space: normal;
+}
+#paperSuggestion {
+  position: absolute;
+  top: 43px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  padding: 4px 9px;
+  color: #85510c;
+  background: #fff2d7;
+  border: 1px solid #f5d99f;
+  font-size: 12px;
+}
+#paperCaption {
+  border-left: 3px solid #d6d0fa;
+  margin: 12px 0;
+  padding: 5px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+#paperBusy {
+  text-align: center;
+  padding: 10px;
 }

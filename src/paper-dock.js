@@ -1,6 +1,6 @@
 import { withQuote } from './i18n.js'
 import { $, crop } from './util.js'
-import { drawRanking } from './paper-compare.js'
+import { drawRanking, clickSuggestion } from './paper-compare.js'
 import { PaperModel } from './paper-model.js'
 import { structureId, predicted, originLabel } from './alphafold.js'
 
@@ -14,15 +14,20 @@ export function paperDock({ getDocument, changed, remove }) {
     viewport = $('#paperViewport'),
     evidence = $('#paperEvidence'),
     input = $('#paperId'),
+    notice = $('#paperNotice'),
+    suggestion = $('#paperSuggestion'),
     error = $('#paperError'),
     expand = $('#paperExpand'),
+    chain = $('#paperChain'),
     help = $('#paperHelp')
   let panel,
+    displayed,
     engine,
     work,
     large = false,
     ready = false,
     result
+  const clouds = new Map()
   const resize = new ResizeObserver(position)
 
   function position() {
@@ -60,6 +65,7 @@ export function paperDock({ getDocument, changed, remove }) {
 
   function destroy() {
     close()
+    clouds.clear()
     engine?.dispose()
     engine = null
   }
@@ -83,7 +89,7 @@ export function paperDock({ getDocument, changed, remove }) {
       : 'https://www.rcsb.org/structure/' + id
     entry.textContent = originLabel(id) + ' · 查看数据库条目 ↗'
     info.textContent =
-      (id === panel.id && result?.prediction ? result.prediction + '。' : '') +
+      (id === displayed?.id && result?.prediction ? result.prediction + '。' : '') +
       'AlphaFold DB 当前版本的单体预测，仅供参考。无法保证与原图的构象、突变或复合物相同。pLDDT 衡量局部预测置信度。配色来自图像或默认样式。'
   }
   input.oninput = () => source(structureId(input.value))
@@ -94,6 +100,9 @@ export function paperDock({ getDocument, changed, remove }) {
       : panel.match.choices.length || panel.match.predictions?.length
         ? (panel.match.reason || '编号证据不足') + '，请核对后选择'
         : '可补充 PDB 或 UniProt 编号'
+    const caption = item?.caption || panel.match.caption
+    $('#paperCaption').hidden = !caption
+    withQuote($('#paperCaption'), '', caption?.slice(0, 500) || '')
     const context = item?.context
     $('#paperContext').hidden = !context
     $('#paperClue').textContent = context
@@ -104,7 +113,8 @@ export function paperDock({ getDocument, changed, remove }) {
       context?.body ? '文中第 ' + item.page + ' 页 · …' : '',
       context?.body ? context.body + '…' : ''
     )
-    const excerpt = item?.snippet || panel.match.caption?.slice(0, 200)
+    const excerpt = item?.snippet
+    $('#paperSnippet').hidden = !!caption && (!excerpt || caption.includes(excerpt))
     withQuote(
       $('#paperSnippet'),
       context
@@ -120,13 +130,14 @@ export function paperDock({ getDocument, changed, remove }) {
     evidence.hidden = false
     error.hidden = !message
     error.textContent = message
-    input.value = panel.id
+    notice.hidden = true
+    input.value = displayed?.id || panel.id
     const choices = [...panel.match.choices, ...(panel.match.predictions || [])]
     const active =
       !panel.corrected && panel.match.id && panel.match.id === panel.id
         ? panel.match
         : choices.find((c) => c.id === panel.id)
-    describe(active || (panel.id ? { id: panel.id, source: '手动指定' } : null))
+    describe(displayed || active || (panel.id ? { id: panel.id, source: '手动指定' } : null))
     const list = $('#paperChoices')
     list.replaceChildren()
     for (const c of choices) {
@@ -134,7 +145,7 @@ export function paperDock({ getDocument, changed, remove }) {
       b.type = 'button'
       withQuote(b, '第 ' + c.page + ' 页 · ', c.snippet || '', 'title')
       b.textContent = predicted(c.id) ? '预测 · ' + c.id : c.id
-      pressed(b, c.id === panel.id)
+      pressed(b, c.id === input.value)
       b.onclick = () => {
         input.value = c.id
         describe(c)
@@ -155,28 +166,63 @@ export function paperDock({ getDocument, changed, remove }) {
     work?.abort()
     work = new AbortController()
     const { signal } = work
-    const target = panel,
-      id = target.id
+    const target = panel
+    let id = target.id
     result = null
-    dock.dataset.origin = predicted(id) ? 'af' : id ? 'pdb' : ''
-    $('#paperOrigin').textContent = predicted(id) ? '预测' : id ? '实验' : ''
-    $('#paperEdit strong').textContent = id || '核对结构'
-    $('#paperEdit').title = id ? originLabel(id) + ' · ' + id + ' · 查看依据' : '核对结构编号'
-    $('#paperBusy').hidden = !id
-    $('#paperBusy span').textContent = '匹配 ' + id + ' 的视角…'
+    displayed = null
+    dock.dataset.origin = ''
+    dock.dataset.state = 'loading'
+    dock.dataset.preview = 'false'
+    dock.dataset.displayed = ''
+    notice.hidden = true
+    $('#paperRetry').hidden = false
+    suggestion.hidden = true
+    $('#paperOrigin').textContent = ''
+    $('#paperEdit strong').textContent = '正在读图注…'
+    $('#paperEdit').title = ''
+    $('#paperBusy').hidden = false
+    $('#paperBusy span').textContent = target.compareIds ? '正在比对图注与结构…' : '正在读图注…'
     evidence.hidden = true
     controls(false)
     position()
-    if (!id) return edit()
     try {
+      const proposed = !id && !target.manual ? await clickSuggestion(target, signal, clouds) : null
+      signal.throwIfAborted()
+      // A user-triggered batch comparison can finish while this click is pending.
+      id = target.id || proposed?.id
+      if (!id) {
+        dock.dataset.state = 'review'
+        if (target.manual) return edit()
+        $('#paperEdit strong').textContent = '暂无匹配'
+        $('#paperNotice p').textContent = target.compareIds
+          ? '没有找到足够接近的三维结构。请检查网络，或查看其他候选。'
+          : /叠合|多个构象|组合模型|参考模型/.test(target.match.reason)
+            ? '这幅图可能包含多个结构，单个模型无法完整还原。'
+            : '图注和正文没有提供足够的结构线索。可以继续看下一幅图。'
+        $('#paperRetry').hidden = !target.compareIds
+        notice.hidden = false
+        return
+      }
+      const preview = !target.id
+      displayed = preview ? proposed : target.corrected ? { id, source: '手动指定' } : target.match
+      dock.dataset.preview = String(preview)
+      dock.dataset.displayed = id
+      dock.dataset.origin = predicted(id) ? 'af' : 'pdb'
+      $('#paperOrigin').textContent = predicted(id) ? '预测' : '实验'
+      $('#paperEdit strong').textContent = id
+      $('#paperEdit').title = originLabel(id) + ' · ' + id + ' · 查看依据'
+      suggestion.hidden = !preview
+      suggestion.title = displayed.source
+      $('#paperBusy span').textContent = '匹配 ' + id + ' 的视角…'
       const image = await getDocument().draw(target.rec)
       signal.throwIfAborted()
       if (!image) throw Error('此页无法读取。')
       const canvas = crop(image, target.rect)
       engine ??= new PaperModel(viewport)
-      const outcome = await engine.show({ id, canvas, style: target.style, signal })
+      const outcome = await engine.show({ id, canvas, style: target.style, signal, evidence: displayed })
       signal.throwIfAborted()
       result = outcome
+      chainView()
       $('#paperStyle').value = result.style
       help.textContent = !result.aligned ? '默认方向' : result.warning ? '视角需核对' : '拖动旋转'
       help.title = result.warning || '按住左键旋转，滚轮缩放。自动取色 ' + result.colors + ' 组。'
@@ -186,11 +232,13 @@ export function paperDock({ getDocument, changed, remove }) {
     } catch (e) {
       if (signal.aborted) return
       dock.dataset.state = 'error'
-      edit(
+      if (panel.manual || panel.corrected) return edit(e.message)
+      suggestion.hidden = true
+      notice.hidden = false
+      $('#paperNotice p').textContent =
         e.name === 'TypeError' || e.name === 'TimeoutError'
           ? '未能从 ' + (predicted(id) ? 'AlphaFold DB' : 'RCSB') + ' 获取坐标，请核对编号或网络。'
           : e.message
-      )
     } finally {
       if (!signal.aborted) $('#paperBusy').hidden = true
     }
@@ -206,7 +254,6 @@ export function paperDock({ getDocument, changed, remove }) {
     pressed(panel.row, true)
     panel.rec.node.append(dock)
     dock.hidden = false
-    dock.dataset.state = target.id ? 'loading' : 'review'
     resize.observe(panel.rec.node)
     match()
     dock.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -224,12 +271,27 @@ export function paperDock({ getDocument, changed, remove }) {
     dock.dataset.state = 'loading'
     match()
   }
+  $('#paperInspect').onclick = () => edit()
+  $('#paperRetry').onclick = () => match()
+  suggestion.onclick = () => edit()
   $('#paperEdit').onclick = () => {
     if (evidence.hidden) edit()
     else {
       evidence.hidden = true
       position()
     }
+  }
+  function chainView() {
+    chain.hidden = !result.chainChoice
+    help.hidden = !chain.hidden
+    if (chain.hidden) return
+    chain.textContent = result.chain ? '链 ' + result.chain + ' ▾' : '全部链 ▾'
+    chain.title = result.chain ? '按图注和外形推测显示单链。点击查看全部链。' : '点击查看单链。'
+    chain.dataset.chain = result.chain || ''
+  }
+  chain.onclick = () => {
+    Object.assign(result, engine.toggleChain())
+    chainView()
   }
   $('#paperReset').onclick = () => engine?.home()
   $('#paperRemove').onclick = () => {
@@ -265,7 +327,15 @@ export function paperDock({ getDocument, changed, remove }) {
     close,
     destroy,
     refresh() {
-      if (!panel || evidence.hidden) return
+      if (!panel) return
+      if (
+        panel.id &&
+        !panel.corrected &&
+        evidence.hidden &&
+        (dock.dataset.state === 'review' || dock.dataset.preview === 'true')
+      )
+        return match()
+      if (evidence.hidden) return
       const previous = input.value
       edit()
       if (previous) input.value = previous

@@ -195,6 +195,7 @@ function renderPanel(item) {
   $('#original').title = '恢复所选候选视角'
   $('#figureName').hidden = !item.demo
   $('#switchFigure').value = item.pageKey || '1'
+  $('#startPaper').hidden = !item.demo
   $('#pageName').hidden = !!item.demo
   $('#pageName').textContent = item.page ? '第 ' + item.page + ' 页' : '选区'
   const trpc = item.pageKey === 'trpc'
@@ -449,7 +450,7 @@ function controls() {
   $('#guide').onclick = () =>
     modal(
       '使用指南',
-      '<p><b>在 PDF 原文里旋转</b><br>将论文拖到窗口，或点击「整篇 PDF」。扫描后点击紫色 3D 框，拖动模型。点编号看出处或更正。问号需要核对，漏掉的结构可用「框选」补充。模型的方向是估计值，不能用于确认构象。Esc 逐层返回，关闭后不保留临时改动。</p>' +
+      '<p><b>在 PDF 原文里旋转</b><br>点击「打开 PDF」或「试读 Cas13d 示例」。点击原文里的 3D 框，拖动即可旋转。紫色为实验结构，青色为预测模型，橙色为推测匹配。点编号可以查看图注与依据，或更换模型。漏掉的图可用「框选」补充。视角为估计值。按 Esc 返回，关闭 PDF 后不保留临时改动。</p>' +
         '<p><b>从论文图开始</b><br>点原图右上角展开，选择虚线框查看对应的三维结构。左上方的 Fig. 1 菜单可以切到 Fig. 7。拖动旋转，滚轮缩放，右键平移。点击原图或「论文视角」随时复位。选择 TRPC4 可查看三视图示例。</p>' +
         '<p><b>读懂颜色与标注</b><br>点选结构域高亮，其他区域会暂时变灰。再次点选恢复。标注线连接到靠近各域中心的已建模骨架点。</p>' +
         '<p><b>试自己的论文</b><br>导入 PDF 或截图，点选或框选一个白底、彩色的完整分子视图，然后确认 PDB 编号。支持粘贴截图和图注。带圆点的编号有存档线索，点选后可核对 PDF 页码和上下文。非示例结构按链取色。灰度图和空白选区会被拦截，疑似示意图需要确认。</p><p><b>联合匹配</b><br>选择 A 并确认编号，点「固定 A，继续选择 B」，填写论文中 A 到 B 的转角，再选 B。可以再固定 B 选择 C。两到三幅图应为同一结构和配色。在结果中切换独立与联合方案，核对原图和三维模型。角度只用于约束，不代表绝对方向已验证。</p><p><b>自动取色</b><br>按可见链或已知结构域投影采样。点「已取色」查阅各组证据，也可改用默认色。</p>' +
@@ -626,7 +627,7 @@ async function init() {
     () => spin(false)
   )
   const preview = () => openPaper(paperSample(figures[1], figures[7]))
-  $('#samplePaper').onclick = preview
+  $('#samplePaper').onclick = $('#tryPaper').onclick = preview
   viewer = new MolecularView()
   function fromLink() {
     if (location.hash === '#paper' && !document.querySelector('dialog[open]')) preview()

@@ -714,6 +714,7 @@ export function paperIndex(pages) {
       mark: mark?.text || '',
       heading,
       fullCaption: cap?.text || '',
+      sections: cap?.parts || [],
       part: part?.text || '',
       multiple: !!(cap?.parts.length > 1 && !part),
       direct: !!direct.length,

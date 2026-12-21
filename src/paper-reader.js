@@ -153,22 +153,26 @@ export function setupPaperReader({ pause, manual, available }) {
 
   function label(p) {
     const { button, row, match, id, rec } = p
-    const changed = id && id !== match.id
+    const changed = p.corrected
+    const suggested = !id && (p.suggestion || p.compareIds)
+    const figure = p.suggestion?.figure || match.figure
     const title =
       (id ? originLabel(id) + ' · ' : '') +
-      (match.figure ? '图 ' + match.figure + ' · ' : '') +
-      (id || '待确认')
+      (figure ? '图 ' + figure + ' · ' : '') +
+      (id || (suggested ? '试看 3D' : '暂无线索'))
     const detail = changed
       ? '手动指定'
       : id
         ? match.source
-        : match.predictions?.length
-          ? '预测参考 · ' + match.predictions.length + ' 个候选'
-          : match.choices.length
-            ? (match.reason || '待确认') + ' · ' + match.choices.length + ' 个候选'
-            : '补充编号'
+        : suggested
+          ? p.suggestion?.source || '点击自动比对'
+          : match.predictions?.length
+            ? '预测参考 · ' + match.predictions.length + ' 个候选'
+            : match.choices.length
+              ? (match.reason || '待确认') + ' · ' + match.choices.length + ' 个候选'
+              : '补充编号'
     button.title = '第 ' + rec.number + ' 页 · ' + title + ' · ' + detail
-    button.ariaLabel = (id ? '在原文旋转 ' : '确认结构 ') + button.title
+    button.ariaLabel = (id || suggested ? '在原文旋转 ' : '查看线索 ') + button.title
     button.dataset.pdb = predicted(id) ? '' : id || ''
     button.dataset.af = predicted(id) ? id : ''
     button.dataset.afChoices = match.predictions?.map((c) => c.id).join(',') || ''
@@ -184,8 +188,16 @@ export function setupPaperReader({ pause, manual, available }) {
     }
     button.dataset.reason = id ? '' : match.reason || '无存档依据'
     if (p.supplemental) button.dataset.supplemental = 'true'
-    button.classList.toggle('uncertain', !id)
-    button.querySelector('span').textContent = id ? (predicted(id) ? '预测 3D' : '实验 3D') : '?'
+    button.classList.toggle('uncertain', !!suggested)
+    button.classList.toggle('unavailable', !id && !suggested)
+    button.dataset.action = row.dataset.action = id ? 'open' : suggested ? 'preview' : 'info'
+    button.querySelector('span').textContent = id
+      ? predicted(id)
+        ? '预测 3D'
+        : '实验 3D'
+      : suggested
+        ? '试看 3D'
+        : '线索'
     row.dataset.pdb = button.dataset.pdb
     row.dataset.af = button.dataset.af
     row.dataset.origin = button.dataset.origin
@@ -215,7 +227,7 @@ export function setupPaperReader({ pause, manual, available }) {
     if (total)
       hint.textContent = !visible
         ? '此筛选下没有结构图。'
-        : '紫色为实验结构，青色为预测参考。点问号核对。'
+        : '紫色是实验结构，青色是预测模型。橙色预览是推测匹配。'
     else if (doc && progress.hidden) hint.textContent = '未识别到独立结构图。请用「框选」标记完整分子。'
     if (doc && progress.hidden) summary()
     for (const b of filters.querySelectorAll('button'))
@@ -229,7 +241,13 @@ export function setupPaperReader({ pause, manual, available }) {
       stats()
     }
   function onPanels(rec, added) {
-    for (const p of added) {
+    // Keep caption-positioned rows in reading order. Detection order
+    // otherwise reflects the area and contrast of each molecular image.
+    const ordered = added.filter((p) => p.match.source === '图注方位与排版')
+    const line = (p) => Math.round(((p.rect[1] + p.rect[3] / 2) / rec.height) * 12)
+    ordered.sort((a, b) => line(a) - line(b) || a.rect[0] - b.rect[0])
+    const entries = ordered.length ? [...ordered, ...added.filter((p) => !ordered.includes(p))] : added
+    for (const p of entries) {
       const [x, y, w, h] = p.rect
       const button = (p.button = element('button', 'paper-hotspot'))
       button.append(element('span'))
@@ -264,7 +282,7 @@ export function setupPaperReader({ pause, manual, available }) {
     }
     if (!added.length) return
     stats()
-    const first = rec.panels.find((p) => p.id)
+    const first = entries.find((p) => p.id) || entries.find((p) => p.suggestion || p.compareIds)
     if (autoJump && first) {
       autoJump = false
       // Keep the page heading and caption together when the first view is
@@ -288,12 +306,13 @@ export function setupPaperReader({ pause, manual, available }) {
   function summary() {
     const failed = doc.pages.filter((p) => p.failed || p.scanFailed).length
     const linked = panels.filter((p) => p.id).length
+    const previews = panels.filter((p) => !p.id && (p.suggestion || p.compareIds)).length
     status.textContent =
       doc.pages.length +
       ' 页 · ' +
       linked +
       ' 个已关联' +
-      (panels.length > linked ? ' · ' + (panels.length - linked) + ' 个待确认' : '') +
+      (previews ? ' · ' + previews + ' 个可预览' : '') +
       (failed ? ' · ' + failed + ' 页未识别' : '')
   }
   let comparing
@@ -312,6 +331,7 @@ export function setupPaperReader({ pause, manual, available }) {
     if (!doc || doc.signal.aborted) return
     const job = (comparing = new AbortController())
     const signal = AbortSignal.any([doc.signal, job.signal])
+    comparison.hidden = false
     compare.dataset.state = 'running'
     compare.querySelector('span').textContent = '停止比对'
     try {
@@ -336,7 +356,7 @@ export function setupPaperReader({ pause, manual, available }) {
           s.linked +
           ' 个关联。' +
           (s.missing ? s.missing + ' 个未完整比对。' : '') +
-          '点编号或问号查看。'
+          '点击图片查看。'
       compare.dataset.checked = s.checked
       compare.dataset.missing = s.missing
       compare.dataset.added = s.linked
@@ -410,6 +430,7 @@ export function setupPaperReader({ pause, manual, available }) {
     stopCompare()
     compare.disabled = true
     for (const key of ['checked', 'missing', 'before', 'added']) delete compare.dataset[key]
+    comparison.hidden = true
     comparison.textContent = '用三维投影核对候选。仅发送编号到 RCSB。'
     marking.stop()
     doc?.close()

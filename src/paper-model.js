@@ -1,3 +1,4 @@
+import { singleUnitCaption } from './paper-caption.js'
 import { structureId, predicted, loadPrediction } from './alphafold.js'
 import { loadStructure, estimate } from './structure.js'
 import { MolecularView } from './viewer.js'
@@ -32,6 +33,36 @@ async function panelView(model, canvas, style, signal) {
   return { result, warning: session.warning, colors: session.colors(0), aligned: true }
 }
 
+// A crystallographic entry can contain multiple copies of one polymer.
+// Only explore a representative chain when the caption describes a single
+// unit or a series of separately labeled domain views.
+function representative(model, evidence) {
+  if (
+    model.known ||
+    model.hasRNA ||
+    model.groups.length < 2 ||
+    !model.hasProtein ||
+    !singleUnitCaption(evidence)
+  )
+    return
+  const poly = model.structure.extraData?.cif?.categories?.entity_poly
+  if (poly?.rowCount !== 1) return
+  const chains = poly
+    .getField('pdbx_strand_id')
+    ?.str(0)
+    .split(',')
+    .map((s) => s.trim())
+  if (
+    !chains ||
+    chains.length !== model.groups.length ||
+    !model.groups.every(
+      (g) => chains.includes(g.chain) && /^[A-Za-z0-9]{1,4}$/.test(g.chain) && g.count >= 25
+    )
+  )
+    return
+  return model.groups[0]
+}
+
 // A single stage follows the active panel. An NGL component owns its structure
 // and disposes it when replaced, so never share one with the main viewer.
 export class PaperModel {
@@ -40,7 +71,7 @@ export class PaperModel {
     element.tabIndex = 0
   }
 
-  async show({ id, canvas, style = 'cartoon', signal }) {
+  async show({ id, canvas, style = 'cartoon', signal, evidence }) {
     const view = this.view
     if (!view) throw new DOMException('阅读器已关闭', 'AbortError')
     this.job?.abort()
@@ -54,8 +85,21 @@ export class PaperModel {
     const reuse = view.model?.id === id
     const model = reuse ? view.model : await (predicted(id) ? loadPrediction : loadStructure)(id, active)
     try {
-      const { result, aligned, colors, warning } = await panelView(model, canvas, style, active)
+      const group = representative(model, evidence)
+      const full = await panelView(model, canvas, style, active)
+      const single =
+        group && (await panelView({ ...model, points: group.points }, canvas, style, active))
       active.throwIfAborted()
+      this.single = null
+      if (single?.aligned) {
+        single.result.chain = group.chain
+        this.single = single
+        this.full = full
+      }
+      // Favor the caption in a near tie. A markedly better fit keeps all copies.
+      const initial =
+        this.single && single.result.poses[0].score >= 0.95 * full.result.poses[0].score ? single : full
+      const { result, aligned, colors, warning } = initial
       const mode = inlineStyle(model, style)
       // A hidden tab or collapsed panel has a zero-size viewport. Let its
       // ResizeObserver fit the stage when it becomes visible again.
@@ -71,6 +115,8 @@ export class PaperModel {
       return {
         aligned,
         prediction: model.prediction,
+        chainChoice: !!this.single,
+        chain: result.chain,
         warning: [warning, mode !== style && mode === 'cartoon' ? '大型结构已改用丝带显示。' : '']
           .filter(Boolean)
           .join(' '),
@@ -82,6 +128,20 @@ export class PaperModel {
       // A canceled job may own freshly parsed coordinates with no component.
       if (!reuse && view.model !== model) model.structure.dispose()
     }
+  }
+
+  toggleChain() {
+    const view = this.view
+    if (!this.single || !view?.model) return
+    const next = view.result.chain ? this.full : this.single
+    view.show(
+      view.model,
+      next.result,
+      view.style,
+      0,
+      next.colors.map((c) => c.color)
+    )
+    return { chain: next.result.chain, warning: next.warning, aligned: next.aligned }
   }
 
   home() {

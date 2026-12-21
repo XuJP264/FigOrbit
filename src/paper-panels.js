@@ -195,7 +195,7 @@ function trimMargin([x, y, w, h], rows, columns, short) {
   if (left || top || right || bottom) return [x + left, y + top, w - left - right, h - top - bottom]
 }
 
-export function paperPanels(image, items = []) {
+export function paperPanels(image, items = [], components = locatePanels(image)) {
   // Thresholds below target white-background color figures. Keep the
   // minimum size relative to the page, except for a pixel floor for the
   // matcher. A manually drawn box can still be used for a missed panel.
@@ -266,7 +266,7 @@ export function paperPanels(image, items = []) {
     if (primary) result.push({ rect, style, score })
     else supplemental.push({ rect, style, score, supplemental: true })
   }
-  for (const { rect } of locatePanels(image)) inspect(rect)
+  for (const { rect } of components) inspect(rect)
   // Align unevenly padded views in one row before sorting left-to-right.
   result.sort((a, b) => a.rect[1] - b.rect[1])
   const ordered = []
@@ -283,4 +283,93 @@ export function paperPanels(image, items = []) {
     if (!ordered.some((p) => overlaps(p.rect, panel.rect))) ordered.push(panel)
   }
   return ordered
+}
+
+// A caption can provide an independent reason to inspect a group of dense
+// drawings when the generic detector rejected it, or merged adjacent views.
+// Do not use an image crop to manufacture a structure identity.
+export function captionPanels(image, regions, components, resolve) {
+  const short = Math.min(image.width, image.height)
+  const grouped = new Map()
+  for (const c of components) {
+    const [, , w, h] = c.rect
+    if (Math.min(w, h) < 0.091 * short || c.density < 0.13 || c.density > 0.75) continue
+    const match = resolve(c.rect)
+    const caption = match.fullCaption
+    if (
+      !caption ||
+      !match.deposits?.length ||
+      match.captionIds.length ||
+      !/\b(?:ribbon (?:representation|diagram)|cryo-?EM density|cartoon representation|crystal structure of)\b/i.test(
+        caption
+      ) ||
+      /\b(?:AlphaFold|western blot|superposition|sequence alignment|schematic|phylogenetic)\b/i.test(
+        caption
+      )
+    )
+      continue
+    const patch = crop(image, c.rect)
+    const { metrics, level } = inspectFigure(patch)
+    if (level === 'reject' || metrics.flatFraction > 0.46 || metrics.rampFraction < 0.09) continue
+    if (!grouped.has(caption)) grouped.set(caption, [])
+    grouped.get(caption).push(c.rect)
+  }
+  const supplement = (rect) => ({
+    rect,
+    style: 'cartoon',
+    vision: true,
+    supplemental: true,
+    captionRegion: true
+  })
+  for (const [caption, rects] of grouped) {
+    // Separate adjacent views only when two full isolated components span
+    // the original box. Do not substitute a small inset for the main view.
+    for (const region of [...regions]) {
+      const [l, t, w, h] = region.rect
+      if (w < 1.25 * h) continue
+      const inside = rects.filter((r) => overlaps(r, region.rect)).sort((a, b) => a[0] - b[0])
+      if (inside.length !== 2) continue
+      const [a, b] = inside
+      if (
+        inside.every(
+          ([x, y, r, s]) =>
+            s > 0.6 * h && s < 1.18 * h && r > 0.29 * w && r < 0.61 * w && Math.abs(y - t) < h * 0.32
+        ) &&
+        Math.abs(a[0] - l) < 0.13 * w &&
+        Math.abs(b[0] + b[2] - l - w) < 0.13 * w &&
+        a[0] + a[2] <= b[0] + 0.025 * w
+      )
+        regions.splice(regions.indexOf(region), 1, ...inside.map(supplement))
+    }
+    const unused = rects.filter((r) => !regions.some((p) => overlaps(p.rect, r)))
+    for (const [x, y, w, h] of unused) {
+      // The loops of a stacked series can touch despite a white gutter.
+      if (
+        h < 2.6 * w ||
+        h > 3.3 * w ||
+        !/\bthree\b.{0,45}\b(?:views|dimers|structures|monomers|models)\b/i.test(caption)
+      )
+        continue
+      const { rows, count } = project(crop(image, [x, y, w, h]))
+      const cuts = [0]
+      for (const mid of [h / 3, (2 * h) / 3]) {
+        let best = count,
+          cut = 0
+        for (let i = Math.round(mid - h * 0.055); i <= mid + h * 0.055; i++) {
+          const ink = rows[i - 1] + rows[i] + rows[i + 1]
+          if (ink < best) {
+            best = ink
+            cut = i
+          }
+        }
+        if (best < (1.35 * count) / h) cuts.push(cut)
+      }
+      if (cuts.length === 3) {
+        cuts.push(h)
+        for (let i = 1; i < cuts.length; i++)
+          regions.push(supplement([x, y + cuts[i - 1], w, cuts[i] - cuts[i - 1]]))
+      }
+    }
+  }
+  return regions
 }

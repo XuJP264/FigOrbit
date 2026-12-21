@@ -139,7 +139,11 @@ export class MolecularView {
     this.component.removeAllRepresentations()
     const add = (name, sele, opts = {}) =>
       this.component.addRepresentation(name, {
-        sele: '(' + sele + ') and /0',
+        sele:
+          '(' +
+          sele +
+          ') and /0' +
+          (this.inline && this.result.chain ? ' and :' + this.result.chain : ''),
         colorScheme: this.scheme,
         quality: this.inline ? 'medium' : 'high',
         ...opts
@@ -201,7 +205,11 @@ export class MolecularView {
     const x = [Infinity, -Infinity],
       y = [Infinity, -Infinity]
     const center = this.result.center
-    for (const [a, b, c] of this.model.points) {
+    const points =
+      this.inline && this.result.chain
+        ? this.model.groups.find((g) => g.chain === this.result.chain).points
+        : this.model.points
+    for (const [a, b, c] of points) {
       const u = r[0] * (a - center[0]) + r[1] * (b - center[1]) + r[2] * (c - center[2])
       const v = r[3] * (a - center[0]) + r[4] * (b - center[1]) + r[5] * (c - center[2])
       x[0] = Math.min(u, x[0])
