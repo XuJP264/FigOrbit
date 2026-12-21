@@ -12,7 +12,9 @@ import { saveImage, saveScene } from './export.js'
 import { library, editLabels, applyProject, restoreCamera } from './projects.js'
 import { setupImport } from './import.js'
 import { paperSample } from './paper-sample.js'
+import { demoLink, installLanguages, localize } from './i18n.js'
 
+installLanguages()
 const figures = { 1: new Image(), 7: new Image(), trpc: new Image() }
 figures.trpc.src = trpcImage
 figures[1].src = fig1
@@ -80,6 +82,7 @@ function legend() {
     const b = document.createElement('button')
     b.innerHTML = '<span class="swatch"></span><span></span><i data-lucide="focus"></i>'
     b.children[0].style.background = g.color
+    if (g.name !== g.baseName) b.children[1].translate = false
     b.children[1].textContent = g.name
     b.title =
       g.detail +
@@ -434,6 +437,15 @@ function controls() {
       viewer.model.id + '-match.json'
     )
   }
+  $('#shareDemo').onclick = async () => {
+    const url = demoLink()
+    try {
+      await navigator.clipboard.writeText(url)
+      toast('已复制 Cas13d 示例链接，不含你的文件。')
+    } catch {
+      window.prompt(localize('请复制以下示例链接'), url)
+    }
+  }
   $('#guide').onclick = () =>
     modal(
       '使用指南',
@@ -502,7 +514,7 @@ function details() {
       items.length + ' 视图 · ' + selected.name,
       '按各图的视觉得分和相邻视图的标注转角联合排序。转角用于选择候选，仅凭偏差无法判定绝对方向。拖动模型不会改变下表。'
     )
-    const row = table(['视图', '标注', '独立首选', '当前组合', '偏差'])
+    const row = table(['视图', '论文角度', '独立首选', '当前组合', '偏差'])
     selected.edges.forEach((e, i) =>
       row([
         e.name,
@@ -563,6 +575,7 @@ function details() {
   model.groups.forEach((g, i) => {
     const c = palette[i]
     const group = document.createElement('span')
+    if (g.name !== g.baseName) group.translate = false
     group.textContent = g.name
     group.title = g.detail
     row([

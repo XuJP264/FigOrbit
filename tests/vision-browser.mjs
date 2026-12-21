@@ -32,7 +32,7 @@ try {
     await btn.click()
     await btn.click()
     assert.equal(await btn.getAttribute('data-state'), 'idle')
-    assert.match(await $('#paperCompareInfo').textContent(), /停止/)
+    assert.match(await $('#paperCompareInfo').textContent(), /Stopped/)
   }
   await btn.click()
   await $('#paperCompare[data-state=done]').waitFor()

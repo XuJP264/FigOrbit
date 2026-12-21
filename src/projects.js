@@ -1,3 +1,4 @@
+import { localize } from './i18n.js'
 import { $, crop, download, toast } from './util.js'
 import { normalizeId } from './pdb.js'
 import { inspectFigure } from './quality.js'
@@ -199,7 +200,7 @@ export function library({ modal, session, active, viewer, slots, restore }) {
   name.value =
     session.model.id +
     ' · ' +
-    (active.figure ? '图 ' + active.figure : '视图 ' + letter(session.items.indexOf(active)))
+    localize(active.figure ? '图 ' + active.figure : '视图 ' + letter(session.items.indexOf(active)))
   async function run(fn) {
     const panel = list.closest('#shelf')
     if (!panel || panel.inert) return
@@ -261,7 +262,7 @@ export function library({ modal, session, active, viewer, slots, restore }) {
     for (const item of records.sort((a, b) => b.saved.localeCompare(a.saved))) {
       const line = document.createElement('div')
       line.innerHTML =
-        '<button class="resume"><b></b><small></small></button><button class="plain remove">移除</button>'
+        '<button class="resume"><b translate="no"></b><small></small></button><button class="plain remove">移除</button>'
       const resume = line.firstChild,
         remove = line.lastChild
       resume.firstChild.textContent = item.name
@@ -269,12 +270,15 @@ export function library({ modal, session, active, viewer, slots, restore }) {
         item.id + ' · ' + item.count + ' 个视图 · ' + new Date(item.saved).toLocaleString()
       resume.onclick = () => run(async () => load(await store('read', item.key)))
       remove.onclick = () => {
-        if (remove.textContent === '确认移除')
+        if (remove.dataset.confirm)
           run(async () => {
             await store('remove', item.key)
             await refresh()
           })
-        else remove.textContent = '确认移除'
+        else {
+          remove.dataset.confirm = 'true'
+          remove.textContent = '确认移除'
+        }
       }
       list.append(line)
     }
@@ -296,14 +300,14 @@ export function editLabels(modal, s, apply) {
     description.firstChild.textContent = g.baseName
     description.lastChild.textContent = g.detail
     color.ariaLabel = g.baseName + ' 颜色'
-    name.value = g.name
+    name.value = s.edits[i].name || localize(g.baseName)
     color.value = g.color
     let manual = s.edits[i].color
     color.oninput = () => {
       manual = color.value
     }
     reset.onclick = () => {
-      name.value = g.baseName
+      name.value = localize(g.baseName)
       color.value = s.auto ? s.colors(s.choice)[i].color : s.defaults[i]
       manual = undefined
     }
@@ -311,7 +315,7 @@ export function editLabels(modal, s, apply) {
     return {
       reset,
       read: () => ({
-        name: name.value.trim() !== g.baseName ? name.value.trim() || undefined : undefined,
+        name: name.value.trim() !== localize(g.baseName) ? name.value.trim() || undefined : undefined,
         color: manual
       })
     }

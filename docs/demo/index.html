@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>FigOrbit · 用 33 秒看懂论文图转 3D</title>
+    <title>FigOrbit · From figure to 3D in 33 seconds</title>
     <style>
       * {
         box-sizing: border-box;
@@ -139,6 +139,26 @@
           padding-bottom: 4px;
         }
       }
+      html[lang='en'] [lang='zh-CN'],
+      html[lang='zh-CN'] [lang='en'] {
+        display: none;
+      }
+      header a:first-child {
+        margin-right: auto;
+      }
+      #language {
+        flex: none;
+        padding: 5px 12px;
+        font-size: 14px;
+      }
+      @media (max-width: 420px) {
+        header {
+          gap: 8px;
+        }
+        .bold {
+          font-size: 20px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -149,24 +169,52 @@
           FigOrbit
         </a>
         <a href="https://github.com/XuJP264/FigOrbit">GitHub ↗</a>
+        <button id="language" type="button" aria-label="Switch to Chinese">中文</button>
       </header>
       <section>
-        <h1>从论文图 1c 到可旋转的 Cas13d</h1>
-        <a href="https://xujp264.github.io/FigOrbit/">打开阅读器，自己试试 →</a>
+        <h1>
+          <span lang="en">Rotate Cas13d from Figure 1c</span>
+          <span lang="zh-CN">从论文图 1c 到可旋转的 Cas13d</span>
+        </h1>
+        <a href="https://xujp264.github.io/FigOrbit/">
+          <span lang="en">Open the reader →</span>
+          <span lang="zh-CN">打开阅读器，自己试试 →</span>
+        </a>
       </section>
       <p>
-        <strong>整篇 PDF 阅读</strong>
+        <strong>
+          <span lang="en">Read a PDF</span>
+          <span lang="zh-CN">整篇 PDF 阅读</span>
+        </strong>
         　
-        <a href="https://xujp264.github.io/FigOrbit/#paper">点击示例原图，直接旋转</a>
+        <a href="https://xujp264.github.io/FigOrbit/#paper">
+          <span lang="en">Try the two-page demo</span>
+          <span lang="zh-CN">点击示例原图，直接旋转</span>
+        </a>
         ·
-        <a href="FigOrbit-PDF.mp4">看 31 秒整篇论文操作视频</a>
+        <a href="FigOrbit-PDF.mp4">
+          <span lang="en">Watch the PDF walkthrough (31s)</span>
+          <span lang="zh-CN">看 31 秒整篇论文操作视频</span>
+        </a>
         ·
-        <a href="https://xujp264.github.io/FigOrbit/vision-study/">查看 PDB 盲测</a>
-        · <a href="../alphafold-study/">查看 AlphaFold 评测</a>
-        · <a href="../context-study/">查看 50 篇正文与图注评测</a>
+        <a href="https://xujp264.github.io/FigOrbit/vision-study/">
+          <span lang="en">PDB blind test</span>
+          <span lang="zh-CN">查看 PDB 盲测</span>
+        </a>
+        ·
+        <a href="../alphafold-study/">
+          <span lang="en">AlphaFold evaluation</span>
+          <span lang="zh-CN">查看 AlphaFold 评测</span>
+        </a>
+        ·
+        <a href="../context-study/">
+          <span lang="en">Text and caption study (50 papers)</span>
+          <span lang="zh-CN">查看 50 篇正文与图注评测</span>
+        </a>
         ·
         <a href="https://xujp264.github.io/FigOrbit/index.html" download="FigOrbit.html">
-          下载当前阅读器
+          <span lang="en">Download the reader</span>
+          <span lang="zh-CN">下载当前阅读器</span>
         </a>
       </p>
       <video
@@ -181,28 +229,69 @@
       <nav aria-label="跳转到演示步骤">
         <button data-start="0">
           <small>00:00</small>
-          导入原图
+          <span lang="en">Import</span>
+          <span lang="zh-CN">导入原图</span>
         </button>
         <button data-start="4.17">
           <small>00:04</small>
-          选图与编号
+          <span lang="en">Select & identify</span>
+          <span lang="zh-CN">选图与编号</span>
         </button>
         <button data-start="11.42">
           <small>00:11</small>
-          旋转与复位
+          <span lang="en">Rotate & reset</span>
+          <span lang="zh-CN">旋转与复位</span>
         </button>
         <button data-start="18.21">
           <small>00:18</small>
-          高亮结构域
+          <span lang="en">Highlight domains</span>
+          <span lang="zh-CN">高亮结构域</span>
         </button>
         <button data-start="26.08">
           <small>00:26</small>
-          保存项目
+          <span lang="en">Save</span>
+          <span lang="zh-CN">保存项目</span>
         </button>
       </nav>
       <details open>
-        <summary>照着做一次</summary>
-        <ol>
+        <summary>
+          <span lang="en">Follow along</span>
+          <span lang="zh-CN">照着做一次</span>
+        </summary>
+        <ol lang="en">
+          <li>
+            <a href="https://xujp264.github.io/FigOrbit/#paper">Open the example PDF</a>
+            and click a purple PDB 3D box. Drag the model to rotate it. Click the ID to check its source.
+            Use Open PDF to try your own paper.
+          </li>
+          <li>
+            To follow the video, which shows the Chinese interface, save
+            <a href="https://raw.githubusercontent.com/XuJP264/FigOrbit/main/data/fig1.png">Figure 1</a>
+            .
+            <a href="https://xujp264.github.io/FigOrbit/">Open the reader</a>
+            and choose Import image.
+          </li>
+          <li>
+            Select the left structure in panel 1c. Enter
+            <code>6IV9</code>
+            in the PDB ID field, check the selection and style, then click Match 3D structure.
+          </li>
+          <li>
+            Drag to rotate, scroll to zoom and right-drag to pan. Click Paper view to reset. Select a
+            domain to highlight it, then select it again to clear. Use Edit labels to adjust colors or
+            names.
+          </li>
+          <li>
+            Use Projects to download or reopen a .figorbit file. Check image rights before sharing a
+            saved crop. To invite a friend to the example, click Copy demo link on the home page.
+          </li>
+        </ol>
+        <ol lang="zh-CN">
+          <li>
+            <a href="https://xujp264.github.io/FigOrbit/#paper">打开两页示例</a>
+            ，点紫色「实验
+            3D」框并拖动模型。点编号核对出处，点「换一篇」试自己的论文。在首页点「复制示例链接」就可以邀请朋友试用。
+          </li>
           <li>
             先
             <a href="https://xujp264.github.io/FigOrbit/">打开阅读器</a>
@@ -224,18 +313,74 @@
         </ol>
       </details>
       <footer>
-        演示使用 Zhang et al. (2019),
+        <span lang="en">Adapted from Zhang et al. (2019),</span>
+        <span lang="zh-CN">演示使用 Zhang et al. (2019),</span>
         <a href="https://doi.org/10.1038/s41467-019-10507-3">Nature Communications, Fig. 1</a>
-        ，按
+        <span lang="en">under</span>
+        <span lang="zh-CN">，按</span>
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-        裁剪与缩放。三维图由 6IV9 坐标渲染。视角为估计值，请与原图核对。
+        <span lang="en">
+          (cropped and resized). Rendered from 6IV9. Check the estimated view against the figure.
+        </span>
+        <span lang="zh-CN">裁剪与缩放。三维图由 6IV9 坐标渲染。视角为估计值，请与原图核对。</span>
         <br />
-        <a href="FigOrbit-demo.mp4" download>下载演示 MP4</a>
+        <a href="FigOrbit-demo.mp4" download>
+          <span lang="en">Download MP4</span>
+          <span lang="zh-CN">下载演示 MP4</span>
+        </a>
         ·
-        <a href="https://github.com/XuJP264/FigOrbit/releases/tag/v1.0.0-rc.1">旧版扩展与发行包</a>
+        <a href="https://github.com/XuJP264/FigOrbit/releases/tag/v1.0.0-rc.1">
+          <span lang="en">Earlier extension and releases</span>
+          <span lang="zh-CN">旧版扩展与发行包</span>
+        </a>
       </footer>
     </main>
     <script>
+      const toggle = document.querySelector('#language')
+      const key = 'figorbit.language'
+      const url = new URL(location.href)
+      let lang = url.searchParams.get('lang')
+      if (!['zh', 'en'].includes(lang)) {
+        try {
+          lang = localStorage.getItem(key)
+        } catch {}
+      }
+      const video = document.querySelector('video')
+      const steps = document.querySelector('nav')
+      const zhVideo = video.ariaLabel
+      const zhSteps = steps.ariaLabel
+      function renderLanguage() {
+        const zh = lang === 'zh'
+        document.documentElement.lang = zh ? 'zh-CN' : 'en'
+        document.title = zh
+          ? 'FigOrbit · 用 33 秒看懂论文图转 3D'
+          : 'FigOrbit · From figure to 3D in 33 seconds'
+        toggle.textContent = zh ? 'EN' : '中文'
+        toggle.ariaLabel = zh ? '切换为英文' : 'Switch to Chinese'
+        video.ariaLabel = zh
+          ? zhVideo
+          : 'Silent walkthrough with Chinese captions. English steps follow below.'
+        steps.ariaLabel = zh ? zhSteps : 'Jump to a step'
+        for (const a of document.querySelectorAll('a[href]')) {
+          const link = new URL(a.href)
+          if (link.origin === 'https://xujp264.github.io' && link.pathname === '/FigOrbit/') {
+            link.searchParams.set('lang', zh ? 'zh' : 'en')
+            a.href = link.href
+          }
+        }
+      }
+      toggle.onclick = () => {
+        lang = lang === 'zh' ? 'en' : 'zh'
+        renderLanguage()
+        try {
+          localStorage.setItem(key, lang)
+        } catch {}
+        if (url.searchParams.has('lang') && /^https?:$/.test(url.protocol)) {
+          url.searchParams.set('lang', lang)
+          history.replaceState(history.state, '', url)
+        }
+      }
+      renderLanguage()
       const player = document.querySelector('video'),
         buttons = [...document.querySelectorAll('nav button')]
       buttons.forEach(

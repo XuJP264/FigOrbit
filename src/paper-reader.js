@@ -1,3 +1,4 @@
+import { withQuote } from './i18n.js'
 import { $, $$, toast } from './util.js'
 import { isPdf } from './pdf.js'
 import { PaperDocument } from './paper-document.js'
@@ -188,7 +189,7 @@ export function setupPaperReader({ pause, manual, available }) {
     row.dataset.pdb = button.dataset.pdb
     row.dataset.af = button.dataset.af
     row.dataset.origin = button.dataset.origin
-    row.title = button.title + (match.snippet ? ' · ' + match.snippet : '')
+    withQuote(row, button.title, match.snippet ? ' · ' + match.snippet : '', 'title')
     row.querySelector('b').textContent = title
     row.querySelector('small').textContent =
       '第 ' +

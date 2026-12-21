@@ -55,10 +55,10 @@ try {
       await markers.nth(i).evaluate((b) => b.click())
       await $('#paperDock[data-state=ready],#paperDock[data-state=error]').waitFor()
       const ready = (await $('#paperDock').getAttribute('data-state')) === 'ready'
-      assert.equal(await $('#paperOrigin').textContent(), '预测')
+      assert.equal(await $('#paperOrigin').textContent(), 'Predicted')
       if (ready) {
         await $('#paperEdit').click()
-        assert.match(await $('#paperPrediction').textContent(), /单体预测/)
+        assert.match(await $('#paperPrediction').textContent(), /monomer prediction/)
         assert.equal(
           await $('#paperEntry').getAttribute('href'),
           'https://alphafold.ebi.ac.uk/entry/' + id
@@ -66,7 +66,7 @@ try {
         if (boxes?.[i]?.context) {
           assert.ok(await $('#paperContext').isVisible())
           assert.ok((await $('#paperBody').textContent()).length > 12)
-          assert.match(await $('#paperSnippet').textContent(), /图注/)
+          assert.match(await $('#paperSnippet').textContent(), /caption/)
         }
         if ((key === 'A6' && !boxes) || boxes?.[i]?.context) {
           await p.setViewportSize({ width: 380, height: 810 })

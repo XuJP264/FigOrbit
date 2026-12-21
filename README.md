@@ -1,8 +1,10 @@
 # FigOrbit
 
-**Rotate a protein directly on a PDF page.** Drop a paper into FigOrbit. Click a purple **实验 3D** frame for a PDB structure or a teal **预测 3D** frame for an AlphaFold DB prediction. Drag to rotate in place. Click a question mark to review candidate PDB entries and their sources.
+**Rotate a protein directly on a PDF page.** Drop a paper into FigOrbit. Click a purple **PDB 3D** frame for a PDB structure or a teal **AF 3D** frame for an AlphaFold DB prediction. Drag to rotate in place. Click a question mark to review candidate PDB entries and their sources.
 
 [**Try a two-page PDF**](https://xujp264.github.io/FigOrbit/#paper) · [**Open your own PDF**](https://xujp264.github.io/FigOrbit/) · [31-second full-paper demo](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [Offline reader](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [中文指南](README.zh-CN.md)
+
+Use **Copy demo link** to share the built-in example in [English](https://xujp264.github.io/FigOrbit/?lang=en#paper) or [Chinese](https://xujp264.github.io/FigOrbit/?lang=zh#paper). The link contains no file, project, or annotations. The browser remembers your language choice when storage is available.
 
 The sample uses two adapted pages made from the existing [Zhang et al. (2019) figures](data/README.md). The PDF video uses the original paper. Both run through the same scanner.
 
@@ -14,13 +16,13 @@ Across 20 held-out papers, 16 of 25 preselected reference views were localized, 
 
 **Earlier version · PDFs without PDB accessions** · [AlphaFold evaluation](https://xujp264.github.io/FigOrbit/alphafold-study/) · [Methods and records](benchmark/alphafold/README.md)
 
-The PDF reader recognizes canonical UniProt accessions and AlphaFold DB identifiers. When one gene symbol and species can be inferred, the optional 查询 UniProt button lists the outgoing query. A prediction is a reference monomer. Verify the organism, isoform, version and biological state. On 16 then-untouched papers the earlier release localized 8 of 11 selected views, offered the right candidate for 3 and automatically identified 0. The preceding 64 development and retest papers yielded 15/41. These results do not establish a general improvement.
+The PDF reader recognizes canonical UniProt accessions and AlphaFold DB identifiers. When one gene symbol and species can be inferred, the optional Search UniProt button lists the outgoing query. A prediction is a reference monomer. Verify the organism, isoform, version and biological state. On 16 then-untouched papers the earlier release localized 8 of 11 selected views, offered the right candidate for 3 and automatically identified 0. The preceding 64 development and retest papers yielded 15/41. These results do not establish a general improvement.
 
 **Earlier PDB study** · [Inspect 14 new papers](https://xujp264.github.io/FigOrbit/vision-study/) · [Protocol, labels and reproducible results](benchmark/vision/README.md) · [Earlier study](https://xujp264.github.io/FigOrbit/reader-study/)
 
 On the same 30 preselected views with unique PDB references, the previous reader linked 2 correctly, local detection and label reading linked 4, and optional projection comparison linked 6 (20.0% end to end). The new reader localized 21 of the 30. Across all 204 pages, 16 of 37 automatic links were confirmed, 7 were wrong and 14 had no unique supporting reference. A single AI reviewer labeled the figures without seeing the predictions. Expert validation is still needed.
 
-Choose **联网比对候选 PDB** after scanning to compare candidate coordinates with the original figures. Click a PDB ID or a question mark to inspect the source and projected outlines. Similarity scores are for ranking only. Check each assignment before using it.
+Choose **Compare PDBs online** after scanning to compare candidate coordinates with the original figures. Click a PDB ID or a question mark to inspect the source and projected outlines. Similarity scores are for ranking only. Check each assignment before using it.
 
 [![Cas13d in FigOrbit. The model rotates, returns to the paper view and highlights HEPN-1.](docs/demo/FigOrbit-demo.gif)](https://xujp264.github.io/FigOrbit/demo/)
 
@@ -28,12 +30,12 @@ Choose **联网比对候选 PDB** after scanning to compare candidate coordinate
 
 ## Try it in 30 seconds
 
-1. [Open the reader](https://xujp264.github.io/FigOrbit/) on a WebGL-capable desktop browser. Cas13d loads with its source panel alongside it. The interface is currently in Chinese.
+1. [Open the reader](https://xujp264.github.io/FigOrbit/) on a WebGL-capable desktop browser. Cas13d loads with its source panel alongside it. English is the default. Use **中文** or **EN** at the top right to switch without reloading.
 2. Drag the model to rotate. Scroll to zoom. Select **HEPN-1** to isolate that domain. Click the same label again to clear it, or click the original image to return to the proposed paper view.
-3. To reproduce the video, download [Figure 1](https://raw.githubusercontent.com/XuJP264/FigOrbit/main/data/fig1.png), click **导入论文或图片** (import), select the left view in panel **1c**, enter **6IV9** and click **匹配三维结构** (match).
-4. **我的项目** saves a local project with the image crops and current camera. **导出视图** exports PNG, JSON or a MolViewSpec scene that can be opened in [Mol*](https://molstar.org/viewer/).
+3. To reproduce the video, download [Figure 1](https://raw.githubusercontent.com/XuJP264/FigOrbit/main/data/fig1.png), click **Import image**, select the left view in panel **1c**, enter **6IV9** and click **Match 3D structure**.
+4. **Projects** saves a local project with the image crops and current camera. **Export** exports PNG, JSON or a MolViewSpec scene that can be opened in [Mol*](https://molstar.org/viewer/).
 
-**中文快速上手**　[点开两页示例](https://xujp264.github.io/FigOrbit/#paper)，点紫框，直接拖动原文中的模型。点编号可核对证据，点 × 恢复插图。可把自己的 PDF 拖进窗口，或点「换一篇」。
+**中文快速上手**　[点开两页示例](https://xujp264.github.io/FigOrbit/?lang=zh#paper)，点紫框，直接拖动原文中的模型。点编号可核对证据，点 × 恢复插图。可把自己的 PDF 拖进窗口，或点「换一篇」。
 
 ## Pick an entry point
 
@@ -78,4 +80,4 @@ Open [localhost](http://127.0.0.1:4173). To build the reader, unpacked extension
 
 PDFs, screenshots and captions are processed locally. Opening a structure requests coordinates by identifier from RCSB PDB or AlphaFold DB unless bundled. The optional gene lookup sends gene symbols and taxonomy IDs to UniProt and accessions to AlphaFold DB. The initial scan runs offline. A saved `.figorbit` project contains image crops. Check redistribution rights before sharing.
 
-Original code is [MIT licensed](LICENSE). Article images remain under their respective [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms. See [example credits](data/README.md), [article credits](benchmark/README.md) and the [RCSB coordinate data policy](https://www.rcsb.org/pages/usage-policy). The bundled reader includes third-party notices under **数据与开源许可**.
+Original code is [MIT licensed](LICENSE). Article images remain under their respective [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms. See [example credits](data/README.md), [article credits](benchmark/README.md) and the [RCSB coordinate data policy](https://www.rcsb.org/pages/usage-policy). The bundled reader includes third-party notices under **Data & licenses**.

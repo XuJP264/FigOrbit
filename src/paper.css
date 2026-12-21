@@ -813,3 +813,31 @@ body:has(#paper[open]) {
 #paperContext a {
   color: inherit;
 }
+html:lang(en) #paper.is-dropping:after {
+  content: 'Drop to open another PDF';
+}
+html:lang(en) #readPaper span {
+  margin-right: 0;
+}
+@media (min-width: 821px) and (max-width: 1020px) {
+  .paper-top {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  #paperAgain span,
+  #paperMark span {
+    display: none;
+  }
+  #paperAgain {
+    width: 34px;
+    padding: 0;
+  }
+}
+html:lang(en) .paper-row b {
+  font-size: 13px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html:lang(en) .paper-hotspot span {
+  white-space: nowrap;
+}

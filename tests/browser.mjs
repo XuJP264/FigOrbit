@@ -133,7 +133,7 @@ try {
     const option = $('#candidates .deposited').filter({ hasText: '7ADO' })
     await option.click()
     assert.equal(await $('#id').inputValue(), '7ADO')
-    assert.match(await $('#record strong').textContent(), /第 41 页/)
+    assert.match(await $('#record strong').textContent(), /PDF Page 41/)
     assert.match(await $('#record span').textContent(), /7ADO/)
     await $('#id').fill('1M71')
     assert(await $('#record').isHidden())

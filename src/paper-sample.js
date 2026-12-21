@@ -198,5 +198,5 @@ export function paperSample(fig1, fig7) {
   append('xref\n0 ' + offsets.length + '\n0000000000 65535 f \n')
   for (const n of offsets.slice(1)) append(String(n).padStart(10, '0') + ' 00000 n \n')
   append('trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + start + '\n%%EOF\n')
-  return new File(chunks, 'Cas13d · FigOrbit 示例.pdf', { type: 'application/pdf' })
+  return new File(chunks, 'FigOrbit · Cas13d.pdf', { type: 'application/pdf' })
 }

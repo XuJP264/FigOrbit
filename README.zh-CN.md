@@ -1,6 +1,8 @@
 # FigOrbit · 论文里的蛋白质，转起来看
 
-[点开两页 PDF 试读](https://xujp264.github.io/FigOrbit/#paper) · [打开自己的论文](https://xujp264.github.io/FigOrbit/) · [31 秒整篇 PDF 演示](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [离线下载](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [English](README.md) · [14 篇新论文盲测](https://xujp264.github.io/FigOrbit/vision-study/)
+[点开两页 PDF 试读](https://xujp264.github.io/FigOrbit/?lang=zh#paper) · [打开自己的论文](https://xujp264.github.io/FigOrbit/?lang=zh) · [31 秒整篇 PDF 演示](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [离线下载](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [English](README.md) · [14 篇新论文盲测](https://xujp264.github.io/FigOrbit/vision-study/)
+
+阅读器首次打开默认显示英文。点右上角的 **中文** 或 **EN** 可随时切换，无须重新打开论文。首页的 **复制示例链接** 会复制当前语言的 Cas13d 示例地址，链接不包含你自己的 PDF、标注或项目。
 
 拖入 PDF，点击紫色「实验 3D」或青色「预测 3D」框，按住鼠标旋转。点编号可以查看依据或更正。问号表示需要核对。漏掉的结构可以直接在原页框选。扫描后可点「联网比对候选 PDB」，再点编号或问号，查看原图和各候选的投影。投影相似度只用于排序。两页试读版由已有的图 1 和图 7 裁剪、重新编排并配文。视频使用原论文。
 

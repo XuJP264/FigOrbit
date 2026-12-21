@@ -47,7 +47,7 @@ try {
         boxes,
         failed:
           !!document.querySelector('[data-error]') ||
-          document.querySelector('#paperStatus').textContent.includes('未识别')
+          /未识别|pages? skipped/.test(document.querySelector('#paperStatus').textContent)
       }
     })
     if (!pages || failed || errors.length) throw Error('Failed: ' + path + ' ' + errors.join(' '))

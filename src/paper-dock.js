@@ -1,3 +1,4 @@
+import { withQuote } from './i18n.js'
 import { $, crop } from './util.js'
 import { drawRanking } from './paper-compare.js'
 import { PaperModel } from './paper-model.js'
@@ -98,12 +99,21 @@ export function paperDock({ getDocument, changed, remove }) {
     $('#paperClue').textContent = context
       ? [context.clue, context.reason || '候选待核对'].join(' · ')
       : ''
-    $('#paperBody').textContent = context?.body
-      ? '文中第 ' + item.page + ' 页 · …' + context.body + '…'
-      : ''
-    $('#paperSnippet').textContent = context
-      ? '图 ' + panel.match.figure + ' 图注 · …' + item.snippet + '…'
-      : item?.snippet || panel.match.caption?.slice(0, 200) || '请根据论文图注或数据可用性声明填写。'
+    withQuote(
+      $('#paperBody'),
+      context?.body ? '文中第 ' + item.page + ' 页 · …' : '',
+      context?.body ? context.body + '…' : ''
+    )
+    const excerpt = item?.snippet || panel.match.caption?.slice(0, 200)
+    withQuote(
+      $('#paperSnippet'),
+      context
+        ? '图 ' + panel.match.figure + ' 图注 · …'
+        : excerpt
+          ? ''
+          : '请根据论文图注或数据可用性声明填写。',
+      excerpt ? excerpt + (context ? '…' : '') : ''
+    )
   }
 
   function edit(message = '') {
@@ -122,7 +132,7 @@ export function paperDock({ getDocument, changed, remove }) {
     for (const c of choices) {
       const b = document.createElement('button')
       b.type = 'button'
-      b.title = '第 ' + c.page + ' 页 · ' + c.snippet
+      withQuote(b, '第 ' + c.page + ' 页 · ', c.snippet || '', 'title')
       b.textContent = predicted(c.id) ? '预测 · ' + c.id : c.id
       pressed(b, c.id === panel.id)
       b.onclick = () => {

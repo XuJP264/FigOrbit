@@ -1,13 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>FigOrbit · 蛋白质结构阅读器</title>
+    <title>FigOrbit · Protein structure reader</title>
     <!--style-->
   </head>
   <body>
+    <div id="startup" role="status">
+      FigOrbit
+      <progress aria-label="Loading"></progress>
+    </div>
     <header class="site">
       <nav class="wrap">
         <button id="brand" aria-label="FigOrbit，回到示例">
@@ -27,23 +31,36 @@
           FigOrbit
         </button>
         <span class="grow"></span>
-        <button id="readPaper" class="plain" title="拖入 PDF，自动查找结构图">
+        <button id="readPaper" class="plain" aria-label="整篇 PDF" title="拖入 PDF，自动查找结构图">
           <i data-lucide="book-open"></i>
           <span>整篇</span>
           PDF
         </button>
-        <button id="library" class="plain" title="保存或打开项目" disabled>
+        <button id="library" class="plain" aria-label="我的项目" title="保存或打开项目" disabled>
           <i data-lucide="folder-open"></i>
           我的项目
         </button>
-        <button id="guide" class="plain">
+        <button id="guide" class="plain" aria-label="使用指南">
           <i data-lucide="circle-question-mark"></i>
           使用指南
         </button>
-        <button class="primary" id="open">
+        <button
+          class="plain"
+          id="shareDemo"
+          title="复制两页 Cas13d 示例链接，不含你的文件"
+          aria-label="复制示例链接"
+        >
+          <i data-lucide="link-2"></i>
+          <span>复制示例链接</span>
+        </button>
+        <button class="primary" id="open" aria-label="导入论文或图片">
           <i data-lucide="file-up"></i>
           导入论文
           <span>或图片</span>
+        </button>
+        <button type="button" class="language" translate="no" aria-label="Switch to Chinese">
+          <i data-lucide="languages"></i>
+          <span>中文</span>
         </button>
       </nav>
     </header>
@@ -74,10 +91,10 @@
               <i data-lucide="arrow-up-right"></i>
             </a>
           </div>
-          <div id="customSource" hidden></div>
+          <div id="customSource" translate="no" hidden></div>
         </div>
         <div id="exportWrap">
-          <button class="outline" id="export" aria-expanded="false" disabled>
+          <button class="outline" id="export" aria-label="导出视图" aria-expanded="false" disabled>
             <i data-lucide="download"></i>
             导出视图
             <i data-lucide="chevron-down" class="tiny"></i>
@@ -343,7 +360,7 @@
           <div id="candidates"></div>
           <div id="record" hidden>
             <strong></strong>
-            <span lang="en"></span>
+            <span translate="no"></span>
           </div>
           <label for="kind">原图显示方式</label>
           <select id="kind">
@@ -387,7 +404,7 @@
           <i data-lucide="panel-left"></i>
         </button>
         <div class="paper-title">
-          <b id="paperTitle">整篇 PDF</b>
+          <b id="paperTitle" translate="no">PDF</b>
           <span id="paperStatus" role="status"></span>
         </div>
         <div class="paper-tools">
@@ -418,6 +435,10 @@
         <button id="paperAgain" class="outline" title="打开其他 PDF" aria-label="打开其他 PDF">
           <i data-lucide="file-up"></i>
           <span>换一篇</span>
+        </button>
+        <button type="button" class="language" translate="no" aria-label="Switch to Chinese">
+          <i data-lucide="languages"></i>
+          <span>中文</span>
         </button>
         <button class="icon close" title="关闭论文" aria-label="关闭论文">
           <i data-lucide="x"></i>

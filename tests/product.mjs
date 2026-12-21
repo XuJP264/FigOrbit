@@ -66,7 +66,7 @@ try {
   const bad = JSON.parse(data)
   bad.id = 'bad-url'
   await upload(Buffer.from(JSON.stringify(bad)))
-  await page.waitForFunction(() => document.querySelector('#projectStatus').textContent.includes('无效'))
+  await page.waitForFunction(() => document.querySelector('#projectStatus').textContent.includes('Invalid'))
   await upload(data)
   await checkRestore(expected)
   await click('#edit')

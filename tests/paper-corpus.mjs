@@ -48,7 +48,7 @@ try {
           }),
         failed:
           !!document.querySelector('[data-error]') ||
-          document.querySelector('#paperStatus').textContent.includes('未识别')
+          /未识别|pages? skipped/.test(document.querySelector('#paperStatus').textContent)
       }
     })
     assert(record.pages > 0 && record.valid && !record.failed, 'Failed to scan ' + path)

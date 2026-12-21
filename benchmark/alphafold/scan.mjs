@@ -35,7 +35,7 @@ try {
       .setInputFiles({ name: 'article.pdf', mimeType: 'application/pdf', buffer })
     await page.locator('#paperMark:enabled').waitFor()
     assert.equal(await page.locator('.paper-page').count(), pages)
-    assert.doesNotMatch(await page.locator('#paperStatus').textContent(), /未识别/)
+    assert.doesNotMatch(await page.locator('#paperStatus').textContent(), /未识别|pages? skipped/)
     const button = page.locator('#paperGene')
     const query = await button.isVisible()
     if (query && process.env.FIGORBIT_GENE === '1') {

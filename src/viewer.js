@@ -172,7 +172,13 @@ export class MolecularView {
     this.setStyle(this.style)
     const p = $('#focusInfo')
     p.hidden = k < 0
-    if (k >= 0) p.textContent = this.model.groups[k].name + ' · ' + this.model.groups[k].detail
+    if (k >= 0) {
+      const group = this.model.groups[k]
+      const name = document.createElement('span')
+      if (group.name !== group.baseName) name.translate = false
+      name.textContent = group.name
+      p.replaceChildren(name, ' · ' + group.detail)
+    }
   }
 
   fit() {
@@ -306,6 +312,7 @@ export class MolecularView {
           fill: '#40465e',
           'text-anchor': left ? 'end' : 'start'
         })
+        if (g.name !== g.baseName) t.setAttribute('translate', 'no')
         t.textContent = g.name
         nodes.push(t)
       })

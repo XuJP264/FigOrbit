@@ -64,7 +64,7 @@ try {
     if (
       !pages ||
       (await page.locator('[data-error]').count()) ||
-      (await page.locator('#paperStatus').textContent()).includes('未识别')
+      /未识别|pages? skipped/.test(await page.locator('#paperStatus').textContent())
     )
       throw Error('Scan failed')
     const scan = () =>

@@ -1,3 +1,4 @@
+import { withQuote } from './i18n.js'
 import { selectionQueue } from './multiselect.js'
 import { $, $$ } from './util.js'
 import { isPdf, loadPdfJS, pdfOptions } from './pdf.js'
@@ -173,7 +174,7 @@ export function setupImport(onMatch, practice, pause) {
       const record = evidence.findLast((e) => e.id === id)
       if (record) {
         b.classList.add('deposited')
-        b.title = 'PDF 第 ' + record.page + ' 页 · ' + record.snippet
+        withQuote(b, 'PDF 第 ' + record.page + ' 页 · ', record.snippet, 'title')
         b.setAttribute('aria-label', id + '，存档线索，第 ' + record.page + ' 页')
       } else b.title = source + '提及'
       b.onclick = () => {
