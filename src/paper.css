@@ -333,6 +333,7 @@ body:has(#paper[open]) {
   height: 13px;
   margin-top: 3px;
 }
+#paperMap,
 #paperManual {
   font-size: 13px;
   color: var(--accent);
@@ -930,6 +931,7 @@ html:lang(en) .paper-hotspot span {
   text-align: center;
   padding: 10px;
 }
+#reuseMode,
 #primaryMode,
 #aiMode {
   display: flex;
@@ -955,6 +957,7 @@ html:lang(en) .paper-hotspot span {
   margin: 2px 8px 0 0;
   font-weight: 600;
 }
+#reuseIndex,
 #primarySearch,
 #enableAI {
   accent-color: #6652d6;

@@ -14,7 +14,7 @@ async function start() {
     const payload = await chrome.runtime.sendMessage({ type: 'claim', key })
     history.replaceState(null, '', location.pathname)
     if (payload?.type !== 'figorbit:import') return expired()
-    if (payload.lookup && payload.point && payload.doi) {
+    if (payload.reuse && payload.lookup && payload.point && payload.doi) {
       const encoded = new TextEncoder().encode(
         JSON.stringify([payload.doi, payload.figure, payload.caption, payload.image])
       )

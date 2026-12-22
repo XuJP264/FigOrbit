@@ -1,6 +1,7 @@
 import { withQuote } from './i18n.js'
-import { $, $$, toast } from './util.js'
+import { $, $$, toast, download } from './util.js'
 import { isPdf } from './pdf.js'
+import { exportViews } from './paper-infer.js'
 import { localAI } from './paper-ai.js'
 import { forgetPanel } from './paper-library.js'
 import { PaperDocument } from './paper-document.js'
@@ -212,6 +213,8 @@ export function setupPaperReader({ pause, manual, available }) {
               : '补充编号'
     button.title = '第 ' + rec.number + ' 页 · ' + title + ' · ' + detail
     button.ariaLabel = (id || suggested ? '在原文旋转 ' : '查看线索 ') + button.title
+    button.dataset.figure = figure || ''
+    button.dataset.inference = p.inference?.rule || ''
     button.dataset.pdb = predicted(id) ? '' : id || ''
     button.dataset.af = predicted(id) ? id : ''
     button.dataset.afChoices = match.predictions?.map((c) => c.id).join(',') || ''
@@ -331,6 +334,7 @@ export function setupPaperReader({ pause, manual, available }) {
       panels.push(p)
     }
     if (!added.length) return
+    $('#paperMap').disabled = false
     stats()
     const first = entries.find((p) => p.id) || entries.find((p) => p.suggestion || p.compareIds)
     if (autoJump && first) {
@@ -482,7 +486,15 @@ export function setupPaperReader({ pause, manual, available }) {
       geneInfo.textContent +=
         ' 再查将向 UniProt 发送基因 / 物种编号 ' + pending.join('、') + '，再向 AlphaFold DB 查询编号。'
   }
+  $('#paperMap').onclick = () => {
+    const rows = exportViews(panels)
+    download(
+      new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' }),
+      'FigOrbit-panels.json'
+    )
+  }
   function clear() {
+    $('#paperMap').disabled = true
     primaryStatus(null)
     reader.dataset.indexed = '0'
     reader.dataset.doi = ''
@@ -563,6 +575,7 @@ export function setupPaperReader({ pause, manual, available }) {
         $('#paperManual').disabled = true
       } else await current.open(f)
       if (current !== doc) return
+      $('#paperMap').disabled = !panels.length
       primaryStatus(current.primary)
       $('#paperMark').disabled = !!web
       compare.disabled = !panels.some((p) => p.match.choices.length)

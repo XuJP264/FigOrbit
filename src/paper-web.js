@@ -1,3 +1,4 @@
+import { ground, decide } from './paper-infer.js'
 // Unindexed HTML illustration. Require an intentional point, never pick a
 // structure for a whole screenshot or follow any URL from the host page.
 import { canonicalDOI } from './atlas.js'
@@ -12,14 +13,14 @@ import { attachImageStore, localPaper } from './paper-library.js'
 
 export async function resolveWeb(canvas, regions, data, origin) {
   const { point, caption, sha } = data
-  if (!data.lookup || !Array.isArray(point) || point.length !== 2 || !caption) return
+  if (!Array.isArray(point) || point.length !== 2 || !caption) return
   const doi = canonicalDOI(data.doi)
   const figure = (data.figure || caption).match(/^\s*(?:fig(?:ure)?\.?\s*|图\s*)(\d{1,2})(?!\d)/i)?.[1]
-  if (!doi || !figure) return
+  if (!figure) return
   const { width, height } = canvas
   const x = width * point[0],
     y = height * point[1]
-  if (sha) {
+  if (sha && data.reuse && data.lookup) {
     attachImageStore(sha, data.records, origin)
     const paper = localPaper(sha)
     if (paper?.doi === doi) {
@@ -50,10 +51,12 @@ export async function resolveWeb(canvas, regions, data, origin) {
     thumbnail: crop(canvas, region.rect, 108)
   }
   planPage([p])
-  const primary = await searchPrimary(doi, new AbortController().signal)
+  const primary = data.lookup && doi ? await searchPrimary(doi, new AbortController().signal) : null
   const evidence = primaryEvidence([rec], primary)
   applyPrimary([p], evidence)
   planFigureViews([p], figureContextMap([rec], evidence))
+  rec.panels = [p]
+  if (!p.id && !p.suggestion) decide(rec, ground([rec], primary))
   if (!p.id && !p.suggestion && !p.compareIds) return
   return { dynamic: p, primary, caption, focus: 0, sha }
 }

@@ -1,3 +1,4 @@
+import { ground, decide } from './paper-infer.js'
 import { primaryDOI, searchPrimary, primaryEvidence, applyPrimary } from './paper-primary.js'
 import { figureContextMap, planFigureViews } from './paper-focus.js'
 import { localPaper } from './paper-library.js'
@@ -11,7 +12,7 @@ import { contextInsets } from './paper-insets.js'
 import { paperIndex } from './paper-ids.js'
 import { locatePanels } from './detect.js'
 import { paperPanels, captionPanels } from './paper-panels.js'
-import { visionPanels, mergePanels } from './paper-vision.js'
+import { chargeSurfaces, visionPanels, mergePanels } from './paper-vision.js'
 import { bitmapLabels } from './paper-glyphs.js'
 import { crop } from './util.js'
 
@@ -72,9 +73,12 @@ export class PaperDocument {
   async open(file) {
     const [lib, bytes] = await Promise.all([loadPdfJS(), file.arrayBuffer()])
     this.signal.throwIfAborted()
-    this.sha = await pdfDigest(bytes)
-    this.paper = findByHash(this.sha)
-    this.library = localPaper(this.sha)
+    const reuse = !!document.querySelector('#reuseIndex')?.checked
+    if (reuse) {
+      this.sha = await pdfDigest(bytes)
+      this.paper = findByHash(this.sha)
+      this.library = localPaper(this.sha)
+    }
     this.signal.throwIfAborted()
     const exact = !!this.paper
     this.lib = lib
@@ -103,7 +107,7 @@ export class PaperDocument {
       if (number % 4 === 0) await yieldFrame()
     }
     this.signal.throwIfAborted()
-    this.paper ??= coverArticle(this.pages[0])
+    if (reuse) this.paper ??= coverArticle(this.pages[0])
     const query = document.querySelector('#primarySearch')?.checked
       ? pdf
           .getMetadata()
@@ -117,6 +121,7 @@ export class PaperDocument {
       predict(archived(number, rect, optical), this.pages[number - 1], rect))
     this.primary = await query
     this.signal.throwIfAborted()
+    const contextMap = ground(this.pages, this.primary)
     const evidence = primaryEvidence(this.pages, this.primary)
     const focus = figureContextMap(this.pages, evidence, !!query)
     const analyze = enhanced && pageAnalysis(this.pages, context, resolve)
@@ -129,10 +134,10 @@ export class PaperDocument {
         if (!source) continue
         const bitmap = source.getContext('2d').getImageData(0, 0, rec.width, rec.height)
         const components = locatePanels(bitmap)
-        let regions = mergePanels(
-          paperPanels(bitmap, rec.items, components),
-          visionPanels(bitmap, rec.items, !!focus)
-        )
+        let regions = mergePanels(paperPanels(bitmap, rec.items, components), [
+          ...visionPanels(bitmap, rec.items, !!focus || !!contextMap.ids.length),
+          ...chargeSurfaces(bitmap, rec.items)
+        ])
         if (!context.enabled && components.length && rec.items.some((t) => /Fig|图/i.test(t.text)))
           captionPanels(bitmap, regions, components, (rect) =>
             archived(rec.number, rect, { vision: true })
@@ -163,8 +168,11 @@ export class PaperDocument {
         }
         applyPrimary(rec.panels, evidence)
         planFigureViews(rec.panels, focus)
-        indexedPanels(rec, source, this.paper, exact)
-        indexedPanels(rec, source, this.library, true)
+        decide(rec, contextMap)
+        if (reuse) {
+          indexedPanels(rec, source, this.paper, exact)
+          indexedPanels(rec, source, this.library, true)
+        }
         this.onPanels(rec, rec.panels)
       } catch (e) {
         this.signal.throwIfAborted()

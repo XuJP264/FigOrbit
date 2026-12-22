@@ -132,7 +132,11 @@
           </div>
           <label id="primaryMode">
             <input type="checkbox" id="primarySearch" autocomplete="off" />
-            用 DOI 查 RCSB 实验结构，可靠匹配保存在本机
+            用论文 DOI 补查 RCSB 实验结构
+          </label>
+          <label id="reuseMode">
+            <input type="checkbox" id="reuseIndex" autocomplete="off" />
+            使用已有图号索引和本机匹配记录
           </label>
           <label id="aiMode" hidden>
             <input type="checkbox" id="enableAI" checked />
@@ -559,6 +563,10 @@
             <p id="paperCompareInfo" role="status">用三维投影核对候选。仅发送编号到 RCSB。</p>
             <button type="button" id="paperGene" class="outline" hidden>查询 UniProt</button>
             <p id="paperGeneInfo" role="status" hidden></p>
+            <button id="paperMap" class="plain" type="button" disabled>
+              <i data-lucide="download"></i>
+              导出子图坐标与匹配
+            </button>
             <button id="paperManual" class="plain">
               <i data-lucide="scan"></i>
               转到手动选图

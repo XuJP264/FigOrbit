@@ -1,0 +1,60 @@
+{
+  "key": "XH05",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "7CKA",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 875,
+      "ink": 12643,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.274615,
+        0.326721,
+        0.290769,
+        0.14294
+      ]
+    },
+    {
+      "i": 1,
+      "box": 1,
+      "state": "ready",
+      "id": "7CKA",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 350,
+      "ink": 10781,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.570769,
+        0.318553,
+        0.166923,
+        0.151109
+      ]
+    },
+    {
+      "i": 2,
+      "box": 4,
+      "state": "review",
+      "ms": 66,
+      "page": 3,
+      "rect": [
+        0.296154,
+        0.492999,
+        0.207692,
+        0.12252
+      ]
+    }
+  ]
+}

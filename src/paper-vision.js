@@ -168,7 +168,7 @@ export function mergePanels(classic, learned) {
     const hits = out.filter(({ rect: [l, t, a, b] }) => {
       const dx = Math.min(x + w, l + a) - Math.max(x, l)
       const dy = Math.min(y + h, t + b) - Math.max(y, t)
-      return dx > 0 && dy > 0 && dx * dy > 0.12 * Math.min(w * h, a * b)
+      return dx > 0 && dy > 0 && dx * dy > (v.charge ? 0.22 : 0.12) * Math.min(w * h, a * b)
     })
     if (!hits.length) out.push(v)
     else if (hits.length === 1) {
@@ -177,6 +177,7 @@ export function mergePanels(classic, learned) {
       const inside =
         (Math.min(x + w, l + a) - Math.max(x, l)) * (Math.min(y + h, t + b) - Math.max(y, t))
       if (
+        !v.charge &&
         p.supplemental &&
         inside > 0.86 * a * b &&
         w * h > 1.8 * a * b &&
@@ -188,4 +189,77 @@ export function mergePanels(classic, learned) {
     }
   }
   return out
+}
+
+// Recover a shaded red/blue surface whose near-white interior is invisible
+// to the usual chromatic foreground mask. Require the caption cue and
+// connected, irregular textured patches of both hues. Reject legends/bars.
+export function chargeSurfaces({ data, width, height }, items) {
+  if (!/electrostatic|surface potential|charge distribution/i.test(items.map((t) => t.text).join(' ')))
+    return []
+  const cols = Math.ceil(width / cell),
+    rows = Math.ceil(height / cell)
+  const red = new Uint16Array(cols * rows),
+    blue = new Uint16Array(cols * rows)
+  const hit = new Uint8Array(cols * rows)
+  for (let y = 0; y < height; y += 2)
+    for (let x = 0; x < width; x += 2) {
+      const i = 4 * (width * y + x)
+      const r = data[i],
+        g = data[i + 1],
+        b = data[i + 2]
+      if (r + g + b > 690 || Math.abs(r - b) < 34) continue
+      const j = Math.floor(y / cell) * cols + Math.floor(x / cell)
+      if (r > g + 32 && r > b + 34) red[j]++
+      else if (b > g + 21 && b > r + 34) blue[j]++
+    }
+  for (let i = 0; i < hit.length; i++) if (red[i] + blue[i] >= 3) hit[i] = 1
+  const boxes = []
+  for (let i = 0; i < hit.length; i++) {
+    if (!hit[i]) continue
+    const q = [i]
+    hit[i] = 0
+    let l = cols,
+      r = 0,
+      t = rows,
+      b = 0,
+      a = 0,
+      c = 0
+    for (let j = 0; j < q.length; j++) {
+      const k = q[j],
+        x = k % cols,
+        y = Math.floor(k / cols)
+      a += red[k]
+      c += blue[k]
+      l = Math.min(l, x)
+      r = Math.max(r, x)
+      t = Math.min(t, y)
+      b = Math.max(b, y)
+      for (let yy = Math.max(0, y - 1); yy <= Math.min(rows - 1, y + 1); yy++)
+        for (let xx = Math.max(0, x - 1); xx <= Math.min(cols - 1, x + 1); xx++) {
+          const idx = yy * cols + xx
+          if (hit[idx]) {
+            hit[idx] = 0
+            q.push(idx)
+          }
+        }
+    }
+    const w = r - l + 1,
+      h = b - t + 1
+    if (
+      Math.min(w, h) < 11 ||
+      Math.max(w / h, h / w) > 1.75 ||
+      q.length < 0.19 * w * h ||
+      q.length > 0.83 * w * h ||
+      Math.min(a, c) < 0.12 * (a + c)
+    )
+      continue
+    const spread = q.filter((k) => red[k] + blue[k] < 19).length / q.length
+    if (spread < 0.32) continue
+    const x = Math.max(0, (l - 1) * cell),
+      y = Math.max(0, (t - 1) * cell)
+    const rect = [x, y, Math.min(width - x, (w + 2) * cell), Math.min(height - y, (h + 2) * cell)]
+    boxes.push({ rect, style: 'surface', charge: true, vision: true, supplemental: true, score: 0.56 })
+  }
+  return boxes
 }

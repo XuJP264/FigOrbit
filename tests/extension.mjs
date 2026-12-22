@@ -181,6 +181,7 @@ try {
   await reader.close()
   await page.goto(url(article) + '/indexed')
   await activate()
+  await page.getByRole('checkbox', { name: /使用图号索引/ }).check()
   await img.hover()
   const [mapped] = await Promise.all([
     ctx.waitForEvent('page'),
@@ -207,6 +208,7 @@ try {
     await page.goto(url(article) + '/new')
     await activate()
     await page.getByRole('checkbox', { name: /RCSB/ }).check()
+    await page.getByRole('checkbox', { name: /使用图号索引/ }).check()
     await img.hover()
     const [next] = await Promise.all([
       ctx.waitForEvent('page'),

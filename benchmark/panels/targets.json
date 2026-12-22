@@ -1,0 +1,484 @@
+[
+  {
+    "key": "XH01",
+    "doi": "10.1016/j.jbc.2021.101176",
+    "pmcid": "PMC8503633",
+    "title": "Crystal structure of human cysteamine dioxygenase provides a structural rationale for its function as an oxygen sensor.",
+    "journal": "J Biol Chem",
+    "date": "2021-09-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8503633.1/PMC8503633.1.pdf",
+    "sha256": "ae943684ce6825f1085a49061a7df06a49ad81df38812c9583e45fe1330c7a1f",
+    "pages": 10,
+    "entries": [
+      "7REI"
+    ],
+    "targets": [
+      {
+        "page": 4,
+        "figure": "3a",
+        "id": "7REI",
+        "rect": [
+          0.07,
+          0.695382,
+          0.306667,
+          0.177006
+        ],
+        "evidence": "ADO front view, entry in Table 1"
+      },
+      {
+        "page": 4,
+        "figure": "3a",
+        "id": "7REI",
+        "rect": [
+          0.413333,
+          0.723197,
+          0.253333,
+          0.141605
+        ],
+        "evidence": "Reverse view of the same barrel"
+      }
+    ]
+  },
+  {
+    "key": "XH02",
+    "doi": "10.1093/nar/gkab414",
+    "pmcid": "PMC8216464",
+    "title": "Crystal structure and functional properties of the human CCR4-CAF1 deadenylase complex.",
+    "journal": "Nucleic Acids Res",
+    "date": "2021-06-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8216464.1/PMC8216464.1.pdf",
+    "sha256": "dc89c3d61cfb13f899c8ed28f74c43eb49121af82849b29b873d14f22c898269",
+    "pages": 22,
+    "entries": [
+      "7AX1"
+    ],
+    "targets": [
+      {
+        "page": 5,
+        "figure": "1c",
+        "id": "7AX1",
+        "rect": [
+          0.266667,
+          0.154839,
+          0.206667,
+          0.16
+        ],
+        "evidence": "Human assembly in C and primary citation"
+      },
+      {
+        "page": 5,
+        "figure": "1d",
+        "id": "4B8C",
+        "rect": [
+          0.53,
+          0.216774,
+          0.24,
+          0.098065
+        ],
+        "evidence": "Yeast comparison named in D"
+      },
+      {
+        "page": 5,
+        "figure": "1e",
+        "id": "",
+        "rect": [
+          0.266667,
+          0.31742,
+          0.22,
+          0.178065
+        ],
+        "evidence": "E aligns the two complexes in C and D",
+        "overlay": [
+          "7AX1",
+          "4B8C"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "XH03",
+    "doi": "10.1107/s2053230x2100203x",
+    "pmcid": "PMC7938638",
+    "title": "Crystal structure of human CRM1, covalently modified by 2-mercaptoethanol on Cys528, in complex with RanGTP.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2021-03-03",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7938638.1/PMC7938638.1.pdf",
+    "sha256": "16cd753b2f2de35a8b1503a1dd48b6fee8a23433994c498a994f0deaf6d12464",
+    "pages": 9,
+    "entries": [
+      "7B51"
+    ],
+    "scope": "Skip isolated residue density and spectra in Figs 1–2. The aligned helices in Fig 3 are larger than residue close-ups.",
+    "targets": [
+      {
+        "page": 7,
+        "figure": "3a",
+        "id": "7B51",
+        "rect": [
+          0.25,
+          0.094738,
+          0.46,
+          0.227882
+        ],
+        "evidence": "CRM1 complex, Table 1"
+      },
+      {
+        "page": 7,
+        "figure": "3b",
+        "id": "",
+        "rect": [
+          0.143333,
+          0.389192,
+          0.206667,
+          0.230443
+        ],
+        "evidence": "Cleft helices compared with the unliganded reference in B",
+        "overlay": [
+          "7B51",
+          "3M1I"
+        ]
+      },
+      {
+        "page": 7,
+        "figure": "3c",
+        "id": "",
+        "rect": [
+          0.396667,
+          0.389192,
+          0.2,
+          0.230443
+        ],
+        "evidence": "Same helices compared with LMB reference in C",
+        "overlay": [
+          "7B51",
+          "6TVO"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "XH04",
+    "doi": "10.1038/s42003-021-01683-4",
+    "pmcid": "PMC7864929",
+    "title": "Crystal structure of the human PRPK-TPRKB complex.",
+    "journal": "Commun Biol",
+    "date": "2021-02-05",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7864929.1/PMC7864929.1.pdf",
+    "sha256": "c866551fc1935cad7c2258680e6336b76710fe7387b5aeb696a059e30bc127f1",
+    "pages": 11,
+    "entries": [
+      "6WQX"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1",
+        "id": "6WQX",
+        "rect": [
+          0.176667,
+          0.641667,
+          0.273333,
+          0.268841
+        ],
+        "evidence": "PRPK and TPRKB assembly, primary citation"
+      },
+      {
+        "page": 2,
+        "figure": "1",
+        "id": "6WQX",
+        "rect": [
+          0.513333,
+          0.641667,
+          0.303333,
+          0.268841
+        ],
+        "evidence": "Same assembly after rotation"
+      }
+    ]
+  },
+  {
+    "key": "XH05",
+    "doi": "10.1074/jbc.ra120.016271",
+    "pmcid": "PMC7948506",
+    "title": "Crystal structure of higher plant heme oxygenase-1 and its mechanism of interaction with ferredoxin.",
+    "journal": "J Biol Chem",
+    "date": "2020-12-24",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7948506.1/PMC7948506.1.pdf",
+    "sha256": "d7d498dd5eedf1c9503317ebb275e28e1128f1475dcf8414b3eef701db7dd694",
+    "pages": 14,
+    "entries": [
+      "7CKA",
+      "9A8X"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "7CKA",
+        "rect": [
+          0.283333,
+          0.333783,
+          0.236667,
+          0.146662
+        ],
+        "evidence": "Plant enzyme, original data availability accession"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "7CKA",
+        "rect": [
+          0.573333,
+          0.323669,
+          0.166667,
+          0.141605
+        ],
+        "evidence": "Second orientation of plant enzyme"
+      },
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "1IW0",
+        "rect": [
+          0.296667,
+          0.493089,
+          0.206667,
+          0.123904
+        ],
+        "evidence": "C names the cyan HmuO comparison entry"
+      }
+    ]
+  },
+  {
+    "key": "YH01",
+    "doi": "10.1126/sciadv.abn3727",
+    "pmcid": "PMC8993109",
+    "title": "Cryo-EM structures of the human surfactant lipid transporter ABCA3.",
+    "journal": "Sci Adv",
+    "date": "2022-04-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8993109.1/PMC8993109.1.pdf",
+    "sha256": "cf2367ffb244580783627bc606d9e670c578c68079a58fe3e190d4883049017f",
+    "pages": 12,
+    "entries": [
+      "7W01",
+      "7W02"
+    ],
+    "targets": [
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "7W01",
+        "rect": [
+          0.24,
+          0.089048,
+          0.146667,
+          0.233095
+        ],
+        "evidence": "ABCA3 without nucleotide per data availability"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "7W01",
+        "rect": [
+          0.436667,
+          0.089048,
+          0.143333,
+          0.233095
+        ],
+        "evidence": "Reverse view of same state"
+      },
+      {
+        "page": 4,
+        "figure": "2b",
+        "id": "7W01",
+        "rect": [
+          0.643333,
+          0.08119,
+          0.15,
+          0.240952
+        ],
+        "evidence": "Two halves of that one model superposed"
+      }
+    ]
+  },
+  {
+    "key": "YH02",
+    "doi": "10.1016/j.xplc.2022.100310",
+    "pmcid": "PMC9251434",
+    "title": "Cryo-EM structure of the plant 26S proteasome.",
+    "journal": "Plant Commun",
+    "date": "2022-03-11",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9251434.1/PMC9251434.1.pdf",
+    "sha256": "7aecc118330d4ecea6b18a242a24bcfee463cd741073be1b6f04c74dfc57cdcd",
+    "pages": 11,
+    "entries": [
+      "7QVE"
+    ],
+    "scope": "B is a density map, E a local tail detail. F does not uniquely specify which human coordinate model was plotted.",
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "7QVE",
+        "rect": [
+          0.636667,
+          0.0964,
+          0.25,
+          0.297017
+        ],
+        "evidence": "Spinach atomic model, primary citation"
+      }
+    ]
+  },
+  {
+    "key": "YH03",
+    "doi": "10.1038/s41421-022-00379-1",
+    "pmcid": "PMC8861141",
+    "title": "Cryo-EM structures of human p97 double hexamer capture potentiated ATPase-competent state.",
+    "journal": "Cell Discov",
+    "date": "2022-02-22",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8861141.1/PMC8861141.1.pdf",
+    "sha256": "5f24260c04bcf01fcf0163f0f8824b0031c518d7255de67dd9de4c921f0121a7",
+    "pages": 13,
+    "entries": [
+      "7VCS",
+      "7VCT",
+      "7VCU",
+      "7VCV",
+      "7VCX"
+    ],
+    "scope": "C through E show reconstructions, F and G show atomic ribbons.",
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1f",
+        "id": "7VCU",
+        "rect": [
+          0.68,
+          0.343728,
+          0.186667,
+          0.158065
+        ],
+        "evidence": "p97 double hexamer I per conformer definitions"
+      },
+      {
+        "page": 3,
+        "figure": "1g",
+        "id": "7VCS",
+        "rect": [
+          0.68,
+          0.514337,
+          0.186667,
+          0.173118
+        ],
+        "evidence": "p97 double hexamer II per conformer definitions"
+      }
+    ]
+  },
+  {
+    "key": "YH04",
+    "doi": "10.1016/j.jbc.2022.101694",
+    "pmcid": "PMC8913295",
+    "title": "Cryo-EM structure of hexameric yeast Lon protease (PIM1) highlights the importance of conserved structural elements.",
+    "journal": "J Biol Chem",
+    "date": "2022-02-07",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8913295.1/PMC8913295.1.pdf",
+    "sha256": "e94c74a71b1c05fa01a69fdf77c457342486a836a097680f103884766b358933",
+    "pages": 8,
+    "entries": [
+      "7SXO"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1a",
+        "id": "7SXO",
+        "rect": [
+          0.19,
+          0.629637,
+          0.14,
+          0.096089
+        ],
+        "evidence": "ATPase ring, substrate-translocating assembly"
+      },
+      {
+        "page": 2,
+        "figure": "1a",
+        "id": "7SXO",
+        "rect": [
+          0.376667,
+          0.637223,
+          0.233333,
+          0.134019
+        ],
+        "evidence": "Full substrate-translocating assembly"
+      },
+      {
+        "page": 2,
+        "figure": "1a",
+        "id": "7SXO",
+        "rect": [
+          0.19,
+          0.761127,
+          0.14,
+          0.085974
+        ],
+        "evidence": "Protease domain of same assembly"
+      }
+    ]
+  },
+  {
+    "key": "YH05",
+    "doi": "10.1038/s41467-022-28399-1",
+    "pmcid": "PMC8821558",
+    "title": "Cryo-EM structures of human bradykinin receptor-Gq proteins complexes.",
+    "journal": "Nat Commun",
+    "date": "2022-02-07",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8821558.1/PMC8821558.1.pdf",
+    "sha256": "5ca172c1e0ba6ebcc3aed99066a377f0a32b4911b3c694db6f120fdac1244fd0",
+    "pages": 10,
+    "entries": [
+      "7F6H",
+      "7F6I"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1a",
+        "id": "7F6H",
+        "rect": [
+          0.163333,
+          0.623914,
+          0.146667,
+          0.13442
+        ],
+        "evidence": "Bradykinin-bound complex from deposition list"
+      },
+      {
+        "page": 2,
+        "figure": "1a",
+        "id": "7F6H",
+        "rect": [
+          0.326667,
+          0.634059,
+          0.146667,
+          0.078623
+        ],
+        "evidence": "Same bradykinin complex from above"
+      },
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "7F6I",
+        "rect": [
+          0.163333,
+          0.773551,
+          0.146667,
+          0.13442
+        ],
+        "evidence": "Kallidin complex from deposition list"
+      }
+    ]
+  }
+]

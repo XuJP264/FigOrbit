@@ -1,0 +1,76 @@
+{
+  "key": "XH03",
+  "browser": "161.0.8219.4",
+  "networkRequests": 7,
+  "views": [
+    {
+      "i": 0,
+      "box": 5,
+      "state": "ready",
+      "id": "3M1I",
+      "layers": [
+        "6TVO",
+        "3NBY"
+      ],
+      "origin": "pdb",
+      "ms": 2070,
+      "ink": 71023,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 7,
+      "rect": [
+        0.247692,
+        0.082693,
+        0.468462,
+        0.260484
+      ]
+    },
+    {
+      "i": 1,
+      "box": 6,
+      "state": "ready",
+      "id": "3M1I",
+      "layers": [
+        "6TVO",
+        "3NBY"
+      ],
+      "origin": "pdb",
+      "ms": 2317,
+      "ink": 43668,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 7,
+      "rect": [
+        0.14,
+        0.384525,
+        0.21,
+        0.24808
+      ]
+    },
+    {
+      "i": 2,
+      "box": 8,
+      "state": "ready",
+      "id": "3M1I",
+      "layers": [
+        "6TVO",
+        "3NBY"
+      ],
+      "origin": "pdb",
+      "ms": 1404,
+      "ink": 43342,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 7,
+      "rect": [
+        0.426923,
+        0.392794,
+        0.176923,
+        0.24808
+      ]
+    }
+  ]
+}

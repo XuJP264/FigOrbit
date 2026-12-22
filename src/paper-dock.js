@@ -186,6 +186,7 @@ export function paperDock({ getDocument, changed, remove }) {
     work = new AbortController()
     const { signal } = work
     const target = panel
+    delete target.opened
     let id = target.id
     result = null
     displayed = null
@@ -295,6 +296,7 @@ export function paperDock({ getDocument, changed, remove }) {
         help.textContent = target.local ? '本机自动匹配' : '已存本机'
         help.title = '自动匹配，可在结构图索引中导出或清除。'
       }
+      target.opened=[id,...result.layers.slice(1).map(x=>x.id)]
       dock.dataset.state = 'ready'
       controls(true)
       viewport.focus({ preventScroll: true })

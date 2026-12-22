@@ -1,0 +1,52 @@
+{
+  "key": "XP14",
+  "browser": "161.0.8219.4",
+  "networkRequests": 5,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "7ZC3",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 480,
+      "ink": 21772,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 4,
+      "rect": [
+        0.274615,
+        0.582382,
+        0.479231,
+        0.194127
+      ]
+    },
+    {
+      "i": 1,
+      "box": 4,
+      "state": "ready",
+      "id": "7ZC3",
+      "layers": [
+        "1FEE",
+        "1FE0",
+        "1FE4",
+        "4QOT"
+      ],
+      "origin": "pdb",
+      "ms": 1086,
+      "ink": 23221,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 6,
+      "rect": [
+        0.280769,
+        0.464927,
+        0.423077,
+        0.16857
+      ]
+    }
+  ]
+}

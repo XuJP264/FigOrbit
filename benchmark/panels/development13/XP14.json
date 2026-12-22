@@ -1,0 +1,40 @@
+{
+  "key": "XP14",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "7ZC3",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 454,
+      "ink": 21772,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 4,
+      "rect": [
+        0.274615,
+        0.582382,
+        0.479231,
+        0.194127
+      ]
+    },
+    {
+      "i": 1,
+      "box": 4,
+      "state": "review",
+      "ms": 62,
+      "page": 6,
+      "rect": [
+        0.280769,
+        0.464927,
+        0.423077,
+        0.16857
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-const colors = ['#296ec6', '#d06012', '#008365']
+import { polymers, superpose } from './studio-analysis.js'
+const colors = ['#296ec6', '#d06012', '#008365', '#9a4587', '#85731f']
 
 // Select a homologous pair by peptide overlap, then let NGL align the full
 // sequences and least-squares fit matched alpha carbons in model zero.
@@ -38,6 +39,37 @@ export function chainPair(a, b) {
     }
   return best
 }
+// If short peptide overlap is inconclusive, use a bounded whole-chain
+// alignment. Only allow the fallback for an explicit paper comparison.
+function alignedChains(model, other) {
+  const representatives = (m) => {
+    const seen = new Set()
+    return polymers(m.structure)
+      .filter((c) => {
+        if (c.kind !== 'protein' || c.res.length < 60 || c.res.length > 1800 || !/^\w{1,4}$/.test(c.id))
+          return false
+        const key = c.res.map((r) => r.letter).join('')
+        if (seen.has(key)) return false
+        seen.add(key)
+        return true
+      })
+      .sort((a, b) => b.res.length - a.res.length)
+      .slice(0, 3)
+  }
+  const ref = representatives(model),
+    mobile = representatives(other)
+  let best
+  for (const a of ref)
+    for (const b of mobile) {
+      if (Math.min(a.res.length, b.res.length) < 0.55 * Math.max(a.res.length, b.res.length)) continue
+      const fit = superpose(a, b, NGL)
+      const n = fit.pairs.length
+      if (n < 60 || n < 0.6 * Math.max(...fit.lengths) || fit.identity < 0.28 || fit.rmsd > 15) continue
+      const score = n * fit.identity
+      if (!best || score > best.score) best = { a: a.id, b: b.id, score, matrix: fit.matrix }
+    }
+  return best
+}
 export async function overlayModels(view, ids, extras, signal, loadStructure) {
   const failed = []
   const primary = chains(view.model)
@@ -46,10 +78,13 @@ export async function overlayModels(view, ids, extras, signal, loadStructure) {
     try {
       other = await loadStructure(id, signal)
       signal.throwIfAborted()
-      const [a, b] = chainPair(primary, chains(other)) || []
+      const selected = chainPair(primary, chains(other))
+      const fit = !selected && alignedChains(view.model, other)
+      const [a, b] = selected || [fit?.a, fit?.b]
       if (!a) throw Error('chains')
       comp = view.stage.addComponentFromObject(other.structure)
-      comp.superpose(view.component, true, ':' + b + ' and /0', ':' + a + ' and /0')
+      if (fit) comp.setTransform(fit.matrix)
+      else comp.superpose(view.component, true, ':' + b + ' and /0', ':' + a + ' and /0')
       if (!other.structure.center.toArray().every(Number.isFinite)) throw Error('coordinates')
       const color = colors[extras.length + 1]
       const repr = comp.addRepresentation('cartoon', {

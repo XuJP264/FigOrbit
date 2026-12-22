@@ -1,0 +1,47 @@
+{
+  "key": "XH04",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "6WQX",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1513,
+      "ink": 20964,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 2,
+      "rect": [
+        0.177692,
+        0.634874,
+        0.274615,
+        0.274429
+      ]
+    },
+    {
+      "i": 1,
+      "box": 1,
+      "state": "ready",
+      "id": "6WQX",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1551,
+      "ink": 19386,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 2,
+      "rect": [
+        0.511538,
+        0.634874,
+        0.296154,
+        0.270334
+      ]
+    }
+  ]
+}

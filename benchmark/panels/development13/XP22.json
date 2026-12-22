@@ -1,0 +1,73 @@
+{
+  "key": "XP22",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "7EZG",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 910,
+      "ink": 8992,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.161538,
+        0.077823,
+        0.204615,
+        0.143359
+      ]
+    },
+    {
+      "i": 1,
+      "box": 5,
+      "state": "review",
+      "ms": 50,
+      "page": 3,
+      "rect": [
+        0.35,
+        0.061439,
+        0.246154,
+        0.16969
+      ]
+    },
+    {
+      "i": 2,
+      "box": 6,
+      "state": "review",
+      "ms": 103,
+      "page": 4,
+      "rect": [
+        0.188462,
+        0.061439,
+        0.269231,
+        0.181393
+      ]
+    },
+    {
+      "i": 3,
+      "box": 9,
+      "state": "ready",
+      "id": "7EZG",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 431,
+      "ink": 29739,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 5,
+      "rect": [
+        0.183077,
+        0.057343,
+        0.312308,
+        0.323581
+      ]
+    }
+  ]
+}

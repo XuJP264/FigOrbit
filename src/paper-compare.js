@@ -7,7 +7,7 @@ import { candidateIds, rankCandidates } from './paper-rank.js'
 export async function comparePanels(panels, signal, progress, refresh, shared) {
   const cache = new Map()
   const jobs = panels
-    .filter((p) => !p.manual && !p.corrected && candidateIds(p.match).length)
+    .filter((p) => !p.manual && !p.corrected && !p.inference && candidateIds(p.match).length)
     .sort((a, b) => Number(!!a.id) - Number(!!b.id) || Number(a.match.blocked) - Number(b.match.blocked))
   async function coordinates(id) {
     if (shared?.has(id)) return shared.get(id)

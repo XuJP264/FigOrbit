@@ -1,0 +1,47 @@
+{
+  "key": "XH01",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 2,
+      "state": "ready",
+      "id": "7REI",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 883,
+      "ink": 11619,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 4,
+      "rect": [
+        0.064615,
+        0.686114,
+        0.328462,
+        0.200117
+      ]
+    },
+    {
+      "i": 1,
+      "box": 3,
+      "state": "ready",
+      "id": "7REI",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 359,
+      "ink": 8176,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 4,
+      "rect": [
+        0.403846,
+        0.726371,
+        0.261538,
+        0.140023
+      ]
+    }
+  ]
+}

@@ -462,7 +462,8 @@ export function setupImport(onMatch, practice, pause) {
         await read(upload)
         if (file === upload && !$('#editor').hidden) {
           const web =
-            webFigure(canvas, event.data) || (await resolveWeb(canvas, panels, event.data, event.origin))
+            (event.data.reuse && webFigure(canvas, event.data)) ||
+            (await resolveWeb(canvas, panels, event.data, event.origin))
           if (file !== upload || !dialog.open) return
           if (web) {
             const copy = document.createElement('canvas')

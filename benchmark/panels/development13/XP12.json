@@ -1,0 +1,73 @@
+{
+  "key": "XP12",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "8GVZ",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 944,
+      "ink": 10247,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 5,
+      "rect": [
+        0.274615,
+        0.468189,
+        0.183077,
+        0.125612
+      ]
+    },
+    {
+      "i": 1,
+      "box": 1,
+      "state": "ready",
+      "id": "8GVZ",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 826,
+      "ink": 10210,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 5,
+      "rect": [
+        0.452308,
+        0.468189,
+        0.177692,
+        0.125612
+      ]
+    },
+    {
+      "i": 2,
+      "box": 2,
+      "state": "review",
+      "ms": 62,
+      "page": 5,
+      "rect": [
+        0.63,
+        0.468189,
+        0.177692,
+        0.125612
+      ]
+    },
+    {
+      "i": 3,
+      "box": 3,
+      "state": "review",
+      "ms": 38,
+      "page": 5,
+      "rect": [
+        0.306923,
+        0.586188,
+        0.231538,
+        0.159869
+      ]
+    }
+  ]
+}

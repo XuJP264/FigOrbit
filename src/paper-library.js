@@ -121,6 +121,7 @@ export function rememberPanel(sha, p, id, result) {
   if (
     !sha ||
     !f ||
+    p.inference ||
     p.atlas ||
     p.ai ||
     p.manual ||
