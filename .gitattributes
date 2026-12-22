@@ -1,3 +1,4 @@
 /index.html -text
 *.mp4 binary
 *.zip binary
+/studio/* -text
