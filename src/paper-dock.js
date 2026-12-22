@@ -1,3 +1,4 @@
+import { rememberPanel } from './paper-library.js'
 import { withQuote } from './i18n.js'
 import { $, crop } from './util.js'
 import { drawRanking, clickSuggestion } from './paper-compare.js'
@@ -190,6 +191,9 @@ export function paperDock({ getDocument, changed, remove }) {
     displayed = null
     dock.dataset.origin = ''
     dock.dataset.state = 'loading'
+    dock.dataset.saved = ''
+    dock.dataset.fit = ''
+    dock.dataset.compared = ''
     dock.dataset.preview = 'false'
     dock.dataset.displayed = ''
     notice.hidden = true
@@ -221,8 +225,14 @@ export function paperDock({ getDocument, changed, remove }) {
         notice.hidden = false
         return
       }
-      const preview = !target.id
-      displayed = preview ? proposed : target.corrected ? { id, source: '手动指定' } : target.match
+      const preview = !target.id || !!target.local
+      displayed = target.local
+        ? target.match
+        : preview
+          ? proposed
+          : target.corrected
+            ? { id, source: '手动指定' }
+            : target.match
       dock.dataset.preview = String(preview)
       dock.dataset.displayed = id
       dock.dataset.origin = predicted(id) ? 'af' : 'pdb'
@@ -275,6 +285,16 @@ export function paperDock({ getDocument, changed, remove }) {
       $('#paperStyle').value = result.style
       help.textContent = !result.aligned ? '默认方向' : result.warning ? '视角需核对' : '拖动旋转'
       help.title = result.warning || '按住左键旋转，滚轮缩放。自动取色 ' + result.colors + ' 组。'
+      dock.dataset.fit = String(result.visualFit)
+      dock.dataset.compared = String(
+        target.match.comparison?.ranked.filter((r) => Number.isFinite(r.silhouette)).length || 0
+      )
+      target.saved = rememberPanel(getDocument().sha, target, id, result)
+      dock.dataset.saved = String(target.saved)
+      if (target.saved || target.local) {
+        help.textContent = target.local ? '本机自动匹配' : '已存本机'
+        help.title = '自动匹配，可在结构图索引中导出或清除。'
+      }
       dock.dataset.state = 'ready'
       controls(true)
       viewport.focus({ preventScroll: true })

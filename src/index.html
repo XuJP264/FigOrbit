@@ -74,6 +74,12 @@
         />
         <span id="atlasCount" aria-live="polite"></span>
       </div>
+      <div id="localTools" hidden>
+        <b>本机自动匹配</b>
+        <span id="localCount"></span>
+        <button id="localExport" class="plain">导出 JSON</button>
+        <button id="localClear" class="plain">清除本机记录</button>
+      </div>
       <section id="atlasList"></section>
       <div class="atlas-actions">
         <button class="primary" id="atlasUpload">打开 PDF</button>
@@ -108,6 +114,10 @@
               下载浏览器插件
             </a>
           </div>
+          <label id="primaryMode">
+            <input type="checkbox" id="primarySearch" autocomplete="off" />
+            用 DOI 查 RCSB 实验结构，可靠匹配保存在本机
+          </label>
           <label id="aiMode" hidden>
             <input type="checkbox" id="enableAI" checked />
             本机 AI 读图 · 仅发送结构编号查询数据库
@@ -517,6 +527,7 @@
               <span>点图中 3D 框，拖动旋转</span>
             </div>
             <p id="paperHint">正在读取页面与图注…</p>
+            <div id="primaryInfo" hidden role="status"></div>
             <div id="paperFilters" hidden>
               <button data-filter="all" aria-pressed="true">全部</button>
               <button data-filter="linked" aria-pressed="false">已匹配</button>

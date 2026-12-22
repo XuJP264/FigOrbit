@@ -49,7 +49,7 @@ function splitLine(lines, span) {
   }
   return cut
 }
-function cluster(tiles, cols, width, height, output, depth = 0) {
+function cluster(tiles, cols, width, height, output, fine, depth = 0) {
   let l = Infinity,
     r = 0,
     t = Infinity,
@@ -73,7 +73,12 @@ function cluster(tiles, cols, width, height, output, depth = 0) {
     h = b - t + 1,
     area = w * h,
     short = Math.min(width, height) / cell
-  if (Math.min(w, h) < short * 0.074 || area < short * short * 0.009 || n < 26) return
+  if (
+    Math.min(w, h) < short * (fine ? 0.06 : 0.074) ||
+    area < short * short * (fine ? 0.006 : 0.009) ||
+    n < (fine ? 21 : 26)
+  )
+    return
   if (depth < 3 && Math.max(w, h) > 1.26 * Math.min(w, h)) {
     const vertical = h > w
     const counts = new Float32Array(vertical ? h : w)
@@ -82,7 +87,7 @@ function cluster(tiles, cols, width, height, output, depth = 0) {
     if (cut) {
       const halves = [[], []]
       for (const q of tiles) halves[+((vertical ? q.y - t : q.x - l) >= cut)].push(q)
-      for (const half of halves) cluster(half, cols, width, height, output, depth + 1)
+      for (const half of halves) cluster(half, cols, width, height, output, fine, depth + 1)
       return
     }
   }
@@ -106,7 +111,7 @@ function cluster(tiles, cols, width, height, output, depth = 0) {
     supplemental: true
   })
 }
-export function visionPanels(image, items = []) {
+export function visionPanels(image, items = [], fine = false) {
   const { width, height } = image
   const { features, rows, cols, a, channels } = textureMap(image)
   const mask = new Float32Array(cols * rows),
@@ -149,7 +154,7 @@ export function visionPanels(image, items = []) {
         for (let c = Math.max(0, x - 1); c <= Math.min(cols - 1, x + 1); c++)
           if (mask[r * cols + c] > 0) stack.push(r * cols + c)
     }
-    if (group.length >= 26) cluster(group, cols, width, height, proposals)
+    if (group.length >= (fine ? 21 : 26)) cluster(group, cols, width, height, proposals, fine)
   }
   return proposals.sort((a, b) => b.score - a.score)
 }

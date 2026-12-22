@@ -2,6 +2,7 @@ import { withQuote } from './i18n.js'
 import { $, $$, toast } from './util.js'
 import { isPdf } from './pdf.js'
 import { localAI } from './paper-ai.js'
+import { forgetPanel } from './paper-library.js'
 import { PaperDocument } from './paper-document.js'
 import { predicted, originLabel, lookupGene, metadata } from './alphafold.js'
 import { comparePanels } from './paper-compare.js'
@@ -17,6 +18,40 @@ function element(type, cls = '', text = '') {
 }
 
 export function setupPaperReader({ pause, manual, available }) {
+  $('#primaryMode').hidden = window.parent !== window
+  const paperEntries = $('#primaryInfo')
+  function primaryStatus(record) {
+    paperEntries.hidden = !record
+    paperEntries.replaceChildren()
+    if (!record) return
+    const message = {
+      found: 'RCSB · 本文关联的实验结构',
+      none: 'RCSB 未找到关联记录',
+      unknown: '未读到唯一的论文 DOI',
+      unavailable: 'RCSB 暂不可用，已使用本机识别',
+      many: '关联结构过多，已使用本机识别'
+    }
+    paperEntries.textContent = message[record.state]
+    if (record.doi) {
+      const line = element('div', '')
+      const doi = element('a', '', record.doi)
+      doi.href = 'https://doi.org/' + record.doi
+      doi.target = '_blank'
+      doi.rel = 'noopener noreferrer'
+      doi.translate = false
+      line.append(doi)
+      paperEntries.append(line)
+    }
+    for (const id of record.ids) {
+      const link = element('a', '', id)
+      link.href = 'https://www.rcsb.org/structure/' + id
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.translate = false
+      link.dataset.entry = id
+      paperEntries.append(link)
+    }
+  }
   $('#aiMode').hidden = !localAI()
   const reader = $('#paper'),
     scroll = $('#paperScroll'),
@@ -42,6 +77,8 @@ export function setupPaperReader({ pause, manual, available }) {
   const dock = paperDock({
     getDocument: () => doc,
     changed: (p) => {
+      if (p.local || p.saved) forgetPanel(doc.sha, p)
+      p.local = p.saved = false
       p.corrected = true
       label(p)
       filter = 'all'
@@ -192,6 +229,8 @@ export function setupPaperReader({ pause, manual, available }) {
     if (p.supplemental) button.dataset.supplemental = 'true'
     button.classList.toggle('uncertain', !!suggested)
     button.classList.toggle('unavailable', !id && !suggested)
+    if (p.local) button.dataset.local = 'true'
+    else delete button.dataset.local
     if (p.atlas) button.dataset.doi = p.atlas
     button.dataset.proposal = p.suggestion?.id || ''
     button.dataset.ai = String(!!p.ai)
@@ -438,6 +477,7 @@ export function setupPaperReader({ pause, manual, available }) {
         ' 再查将向 UniProt 发送基因 / 物种编号 ' + pending.join('、') + '，再向 AlphaFold DB 查询编号。'
   }
   function clear() {
+    primaryStatus(null)
     reader.dataset.indexed = '0'
     reader.dataset.doi = ''
     geneButton.hidden = geneInfo.hidden = true
@@ -517,6 +557,7 @@ export function setupPaperReader({ pause, manual, available }) {
         $('#paperManual').disabled = true
       } else await current.open(f)
       if (current !== doc) return
+      primaryStatus(current.primary)
       $('#paperMark').disabled = !!web
       compare.disabled = !panels.some((p) => p.match.choices.length)
       const names = [...queries().keys()]

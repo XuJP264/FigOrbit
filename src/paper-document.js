@@ -1,4 +1,7 @@
-import { identifyPDF, coverArticle, indexedPanels, webPanels } from './atlas.js'
+import { primaryDOI, searchPrimary, primaryEvidence, applyPrimary } from './paper-primary.js'
+import { figureContextMap, planFigureViews } from './paper-focus.js'
+import { localPaper } from './paper-library.js'
+import { pdfDigest, findByHash, coverArticle, indexedPanels, webPanels } from './atlas.js'
 import { pageAnalysis, localAI } from './paper-ai.js'
 import { planPage } from './paper-caption.js'
 import { loadPdfJS, pageInfo, pdfOptions } from './pdf.js'
@@ -67,7 +70,9 @@ export class PaperDocument {
   async open(file) {
     const [lib, bytes] = await Promise.all([loadPdfJS(), file.arrayBuffer()])
     this.signal.throwIfAborted()
-    this.paper = await identifyPDF(bytes)
+    this.sha = await pdfDigest(bytes)
+    this.paper = findByHash(this.sha)
+    this.library = localPaper(this.sha)
     this.signal.throwIfAborted()
     const exact = !!this.paper
     this.lib = lib
@@ -97,11 +102,18 @@ export class PaperDocument {
     }
     this.signal.throwIfAborted()
     this.paper ??= coverArticle(this.pages[0])
+    const query = document.querySelector('#primarySearch')?.checked
+      ? searchPrimary(primaryDOI(this.pages[0]), this.signal)
+      : null
     const archived = paperIndex(this.pages),
       predict = predictionIndex(this.pages),
       context = contextIndex(this.pages)
     const resolve = (this.resolve = (number, rect, optical) =>
       predict(archived(number, rect, optical), this.pages[number - 1], rect))
+    this.primary = await query
+    this.signal.throwIfAborted()
+    const evidence = primaryEvidence(this.pages, this.primary)
+    const focus = figureContextMap(this.pages, evidence)
     const analyze = enhanced && pageAnalysis(this.pages, context, resolve)
     for (const rec of this.pages) {
       this.signal.throwIfAborted()
@@ -114,7 +126,7 @@ export class PaperDocument {
         const components = locatePanels(bitmap)
         let regions = mergePanels(
           paperPanels(bitmap, rec.items, components),
-          visionPanels(bitmap, rec.items)
+          visionPanels(bitmap, rec.items, !!focus)
         )
         if (!context.enabled && components.length && rec.items.some((t) => /Fig|图/i.test(t.text)))
           captionPanels(bitmap, regions, components, (rect) =>
@@ -144,7 +156,10 @@ export class PaperDocument {
             rec.ai = 'error'
           }
         }
+        applyPrimary(rec.panels, evidence)
+        planFigureViews(rec.panels, focus)
         indexedPanels(rec, source, this.paper, exact)
+        indexedPanels(rec, source, this.library, true)
         this.onPanels(rec, rec.panels)
       } catch (e) {
         this.signal.throwIfAborted()

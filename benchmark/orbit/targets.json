@@ -1,0 +1,1015 @@
+[
+  {
+    "key": "XP01",
+    "doi": "10.1111/febs.70316",
+    "pmcid": "PMC12958103",
+    "title": "Crystal structure of plant γ-glutamyl peptidase 1: implications for sulfur metabolism and secondary metabolite biosynthesis.",
+    "journal": "FEBS J",
+    "date": "2025-11-02",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12958103.1/PMC12958103.1.pdf",
+    "sha256": "ae756e87551140984600ddc0946c3434b8b5a3f3689a489add70a88aabdbb6ef",
+    "pages": 15,
+    "entries": [
+      "9K7I",
+      "9K7J",
+      "9K7K",
+      "9K7L"
+    ],
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2",
+        "id": "9K7J",
+        "rect": [
+          0.11,
+          0.086232,
+          0.393333,
+          0.355073
+        ],
+        "evidence": "Ligand-free GGP1 in Fig2 and Table1"
+      },
+      {
+        "page": 7,
+        "figure": "4a",
+        "id": "",
+        "rect": [
+          0.113333,
+          0.096377,
+          0.2,
+          0.142029
+        ],
+        "evidence": "Cyan GGP1 ligand state unspecified"
+      },
+      {
+        "page": 7,
+        "figure": "4a",
+        "id": "7D54",
+        "rect": [
+          0.33,
+          0.086232,
+          0.196667,
+          0.147102
+        ],
+        "evidence": "Green MsGATase in comparison table and Fig4B"
+      },
+      {
+        "page": 7,
+        "figure": "4a",
+        "id": "1QDL",
+        "rect": [
+          0.54,
+          0.103986,
+          0.166667,
+          0.131884
+        ],
+        "evidence": "Yellow SsTrpG subunit in homology table"
+      }
+    ]
+  },
+  {
+    "key": "XP02",
+    "doi": "10.1002/prot.70023",
+    "pmcid": "PMC12359130",
+    "title": "The Crystal Structure of Human Transport and Golgi Organization 2 Homolog (TANGO2) Protein Reveals an αββα-Fold Arrangement.",
+    "journal": "Proteins",
+    "date": "2025-07-28",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12359130.2/PMC12359130.2.pdf",
+    "sha256": "f0cbea461bdf8cc2498fa1ccd105a4a9a00356d91ffeaf9daf8829fd0add2223",
+    "pages": 14,
+    "entries": [
+      "9BWA",
+      "9N1S"
+    ],
+    "targets": [
+      {
+        "page": 4,
+        "figure": "1a",
+        "id": "9BWA",
+        "rect": [
+          0.073333,
+          0.045652,
+          0.44,
+          0.210507
+        ],
+        "evidence": "Orthorhombic asymmetric unit dimer form1"
+      },
+      {
+        "page": 6,
+        "figure": "2a",
+        "id": "9BWA",
+        "rect": [
+          0.203333,
+          0.043116,
+          0.273333,
+          0.218116
+        ],
+        "evidence": "TANGO2 form1 name in deposition statement"
+      },
+      {
+        "page": 6,
+        "figure": "2b",
+        "id": "9BWA",
+        "rect": [
+          0.473333,
+          0.045652,
+          0.326667,
+          0.205435
+        ],
+        "evidence": "Same form1 side view"
+      },
+      {
+        "page": 7,
+        "figure": "3a",
+        "id": "9BWA",
+        "rect": [
+          0.203333,
+          0.04058,
+          0.273333,
+          0.213044
+        ],
+        "evidence": "TANGO2 form1 cavity with whole fold"
+      }
+    ]
+  },
+  {
+    "key": "XP04",
+    "doi": "10.1016/j.jbc.2025.110277",
+    "pmcid": "PMC12212138",
+    "title": "Crystal structure and mutagenesis of a nucleic acid-binding BRCT domain in human PARP4.",
+    "journal": "J Biol Chem",
+    "date": "2025-05-22",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12212138.1/PMC12212138.1.pdf",
+    "sha256": "01af1e3f18ad711891c1700b37a093f8586a2346e5249305c337512622e87c54",
+    "pages": 15,
+    "entries": [
+      "9DEV",
+      "9DFO",
+      "9DFP",
+      "9DFQ",
+      "9DFR"
+    ],
+    "targets": [
+      {
+        "page": 8,
+        "figure": "4a",
+        "id": "9DEV",
+        "rect": [
+          0.166667,
+          0.091032,
+          0.3,
+          0.194707
+        ],
+        "evidence": "Explicit WT BRCT ID"
+      },
+      {
+        "page": 8,
+        "figure": "4c",
+        "id": "",
+        "overlay": [
+          "9DEV",
+          "7SCY"
+        ],
+        "rect": [
+          0.163333,
+          0.305968,
+          0.31,
+          0.182064
+        ],
+        "evidence": "PARP4 and PARP1 explicit overlay"
+      },
+      {
+        "page": 8,
+        "figure": "4d",
+        "id": "",
+        "overlay": [
+          "9DEV",
+          "2HTF"
+        ],
+        "rect": [
+          0.496667,
+          0.305968,
+          0.346667,
+          0.182064
+        ],
+        "evidence": "PARP4 and polymerase BRCT overlay"
+      },
+      {
+        "page": 10,
+        "figure": "6b",
+        "id": "9DEV",
+        "rect": [
+          0.63,
+          0.080917,
+          0.293333,
+          0.199764
+        ],
+        "evidence": "WT surface labeled in Fig6"
+      }
+    ]
+  },
+  {
+    "key": "XP05",
+    "doi": "10.1107/s2052252524002549",
+    "pmcid": "PMC11067741",
+    "title": "Crystal structure of human peptidylarginine deiminase type VI (PAD6) provides insights into its inactivity.",
+    "journal": "IUCrJ",
+    "date": "2024-05-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11067741.1/PMC11067741.1.pdf",
+    "sha256": "01260b09f9ea3fa0537fe3874a8a9269b64e68c6432cec933e04582a759a53a2",
+    "pages": 10,
+    "entries": [
+      "8QL0"
+    ],
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2a",
+        "id": "8QL0",
+        "rect": [
+          0.223333,
+          0.309818,
+          0.19,
+          0.225322
+        ],
+        "evidence": "PAD6 three domain model and diffraction table"
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "2DEW",
+        "rect": [
+          0.526667,
+          0.307257,
+          0.113333,
+          0.120342
+        ],
+        "evidence": "Orange PAD4 in comparison"
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "8QL0",
+        "rect": [
+          0.656667,
+          0.307257,
+          0.116667,
+          0.120342
+        ],
+        "evidence": "Blue PAD6 dimer crystal symmetry"
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "",
+        "overlay": [
+          "8QL0",
+          "2DEW"
+        ],
+        "rect": [
+          0.59,
+          0.458325,
+          0.11,
+          0.115221
+        ],
+        "evidence": "Dimer overlay in Fig2"
+      }
+    ]
+  },
+  {
+    "key": "XP06",
+    "doi": "10.1002/mco2.479",
+    "pmcid": "PMC10896247",
+    "title": "The crystal structure of human ferroptosis suppressive protein 1 in complex with flavin adenine dinucleotide and nicotinamide adenine nucleotide.",
+    "journal": "MedComm (2020)",
+    "date": "2024-02-26",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10896247.1/PMC10896247.1.pdf",
+    "sha256": "ed683bd0ec1691ae01aa42e0167e57da59275fb0113efa9377b9c2e7d9245ed1",
+    "pages": 11,
+    "entries": [
+      "8WIK"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "8WIK",
+        "rect": [
+          0.176667,
+          0.23587,
+          0.183333,
+          0.210507
+        ],
+        "evidence": "hFSP1 model left"
+      },
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "8WIK",
+        "rect": [
+          0.366667,
+          0.23587,
+          0.183333,
+          0.210507
+        ],
+        "evidence": "hFSP1 rotated view"
+      },
+      {
+        "page": 5,
+        "figure": "2a",
+        "id": "8WIK",
+        "rect": [
+          0.23,
+          0.088768,
+          0.313333,
+          0.159783
+        ],
+        "evidence": "Bound hFSP1 overview"
+      },
+      {
+        "page": 6,
+        "figure": "3a",
+        "id": "8WIK",
+        "rect": [
+          0.436667,
+          0.071015,
+          0.2,
+          0.213044
+        ],
+        "evidence": "hFSP1 overview between insets"
+      }
+    ]
+  },
+  {
+    "key": "XP07",
+    "doi": "10.1007/s10930-023-10173-x",
+    "pmcid": "PMC11058800",
+    "title": "Refolding, Crystallization, and Crystal Structure Analysis of a Scavenger Receptor Cysteine-Rich Domain of Human Salivary Agglutinin Expressed in Escherichia coli.",
+    "journal": "Protein J",
+    "date": "2024-01-24",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11058800.1/PMC11058800.1.pdf",
+    "sha256": "a9caa257e2859115d12f2b9754f9b49959c942773a67a51778da51729225c21f",
+    "pages": 15,
+    "entries": [
+      "8J8D",
+      "8WZS"
+    ],
+    "targets": [
+      {
+        "page": 10,
+        "figure": "5",
+        "id": "8J8D",
+        "rect": [
+          0.32,
+          0.115412,
+          0.336667,
+          0.235842
+        ],
+        "evidence": "Higher resolution rhombic crystal selected on page9"
+      },
+      {
+        "page": 11,
+        "figure": "6a",
+        "id": "",
+        "overlay": [
+          "8J8D",
+          "1BY2"
+        ],
+        "rect": [
+          0.163333,
+          0.07276,
+          0.316667,
+          0.205735
+        ],
+        "evidence": "SRCR11 and M2BP from Table1 and caption"
+      }
+    ]
+  },
+  {
+    "key": "XP09",
+    "doi": "10.1016/j.jbc.2023.105402",
+    "pmcid": "PMC10679500",
+    "title": "Posttranslational modification and heme cavity architecture of human eosinophil peroxidase-insights from first crystal structure and biochemical characterization.",
+    "journal": "J Biol Chem",
+    "date": "2023-10-28",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10679500.1/PMC10679500.1.pdf",
+    "sha256": "bc4161ad461a917bebe0e4e58700760c9be7c3a265951b93476b2ee3b14bbfc6",
+    "pages": 15,
+    "entries": [
+      "8OGI"
+    ],
+    "targets": [
+      {
+        "page": 6,
+        "figure": "4a",
+        "id": "8OGI",
+        "rect": [
+          0.136667,
+          0.070803,
+          0.413333,
+          0.424815
+        ],
+        "evidence": "Native EPO heavy and light chains"
+      },
+      {
+        "page": 7,
+        "figure": "5a",
+        "id": "8OGI",
+        "rect": [
+          0.17,
+          0.080917,
+          0.21,
+          0.18965
+        ],
+        "evidence": "Explicit EPO first surface"
+      },
+      {
+        "page": 7,
+        "figure": "5a",
+        "id": "8OGI",
+        "rect": [
+          0.39,
+          0.085974,
+          0.183333,
+          0.174478
+        ],
+        "evidence": "Explicit EPO second surface"
+      },
+      {
+        "page": 7,
+        "figure": "5b",
+        "id": "1CXP",
+        "rect": [
+          0.14,
+          0.275624,
+          0.32,
+          0.212408
+        ],
+        "evidence": "Explicit MPO dimer first surface"
+      }
+    ]
+  },
+  {
+    "key": "XP13",
+    "doi": "10.3390/ijms232113101",
+    "pmcid": "PMC9655854",
+    "title": "The Crystal Structure of Mouse Ces2c, a Potential Ortholog of Human CES2, Shows Structural Similarities in Substrate Regulation and Product Release to Human CES1.",
+    "journal": "Int J Mol Sci",
+    "date": "2022-10-28",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9655854.1/PMC9655854.1.pdf",
+    "sha256": "8e53fe8d4f77f5540a091fb0d33a314513b60a729f163ec325ec0646ca73ee13",
+    "pages": 17,
+    "entries": [
+      "8AXC"
+    ],
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2a",
+        "id": "8AXC",
+        "rect": [
+          0.116667,
+          0.148485,
+          0.39,
+          0.209764
+        ],
+        "evidence": "Four chains mCes2c asymmetric unit"
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "8AXC",
+        "rect": [
+          0.576667,
+          0.113131,
+          0.31,
+          0.249832
+        ],
+        "evidence": "Monomer mCes2c"
+      },
+      {
+        "page": 7,
+        "figure": "3a",
+        "id": "8AXC",
+        "rect": [
+          0.336667,
+          0.148485,
+          0.226667,
+          0.174411
+        ],
+        "evidence": "Same orientation as 2b with pockets"
+      },
+      {
+        "page": 7,
+        "figure": "3b",
+        "id": "8AXC",
+        "rect": [
+          0.646667,
+          0.172054,
+          0.226667,
+          0.162626
+        ],
+        "evidence": "Chain B surface"
+      }
+    ]
+  },
+  {
+    "key": "YP01",
+    "doi": "10.1038/s41477-022-01308-6",
+    "pmcid": "PMC9873573",
+    "title": "Cryo-EM structure of the respiratory I + III2 supercomplex from Arabidopsis thaliana at 2 Å resolution.",
+    "journal": "Nat Plants",
+    "date": "2022-12-30",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9873573.1/PMC9873573.1.pdf",
+    "sha256": "61c7a0f23ddad65b07168e3f200e3a37365de0bdb3adb311aab5d073c4082308",
+    "pages": 28,
+    "entries": [
+      "8BED",
+      "8BEE",
+      "8BEF",
+      "8BEH",
+      "8BEL",
+      "8BEP",
+      "8BPX",
+      "8BQ5",
+      "8BQ6"
+    ],
+    "targets": [
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "8BPX",
+        "rect": [
+          0.103333,
+          0.075269,
+          0.38,
+          0.228316
+        ],
+        "evidence": "Core subunits of complex I in full composite model"
+      },
+      {
+        "page": 4,
+        "figure": "2c",
+        "id": "8BPX",
+        "rect": [
+          0.106667,
+          0.351255,
+          0.393333,
+          0.24086
+        ],
+        "evidence": "Accessory subunits of complex I in composite"
+      },
+      {
+        "page": 4,
+        "figure": "2c",
+        "id": "8BPX",
+        "rect": [
+          0.51,
+          0.351255,
+          0.386667,
+          0.24086
+        ],
+        "evidence": "Reverse view of composite complex I"
+      },
+      {
+        "page": 4,
+        "figure": "2d",
+        "id": "8BPX",
+        "rect": [
+          0.153333,
+          0.62975,
+          0.19,
+          0.195699
+        ],
+        "evidence": "Complex III in composite"
+      }
+    ]
+  },
+  {
+    "key": "YP02",
+    "doi": "10.1016/j.jbc.2022.102833",
+    "pmcid": "PMC9898749",
+    "title": "Cryo-EM structure of the plant nitrate transporter AtCLCa reveals characteristics of the anion-binding site and the ATP-binding pocket.",
+    "journal": "J Biol Chem",
+    "date": "2022-12-26",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9898749.1/PMC9898749.1.pdf",
+    "sha256": "6b22b12a15e83b1037d958ef5dea58fad600ac7159fc2484e1a1e488f260f872",
+    "pages": 7,
+    "entries": [
+      "7XA9"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "7XA9",
+        "rect": [
+          0.166667,
+          0.771242,
+          0.16,
+          0.121376
+        ],
+        "evidence": "AtCLCa dimer model first view"
+      },
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "7XA9",
+        "rect": [
+          0.346667,
+          0.794,
+          0.18,
+          0.088503
+        ],
+        "evidence": "AtCLCa dimer model top view"
+      },
+      {
+        "page": 3,
+        "figure": "2a",
+        "id": "7XA9",
+        "rect": [
+          0.203333,
+          0.101146,
+          0.263333,
+          0.174478
+        ],
+        "evidence": "AtCLCa model with transport paths"
+      },
+      {
+        "page": 4,
+        "figure": "4",
+        "id": "7XA9",
+        "rect": [
+          0.226667,
+          0.64228,
+          0.18,
+          0.242752
+        ],
+        "evidence": "AtCLCa monomer with ATP"
+      }
+    ]
+  },
+  {
+    "key": "YP03",
+    "doi": "10.1126/sciadv.add3709",
+    "pmcid": "PMC9788782",
+    "title": "Cryo-EM structure of the human adenosine A2B receptor-Gs signaling complex.",
+    "journal": "Sci Adv",
+    "date": "2022-12-23",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9788782.1/PMC9788782.1.pdf",
+    "sha256": "0f4cbde48fbb13c77d9d683a3e19af576d5db3214c52eff78701156f8533e929",
+    "pages": 10,
+    "entries": [
+      "7XY6",
+      "7XY7"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1a",
+        "id": "7XY7",
+        "rect": [
+          0.286667,
+          0.471406,
+          0.16,
+          0.180706
+        ],
+        "evidence": "NECA first column Table1"
+      },
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "7XY6",
+        "rect": [
+          0.286667,
+          0.68092,
+          0.16,
+          0.180706
+        ],
+        "evidence": "BAY60 second column Table1"
+      },
+      {
+        "page": 7,
+        "figure": "5a",
+        "id": "",
+        "overlay": [
+          "7XY7",
+          "6GDG",
+          "7LD3"
+        ],
+        "rect": [
+          0.15,
+          0.081187,
+          0.22,
+          0.191181
+        ],
+        "evidence": "Three receptor superposition explicit caption"
+      }
+    ]
+  },
+  {
+    "key": "YP04",
+    "doi": "10.15252/embj.2022111065",
+    "pmcid": "PMC9890230",
+    "title": "Cryo-EM structures of human ABCA7 provide insights into its phospholipid translocation mechanisms.",
+    "journal": "EMBO J",
+    "date": "2022-12-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9890230.1/PMC9890230.1.pdf",
+    "sha256": "81678f7f1a550fd49e9cf26b24b98c30904fb3bfea4e83e2a2a8b0a65b995e72",
+    "pages": 14,
+    "entries": [
+      "8EDW",
+      "8EE6",
+      "8EEB",
+      "8EOP"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1e",
+        "id": "8EE6",
+        "rect": [
+          0.56,
+          0.299276,
+          0.2,
+          0.344928
+        ],
+        "evidence": "PE nanodisc ribbon model"
+      },
+      {
+        "page": 4,
+        "figure": "2b",
+        "id": "8EEB",
+        "rect": [
+          0.286667,
+          0.096377,
+          0.203333,
+          0.360145
+        ],
+        "evidence": "Digitonin ribbon model"
+      },
+      {
+        "page": 5,
+        "figure": "3b",
+        "id": "8EOP",
+        "rect": [
+          0.283333,
+          0.103986,
+          0.21,
+          0.324638
+        ],
+        "evidence": "EQ ATP ribbon model"
+      },
+      {
+        "page": 5,
+        "figure": "3e",
+        "id": "8EOP",
+        "rect": [
+          0.723333,
+          0.294203,
+          0.19,
+          0.101449
+        ],
+        "evidence": "Both nucleotide binding domains in EQ ATP state"
+      }
+    ]
+  },
+  {
+    "key": "YP05",
+    "doi": "10.1038/s41421-022-00489-w",
+    "pmcid": "PMC9681738",
+    "title": "Cryo-EM structure of human SAGA transcriptional coactivator complex.",
+    "journal": "Cell Discov",
+    "date": "2022-11-22",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9681738.1/PMC9681738.1.pdf",
+    "sha256": "106c37ef44dee74a581646d670e3197b157ed7183a579f777db39fd73fc38d5d",
+    "pages": 4,
+    "entries": [
+      "8H7G"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "8H7G",
+        "rect": [
+          0.113333,
+          0.301076,
+          0.23,
+          0.170609
+        ],
+        "evidence": "Front atomic model legend on following page"
+      },
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "8H7G",
+        "rect": [
+          0.36,
+          0.301076,
+          0.2,
+          0.170609
+        ],
+        "evidence": "Back atomic model"
+      },
+      {
+        "page": 2,
+        "figure": "1c",
+        "id": "8H7G",
+        "rect": [
+          0.603333,
+          0.127957,
+          0.273333,
+          0.153047
+        ],
+        "evidence": "Whole core module"
+      },
+      {
+        "page": 2,
+        "figure": "1d",
+        "id": "8H7G",
+        "rect": [
+          0.603333,
+          0.303584,
+          0.273333,
+          0.153047
+        ],
+        "evidence": "ATXN7 on core module"
+      }
+    ]
+  },
+  {
+    "key": "YP06",
+    "doi": "10.1038/s41467-022-34364-9",
+    "pmcid": "PMC9663175",
+    "title": "Cryo-EM structures reveal the activation and substrate recognition mechanism of human enteropeptidase.",
+    "journal": "Nat Commun",
+    "date": "2022-11-14",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9663175.1/PMC9663175.1.pdf",
+    "sha256": "43b537aee841ababaae855f8a3dba3d30bc3fb41250ec5a9a2d414ff3f275c62",
+    "pages": 9,
+    "entries": [
+      "7WQW",
+      "7WQX",
+      "7WQZ",
+      "7WR7",
+      "8H3S",
+      "8H3U"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1c",
+        "id": "7WQX",
+        "rect": [
+          0.523333,
+          0.163083,
+          0.286667,
+          0.115412
+        ],
+        "evidence": "Inactive hEP side view"
+      },
+      {
+        "page": 2,
+        "figure": "1c",
+        "id": "7WQX",
+        "rect": [
+          0.53,
+          0.296058,
+          0.28,
+          0.090323
+        ],
+        "evidence": "Inactive hEP rotated"
+      },
+      {
+        "page": 3,
+        "figure": "2a",
+        "id": "7WQW",
+        "rect": [
+          0.35,
+          0.067742,
+          0.153333,
+          0.110394
+        ],
+        "evidence": "Active wildtype core model"
+      },
+      {
+        "page": 3,
+        "figure": "2b",
+        "id": "7WQW",
+        "rect": [
+          0.533333,
+          0.07276,
+          0.13,
+          0.102867
+        ],
+        "evidence": "Active peptidase domain"
+      }
+    ]
+  },
+  {
+    "key": "YP07",
+    "doi": "10.1126/sciadv.add7176",
+    "pmcid": "PMC9645730",
+    "title": "Cryo-EM structure of the human sodium-chloride cotransporter NCC.",
+    "journal": "Sci Adv",
+    "date": "2022-11-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9645730.1/PMC9645730.1.pdf",
+    "sha256": "0353787da5139d3ed5fe39ee2a67e956a67dd595580fc3c3d1e0d437d90d0180",
+    "pages": 10,
+    "entries": [
+      "7Y6I",
+      "7YG0",
+      "7YG1"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "7Y6I",
+        "rect": [
+          0.283333,
+          0.104762,
+          0.263333,
+          0.180714
+        ],
+        "evidence": "Focused TMD dimer as listed in data availability"
+      },
+      {
+        "page": 2,
+        "figure": "1d",
+        "id": "7Y6I",
+        "rect": [
+          0.57,
+          0.19119,
+          0.17,
+          0.107381
+        ],
+        "evidence": "Single TMD intracellular"
+      },
+      {
+        "page": 2,
+        "figure": "1d",
+        "id": "7Y6I",
+        "rect": [
+          0.78,
+          0.146667,
+          0.153333,
+          0.157143
+        ],
+        "evidence": "Single TMD side"
+      },
+      {
+        "page": 3,
+        "figure": "2a",
+        "id": "7Y6I",
+        "rect": [
+          0.083333,
+          0.091667,
+          0.213333,
+          0.099524
+        ],
+        "evidence": "TMD side view"
+      }
+    ]
+  },
+  {
+    "key": "YP09",
+    "doi": "10.15252/embj.2021110169",
+    "pmcid": "PMC9713717",
+    "title": "Cryo-EM structure of the human NKCC1 transporter reveals mechanisms of ion coupling and specificity.",
+    "journal": "EMBO J",
+    "date": "2022-10-14",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9713717.1/PMC9713717.1.pdf",
+    "sha256": "2a086513eeec567a74fc0c65ccd426838f6aa21d9ef87ff83f0d4a230d2e6ce3",
+    "pages": 15,
+    "entries": [
+      "7ZGO"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "7ZGO",
+        "rect": [
+          0.406667,
+          0.106522,
+          0.216667,
+          0.142029
+        ],
+        "evidence": "TMD surface dimer"
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "7ZGO",
+        "rect": [
+          0.403333,
+          0.101449,
+          0.253333,
+          0.149638
+        ],
+        "evidence": "TMD protein background of pathways"
+      }
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import { visualScore, foreground } from './paper-visual.js'
 import { overlayModels, representativePair, pairView } from './paper-overlay.js'
 import { singleUnitCaption } from './paper-caption.js'
 import { structureId, predicted, loadPrediction } from './alphafold.js'
@@ -134,6 +135,16 @@ export class PaperModel {
 
       return {
         ...composition,
+        title: String(model.structure.title || '').slice(0, 360),
+        visualFit:
+          aligned && !overlay.length && !model.prediction
+            ? visualScore(
+                initial === single ? group.points : model.points,
+                result,
+                style,
+                foreground(canvas)
+              ).fit
+            : 0,
         aligned,
         prediction: model.prediction,
         chainChoice: !!this.single,

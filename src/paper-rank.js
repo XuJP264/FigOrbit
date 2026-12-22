@@ -42,7 +42,9 @@ export function rankCandidates(m, rows, total) {
         keys.reduce((n, k) => n + (/\d/.test(k) || k.length > 5 ? 0.075 : 0.04), 0)
       )
       const conflict = conflicts(context, row.title, true)
-      const score = row.fit + bonus + (m.captionIds?.includes(row.id) ? 0.025 : 0) - (conflict ? 0.2 : 0)
+      const prior = Math.min(0.16, Math.max(0, (m.figureWeights?.[row.id] || 1) - 1) * 0.028)
+      const score =
+        row.fit + prior + bonus + (m.captionIds?.includes(row.id) ? 0.025 : 0) - (conflict ? 0.2 : 0)
       return { ...row, score, keys, conflict }
     })
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))

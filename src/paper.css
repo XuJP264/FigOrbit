@@ -930,6 +930,7 @@ html:lang(en) .paper-hotspot span {
   text-align: center;
   padding: 10px;
 }
+#primaryMode,
 #aiMode {
   display: flex;
   align-items: center;
@@ -939,6 +940,22 @@ html:lang(en) .paper-hotspot span {
   margin-top: 10px;
   cursor: pointer;
 }
+#primaryInfo {
+  font-size: 12px;
+  max-height: 92px;
+  overflow: auto;
+  margin: 8px 0;
+  line-height: 1.5;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+#primaryInfo a {
+  display: inline-block;
+  color: #5944ba;
+  margin: 2px 8px 0 0;
+  font-weight: 600;
+}
+#primarySearch,
 #enableAI {
   accent-color: #6652d6;
 }
@@ -1112,4 +1129,20 @@ html:lang(en) .paper-hotspot span {
   .atlas-actions {
     gap: 10px;
   }
+}
+#localTools:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 22px;
+  background: #f3f1ff;
+  font-size: 13px;
+}
+#localTools button {
+  color: #5240c5;
+  font-size: 13px;
+}
+#localTools #localCount {
+  margin-right: auto;
 }

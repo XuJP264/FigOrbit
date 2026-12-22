@@ -23,12 +23,16 @@ export function canonicalDOI(input) {
 export function findArticle(doi) {
   return byDOI.get(canonicalDOI(doi))
 }
+export const findByHash = (sha) => byHash.get(sha)
 export async function identifyPDF(bytes) {
+  return findByHash(await pdfDigest(bytes))
+}
+export async function pdfDigest(bytes) {
   // PDF.js transfers the underlying buffer to a worker. Hash before it detaches.
   if (!globalThis.crypto?.subtle) return
   try {
     const h = await crypto.subtle.digest('SHA-256', bytes)
-    return byHash.get(Array.from(new Uint8Array(h), (x) => x.toString(16).padStart(2, '0')).join(''))
+    return Array.from(new Uint8Array(h), (x) => x.toString(16).padStart(2, '0')).join('')
   } catch {
     return
   }
@@ -63,7 +67,13 @@ function fraction(a, b) {
 function makePanel(rec, source, paper, v, match, rect) {
   const [id, ...overlay] = v.ids
   const snippet = 'DOI ' + paper.doi + ' · Fig. ' + v.figure + ' · ' + v.ids.join(' + ')
-  const info = { id, source: '结构图索引 · 图 ' + v.figure, figure: v.figure, page: v.page, snippet }
+  const info = {
+    id,
+    source: paper.local ? '本机自动匹配' : '结构图索引 · 图 ' + v.figure,
+    figure: v.figure,
+    page: v.page,
+    snippet
+  }
   if (match?.id === id && match.source) {
     info.source += ' · ' + match.source
     info.page = match.page || v.page
@@ -91,6 +101,7 @@ function makePanel(rec, source, paper, v, match, rect) {
     rect,
     style: 'cartoon',
     thumbnail: crop(source, rect, 108),
+    local: !!paper.local,
     atlas: paper.doi
   }
 }
@@ -102,6 +113,11 @@ export function indexedPanels(rec, source, paper, exact) {
     for (const v of paper.views.filter((t) => t.page === rec.number)) {
       const rect = v.rect.map((x, i) => Math.round(x * (i % 2 ? rec.height : rec.width)))
       const old = pending.find((t) => fraction(t.rect, rect) > 0.5)
+      if (
+        paper.local &&
+        (old?.atlas || old?.match.blocked || (old?.match.direct && old.id !== v.ids[0]))
+      )
+        continue
       const p = makePanel(rec, source, paper, v, old?.match, rect)
       if (old?.style && !p.overlay.length) p.style = old.style
       fixed.push(p)

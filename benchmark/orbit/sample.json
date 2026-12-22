@@ -1,0 +1,254 @@
+[
+  {
+    "key": "XP01",
+    "doi": "10.1111/febs.70316",
+    "pmcid": "PMC12958103",
+    "title": "Crystal structure of plant γ-glutamyl peptidase 1: implications for sulfur metabolism and secondary metabolite biosynthesis.",
+    "journal": "FEBS J",
+    "date": "2025-11-02",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12958103.1/PMC12958103.1.pdf",
+    "sha256": "ae756e87551140984600ddc0946c3434b8b5a3f3689a489add70a88aabdbb6ef",
+    "pages": 15,
+    "entries": [
+      "9K7I",
+      "9K7J",
+      "9K7K",
+      "9K7L"
+    ]
+  },
+  {
+    "key": "XP02",
+    "doi": "10.1002/prot.70023",
+    "pmcid": "PMC12359130",
+    "title": "The Crystal Structure of Human Transport and Golgi Organization 2 Homolog (TANGO2) Protein Reveals an αββα-Fold Arrangement.",
+    "journal": "Proteins",
+    "date": "2025-07-28",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12359130.2/PMC12359130.2.pdf",
+    "sha256": "f0cbea461bdf8cc2498fa1ccd105a4a9a00356d91ffeaf9daf8829fd0add2223",
+    "pages": 14,
+    "entries": [
+      "9BWA",
+      "9N1S"
+    ]
+  },
+  {
+    "key": "XP04",
+    "doi": "10.1016/j.jbc.2025.110277",
+    "pmcid": "PMC12212138",
+    "title": "Crystal structure and mutagenesis of a nucleic acid-binding BRCT domain in human PARP4.",
+    "journal": "J Biol Chem",
+    "date": "2025-05-22",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12212138.1/PMC12212138.1.pdf",
+    "sha256": "01af1e3f18ad711891c1700b37a093f8586a2346e5249305c337512622e87c54",
+    "pages": 15,
+    "entries": [
+      "9DEV",
+      "9DFO",
+      "9DFP",
+      "9DFQ",
+      "9DFR"
+    ]
+  },
+  {
+    "key": "XP05",
+    "doi": "10.1107/s2052252524002549",
+    "pmcid": "PMC11067741",
+    "title": "Crystal structure of human peptidylarginine deiminase type VI (PAD6) provides insights into its inactivity.",
+    "journal": "IUCrJ",
+    "date": "2024-05-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11067741.1/PMC11067741.1.pdf",
+    "sha256": "01260b09f9ea3fa0537fe3874a8a9269b64e68c6432cec933e04582a759a53a2",
+    "pages": 10,
+    "entries": [
+      "8QL0"
+    ]
+  },
+  {
+    "key": "XP06",
+    "doi": "10.1002/mco2.479",
+    "pmcid": "PMC10896247",
+    "title": "The crystal structure of human ferroptosis suppressive protein 1 in complex with flavin adenine dinucleotide and nicotinamide adenine nucleotide.",
+    "journal": "MedComm (2020)",
+    "date": "2024-02-26",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10896247.1/PMC10896247.1.pdf",
+    "sha256": "ed683bd0ec1691ae01aa42e0167e57da59275fb0113efa9377b9c2e7d9245ed1",
+    "pages": 11,
+    "entries": [
+      "8WIK"
+    ]
+  },
+  {
+    "key": "XP07",
+    "doi": "10.1007/s10930-023-10173-x",
+    "pmcid": "PMC11058800",
+    "title": "Refolding, Crystallization, and Crystal Structure Analysis of a Scavenger Receptor Cysteine-Rich Domain of Human Salivary Agglutinin Expressed in Escherichia coli.",
+    "journal": "Protein J",
+    "date": "2024-01-24",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11058800.1/PMC11058800.1.pdf",
+    "sha256": "a9caa257e2859115d12f2b9754f9b49959c942773a67a51778da51729225c21f",
+    "pages": 15,
+    "entries": [
+      "8J8D",
+      "8WZS"
+    ]
+  },
+  {
+    "key": "XP09",
+    "doi": "10.1016/j.jbc.2023.105402",
+    "pmcid": "PMC10679500",
+    "title": "Posttranslational modification and heme cavity architecture of human eosinophil peroxidase-insights from first crystal structure and biochemical characterization.",
+    "journal": "J Biol Chem",
+    "date": "2023-10-28",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10679500.1/PMC10679500.1.pdf",
+    "sha256": "bc4161ad461a917bebe0e4e58700760c9be7c3a265951b93476b2ee3b14bbfc6",
+    "pages": 15,
+    "entries": [
+      "8OGI"
+    ]
+  },
+  {
+    "key": "XP13",
+    "doi": "10.3390/ijms232113101",
+    "pmcid": "PMC9655854",
+    "title": "The Crystal Structure of Mouse Ces2c, a Potential Ortholog of Human CES2, Shows Structural Similarities in Substrate Regulation and Product Release to Human CES1.",
+    "journal": "Int J Mol Sci",
+    "date": "2022-10-28",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9655854.1/PMC9655854.1.pdf",
+    "sha256": "8e53fe8d4f77f5540a091fb0d33a314513b60a729f163ec325ec0646ca73ee13",
+    "pages": 17,
+    "entries": [
+      "8AXC"
+    ]
+  },
+  {
+    "key": "YP01",
+    "doi": "10.1038/s41477-022-01308-6",
+    "pmcid": "PMC9873573",
+    "title": "Cryo-EM structure of the respiratory I + III2 supercomplex from Arabidopsis thaliana at 2 Å resolution.",
+    "journal": "Nat Plants",
+    "date": "2022-12-30",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9873573.1/PMC9873573.1.pdf",
+    "sha256": "61c7a0f23ddad65b07168e3f200e3a37365de0bdb3adb311aab5d073c4082308",
+    "pages": 28,
+    "entries": [
+      "8BED",
+      "8BEE",
+      "8BEF",
+      "8BEH",
+      "8BEL",
+      "8BEP",
+      "8BPX",
+      "8BQ5",
+      "8BQ6"
+    ]
+  },
+  {
+    "key": "YP02",
+    "doi": "10.1016/j.jbc.2022.102833",
+    "pmcid": "PMC9898749",
+    "title": "Cryo-EM structure of the plant nitrate transporter AtCLCa reveals characteristics of the anion-binding site and the ATP-binding pocket.",
+    "journal": "J Biol Chem",
+    "date": "2022-12-26",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9898749.1/PMC9898749.1.pdf",
+    "sha256": "6b22b12a15e83b1037d958ef5dea58fad600ac7159fc2484e1a1e488f260f872",
+    "pages": 7,
+    "entries": [
+      "7XA9"
+    ]
+  },
+  {
+    "key": "YP03",
+    "doi": "10.1126/sciadv.add3709",
+    "pmcid": "PMC9788782",
+    "title": "Cryo-EM structure of the human adenosine A2B receptor-Gs signaling complex.",
+    "journal": "Sci Adv",
+    "date": "2022-12-23",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9788782.1/PMC9788782.1.pdf",
+    "sha256": "0f4cbde48fbb13c77d9d683a3e19af576d5db3214c52eff78701156f8533e929",
+    "pages": 10,
+    "entries": [
+      "7XY6",
+      "7XY7"
+    ]
+  },
+  {
+    "key": "YP04",
+    "doi": "10.15252/embj.2022111065",
+    "pmcid": "PMC9890230",
+    "title": "Cryo-EM structures of human ABCA7 provide insights into its phospholipid translocation mechanisms.",
+    "journal": "EMBO J",
+    "date": "2022-12-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9890230.1/PMC9890230.1.pdf",
+    "sha256": "81678f7f1a550fd49e9cf26b24b98c30904fb3bfea4e83e2a2a8b0a65b995e72",
+    "pages": 14,
+    "entries": [
+      "8EDW",
+      "8EE6",
+      "8EEB",
+      "8EOP"
+    ]
+  },
+  {
+    "key": "YP05",
+    "doi": "10.1038/s41421-022-00489-w",
+    "pmcid": "PMC9681738",
+    "title": "Cryo-EM structure of human SAGA transcriptional coactivator complex.",
+    "journal": "Cell Discov",
+    "date": "2022-11-22",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9681738.1/PMC9681738.1.pdf",
+    "sha256": "106c37ef44dee74a581646d670e3197b157ed7183a579f777db39fd73fc38d5d",
+    "pages": 4,
+    "entries": [
+      "8H7G"
+    ]
+  },
+  {
+    "key": "YP06",
+    "doi": "10.1038/s41467-022-34364-9",
+    "pmcid": "PMC9663175",
+    "title": "Cryo-EM structures reveal the activation and substrate recognition mechanism of human enteropeptidase.",
+    "journal": "Nat Commun",
+    "date": "2022-11-14",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9663175.1/PMC9663175.1.pdf",
+    "sha256": "43b537aee841ababaae855f8a3dba3d30bc3fb41250ec5a9a2d414ff3f275c62",
+    "pages": 9,
+    "entries": [
+      "7WQW",
+      "7WQX",
+      "7WQZ",
+      "7WR7",
+      "8H3S",
+      "8H3U"
+    ]
+  },
+  {
+    "key": "YP07",
+    "doi": "10.1126/sciadv.add7176",
+    "pmcid": "PMC9645730",
+    "title": "Cryo-EM structure of the human sodium-chloride cotransporter NCC.",
+    "journal": "Sci Adv",
+    "date": "2022-11-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9645730.1/PMC9645730.1.pdf",
+    "sha256": "0353787da5139d3ed5fe39ee2a67e956a67dd595580fc3c3d1e0d437d90d0180",
+    "pages": 10,
+    "entries": [
+      "7Y6I",
+      "7YG0",
+      "7YG1"
+    ]
+  },
+  {
+    "key": "YP09",
+    "doi": "10.15252/embj.2021110169",
+    "pmcid": "PMC9713717",
+    "title": "Cryo-EM structure of the human NKCC1 transporter reveals mechanisms of ion coupling and specificity.",
+    "journal": "EMBO J",
+    "date": "2022-10-14",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9713717.1/PMC9713717.1.pdf",
+    "sha256": "2a086513eeec567a74fc0c65ccd426838f6aa21d9ef87ff83f0d4a230d2e6ce3",
+    "pages": 15,
+    "entries": [
+      "7ZGO"
+    ]
+  }
+]

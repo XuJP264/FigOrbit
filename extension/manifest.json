@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FigOrbit · 论文结构图转 3D",
   "description": "点选网页论文中的插图或框选可见区域，连同图注在本机交互式结构阅读器中打开。",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "permissions": ["activeTab", "scripting"],
   "icons": {
     "16": "icon16.png",

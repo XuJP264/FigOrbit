@@ -1,5 +1,6 @@
 import { estimate, loadStructure } from './structure.js'
-import { candidateIds, rankCandidates, projection } from './paper-rank.js'
+import { foreground, visualScore } from './paper-visual.js'
+import { candidateIds, rankCandidates } from './paper-rank.js'
 
 // Runs on a single clicked panel or the optional whole document. Requests contain just
 // accessions. Reuse the backbone, release the heavyweight NGL structures.
@@ -45,6 +46,7 @@ export async function comparePanels(panels, signal, progress, refresh, shared) {
       all = candidateIds(m)
     const ids = all.slice(0, 5)
     const rows = []
+    const mask = p.focus && foreground(p.thumbnail)
     // Two downloads at a time. Fitting runs off the UI thread.
     for (let j = 0; j < ids.length; j += 2) {
       const chunk = await Promise.all(
@@ -54,7 +56,7 @@ export async function comparePanels(panels, signal, progress, refresh, shared) {
           if (!pointCloud) return
           try {
             const pose = await estimate(pointCloud, p.thumbnail, p.style, signal)
-            const v = projection(pointCloud.points, pose, p.style === 'surface')
+            const v = visualScore(pointCloud.points, pose, p.style, mask)
             return { id, title: pointCloud.title, resolution: pointCloud.resolution, ...v }
           } catch {
             signal.throwIfAborted()
@@ -65,7 +67,11 @@ export async function comparePanels(panels, signal, progress, refresh, shared) {
     }
     signal.throwIfAborted()
     if (p.corrected) continue
-    const comparison = rankCandidates(m, rows, all.length)
+    const comparison = rankCandidates(
+      p.focus ? { ...m, caption: p.focus.scope, figureWeights: p.focus.weights } : m,
+      rows,
+      all.length
+    )
     m.comparison = comparison
     if (rows.length) checked++
     if (rows.length !== all.length) missing++
@@ -107,8 +113,8 @@ export async function clickSuggestion(panel, signal, shared) {
     const match = {
       ...m,
       choices: m.choices.filter((c) => ids.includes(c.id)),
-      captionIds: ids.filter((id) => m.captionIds.includes(id)),
-      deposits: ids.filter((id) => !m.captionIds.includes(id))
+      captionIds: ids.filter((id) => m.captionIds?.includes(id)),
+      deposits: ids.filter((id) => !m.captionIds?.includes(id))
     }
     await comparePanels(
       [{ ...panel, match }],
@@ -122,7 +128,7 @@ export async function clickSuggestion(panel, signal, shared) {
     m.comparison = comparison
   }
   const ranked = comparison?.ranked.filter((r) => ids.includes(r.id) && !r.conflict) || []
-  const resolution = resolutionMatch(m.fullCaption, ranked, ids.length)
+  const resolution = resolutionMatch(panel.focus?.scope || m.fullCaption, ranked, ids.length)
   const first = resolution || ranked.find((r) => r.fit >= 0.45)
   if (!first) return
   panel.suggestion = {
