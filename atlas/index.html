@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FigOrbit · One-click study</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f8fc;
+        color: #22203b;
+        font:
+          15px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px clamp(14px, 4vw, 40px) 65px;
+      }
+      nav,
+      header,
+      .tools,
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav {
+        margin-bottom: 40px;
+      }
+      a {
+        color: #5544b9;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      nav a {
+        font-weight: 750;
+      }
+      button,
+      select,
+      input {
+        border: 1px solid #dcddeb;
+        padding: 9px 14px;
+        border-radius: 10px;
+        background: white;
+        color: inherit;
+        font: inherit;
+        max-width: 100%;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      h1 {
+        font-size: clamp(27px, 4vw, 43px);
+        letter-spacing: -0.035em;
+        line-height: 1.16;
+        margin: 7px 0 16px;
+      }
+      h2 {
+        font-size: 21px;
+        margin: 32px 0 12px;
+      }
+      p,
+      small {
+        color: #62617b;
+      }
+      p {
+        margin: 6px 0 20px;
+        max-width: 840px;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 20px;
+      }
+      article,
+      .table {
+        border-radius: 17px;
+        border: 1px solid #e3e3f1;
+        background: white;
+      }
+      article {
+        padding: 19px;
+      }
+      article b {
+        display: block;
+        font-size: 36px;
+        letter-spacing: -0.04em;
+      }
+      article:last-child {
+        background: #f1effc;
+        border: 1px dashed #afa8d8;
+      }
+      article:last-child b {
+        color: #594c9c;
+      }
+      .bar {
+        height: 7px;
+        background: #e9e6f3;
+        border-radius: 6px;
+        margin: 10px 0;
+      }
+      .bar i {
+        background: #6754d0;
+        display: block;
+        border-radius: inherit;
+        height: 100%;
+      }
+      .table {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+        text-align: left;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        padding: 12px 14px;
+        white-space: nowrap;
+      }
+      th {
+        font-weight: 550;
+        color: #655f81;
+        background: #f0f0fa;
+      }
+      td {
+        border-top: 1px solid #eeeef6;
+      }
+      td small {
+        display: block;
+      }
+      td.correct {
+        color: #00745e;
+      }
+      td.wrong,
+      td.error {
+        color: #a43712;
+      }
+      .tools {
+        margin-bottom: 12px;
+        justify-content: flex-start;
+      }
+      #matches {
+        margin-left: auto;
+      }
+      #detail {
+        max-height: 64vh;
+      }
+      #detail thead {
+        position: sticky;
+        top: 0;
+      }
+      @media (max-width: 680px) {
+        #cards {
+          grid-template-columns: 1fr;
+        }
+        article {
+          padding: 14px;
+        }
+        nav {
+          margin-bottom: 22px;
+        }
+        article b {
+          font-size: 27px;
+        }
+        .tools {
+          gap: 5px;
+        }
+        td,
+        th {
+          padding: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="https://xujp264.github.io/FigOrbit/#atlas">← FigOrbit</a>
+        <button id="toggle">中文</button>
+      </nav>
+      <header>
+        <small id="deck"></small>
+        <a id="repo" href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/atlas"></a>
+      </header>
+      <h1 id="headline"></h1>
+      <p id="scope"></p>
+      <div id="cards"></div>
+      <h2 id="split"></h2>
+      <div class="table"><table id="totals"></table></div>
+      <h2 id="browse"></h2>
+      <div class="tools">
+        <input type="search" id="query" />
+        <select id="filter"></select>
+        <small id="matches"></small>
+      </div>
+      <div class="table" id="detail"><table id="results"></table></div>
+      <h2 id="method"></h2>
+      <p id="note"></p>
+      <a id="csv" href="https://github.com/XuJP264/FigOrbit/blob/main/benchmark/atlas/views.csv"></a>
+    </main>
+    <script type="application/json" id="study">
+      {"cold":{"X":{"n":14,"papers":6,"pages":63,"located":14,"opened":6,"correct":3,"percent":21.4,"precision":50.0,"interval":[0.0,60.0],"outcomes":{"correct":3,"abstain":8,"wrong":3},"actions":{"open":{"correct":3,"wrong":3},"preview":{},"info":{"abstain":8},"miss":{}},"papersHit":2,"papersAll":2,"medianScanSec":3.8,"medianOpenSec":1.1,"analysisCalls":0,"analysisFailures":0},"Y":{"n":23,"papers":6,"pages":82,"located":14,"opened":10,"correct":8,"percent":34.8,"precision":80.0,"interval":[8.3,66.7],"outcomes":{"miss":9,"correct":8,"abstain":4,"wrong":2},"actions":{"open":{"correct":5},"preview":{"correct":3,"wrong":2},"info":{"abstain":4},"miss":{"miss":9}},"papersHit":3,"papersAll":1,"medianScanSec":5.5,"medianOpenSec":1.4,"analysisCalls":0,"analysisFailures":0},"XY":{"n":37,"papers":12,"pages":145,"located":28,"opened":16,"correct":11,"percent":29.7,"precision":68.8,"interval":[9.8,54.3],"outcomes":{"correct":11,"abstain":12,"wrong":5,"miss":9},"actions":{"open":{"correct":8,"wrong":3},"preview":{"correct":3,"wrong":2},"info":{"abstain":12},"miss":{"miss":9}},"papersHit":5,"papersAll":3,"medianScanSec":5.1,"medianOpenSec":1.2,"analysisCalls":0,"analysisFailures":0},"Z":{"n":9,"papers":6,"pages":74,"located":7,"opened":3,"correct":3,"percent":33.3,"precision":100.0,"interval":[0.0,85.7],"outcomes":{"abstain":4,"correct":3,"miss":2},"actions":{"open":{"correct":1},"preview":{"correct":2},"info":{"abstain":4},"miss":{"miss":2}},"papersHit":2,"papersAll":2,"medianScanSec":3.1,"medianOpenSec":1.7,"analysisCalls":0,"analysisFailures":0},"XYZ":{"n":46,"papers":18,"pages":219,"located":35,"opened":19,"correct":14,"percent":30.4,"precision":73.7,"interval":[12.2,52.3],"outcomes":{"correct":14,"abstain":16,"wrong":5,"miss":11},"actions":{"open":{"correct":9,"wrong":3},"preview":{"correct":5,"wrong":2},"info":{"abstain":16},"miss":{"miss":11}},"papersHit":7,"papersAll":5,"medianScanSec":4.0,"medianOpenSec":1.3,"analysisCalls":0,"analysisFailures":0},"multi":{"n":7,"papers":18,"pages":219,"located":7,"opened":1,"correct":0,"percent":0.0,"precision":0.0,"interval":[0.0,0.0],"outcomes":{"wrong":1,"abstain":6},"actions":{"open":{},"preview":{"wrong":1},"info":{"abstain":6},"miss":{}},"papersHit":0,"papersAll":0,"medianScanSec":4.0,"medianOpenSec":1.5,"analysisCalls":0,"analysisFailures":0},"resolved":{"n":53,"papers":18,"pages":219,"located":42,"opened":20,"correct":14,"percent":26.4,"precision":70.0,"interval":[10.7,44.7],"outcomes":{"correct":14,"abstain":22,"wrong":6,"miss":11},"actions":{"open":{"correct":9,"wrong":3},"preview":{"wrong":3,"correct":5},"info":{"abstain":22},"miss":{"miss":11}},"papersHit":7,"papersAll":3,"medianScanSec":4.0,"medianOpenSec":1.4,"analysisCalls":0,"analysisFailures":0}},"ai":{"X":{"n":14,"papers":6,"pages":63,"located":14,"opened":9,"correct":4,"percent":28.6,"precision":44.4,"interval":[5.6,70.0],"outcomes":{"correct":4,"abstain":5,"wrong":5},"actions":{"open":{"correct":3,"wrong":3},"preview":{"wrong":2,"correct":1},"info":{"abstain":5},"miss":{}},"papersHit":3,"papersAll":2,"medianScanSec":16.3,"medianOpenSec":0.9,"analysisCalls":27,"analysisFailures":0},"Y":{"n":23,"papers":6,"pages":82,"located":14,"opened":13,"correct":10,"percent":43.5,"precision":76.9,"interval":[12.5,77.3],"outcomes":{"miss":9,"correct":10,"wrong":3,"abstain":1},"actions":{"open":{"correct":5},"preview":{"wrong":3,"correct":5},"info":{"abstain":1},"miss":{"miss":9}},"papersHit":4,"papersAll":2,"medianScanSec":44.2,"medianOpenSec":0.8,"analysisCalls":43,"analysisFailures":1},"XY":{"n":37,"papers":12,"pages":145,"located":28,"opened":22,"correct":14,"percent":37.8,"precision":63.6,"interval":[15.8,63.6],"outcomes":{"correct":14,"abstain":6,"wrong":8,"miss":9},"actions":{"open":{"correct":8,"wrong":3},"preview":{"wrong":5,"correct":6},"info":{"abstain":6},"miss":{"miss":9}},"papersHit":7,"papersAll":4,"medianScanSec":35.9,"medianOpenSec":0.8,"analysisCalls":70,"analysisFailures":1},"Z":{"n":9,"papers":6,"pages":74,"located":7,"opened":4,"correct":4,"percent":44.4,"precision":100.0,"interval":[8.3,100.0],"outcomes":{"abstain":3,"correct":4,"miss":2},"actions":{"open":{"correct":1},"preview":{"correct":3},"info":{"abstain":3},"miss":{"miss":2}},"papersHit":3,"papersAll":3,"medianScanSec":13.6,"medianOpenSec":1.2,"analysisCalls":26,"analysisFailures":0},"XYZ":{"n":46,"papers":18,"pages":219,"located":35,"opened":26,"correct":18,"percent":39.1,"precision":69.2,"interval":[19.6,61.7],"outcomes":{"correct":18,"abstain":9,"wrong":8,"miss":11},"actions":{"open":{"correct":9,"wrong":3},"preview":{"wrong":5,"correct":9},"info":{"abstain":9},"miss":{"miss":11}},"papersHit":10,"papersAll":7,"medianScanSec":17.5,"medianOpenSec":0.9,"analysisCalls":96,"analysisFailures":1},"multi":{"n":7,"papers":18,"pages":219,"located":7,"opened":5,"correct":0,"percent":0.0,"precision":0.0,"interval":[0.0,0.0],"outcomes":{"wrong":5,"abstain":2},"actions":{"open":{},"preview":{"wrong":5},"info":{"abstain":2},"miss":{}},"papersHit":0,"papersAll":0,"medianScanSec":17.5,"medianOpenSec":0.3,"analysisCalls":96,"analysisFailures":1},"resolved":{"n":53,"papers":18,"pages":219,"located":42,"opened":31,"correct":18,"percent":34.0,"precision":58.1,"interval":[17.0,53.1],"outcomes":{"correct":18,"abstain":11,"wrong":13,"miss":11},"actions":{"open":{"correct":9,"wrong":3},"preview":{"wrong":10,"correct":9},"info":{"abstain":11},"miss":{"miss":11}},"papersHit":10,"papersAll":5,"medianScanSec":17.5,"medianOpenSec":0.8,"analysisCalls":96,"analysisFailures":1},"vsCold":{"gained":4,"lost":0,"points":8.7,"interval":[2.1,17.0]}},"warm":{"X":{"n":14,"papers":6,"pages":63,"located":14,"opened":14,"correct":14,"percent":100.0,"precision":100.0,"interval":[100.0,100.0],"outcomes":{"correct":14},"actions":{"open":{"correct":14},"preview":{},"info":{},"miss":{}},"papersHit":6,"papersAll":6,"medianScanSec":2.7,"medianOpenSec":0.9,"analysisCalls":0,"analysisFailures":0},"Y":{"n":23,"papers":6,"pages":82,"located":23,"opened":23,"correct":23,"percent":100.0,"precision":100.0,"interval":[100.0,100.0],"outcomes":{"correct":23},"actions":{"open":{"correct":23},"preview":{},"info":{},"miss":{}},"papersHit":6,"papersAll":6,"medianScanSec":3.5,"medianOpenSec":1.0,"analysisCalls":0,"analysisFailures":0},"XY":{"n":37,"papers":12,"pages":145,"located":37,"opened":37,"correct":37,"percent":100.0,"precision":100.0,"interval":[100.0,100.0],"outcomes":{"correct":37},"actions":{"open":{"correct":37},"preview":{},"info":{},"miss":{}},"papersHit":12,"papersAll":12,"medianScanSec":3.2,"medianOpenSec":0.9,"analysisCalls":0,"analysisFailures":0},"Z":{"n":9,"papers":6,"pages":74,"located":9,"opened":6,"correct":6,"percent":66.7,"precision":100.0,"interval":[25.0,100.0],"outcomes":{"error":3,"correct":6},"actions":{"open":{"error":3,"correct":6},"preview":{},"info":{},"miss":{}},"papersHit":4,"papersAll":4,"medianScanSec":3.2,"medianOpenSec":1.3,"analysisCalls":0,"analysisFailures":0},"XYZ":{"n":46,"papers":18,"pages":219,"located":46,"opened":43,"correct":43,"percent":93.5,"precision":100.0,"interval":[81.2,100.0],"outcomes":{"correct":43,"error":3},"actions":{"open":{"correct":43,"error":3},"preview":{},"info":{},"miss":{}},"papersHit":16,"papersAll":16,"medianScanSec":3.2,"medianOpenSec":0.9,"analysisCalls":0,"analysisFailures":0},"multi":{"n":7,"papers":18,"pages":219,"located":7,"opened":7,"correct":5,"percent":71.4,"precision":71.4,"interval":[25.0,100.0],"outcomes":{"wrong":2,"correct":5},"actions":{"open":{"wrong":2,"correct":5},"preview":{},"info":{},"miss":{}},"papersHit":4,"papersAll":4,"medianScanSec":3.2,"medianOpenSec":0.8,"analysisCalls":0,"analysisFailures":0},"resolved":{"n":53,"papers":18,"pages":219,"located":53,"opened":50,"correct":48,"percent":90.6,"precision":96.0,"interval":[78.2,100.0],"outcomes":{"correct":48,"wrong":2,"error":3},"actions":{"open":{"correct":48,"wrong":2,"error":3},"preview":{},"info":{},"miss":{}},"papersHit":16,"papersAll":15,"medianScanSec":3.2,"medianOpenSec":0.9,"analysisCalls":0,"analysisFailures":0},"vsCold":{"gained":29,"lost":0,"points":63.0,"interval":[41.3,82.6]}},"rows":[{"key":"XN02","doi":"10.1002/pro.4887","page":"3","figure":"1a","kind":"single","expected":"8OI2","cold_actual":"8OI2","cold_result":"correct","ai_actual":"8OI2","ai_result":"correct","warm_actual":"8OI2","warm_result":"correct"},{"key":"XN02","doi":"10.1002/pro.4887","page":"3","figure":"1b","kind":"single","expected":"8OI2","cold_actual":"8OI2","cold_result":"correct","ai_actual":"8OI2","ai_result":"correct","warm_actual":"8OI2","warm_result":"correct"},{"key":"XN02","doi":"10.1002/pro.4887","page":"6","figure":"3a","kind":"unclear","expected":"","cold_actual":"","cold_result":"ambiguous","ai_actual":"","ai_result":"ambiguous","warm_actual":"","warm_result":"ambiguous"},{"key":"XN02","doi":"10.1002/pro.4887","page":"6","figure":"3b","kind":"unclear","expected":"","cold_actual":"","cold_result":"ambiguous","ai_actual":"","ai_result":"ambiguous","warm_actual":"","warm_result":"ambiguous"},{"key":"XN04","doi":"10.1002/pro.4085","page":"5","figure":"2a","kind":"single","expected":"6Z9C","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"6Z9C","warm_result":"correct"},{"key":"XN04","doi":"10.1002/pro.4085","page":"5","figure":"2a","kind":"single","expected":"6Z9C","cold_actual":"","cold_result":"abstain","ai_actual":"5YCQ","ai_result":"wrong","warm_actual":"6Z9C","warm_result":"correct"},{"key":"XN04","doi":"10.1002/pro.4085","page":"5","figure":"2b","kind":"multi","expected":"6Z9C+5YCQ","cold_actual":"6Z9C","cold_result":"wrong","ai_actual":"5HDW","ai_result":"wrong","warm_actual":"6Z9C","warm_result":"wrong"},{"key":"XN04","doi":"10.1002/pro.4085","page":"5","figure":"2b","kind":"multi","expected":"6Z9C+5HDW+2F1E","cold_actual":"","cold_result":"abstain","ai_actual":"2F1E","ai_result":"wrong","warm_actual":"6Z9C","warm_result":"wrong"},{"key":"XN05","doi":"10.1371/journal.pone.0242383","page":"6","figure":"2a","kind":"single","expected":"7BR9","cold_actual":"6R6T","cold_result":"wrong","ai_actual":"6R6T","ai_result":"wrong","warm_actual":"7BR9","warm_result":"correct"},{"key":"XN05","doi":"10.1371/journal.pone.0242383","page":"6","figure":"2b","kind":"single","expected":"7BR9","cold_actual":"6R6T","cold_result":"wrong","ai_actual":"6R6T","ai_result":"wrong","warm_actual":"7BR9","warm_result":"correct"},{"key":"XN05","doi":"10.1371/journal.pone.0242383","page":"6","figure":"2c","kind":"single","expected":"7BR9","cold_actual":"6R6T","cold_result":"wrong","ai_actual":"6R6T","ai_result":"wrong","warm_actual":"7BR9","warm_result":"correct"},{"key":"XN05","doi":"10.1371/journal.pone.0242383","page":"7","figure":"3a","kind":"multi","expected":"7BR9+6R6T","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"7BR9+6R6T","warm_result":"correct"},{"key":"XN08","doi":"10.1371/journal.pone.0215140","page":"4","figure":"1a","kind":"single","expected":"6NMW","cold_actual":"","cold_result":"abstain","ai_actual":"6NMW","ai_result":"correct","warm_actual":"6NMW","warm_result":"correct"},{"key":"XN08","doi":"10.1371/journal.pone.0215140","page":"5","figure":"2a","kind":"multi","expected":"6NMW+1W1F","cold_actual":"","cold_result":"abstain","ai_actual":"6NMW","ai_result":"wrong","warm_actual":"6NMW+1W1F","warm_result":"correct"},{"key":"XN08","doi":"10.1371/journal.pone.0215140","page":"5","figure":"2c","kind":"multi","expected":"6NMW+1WA7","cold_actual":"","cold_result":"abstain","ai_actual":"6NMW","ai_result":"wrong","warm_actual":"6NMW+1WA7","warm_result":"correct"},{"key":"XN08","doi":"10.1371/journal.pone.0215140","page":"5","figure":"3b","kind":"single","expected":"6NMW","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"6NMW","warm_result":"correct"},{"key":"XN09","doi":"10.1038/s41598-018-35783-9","page":"5","figure":"3a","kind":"single","expected":"6A22","cold_actual":"6A22","cold_result":"correct","ai_actual":"6A22","ai_result":"correct","warm_actual":"6A22","warm_result":"correct"},{"key":"XN09","doi":"10.1038/s41598-018-35783-9","page":"5","figure":"3b","kind":"multi","expected":"6A22+5X8X","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"6A22+5X8X","warm_result":"correct"},{"key":"XN10","doi":"10.1038/s41598-018-34615-0","page":"2","figure":"1a","kind":"single","expected":"6MAL","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"6MAL","warm_result":"correct"},{"key":"XN10","doi":"10.1038/s41598-018-34615-0","page":"3","figure":"2a","kind":"single","expected":"6MAL","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"6MAL","warm_result":"correct"},{"key":"XN10","doi":"10.1038/s41598-018-34615-0","page":"3","figure":"2a","kind":"single","expected":"4ZKF","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"4ZKF","warm_result":"correct"},{"key":"XN10","doi":"10.1038/s41598-018-34615-0","page":"3","figure":"2a","kind":"single","expected":"3NGQ","cold_actual":"","cold_result":"abstain","ai_actual":"3NGO","ai_result":"wrong","warm_actual":"3NGQ","warm_result":"correct"},{"key":"YN20","doi":"10.1038/s41467-023-41734-4","page":"3","figure":"1b","kind":"single","expected":"8C9X","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"8C9X","warm_result":"correct"},{"key":"YN20","doi":"10.1038/s41467-023-41734-4","page":"3","figure":"1b","kind":"single","expected":"8C9X","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"8C9X","warm_result":"correct"},{"key":"YN20","doi":"10.1038/s41467-023-41734-4","page":"3","figure":"1c","kind":"single","expected":"8C9X","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"8C9X","warm_result":"correct"},{"key":"YN20","doi":"10.1038/s41467-023-41734-4","page":"3","figure":"1c","kind":"single","expected":"8C9X","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"8C9X","warm_result":"correct"},{"key":"YN21","doi":"10.1038/s41467-023-40521-5","page":"4","figure":"2b","kind":"single","expected":"8J7T","cold_actual":"8J7T","cold_result":"correct","ai_actual":"8J7T","ai_result":"correct","warm_actual":"8J7T","warm_result":"correct"},{"key":"YN21","doi":"10.1038/s41467-023-40521-5","page":"4","figure":"2c","kind":"single","expected":"8J7T","cold_actual":"8J7T","cold_result":"correct","ai_actual":"8J7T","ai_result":"correct","warm_actual":"8J7T","warm_result":"correct"},{"key":"YN21","doi":"10.1038/s41467-023-40521-5","page":"4","figure":"2d","kind":"single","expected":"8J7T","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"8J7T","warm_result":"correct"},{"key":"YN21","doi":"10.1038/s41467-023-40521-5","page":"5","figure":"3b","kind":"single","expected":"8J7V","cold_actual":"","cold_result":"abstain","ai_actual":"8J7T","ai_result":"wrong","warm_actual":"8J7V","warm_result":"correct"},{"key":"YN22","doi":"10.1038/s41467-023-38698-w","page":"2","figure":"1a","kind":"single","expected":"8ACT","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"8ACT","warm_result":"correct"},{"key":"YN22","doi":"10.1038/s41467-023-38698-w","page":"2","figure":"1b","kind":"single","expected":"8ACT","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"8ACT","warm_result":"correct"},{"key":"YN22","doi":"10.1038/s41467-023-38698-w","page":"2","figure":"1f","kind":"single","expected":"8ACT","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"8ACT","warm_result":"correct"},{"key":"YN22","doi":"10.1038/s41467-023-38698-w","page":"4","figure":"2a","kind":"single","expected":"8ACT","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"8ACT","warm_result":"correct"},{"key":"YN24","doi":"10.1038/s41467-023-37305-2","page":"3","figure":"1b","kind":"single","expected":"8A0E","cold_actual":"8A0E","cold_result":"correct","ai_actual":"8A0E","ai_result":"correct","warm_actual":"8A0E","warm_result":"correct"},{"key":"YN24","doi":"10.1038/s41467-023-37305-2","page":"3","figure":"1b","kind":"single","expected":"8A0E","cold_actual":"8A0E","cold_result":"correct","ai_actual":"8A0E","ai_result":"correct","warm_actual":"8A0E","warm_result":"correct"},{"key":"YN24","doi":"10.1038/s41467-023-37305-2","page":"8","figure":"5c","kind":"multi","expected":"6XXJ+7A6T","cold_actual":"","cold_result":"abstain","ai_actual":"8A0E","ai_result":"wrong","warm_actual":"6XXJ+7A6T","warm_result":"correct"},{"key":"YN24","doi":"10.1038/s41467-023-37305-2","page":"9","figure":"6a","kind":"single","expected":"8A0E","cold_actual":"8A0E","cold_result":"correct","ai_actual":"8A0E","ai_result":"correct","warm_actual":"8A0E","warm_result":"correct"},{"key":"YN25","doi":"10.1038/s41467-023-37040-8","page":"3","figure":"1a","kind":"single","expected":"7XKT","cold_actual":"7XNH","cold_result":"wrong","ai_actual":"2ZW3","ai_result":"wrong","warm_actual":"7XKT","warm_result":"correct"},{"key":"YN25","doi":"10.1038/s41467-023-37040-8","page":"3","figure":"1a","kind":"single","expected":"7XKT","cold_actual":"","cold_result":"abstain","ai_actual":"2ZW3","ai_result":"wrong","warm_actual":"7XKT","warm_result":"correct"},{"key":"YN25","doi":"10.1038/s41467-023-37040-8","page":"3","figure":"1b","kind":"single","expected":"7XKT","cold_actual":"2ZW3","cold_result":"wrong","ai_actual":"7XKT","ai_result":"correct","warm_actual":"7XKT","warm_result":"correct"},{"key":"YN25","doi":"10.1038/s41467-023-37040-8","page":"3","figure":"1c","kind":"single","expected":"7XKT","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"7XKT","warm_result":"correct"},{"key":"YN26","doi":"10.1038/s41467-023-36861-x","page":"3","figure":"1c","kind":"single","expected":"7XLB","cold_actual":"7XLB","cold_result":"correct","ai_actual":"7XLB","ai_result":"correct","warm_actual":"7XLB","warm_result":"correct"},{"key":"YN26","doi":"10.1038/s41467-023-36861-x","page":"3","figure":"1d","kind":"single","expected":"7XLB","cold_actual":"","cold_result":"abstain","ai_actual":"7XLB","ai_result":"correct","warm_actual":"7XLB","warm_result":"correct"},{"key":"YN26","doi":"10.1038/s41467-023-36861-x","page":"3","figure":"1f","kind":"single","expected":"7XLB","cold_actual":"7XLB","cold_result":"correct","ai_actual":"7XLB","ai_result":"correct","warm_actual":"7XLB","warm_result":"correct"},{"key":"YN26","doi":"10.1038/s41467-023-36861-x","page":"4","figure":"2a","kind":"single","expected":"7XLB","cold_actual":"7XLB","cold_result":"correct","ai_actual":"7XLB","ai_result":"correct","warm_actual":"7XLB","warm_result":"correct"},{"key":"ZN25","doi":"10.1186/s12864-025-11471-7","page":"7","figure":"2c","kind":"single","expected":"AF-P35555-F1","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"","warm_result":"error"},{"key":"ZN25","doi":"10.1186/s12864-025-11471-7","page":"7","figure":"2d","kind":"single","expected":"AF-P35555-F1","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"","warm_result":"error"},{"key":"ZN25","doi":"10.1186/s12864-025-11471-7","page":"7","figure":"2d","kind":"single","expected":"AF-P35555-F1","cold_actual":"","cold_result":"abstain","ai_actual":"","ai_result":"abstain","warm_actual":"","warm_result":"error"},{"key":"ZN26","doi":"10.1186/s13023-025-03639-x","page":"5","figure":"1Db","kind":"single","expected":"AF-O00142-F1","cold_actual":"AF-O00142-F1","cold_result":"correct","ai_actual":"AF-O00142-F1","ai_result":"correct","warm_actual":"AF-O00142-F1","warm_result":"correct"},{"key":"ZN26","doi":"10.1186/s13023-025-03639-x","page":"5","figure":"1Dc","kind":"single","expected":"AF-O00142-F1","cold_actual":"AF-O00142-F1","cold_result":"correct","ai_actual":"AF-O00142-F1","ai_result":"correct","warm_actual":"AF-O00142-F1","warm_result":"correct"},{"key":"ZN27","doi":"10.1186/s13023-025-03578-7","page":"10","figure":"4Aa","kind":"single","expected":"AF-Q9UKY4-F1","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"AF-Q9UKY4-F1","warm_result":"correct"},{"key":"ZN27","doi":"10.1186/s13023-025-03578-7","page":"10","figure":"4B","kind":"single","expected":"AF-Q9UKY4-F1","cold_actual":"","cold_result":"miss","ai_actual":"","ai_result":"miss","warm_actual":"AF-Q9UKY4-F1","warm_result":"correct"},{"key":"ZN29","doi":"10.3389/fped.2025.1476390","page":"8","figure":"6b","kind":"unclear","expected":"","cold_actual":"","cold_result":"ambiguous","ai_actual":"","ai_result":"ambiguous","warm_actual":"","warm_result":"ambiguous"},{"key":"ZN29","doi":"10.3389/fped.2025.1476390","page":"8","figure":"6c","kind":"unclear","expected":"","cold_actual":"","cold_result":"ambiguous","ai_actual":"","ai_result":"ambiguous","warm_actual":"","warm_result":"ambiguous"},{"key":"ZN30","doi":"10.1186/s13052-025-01877-0","page":"6","figure":"2c","kind":"single","expected":"AF-Q8WXI2-F1","cold_actual":"AF-Q8WXI2-F1","cold_result":"correct","ai_actual":"AF-Q8WXI2-F1","ai_result":"correct","warm_actual":"AF-Q8WXI2-F1","warm_result":"correct"},{"key":"ZN32","doi":"10.1007/s00467-025-06682-9","page":"2","figure":"1c","kind":"single","expected":"AF-Q9Y6R1-F1","cold_actual":"","cold_result":"abstain","ai_actual":"AF-Q9Y6R1-F1","ai_result":"correct","warm_actual":"AF-Q9Y6R1-F1","warm_result":"correct"}]}
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        study = JSON.parse($('study').textContent)
+      let zh = new URLSearchParams(location.search).get('lang') === 'zh'
+      const tr = (a, b) => (zh ? b : a)
+      const arms = ['cold', 'ai', 'warm']
+      const names = () => [
+        tr('Web · unseen', '网页 · 首次识别'),
+        tr('Local AI · unseen', '本机 AI · 首次识别'),
+        tr('Web · indexed replay', '网页 · 收录后复测')
+      ]
+      const label = () => ({
+        correct: tr('Correct', '正确'),
+        wrong: tr('Wrong set', '编号不符'),
+        miss: tr('Missed', '没定位'),
+        abstain: tr('No model', '未自动打开'),
+        error: tr('Error', '加载失败'),
+        ambiguous: tr('Unscored', '不计分')
+      })
+      function el(tag, value) {
+        const e = document.createElement(tag)
+        e.textContent = value
+        return e
+      }
+      function init(id, first) {
+        const table = $(id)
+        table.replaceChildren()
+        const h = table.createTHead().insertRow()
+        for (const s of [...first, ...names()]) h.append(el('th', s))
+        return table.createTBody()
+      }
+      function fill() {
+        const how = $('filter').value,
+          q = $('query').value.trim().toLowerCase()
+        const body = init('results', [tr('Paper / figure', '论文与图号'), tr('Reference', '参考编号')])
+        for (const r of study.rows) {
+          if (
+            !Object.values(r).join(' ').toLowerCase().includes(q) ||
+            (how && r.kind !== how && r.cold_result !== how)
+          )
+            continue
+          const row = body.insertRow(),
+            cell = row.insertCell(),
+            link = el('a', r.key + ' · p.' + r.page + ' · Fig. ' + r.figure)
+          link.href = 'https://doi.org/' + r.doi
+          link.title = r.doi
+          link.target = '_blank'
+          link.rel = 'noopener'
+          cell.append(link, el('small', r.doi))
+          row.insertCell().textContent = r.expected || '—'
+          for (const arm of arms) {
+            const td = row.insertCell(),
+              kind = r[arm + '_result']
+            td.className = kind
+            td.textContent = label()[kind]
+            if (r[arm + '_actual']) td.append(el('small', r[arm + '_actual']))
+          }
+        }
+        $('matches').textContent = body.rows.length + ' / ' + study.rows.length
+      }
+      function render() {
+        document.documentElement.lang = zh ? 'zh-CN' : 'en'
+        $('toggle').textContent = tr('中文', 'English')
+        $('deck').textContent = tr(
+          '18 PAPERS   /   219 PAGES   /   57 VIEWS',
+          '18 篇论文  /  219 页  /  57 个视图'
+        )
+        $('repo').textContent = tr('Protocol and code ↗', '方法与源码 ↗')
+        $('headline').textContent = tr(
+          'Did one click open the right structure?',
+          '点一次，打开的是正确结构吗？'
+        )
+        $('scope').textContent = tr(
+          'The first two runs used 18 previously unseen papers. The last run used the same PDFs after importing their reference boxes and identifiers. Replay measures retrieval and display only.',
+          '前两轮使用未收录的 18 篇论文。最后一轮先导入这批论文的参考框和编号，再用相同 PDF 复测，只衡量索引查找和模型显示。'
+        )
+        $('cards').replaceChildren()
+        for (const [i, arm] of arms.entries()) {
+          const stat = study[arm].XYZ,
+            card = el('article', names()[i]),
+            line = el('div', ''),
+            bar = el('div', ''),
+            part = el('i', '')
+          line.className = 'line'
+          bar.className = 'bar'
+          part.style.width = stat.percent + '%'
+          bar.append(part)
+          line.append(el('b', stat.percent + '%'), el('span', stat.correct + ' / ' + stat.n))
+          card.append(line, bar)
+          card.append(
+            el(
+              'small',
+              i === 2
+                ? tr('Known PDFs only', '仅限已收录文件')
+                : tr('95% interval ', '95% 区间 ') + stat.interval.join('–') + '%'
+            )
+          )
+          $('cards').append(card)
+        }
+        $('split').textContent = tr('Single structures and overlays', '单结构与多结构叠合')
+        const body = init('totals', [tr('Measure', '指标')])
+        for (const [name, key, field] of [
+          [tr('Crystallography', '晶体结构'), 'X'],
+          [tr('Cryo-EM', '冷冻电镜'), 'Y'],
+          [tr('AlphaFold reference', 'AlphaFold 参考模型'), 'Z'],
+          [tr('Single reference', '单结构合计'), 'XYZ'],
+          [tr('Correct among opened singles', '单结构已打开时的正确率'), 'XYZ', 'opened'],
+          [tr('Complete overlay', '叠合编号全部正确'), 'multi'],
+          [tr('All answerable views', '全部可判定视图'), 'resolved']
+        ]) {
+          const row = body.insertRow()
+          row.insertCell().textContent = name
+          for (const arm of arms) {
+            const s = study[arm][key]
+            row.insertCell().textContent =
+              s.correct + ' / ' + s[field || 'n'] + '  (' + (field ? s.precision : s.percent) + '%)'
+          }
+        }
+        $('browse').textContent = tr('Inspect every click', '逐图核对')
+        $('query').placeholder = tr('DOI, key or ID', '搜索 DOI、论文或编号')
+        $('query').setAttribute('aria-label', $('query').placeholder)
+        $('filter').setAttribute(
+          'aria-label',
+          tr('Filter by type or first web result', '按类型或网页盲测结果筛选')
+        )
+        $('filter').replaceChildren()
+        for (const [value, text] of Object.entries({
+          '': tr('All views', '全部视图'),
+          single: tr('Single', '单结构'),
+          multi: tr('Overlay', '叠合'),
+          ...Object.fromEntries(
+            Object.entries(label()).map(([k, v]) => [k, tr('Web · ', '网页 · ') + v])
+          )
+        })) {
+          const option = el('option', text)
+          option.value = value
+          $('filter').append(option)
+        }
+        $('method').textContent = tr('How we scored', '如何计分')
+        $('note').textContent = tr(
+          'We paired one hotspot per annotated view on the same page at IoU ≥ 0.50. A click had to open a rendered viewport and the exact model IDs within 60 seconds, without edits. Tentative previews count. Four ambiguous views are listed separately. AlphaFold scores protein identity only. Poses, chain selection and alignment were not scored. One AI reviewer labeled a purposive sample. Intervals resample papers within groups.',
+          '同页选框按重叠度 IoU ≥ 0.50 一一配对。一次点击后须在 60 秒内显示非空三维视窗，编号集合完全正确，全程无需手动选择。自动试看计入，4 个歧义视图单列。AlphaFold 只考核蛋白身份。未评估视角、链和叠合质量。样本按用途挑选，由一个 AI 标注，区间按组内论文重采样估计。'
+        )
+        $('csv').textContent = tr('View the full CSV ↗', '查看完整 CSV ↗')
+        fill()
+      }
+      $('query').oninput = fill
+      $('filter').onchange = fill
+      $('toggle').onclick = () => {
+        zh = !zh
+        render()
+      }
+      render()
+    </script>
+  </body>
+</html>
