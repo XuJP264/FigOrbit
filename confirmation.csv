@@ -1,0 +1,31 @@
+﻿key,idx,doi,page,figure,kind,expected,evidence,confirm_actual,confirm_result,confirm_mode,confirm_iou,confirm_ms,confirm_reason,confirm_preview,confirm_fit,confirm_compared,confirm_saved
+XP14,0,10.3390/biom12101494,4,2,single,7ZC3,Crystallographic Atox1 zinc dimer Fig2,7ZC3,correct,open,0.9443,856,,False,0.8917,0,True
+XP14,1,10.3390/biom12101494,6,4,multi,7ZC3+1FEE+1FE0+1FE4+4QOT,Five structures named in legend cadmium entry uses final zero confirmed by PDBe,,abstain,info,0.928,38,参考模型,False,,0,False
+XP20,0,10.1016/j.xplc.2022.100322,4,3b,single,7MPY,Arabidopsis enzyme in asymmetric unit,,abstain,info,0.8173,212,缺少图注,False,,0,False
+XP20,1,10.1016/j.xplc.2022.100322,4,3c,single,7MPY,Crystallographic dimer chain A and symmetry mate,,abstain,info,0.8805,64,缺少图注,False,,0,False
+XP20,2,10.1016/j.xplc.2022.100322,5,4a,single,7MPY,Chains A and B HPPK domains,,abstain,info,0.8803,282,结构叠合,False,,0,False
+XP20,3,10.1016/j.xplc.2022.100322,5,4c,single,7MPY,Cytosolic HPPK domain,,abstain,preview,0.8709,1333,图注证据不足,False,,0,False
+XP22,0,10.1038/s42003-021-02890-9,3,1a,single,7EZG,SAH bound Mettl6 left orientation,7EZG,correct,open,0.8231,934,,False,0.9103,0,True
+XP22,1,10.1038/s42003-021-02890-9,3,1a,single,7EZG,SAH bound Mettl6 orthogonal view,,abstain,info,0.663,39,多结构比较,False,,0,False
+XP22,2,10.1038/s42003-021-02890-9,4,2a,single,7EZG,Mettl6 fold with bound ligand density,,abstain,info,0.8846,39,图注证据不足,False,,0,False
+XP22,3,10.1038/s42003-021-02890-9,5,4a,single,7EZG,Mettl6 crystal packing,7EZG,correct,open,0.8935,380,,False,0.9026,0,True
+XP12,0,10.3390/biom13010149,5,2a,single,8GW0,Malate complex deposition statement,8GVZ,wrong,open,0.7543,861,,False,0.9313,0,False
+XP12,1,10.3390/biom13010149,5,2b,single,8GVZ,Fluorouracil complex deposition statement,8GVZ,correct,open,0.811,655,,False,0.9322,0,False
+XP12,2,10.3390/biom13010149,5,2c,single,4C6C,Apo reference named on page 4,8GW0,wrong,preview,0.8617,1338,多个存档,True,0.9344,2,False
+XP12,3,10.3390/biom13010149,5,2d,multi,4C6C+8GW0+8GVZ,Apo and two bound structures,,abstain,info,0.9381,38,结构叠合,False,,0,False
+YP10,0,10.1038/s41422-022-00725-8,3,2b,single,7VF2,HWVZ cartoon with ZC3H13,,abstain,info,0.7816,343,结构叠合,False,,0,False
+YP10,1,10.1038/s41422-022-00725-8,3,2c,single,7VF2,Alternate view HWVZ,,abstain,info,0.8353,52,结构叠合,False,,0,False
+YP10,2,10.1038/s41422-022-00725-8,3,2d,single,7VF2,HWVZ colored surface,,abstain,preview,0.7878,830,无存档依据,False,,0,False
+YP10,3,10.1038/s41422-022-00725-8,3,2d,single,7VF2,HWVZ electrostatic surface,,miss,miss,0,,,False,,0,False
+YP12,0,10.3389/fphar.2022.907437,6,2a,single,7WIY,TPH2 monomer of tetramer,,abstain,info,0.9017,79,结构叠合,False,,0,False
+YP12,1,10.3389/fphar.2022.907437,6,2b,multi,7WIY+4V06,Tetramer comparison with crystallographic reference,,abstain,info,0.8107,96,结构叠合,False,,0,False
+YP12,2,10.3389/fphar.2022.907437,6,2c,single,7WIY,Chains A and B,,abstain,info,0.8379,36,结构叠合,False,,0,False
+YP12,3,10.3389/fphar.2022.907437,6,2c,single,7WIY,Chains A and C,,abstain,info,0.588,37,结构叠合,False,,0,False
+YP13,0,10.1038/s41467-022-29594-w,3,1b,multi,7PHI+6EBK,Best resolved zinc condition page 2 and paddle chimera,,abstain,info,0.8296,62,结构叠合,False,,0,False
+YP13,1,10.1038/s41467-022-29594-w,3,1c,multi,7PHI+6EBK,Same T1 alignment as 1b,,abstain,info,0.7411,38,结构叠合,False,,0,False
+YP13,2,10.1038/s41467-022-29594-w,3,1d,multi,7PHI+6EBK,T1 protomer comparison,,abstain,info,0.858,93,结构叠合,False,,0,False
+YP13,3,10.1038/s41467-022-29594-w,4,2a,single,7PHI,Best resolved zinc tetramer used for analysis page 2,7PHH,wrong,open,0.8491,1102,,False,0.907,0,False
+YP14,0,10.1038/s41467-022-31602-y,3,1a,single,7E1Z,Sodium bound state middle,7E21,wrong,preview,0.7605,1915,无存档依据,True,0.9111,3,False
+YP14,1,10.1038/s41467-022-31602-y,3,1a,single,7E1Z,Sodium bound state right,7E21,wrong,preview,0.6648,1202,无存档依据,True,0.903,3,False
+YP14,2,10.1038/s41467-022-31602-y,3,1b,single,7E21,ATP analog bound state middle,,abstain,preview,0.7718,827,无存档依据,False,,0,False
+YP14,3,10.1038/s41467-022-31602-y,3,1b,single,7E21,ATP analog bound state right,,abstain,preview,0.7164,823,无存档依据,False,,0,False

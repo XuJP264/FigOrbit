@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FigOrbit · One click from a paper</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f9f9fe;
+        color: #201e38;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main,
+      nav {
+        max-width: 1080px;
+        margin: auto;
+        padding: 20px 28px;
+      }
+      nav,
+      .row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      nav {
+        border-bottom: 1px solid #dcdbec;
+      }
+      nav a:first-child {
+        font-size: 20px;
+        font-weight: 800;
+        color: #302579;
+      }
+      a {
+        color: #4939b3;
+        text-underline-offset: 4px;
+      }
+      button,
+      select {
+        font: inherit;
+        cursor: pointer;
+        padding: 8px 13px;
+        border: 1px solid #ccc9e1;
+        background: white;
+        color: #352478;
+        border-radius: 9px;
+      }
+      h1 {
+        font-size: clamp(29px, 4.8vw, 52px);
+        letter-spacing: -0.04em;
+        line-height: 1.12;
+        margin: 18px 0;
+      }
+      p {
+        max-width: 80ch;
+        color: #524e69;
+      }
+      #lead {
+        max-width: 78ch;
+        font-size: 18px;
+      }
+      #metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+      }
+      #metrics div {
+        background: white;
+        padding: 18px;
+        border: 1px solid #e1e0ed;
+        border-radius: 13px;
+      }
+      #metrics div:first-child {
+        background: #302579;
+        color: white;
+      }
+      strong {
+        display: block;
+        font-size: 34px;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      small {
+        display: block;
+        font-size: 14px;
+      }
+      #note {
+        padding: 12px 16px;
+        border-left: 3px solid #6456bc;
+        background: #eeedff;
+      }
+      #papers {
+        padding: 12px 0;
+      }
+      article {
+        background: white;
+        margin-bottom: 16px;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #e4e2f1;
+      }
+      h3 {
+        margin: 0;
+        font-size: 17px;
+      }
+      article p {
+        margin: 5px 0 14px;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        font-size: 14px;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      td,
+      th {
+        border-top: 1px solid #ebeaf1;
+        padding: 8px 4px;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      th {
+        color: #605b76;
+      }
+      td:nth-child(1) {
+        width: 16%;
+      }
+      td:nth-child(2) {
+        width: 28%;
+      }
+      td:nth-child(3) {
+        width: 27%;
+      }
+      .correct {
+        color: #08634f;
+      }
+      .wrong {
+        color: #a72721;
+      }
+      h2 {
+        font-size: 23px;
+        line-height: 1.2;
+      }
+      select {
+        max-width: 100%;
+      }
+      #method {
+        padding-bottom: 24px;
+      }
+      #refs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      label {
+        cursor: pointer;
+      }
+      input {
+        accent-color: #503dc0;
+        width: 16px;
+        height: 16px;
+      }
+      footer {
+        padding: 16px 0 50px;
+      }
+      @media (max-width: 660px) {
+        #metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+        main,
+        nav {
+          padding: 16px;
+        }
+        article {
+          padding: 12px;
+        }
+        #metrics div {
+          padding: 13px;
+        }
+        strong {
+          font-size: 28px;
+        }
+        td,
+        th {
+          font-size: 12px;
+        }
+        nav {
+          gap: 8px;
+        }
+        small {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="../">FigOrbit</a>
+      <a id="back" href="../"></a>
+      <button id="lang"></button>
+    </nav>
+    <main>
+      <h1 id="title"></h1>
+      <p id="lead"></p>
+      <div class="row">
+        <select id="arm" aria-label="Evaluation"></select>
+        <a id="csv" href="#"></a>
+      </div>
+      <div id="metrics"></div>
+      <p id="outcome"></p>
+      <p id="note"></p>
+      <div id="refs">
+        <a id="repo" href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/orbit"></a>
+        <a id="older" href="../atlas/"></a>
+      </div>
+      <div class="row">
+        <h2 id="sub"></h2>
+        <label>
+          <input type="checkbox" id="failed" />
+          <span id="filter"></span>
+        </label>
+      </div>
+      <div id="papers"></div>
+      <footer id="method"></footer>
+    </main>
+    <script>
+      const data = {"confirm": {"stats": {"X": {"n": 14, "papers": 4, "pages": 49, "located": 14, "opened": 6, "correct": 4, "percent": 28.6, "precision": 66.7, "interval": [7.1, 50.0], "outcomes": {"correct": 4, "abstain": 8, "wrong": 2}, "actions": {"open": {"correct": 4, "wrong": 1}, "preview": {"abstain": 1, "wrong": 1}, "info": {"abstain": 7}, "miss": {}}, "papersHit": 3, "papersAll": 0, "medianScanSec": 2.9, "medianOpenSec": 0.9, "saved": 3, "savedCorrect": 3, "direct": 4, "compared": 1, "comparedCorrect": 0, "doiHits": 4}, "Y": {"n": 16, "papers": 4, "pages": 50, "located": 15, "opened": 3, "correct": 0, "percent": 0.0, "precision": 0.0, "interval": [0.0, 0.0], "outcomes": {"abstain": 12, "miss": 1, "wrong": 3}, "actions": {"open": {"wrong": 1}, "preview": {"abstain": 3, "wrong": 2}, "info": {"abstain": 9}, "miss": {"miss": 1}}, "papersHit": 0, "papersAll": 0, "medianScanSec": 2.9, "medianOpenSec": 1.2, "saved": 0, "savedCorrect": 0, "direct": 0, "compared": 2, "comparedCorrect": 0, "doiHits": 4}, "XY": {"n": 30, "papers": 8, "pages": 99, "located": 29, "opened": 9, "correct": 4, "percent": 13.3, "precision": 44.4, "interval": [3.3, 21.9], "outcomes": {"correct": 4, "abstain": 20, "wrong": 5, "miss": 1}, "actions": {"open": {"correct": 4, "wrong": 2}, "preview": {"abstain": 4, "wrong": 3}, "info": {"abstain": 16}, "miss": {"miss": 1}}, "papersHit": 3, "papersAll": 0, "medianScanSec": 2.9, "medianOpenSec": 0.9, "saved": 3, "savedCorrect": 3, "direct": 4, "compared": 3, "comparedCorrect": 0, "doiHits": 8}, "single": {"n": 24, "papers": 8, "pages": 99, "located": 23, "opened": 9, "correct": 4, "percent": 16.7, "precision": 44.4, "interval": [4.2, 29.4], "outcomes": {"correct": 4, "abstain": 14, "wrong": 5, "miss": 1}, "actions": {"open": {"correct": 4, "wrong": 2}, "preview": {"abstain": 4, "wrong": 3}, "info": {"abstain": 10}, "miss": {"miss": 1}}, "papersHit": 3, "papersAll": 1, "medianScanSec": 2.9, "medianOpenSec": 0.9, "saved": 3, "savedCorrect": 3, "direct": 4, "compared": 3, "comparedCorrect": 0, "doiHits": 8}, "multi": {"n": 6, "papers": 8, "pages": 99, "located": 6, "opened": 0, "correct": 0, "percent": 0.0, "precision": null, "interval": [0.0, 0.0], "outcomes": {"abstain": 6}, "actions": {"open": {}, "preview": {}, "info": {"abstain": 6}, "miss": {}}, "papersHit": 0, "papersAll": 0, "medianScanSec": 2.9, "medianOpenSec": null, "saved": 0, "savedCorrect": 0, "direct": 0, "compared": 0, "comparedCorrect": 0, "doiHits": 8}, "oneEntry": {"n": 14, "papers": 4, "pages": 45, "located": 14, "opened": 3, "correct": 3, "percent": 21.4, "precision": 100.0, "interval": [0.0, 37.5], "outcomes": {"correct": 3, "abstain": 11}, "actions": {"open": {"correct": 3}, "preview": {"abstain": 1}, "info": {"abstain": 10}, "miss": {}}, "papersHit": 2, "papersAll": 0, "medianScanSec": 2.5, "medianOpenSec": 0.9, "saved": 3, "savedCorrect": 3, "direct": 3, "compared": 0, "comparedCorrect": 0, "doiHits": 4}, "manyEntries": {"n": 16, "papers": 4, "pages": 54, "located": 15, "opened": 6, "correct": 1, "percent": 6.2, "precision": 16.7, "interval": [6.2, 6.2], "outcomes": {"wrong": 5, "correct": 1, "abstain": 9, "miss": 1}, "actions": {"open": {"wrong": 2, "correct": 1}, "preview": {"wrong": 3, "abstain": 3}, "info": {"abstain": 6}, "miss": {"miss": 1}}, "papersHit": 1, "papersAll": 0, "medianScanSec": 3.2, "medianOpenSec": 1.2, "saved": 0, "savedCorrect": 0, "direct": 1, "compared": 3, "comparedCorrect": 0, "doiHits": 4}}, "papers": [{"title": "Crystal Structure of the Human Copper Chaperone ATOX1 Bound to Zinc Ion.", "doi": "10.3390/biom12101494", "ids": ["7ZC3"], "views": [["4", "2", "7ZC3", "7ZC3", "correct", false, true], ["6", "4", "7ZC3+1FEE+1FE0+1FE4+4QOT", "", "abstain", false, false]]}, {"title": "Crystal structure of Arabidopsis thaliana HPPK/DHPS, a bifunctional enzyme and target of the herbicide asulam.", "doi": "10.1016/j.xplc.2022.100322", "ids": ["7MPY"], "views": [["4", "3b", "7MPY", "", "abstain", false, false], ["4", "3c", "7MPY", "", "abstain", false, false], ["5", "4a", "7MPY", "", "abstain", false, false], ["5", "4c", "7MPY", "", "abstain", false, false]]}, {"title": "Crystal structure of human METTL6, the m3C methyltransferase.", "doi": "10.1038/s42003-021-02890-9", "ids": ["7EZG"], "views": [["3", "1a", "7EZG", "7EZG", "correct", false, true], ["3", "1a", "7EZG", "", "abstain", false, false], ["4", "2a", "7EZG", "", "abstain", false, false], ["5", "4a", "7EZG", "7EZG", "correct", false, true]]}, {"title": "Complexed Crystal Structure of the Dihydroorotase Domain of Human CAD Protein with the Anticancer Drug 5-Fluorouracil.", "doi": "10.3390/biom13010149", "ids": ["8GVZ", "8GW0"], "views": [["5", "2a", "8GW0", "8GVZ", "wrong", false, false], ["5", "2b", "8GVZ", "8GVZ", "correct", false, false], ["5", "2c", "4C6C", "8GW0", "wrong", true, false], ["5", "2d", "4C6C+8GW0+8GVZ", "", "abstain", false, false]]}, {"title": "Cryo-EM structures of human m6A writer complexes.", "doi": "10.1038/s41422-022-00725-8", "ids": ["7VF2", "7VF5"], "views": [["3", "2b", "7VF2", "", "abstain", false, false], ["3", "2c", "7VF2", "", "abstain", false, false], ["3", "2d", "7VF2", "", "abstain", false, false], ["3", "2d", "7VF2", "", "miss", false, false]]}, {"title": "Cryo-EM Structure and Activator Screening of Human Tryptophan Hydroxylase 2.", "doi": "10.3389/fphar.2022.907437", "ids": ["7WIY"], "views": [["6", "2a", "7WIY", "", "abstain", false, false], ["6", "2b", "7WIY+4V06", "", "abstain", false, false], ["6", "2c", "7WIY", "", "abstain", false, false], ["6", "2c", "7WIY", "", "abstain", false, false]]}, {"title": "Cryo-EM structure of the human Kv3.1 channel reveals gating control by the cytoplasmic T1 domain.", "doi": "10.1038/s41467-022-29594-w", "ids": ["7PHH", "7PHI", "7PHK", "7PHL"], "views": [["3", "1b", "7PHI+6EBK", "", "abstain", false, false], ["3", "1c", "7PHI+6EBK", "", "abstain", false, false], ["3", "1d", "7PHI+6EBK", "", "abstain", false, false], ["4", "2a", "7PHI", "7PHH", "wrong", false, false]]}, {"title": "Cryo-EM structures of recombinant human sodium-potassium pump determined in three different states.", "doi": "10.1038/s41467-022-31602-y", "ids": ["7E1Z", "7E20", "7E21"], "views": [["3", "1a", "7E1Z", "7E21", "wrong", true, false], ["3", "1a", "7E1Z", "7E21", "wrong", true, false], ["3", "1b", "7E21", "", "abstain", false, false], ["3", "1b", "7E21", "", "abstain", false, false]]}]}, "before": {"stats": {"X": {"n": 29, "papers": 8, "pages": 112, "located": 23, "opened": 11, "correct": 9, "percent": 31.0, "precision": 81.8, "interval": [6.5, 58.6], "outcomes": {"wrong": 2, "abstain": 12, "miss": 6, "correct": 9}, "actions": {"open": {"wrong": 1, "correct": 6}, "preview": {"wrong": 1, "correct": 3}, "info": {"abstain": 12}, "miss": {"miss": 6}}, "papersHit": 3, "papersAll": 1, "medianScanSec": 3.5, "medianOpenSec": 1.4, "saved": 0, "savedCorrect": 0, "direct": 6, "compared": 0, "comparedCorrect": 0, "doiHits": 8}, "Y": {"n": 29, "papers": 8, "pages": 97, "located": 26, "opened": 7, "correct": 5, "percent": 17.2, "precision": 71.4, "interval": [3.1, 35.7], "outcomes": {"miss": 3, "abstain": 19, "correct": 5, "wrong": 2}, "actions": {"open": {}, "preview": {"correct": 5, "wrong": 2}, "info": {"abstain": 19}, "miss": {"miss": 3}}, "papersHit": 3, "papersAll": 0, "medianScanSec": 3.2, "medianOpenSec": 1.9, "saved": 0, "savedCorrect": 0, "direct": 0, "compared": 0, "comparedCorrect": 0, "doiHits": 4}, "XY": {"n": 58, "papers": 16, "pages": 209, "located": 49, "opened": 18, "correct": 14, "percent": 24.1, "precision": 77.8, "interval": [8.6, 41.1], "outcomes": {"wrong": 4, "abstain": 31, "miss": 9, "correct": 14}, "actions": {"open": {"wrong": 1, "correct": 6}, "preview": {"wrong": 3, "correct": 8}, "info": {"abstain": 31}, "miss": {"miss": 9}}, "papersHit": 6, "papersAll": 1, "medianScanSec": 3.3, "medianOpenSec": 1.5, "saved": 0, "savedCorrect": 0, "direct": 6, "compared": 0, "comparedCorrect": 0, "doiHits": 12}, "single": {"n": 53, "papers": 16, "pages": 209, "located": 44, "opened": 17, "correct": 14, "percent": 26.4, "precision": 82.4, "interval": [9.6, 44.4], "outcomes": {"wrong": 3, "abstain": 27, "miss": 9, "correct": 14}, "actions": {"open": {"wrong": 1, "correct": 6}, "preview": {"correct": 8, "wrong": 2}, "info": {"abstain": 27}, "miss": {"miss": 9}}, "papersHit": 6, "papersAll": 2, "medianScanSec": 3.3, "medianOpenSec": 1.5, "saved": 0, "savedCorrect": 0, "direct": 6, "compared": 0, "comparedCorrect": 0, "doiHits": 12}, "multi": {"n": 5, "papers": 16, "pages": 209, "located": 5, "opened": 1, "correct": 0, "percent": 0.0, "precision": 0.0, "interval": [0.0, 0.0], "outcomes": {"abstain": 4, "wrong": 1}, "actions": {"open": {}, "preview": {"wrong": 1}, "info": {"abstain": 4}, "miss": {}}, "papersHit": 0, "papersAll": 0, "medianScanSec": 3.3, "medianOpenSec": 1.1, "saved": 0, "savedCorrect": 0, "direct": 0, "compared": 0, "comparedCorrect": 0, "doiHits": 12}, "oneEntry": {"n": 26, "papers": 7, "pages": 79, "located": 24, "opened": 11, "correct": 11, "percent": 42.3, "precision": 100.0, "interval": [15.4, 65.4], "outcomes": {"abstain": 13, "correct": 11, "miss": 2}, "actions": {"open": {"correct": 6}, "preview": {"correct": 5}, "info": {"abstain": 13}, "miss": {"miss": 2}}, "papersHit": 4, "papersAll": 1, "medianScanSec": 3.0, "medianOpenSec": 1.4, "saved": 0, "savedCorrect": 0, "direct": 6, "compared": 0, "comparedCorrect": 0, "doiHits": 6}, "manyEntries": {"n": 32, "papers": 9, "pages": 130, "located": 25, "opened": 7, "correct": 3, "percent": 9.4, "precision": 42.9, "interval": [0.0, 22.6], "outcomes": {"wrong": 4, "abstain": 18, "miss": 7, "correct": 3}, "actions": {"open": {"wrong": 1}, "preview": {"wrong": 3, "correct": 3}, "info": {"abstain": 18}, "miss": {"miss": 7}}, "papersHit": 2, "papersAll": 0, "medianScanSec": 3.5, "medianOpenSec": 1.9, "saved": 0, "savedCorrect": 0, "direct": 0, "compared": 0, "comparedCorrect": 0, "doiHits": 6}}, "papers": [{"title": "Crystal structure of plant γ-glutamyl peptidase 1: implications for sulfur metabolism and secondary metabolite biosynthesis.", "doi": "10.1111/febs.70316", "ids": ["9K7I", "9K7J", "9K7K", "9K7L"], "views": [["5", "2", "9K7J", "7D54", "wrong", false, false], ["7", "4a", "", "", "ambiguous", false, false], ["7", "4a", "7D54", "", "abstain", false, false], ["7", "4a", "1QDL", "", "abstain", false, false]]}, {"title": "The Crystal Structure of Human Transport and Golgi Organization 2 Homolog (TANGO2) Protein Reveals an αββα-Fold Arrangement.", "doi": "10.1002/prot.70023", "ids": ["9BWA", "9N1S"], "views": [["4", "1a", "9BWA", "", "abstain", false, false], ["6", "2a", "9BWA", "", "miss", false, false], ["6", "2b", "9BWA", "", "miss", false, false], ["7", "3a", "9BWA", "", "miss", false, false]]}, {"title": "Crystal structure and mutagenesis of a nucleic acid-binding BRCT domain in human PARP4.", "doi": "10.1016/j.jbc.2025.110277", "ids": ["9DEV", "9DFO", "9DFP", "9DFQ", "9DFR"], "views": [["8", "4a", "9DEV", "", "abstain", false, false], ["8", "4c", "9DEV+7SCY", "", "abstain", false, false], ["8", "4d", "9DEV+2HTF", "", "abstain", false, false], ["10", "6b", "9DEV", "", "abstain", false, false]]}, {"title": "Crystal structure of human peptidylarginine deiminase type VI (PAD6) provides insights into its inactivity.", "doi": "10.1107/s2052252524002549", "ids": ["8QL0"], "views": [["5", "2a", "8QL0", "", "abstain", false, false], ["5", "2b", "2DEW", "", "abstain", false, false], ["5", "2b", "8QL0", "", "abstain", false, false], ["5", "2b", "8QL0+2DEW", "", "abstain", false, false]]}, {"title": "The crystal structure of human ferroptosis suppressive protein 1 in complex with flavin adenine dinucleotide and nicotinamide adenine nucleotide.", "doi": "10.1002/mco2.479", "ids": ["8WIK"], "views": [["3", "1c", "8WIK", "8WIK", "correct", false, false], ["3", "1c", "8WIK", "8WIK", "correct", false, false], ["5", "2a", "8WIK", "", "miss", false, false], ["6", "3a", "8WIK", "", "miss", false, false]]}, {"title": "Refolding, Crystallization, and Crystal Structure Analysis of a Scavenger Receptor Cysteine-Rich Domain of Human Salivary Agglutinin Expressed in Escherichia coli.", "doi": "10.1007/s10930-023-10173-x", "ids": ["8J8D", "8WZS"], "views": [["10", "5", "8J8D", "", "miss", false, false], ["11", "6a", "8J8D+1BY2", "6SA4", "wrong", true, false]]}, {"title": "Posttranslational modification and heme cavity architecture of human eosinophil peroxidase-insights from first crystal structure and biochemical characterization.", "doi": "10.1016/j.jbc.2023.105402", "ids": ["8OGI"], "views": [["6", "4a", "8OGI", "", "abstain", false, false], ["7", "5a", "8OGI", "8OGI", "correct", true, false], ["7", "5a", "8OGI", "8OGI", "correct", true, false], ["7", "5b", "1CXP", "1CXP", "correct", true, false]]}, {"title": "The Crystal Structure of Mouse Ces2c, a Potential Ortholog of Human CES2, Shows Structural Similarities in Substrate Regulation and Product Release to Human CES1.", "doi": "10.3390/ijms232113101", "ids": ["8AXC"], "views": [["5", "2a", "8AXC", "8AXC", "correct", false, false], ["5", "2b", "8AXC", "8AXC", "correct", false, false], ["7", "3a", "8AXC", "8AXC", "correct", false, false], ["7", "3b", "8AXC", "8AXC", "correct", false, false]]}, {"title": "Cryo-EM structure of the respiratory I + III2 supercomplex from Arabidopsis thaliana at 2 Å resolution.", "doi": "10.1038/s41477-022-01308-6", "ids": ["8BED", "8BEE", "8BEF", "8BEH", "8BEL", "8BEP", "8BPX", "8BQ5", "8BQ6"], "views": [["4", "2a", "8BPX", "", "miss", false, false], ["4", "2c", "8BPX", "", "abstain", false, false], ["4", "2c", "8BPX", "", "abstain", false, false], ["4", "2d", "8BPX", "", "abstain", false, false]]}, {"title": "Cryo-EM structure of the plant nitrate transporter AtCLCa reveals characteristics of the anion-binding site and the ATP-binding pocket.", "doi": "10.1016/j.jbc.2022.102833", "ids": ["7XA9"], "views": [["2", "1b", "7XA9", "7XA9", "correct", true, false], ["2", "1b", "7XA9", "7XA9", "correct", true, false], ["3", "2a", "7XA9", "", "abstain", false, false], ["4", "4", "7XA9", "", "abstain", false, false]]}, {"title": "Cryo-EM structure of the human adenosine A2B receptor-Gs signaling complex.", "doi": "10.1126/sciadv.add3709", "ids": ["7XY6", "7XY7"], "views": [["2", "1a", "7XY7", "7XY7", "correct", true, false], ["2", "1b", "7XY6", "7XY6", "correct", true, false], ["7", "5a", "7XY7+6GDG+7LD3", "", "abstain", false, false]]}, {"title": "Cryo-EM structures of human ABCA7 provide insights into its phospholipid translocation mechanisms.", "doi": "10.15252/embj.2022111065", "ids": ["8EDW", "8EE6", "8EEB", "8EOP"], "views": [["2", "1e", "8EE6", "8EOP", "wrong", true, false], ["4", "2b", "8EEB", "8EEB", "correct", true, false], ["5", "3b", "8EOP", "", "miss", false, false], ["5", "3e", "8EOP", "8EE6", "wrong", true, false]]}, {"title": "Cryo-EM structure of human SAGA transcriptional coactivator complex.", "doi": "10.1038/s41421-022-00489-w", "ids": ["8H7G"], "views": [["2", "1b", "8H7G", "", "abstain", false, false], ["2", "1b", "8H7G", "", "abstain", false, false], ["2", "1c", "8H7G", "", "abstain", false, false], ["2", "1d", "8H7G", "", "abstain", false, false]]}, {"title": "Cryo-EM structures reveal the activation and substrate recognition mechanism of human enteropeptidase.", "doi": "10.1038/s41467-022-34364-9", "ids": ["7WQW", "7WQX", "7WQZ", "7WR7", "8H3S", "8H3U"], "views": [["2", "1c", "7WQX", "", "abstain", false, false], ["2", "1c", "7WQX", "", "abstain", false, false], ["3", "2a", "7WQW", "", "abstain", false, false], ["3", "2b", "7WQW", "", "miss", false, false]]}, {"title": "Cryo-EM structure of the human sodium-chloride cotransporter NCC.", "doi": "10.1126/sciadv.add7176", "ids": ["7Y6I", "7YG0", "7YG1"], "views": [["2", "1b", "7Y6I", "", "abstain", false, false], ["2", "1d", "7Y6I", "", "abstain", false, false], ["2", "1d", "7Y6I", "", "abstain", false, false], ["3", "2a", "7Y6I", "", "abstain", false, false]]}, {"title": "Cryo-EM structure of the human NKCC1 transporter reveals mechanisms of ion coupling and specificity.", "doi": "10.15252/embj.2021110169", "ids": ["7ZGO"], "views": [["3", "1b", "7ZGO", "", "abstain", false, false], ["5", "2b", "7ZGO", "", "abstain", false, false]]}]}, "after": {"stats": {"X": {"n": 29, "papers": 8, "pages": 112, "located": 23, "opened": 12, "correct": 9, "percent": 31.0, "precision": 75.0, "interval": [7.7, 56.2], "outcomes": {"wrong": 3, "abstain": 11, "miss": 6, "correct": 9}, "actions": {"open": {"wrong": 1, "correct": 6}, "preview": {"correct": 3, "wrong": 2}, "info": {"abstain": 11}, "miss": {"miss": 6}}, "papersHit": 4, "papersAll": 1, "medianScanSec": 3.6, "medianOpenSec": 1.6, "saved": 5, "savedCorrect": 4, "direct": 6, "compared": 5, "comparedCorrect": 3, "doiHits": 8}, "Y": {"n": 29, "papers": 8, "pages": 97, "located": 26, "opened": 15, "correct": 8, "percent": 27.6, "precision": 53.3, "interval": [7.1, 50.0], "outcomes": {"miss": 3, "wrong": 7, "correct": 8, "abstain": 11}, "actions": {"open": {}, "preview": {"wrong": 7, "correct": 8}, "info": {"abstain": 11}, "miss": {"miss": 3}}, "papersHit": 4, "papersAll": 0, "medianScanSec": 2.9, "medianOpenSec": 1.6, "saved": 2, "savedCorrect": 2, "direct": 0, "compared": 7, "comparedCorrect": 2, "doiHits": 4}, "XY": {"n": 58, "papers": 16, "pages": 209, "located": 49, "opened": 27, "correct": 17, "percent": 29.3, "precision": 63.0, "interval": [13.7, 45.8], "outcomes": {"wrong": 10, "abstain": 22, "miss": 9, "correct": 17}, "actions": {"open": {"wrong": 1, "correct": 6}, "preview": {"correct": 11, "wrong": 9}, "info": {"abstain": 22}, "miss": {"miss": 9}}, "papersHit": 8, "papersAll": 1, "medianScanSec": 3.2, "medianOpenSec": 1.6, "saved": 7, "savedCorrect": 6, "direct": 6, "compared": 12, "comparedCorrect": 5, "doiHits": 12}, "single": {"n": 53, "papers": 16, "pages": 209, "located": 44, "opened": 26, "correct": 17, "percent": 32.1, "precision": 65.4, "interval": [15.2, 50.0], "outcomes": {"wrong": 9, "abstain": 18, "miss": 9, "correct": 17}, "actions": {"open": {"wrong": 1, "correct": 6}, "preview": {"correct": 11, "wrong": 8}, "info": {"abstain": 18}, "miss": {"miss": 9}}, "papersHit": 8, "papersAll": 2, "medianScanSec": 3.2, "medianOpenSec": 1.5, "saved": 7, "savedCorrect": 6, "direct": 6, "compared": 11, "comparedCorrect": 5, "doiHits": 12}, "multi": {"n": 5, "papers": 16, "pages": 209, "located": 5, "opened": 1, "correct": 0, "percent": 0.0, "precision": 0.0, "interval": [0.0, 0.0], "outcomes": {"abstain": 4, "wrong": 1}, "actions": {"open": {}, "preview": {"wrong": 1}, "info": {"abstain": 4}, "miss": {}}, "papersHit": 0, "papersAll": 0, "medianScanSec": 3.2, "medianOpenSec": 1.7, "saved": 0, "savedCorrect": 0, "direct": 0, "compared": 1, "comparedCorrect": 0, "doiHits": 12}, "oneEntry": {"n": 26, "papers": 7, "pages": 79, "located": 24, "opened": 14, "correct": 12, "percent": 46.2, "precision": 85.7, "interval": [25.0, 69.2], "outcomes": {"correct": 12, "abstain": 10, "miss": 2, "wrong": 2}, "actions": {"open": {"correct": 6}, "preview": {"correct": 6, "wrong": 2}, "info": {"abstain": 10}, "miss": {"miss": 2}}, "papersHit": 5, "papersAll": 1, "medianScanSec": 2.4, "medianOpenSec": 1.3, "saved": 7, "savedCorrect": 6, "direct": 6, "compared": 5, "comparedCorrect": 3, "doiHits": 6}, "manyEntries": {"n": 32, "papers": 9, "pages": 130, "located": 25, "opened": 13, "correct": 5, "percent": 15.6, "precision": 38.5, "interval": [3.0, 29.0], "outcomes": {"wrong": 8, "abstain": 12, "miss": 7, "correct": 5}, "actions": {"open": {"wrong": 1}, "preview": {"wrong": 7, "correct": 5}, "info": {"abstain": 12}, "miss": {"miss": 7}}, "papersHit": 3, "papersAll": 0, "medianScanSec": 3.4, "medianOpenSec": 1.8, "saved": 0, "savedCorrect": 0, "direct": 0, "compared": 7, "comparedCorrect": 2, "doiHits": 6}, "vsBefore": {"gained": 4, "lost": 1, "points": 5.2, "interval": [-1.9, 13.6]}}, "papers": [{"title": "Crystal structure of plant γ-glutamyl peptidase 1: implications for sulfur metabolism and secondary metabolite biosynthesis.", "doi": "10.1111/febs.70316", "ids": ["9K7I", "9K7J", "9K7K", "9K7L"], "views": [["5", "2", "9K7J", "7D54", "wrong", false, false], ["7", "4a", "", "", "ambiguous", false, false], ["7", "4a", "7D54", "", "abstain", false, false], ["7", "4a", "1QDL", "", "abstain", false, false]]}, {"title": "The Crystal Structure of Human Transport and Golgi Organization 2 Homolog (TANGO2) Protein Reveals an αββα-Fold Arrangement.", "doi": "10.1002/prot.70023", "ids": ["9BWA", "9N1S"], "views": [["4", "1a", "9BWA", "", "abstain", false, false], ["6", "2a", "9BWA", "", "miss", false, false], ["6", "2b", "9BWA", "", "miss", false, false], ["7", "3a", "9BWA", "", "miss", false, false]]}, {"title": "Crystal structure and mutagenesis of a nucleic acid-binding BRCT domain in human PARP4.", "doi": "10.1016/j.jbc.2025.110277", "ids": ["9DEV", "9DFO", "9DFP", "9DFQ", "9DFR"], "views": [["8", "4a", "9DEV", "", "abstain", false, false], ["8", "4c", "9DEV+7SCY", "", "abstain", false, false], ["8", "4d", "9DEV+2HTF", "", "abstain", false, false], ["10", "6b", "9DEV", "", "abstain", false, false]]}, {"title": "Crystal structure of human peptidylarginine deiminase type VI (PAD6) provides insights into its inactivity.", "doi": "10.1107/s2052252524002549", "ids": ["8QL0"], "views": [["5", "2a", "8QL0", "8QL0", "correct", true, false], ["5", "2b", "2DEW", "", "abstain", false, false], ["5", "2b", "8QL0", "", "abstain", false, false], ["5", "2b", "8QL0+2DEW", "", "abstain", false, false]]}, {"title": "The crystal structure of human ferroptosis suppressive protein 1 in complex with flavin adenine dinucleotide and nicotinamide adenine nucleotide.", "doi": "10.1002/mco2.479", "ids": ["8WIK"], "views": [["3", "1c", "8WIK", "8WIK", "correct", false, false], ["3", "1c", "8WIK", "8WIK", "correct", false, false], ["5", "2a", "8WIK", "", "miss", false, false], ["6", "3a", "8WIK", "", "miss", false, false]]}, {"title": "Refolding, Crystallization, and Crystal Structure Analysis of a Scavenger Receptor Cysteine-Rich Domain of Human Salivary Agglutinin Expressed in Escherichia coli.", "doi": "10.1007/s10930-023-10173-x", "ids": ["8J8D", "8WZS"], "views": [["10", "5", "8J8D", "", "miss", false, false], ["11", "6a", "8J8D+1BY2", "6SA4", "wrong", true, false]]}, {"title": "Posttranslational modification and heme cavity architecture of human eosinophil peroxidase-insights from first crystal structure and biochemical characterization.", "doi": "10.1016/j.jbc.2023.105402", "ids": ["8OGI"], "views": [["6", "4a", "8OGI", "", "abstain", false, false], ["7", "5a", "8OGI", "8OGI", "correct", true, false], ["7", "5a", "8OGI", "8OGI", "correct", true, false], ["7", "5b", "1CXP", "8OGI", "wrong", true, true]]}, {"title": "The Crystal Structure of Mouse Ces2c, a Potential Ortholog of Human CES2, Shows Structural Similarities in Substrate Regulation and Product Release to Human CES1.", "doi": "10.3390/ijms232113101", "ids": ["8AXC"], "views": [["5", "2a", "8AXC", "8AXC", "correct", false, true], ["5", "2b", "8AXC", "8AXC", "correct", false, true], ["7", "3a", "8AXC", "8AXC", "correct", false, true], ["7", "3b", "8AXC", "8AXC", "correct", false, true]]}, {"title": "Cryo-EM structure of the respiratory I + III2 supercomplex from Arabidopsis thaliana at 2 Å resolution.", "doi": "10.1038/s41477-022-01308-6", "ids": ["8BED", "8BEE", "8BEF", "8BEH", "8BEL", "8BEP", "8BPX", "8BQ5", "8BQ6"], "views": [["4", "2a", "8BPX", "", "miss", false, false], ["4", "2c", "8BPX", "8BEE", "wrong", true, false], ["4", "2c", "8BPX", "8BEF", "wrong", true, false], ["4", "2d", "8BPX", "8BED", "wrong", true, false]]}, {"title": "Cryo-EM structure of the plant nitrate transporter AtCLCa reveals characteristics of the anion-binding site and the ATP-binding pocket.", "doi": "10.1016/j.jbc.2022.102833", "ids": ["7XA9"], "views": [["2", "1b", "7XA9", "7XA9", "correct", true, true], ["2", "1b", "7XA9", "7XA9", "correct", true, true], ["3", "2a", "7XA9", "7JM6", "wrong", true, false], ["4", "4", "7XA9", "7XA9", "correct", true, false]]}, {"title": "Cryo-EM structure of the human adenosine A2B receptor-Gs signaling complex.", "doi": "10.1126/sciadv.add3709", "ids": ["7XY6", "7XY7"], "views": [["2", "1a", "7XY7", "7XY7", "correct", true, false], ["2", "1b", "7XY6", "7XY6", "correct", true, false], ["7", "5a", "7XY7+6GDG+7LD3", "", "abstain", false, false]]}, {"title": "Cryo-EM structures of human ABCA7 provide insights into its phospholipid translocation mechanisms.", "doi": "10.15252/embj.2022111065", "ids": ["8EDW", "8EE6", "8EEB", "8EOP"], "views": [["2", "1e", "8EE6", "8EOP", "wrong", true, false], ["4", "2b", "8EEB", "8EEB", "correct", true, false], ["5", "3b", "8EOP", "", "miss", false, false], ["5", "3e", "8EOP", "8EE6", "wrong", true, false]]}, {"title": "Cryo-EM structure of human SAGA transcriptional coactivator complex.", "doi": "10.1038/s41421-022-00489-w", "ids": ["8H7G"], "views": [["2", "1b", "8H7G", "", "abstain", false, false], ["2", "1b", "8H7G", "", "abstain", false, false], ["2", "1c", "8H7G", "", "abstain", false, false], ["2", "1d", "8H7G", "", "abstain", false, false]]}, {"title": "Cryo-EM structures reveal the activation and substrate recognition mechanism of human enteropeptidase.", "doi": "10.1038/s41467-022-34364-9", "ids": ["7WQW", "7WQX", "7WQZ", "7WR7", "8H3S", "8H3U"], "views": [["2", "1c", "7WQX", "7WQX", "correct", true, false], ["2", "1c", "7WQX", "7WQX", "correct", true, false], ["3", "2a", "7WQW", "7WQX", "wrong", true, false], ["3", "2b", "7WQW", "", "miss", false, false]]}, {"title": "Cryo-EM structure of the human sodium-chloride cotransporter NCC.", "doi": "10.1126/sciadv.add7176", "ids": ["7Y6I", "7YG0", "7YG1"], "views": [["2", "1b", "7Y6I", "", "abstain", false, false], ["2", "1d", "7Y6I", "", "abstain", false, false], ["2", "1d", "7Y6I", "", "abstain", false, false], ["3", "2a", "7Y6I", "", "abstain", false, false]]}, {"title": "Cryo-EM structure of the human NKCC1 transporter reveals mechanisms of ion coupling and specificity.", "doi": "10.15252/embj.2021110169", "ids": ["7ZGO"], "views": [["3", "1b", "7ZGO", "", "abstain", false, false], ["5", "2b", "7ZGO", "", "abstain", false, false]]}]}, "release": {"stats": {"X": {"n": 29, "papers": 8, "pages": 112, "located": 23, "opened": 12, "correct": 12, "percent": 41.4, "precision": 100.0, "interval": [16.1, 65.5], "outcomes": {"abstain": 11, "miss": 6, "correct": 12}, "actions": {"open": {"correct": 6}, "preview": {"correct": 6, "abstain": 1}, "info": {"abstain": 10}, "miss": {"miss": 6}}, "papersHit": 5, "papersAll": 1, "medianScanSec": 3.3, "medianOpenSec": 0.9, "saved": 4, "savedCorrect": 4, "direct": 6, "compared": 2, "comparedCorrect": 2, "doiHits": 8}, "Y": {"n": 29, "papers": 8, "pages": 97, "located": 26, "opened": 16, "correct": 15, "percent": 51.7, "precision": 93.8, "interval": [26.7, 75.0], "outcomes": {"miss": 3, "abstain": 10, "correct": 15, "wrong": 1}, "actions": {"open": {}, "preview": {"correct": 15, "abstain": 4, "wrong": 1}, "info": {"abstain": 6}, "miss": {"miss": 3}}, "papersHit": 6, "papersAll": 1, "medianScanSec": 3.2, "medianOpenSec": 1.4, "saved": 3, "savedCorrect": 3, "direct": 0, "compared": 6, "comparedCorrect": 5, "doiHits": 6}, "XY": {"n": 58, "papers": 16, "pages": 209, "located": 49, "opened": 28, "correct": 27, "percent": 46.6, "precision": 96.4, "interval": [29.3, 63.2], "outcomes": {"abstain": 21, "miss": 9, "correct": 27, "wrong": 1}, "actions": {"open": {"correct": 6}, "preview": {"correct": 21, "abstain": 5, "wrong": 1}, "info": {"abstain": 16}, "miss": {"miss": 9}}, "papersHit": 11, "papersAll": 2, "medianScanSec": 3.3, "medianOpenSec": 1.0, "saved": 7, "savedCorrect": 7, "direct": 6, "compared": 8, "comparedCorrect": 7, "doiHits": 14}, "single": {"n": 53, "papers": 16, "pages": 209, "located": 44, "opened": 28, "correct": 27, "percent": 50.9, "precision": 96.4, "interval": [32.0, 69.8], "outcomes": {"abstain": 16, "miss": 9, "correct": 27, "wrong": 1}, "actions": {"open": {"correct": 6}, "preview": {"correct": 21, "abstain": 4, "wrong": 1}, "info": {"abstain": 12}, "miss": {"miss": 9}}, "papersHit": 11, "papersAll": 4, "medianScanSec": 3.3, "medianOpenSec": 1.0, "saved": 7, "savedCorrect": 7, "direct": 6, "compared": 8, "comparedCorrect": 7, "doiHits": 14}, "multi": {"n": 5, "papers": 16, "pages": 209, "located": 5, "opened": 0, "correct": 0, "percent": 0.0, "precision": null, "interval": [0.0, 0.0], "outcomes": {"abstain": 5}, "actions": {"open": {}, "preview": {"abstain": 1}, "info": {"abstain": 4}, "miss": {}}, "papersHit": 0, "papersAll": 0, "medianScanSec": 3.3, "medianOpenSec": null, "saved": 0, "savedCorrect": 0, "direct": 0, "compared": 0, "comparedCorrect": 0, "doiHits": 14}, "oneEntry": {"n": 26, "papers": 7, "pages": 79, "located": 24, "opened": 18, "correct": 18, "percent": 69.2, "precision": 100.0, "interval": [53.6, 86.4], "outcomes": {"correct": 18, "abstain": 6, "miss": 2}, "actions": {"open": {"correct": 6}, "preview": {"correct": 12, "abstain": 1}, "info": {"abstain": 5}, "miss": {"miss": 2}}, "papersHit": 7, "papersAll": 2, "medianScanSec": 3.1, "medianOpenSec": 0.9, "saved": 7, "savedCorrect": 7, "direct": 6, "compared": 2, "comparedCorrect": 2, "doiHits": 7}, "manyEntries": {"n": 32, "papers": 9, "pages": 130, "located": 25, "opened": 10, "correct": 9, "percent": 28.1, "precision": 90.0, "interval": [8.8, 46.9], "outcomes": {"abstain": 15, "miss": 7, "correct": 9, "wrong": 1}, "actions": {"open": {}, "preview": {"correct": 9, "abstain": 4, "wrong": 1}, "info": {"abstain": 11}, "miss": {"miss": 7}}, "papersHit": 4, "papersAll": 0, "medianScanSec": 3.3, "medianOpenSec": 1.4, "saved": 0, "savedCorrect": 0, "direct": 0, "compared": 6, "comparedCorrect": 5, "doiHits": 7}}, "papers": [{"title": "Crystal structure of plant γ-glutamyl peptidase 1: implications for sulfur metabolism and secondary metabolite biosynthesis.", "doi": "10.1111/febs.70316", "ids": ["9K7I", "9K7J", "9K7K", "9K7L"], "views": [["5", "2", "9K7J", "", "abstain", false, false], ["7", "4a", "", "", "ambiguous", false, false], ["7", "4a", "7D54", "", "abstain", false, false], ["7", "4a", "1QDL", "", "abstain", false, false]]}, {"title": "The Crystal Structure of Human Transport and Golgi Organization 2 Homolog (TANGO2) Protein Reveals an αββα-Fold Arrangement.", "doi": "10.1002/prot.70023", "ids": ["9BWA", "9N1S"], "views": [["4", "1a", "9BWA", "", "abstain", false, false], ["6", "2a", "9BWA", "", "miss", false, false], ["6", "2b", "9BWA", "", "miss", false, false], ["7", "3a", "9BWA", "", "miss", false, false]]}, {"title": "Crystal structure and mutagenesis of a nucleic acid-binding BRCT domain in human PARP4.", "doi": "10.1016/j.jbc.2025.110277", "ids": ["9DEV", "9DFO", "9DFP", "9DFQ", "9DFR"], "views": [["8", "4a", "9DEV", "9DEV", "correct", true, false], ["8", "4c", "9DEV+7SCY", "", "abstain", false, false], ["8", "4d", "9DEV+2HTF", "", "abstain", false, false], ["10", "6b", "9DEV", "9DEV", "correct", true, false]]}, {"title": "Crystal structure of human peptidylarginine deiminase type VI (PAD6) provides insights into its inactivity.", "doi": "10.1107/s2052252524002549", "ids": ["8QL0"], "views": [["5", "2a", "8QL0", "8QL0", "correct", true, false], ["5", "2b", "2DEW", "", "abstain", false, false], ["5", "2b", "8QL0", "", "abstain", false, false], ["5", "2b", "8QL0+2DEW", "", "abstain", false, false]]}, {"title": "The crystal structure of human ferroptosis suppressive protein 1 in complex with flavin adenine dinucleotide and nicotinamide adenine nucleotide.", "doi": "10.1002/mco2.479", "ids": ["8WIK"], "views": [["3", "1c", "8WIK", "8WIK", "correct", false, false], ["3", "1c", "8WIK", "8WIK", "correct", false, false], ["5", "2a", "8WIK", "", "miss", false, false], ["6", "3a", "8WIK", "", "miss", false, false]]}, {"title": "Refolding, Crystallization, and Crystal Structure Analysis of a Scavenger Receptor Cysteine-Rich Domain of Human Salivary Agglutinin Expressed in Escherichia coli.", "doi": "10.1007/s10930-023-10173-x", "ids": ["8J8D", "8WZS"], "views": [["10", "5", "8J8D", "", "miss", false, false], ["11", "6a", "8J8D+1BY2", "", "abstain", false, false]]}, {"title": "Posttranslational modification and heme cavity architecture of human eosinophil peroxidase-insights from first crystal structure and biochemical characterization.", "doi": "10.1016/j.jbc.2023.105402", "ids": ["8OGI"], "views": [["6", "4a", "8OGI", "", "abstain", false, false], ["7", "5a", "8OGI", "8OGI", "correct", true, false], ["7", "5a", "8OGI", "8OGI", "correct", true, false], ["7", "5b", "1CXP", "1CXP", "correct", true, false]]}, {"title": "The Crystal Structure of Mouse Ces2c, a Potential Ortholog of Human CES2, Shows Structural Similarities in Substrate Regulation and Product Release to Human CES1.", "doi": "10.3390/ijms232113101", "ids": ["8AXC"], "views": [["5", "2a", "8AXC", "8AXC", "correct", false, true], ["5", "2b", "8AXC", "8AXC", "correct", false, true], ["7", "3a", "8AXC", "8AXC", "correct", false, true], ["7", "3b", "8AXC", "8AXC", "correct", false, true]]}, {"title": "Cryo-EM structure of the respiratory I + III2 supercomplex from Arabidopsis thaliana at 2 Å resolution.", "doi": "10.1038/s41477-022-01308-6", "ids": ["8BED", "8BEE", "8BEF", "8BEH", "8BEL", "8BEP", "8BPX", "8BQ5", "8BQ6"], "views": [["4", "2a", "8BPX", "", "miss", false, false], ["4", "2c", "8BPX", "", "abstain", false, false], ["4", "2c", "8BPX", "", "abstain", false, false], ["4", "2d", "8BPX", "", "abstain", false, false]]}, {"title": "Cryo-EM structure of the plant nitrate transporter AtCLCa reveals characteristics of the anion-binding site and the ATP-binding pocket.", "doi": "10.1016/j.jbc.2022.102833", "ids": ["7XA9"], "views": [["2", "1b", "7XA9", "7XA9", "correct", true, true], ["2", "1b", "7XA9", "7XA9", "correct", true, true], ["3", "2a", "7XA9", "", "abstain", false, false], ["4", "4", "7XA9", "7XA9", "correct", true, false]]}, {"title": "Cryo-EM structure of the human adenosine A2B receptor-Gs signaling complex.", "doi": "10.1126/sciadv.add3709", "ids": ["7XY6", "7XY7"], "views": [["2", "1a", "7XY7", "7XY7", "correct", true, false], ["2", "1b", "7XY6", "7XY6", "correct", true, false], ["7", "5a", "7XY7+6GDG+7LD3", "", "abstain", false, false]]}, {"title": "Cryo-EM structures of human ABCA7 provide insights into its phospholipid translocation mechanisms.", "doi": "10.15252/embj.2022111065", "ids": ["8EDW", "8EE6", "8EEB", "8EOP"], "views": [["2", "1e", "8EE6", "8EOP", "wrong", true, false], ["4", "2b", "8EEB", "", "abstain", false, false], ["5", "3b", "8EOP", "", "miss", false, false], ["5", "3e", "8EOP", "", "abstain", false, false]]}, {"title": "Cryo-EM structure of human SAGA transcriptional coactivator complex.", "doi": "10.1038/s41421-022-00489-w", "ids": ["8H7G"], "views": [["2", "1b", "8H7G", "8H7G", "correct", true, false], ["2", "1b", "8H7G", "", "abstain", false, false], ["2", "1c", "8H7G", "8H7G", "correct", true, false], ["2", "1d", "8H7G", "8H7G", "correct", true, false]]}, {"title": "Cryo-EM structures reveal the activation and substrate recognition mechanism of human enteropeptidase.", "doi": "10.1038/s41467-022-34364-9", "ids": ["7WQW", "7WQX", "7WQZ", "7WR7", "8H3S", "8H3U"], "views": [["2", "1c", "7WQX", "7WQX", "correct", true, false], ["2", "1c", "7WQX", "7WQX", "correct", true, false], ["3", "2a", "7WQW", "", "abstain", false, false], ["3", "2b", "7WQW", "", "miss", false, false]]}, {"title": "Cryo-EM structure of the human sodium-chloride cotransporter NCC.", "doi": "10.1126/sciadv.add7176", "ids": ["7Y6I", "7YG0", "7YG1"], "views": [["2", "1b", "7Y6I", "7Y6I", "correct", true, false], ["2", "1d", "7Y6I", "7Y6I", "correct", true, false], ["2", "1d", "7Y6I", "", "abstain", false, false], ["3", "2a", "7Y6I", "7Y6I", "correct", true, false]]}, {"title": "Cryo-EM structure of the human NKCC1 transporter reveals mechanisms of ion coupling and specificity.", "doi": "10.15252/embj.2021110169", "ids": ["7ZGO"], "views": [["3", "1b", "7ZGO", "7ZGO", "correct", true, false], ["5", "2b", "7ZGO", "7ZGO", "correct", true, true]]}]}}
+      const $ = (id) => document.getElementById(id)
+      const qs = new URLSearchParams(location.search)
+      let zh = qs.get('lang') === 'zh',
+        key = Object.hasOwn(data, qs.get('arm')) ? qs.get('arm') : 'confirm'
+      const tr = (a, b) => (zh ? b : a)
+      function tag(parent, name, text, cls = '') {
+        const e = document.createElement(name)
+        e.textContent = text
+        e.className = cls
+        parent.append(e)
+        return e
+      }
+      function render() {
+        const { stats: s, papers } = data[key],
+          m = s.XY
+        document.documentElement.lang = zh ? 'zh-CN' : 'en'
+        const labels = {
+          confirm: tr('1.2 · New blind test · 8 papers', '1.2 新盲测 · 8 篇'),
+          before: tr('DOI baseline · 16 papers', 'DOI 基线 · 16 篇'),
+          after: tr('First prototype · Blind · 16 papers', '首轮原型盲测 · 16 篇'),
+          release: tr('1.2 · Replay · Same 16 papers', '1.2 修复后回放 · 同一批 16 篇')
+        }
+        $('lang').textContent = zh ? 'EN' : '中文'
+        $('arm').replaceChildren()
+        for (const [v, k] of Object.entries(labels)) $('arm').add(new Option(k, v, false, v === key))
+        $('title').textContent = tr(
+          'Did one click open the right structure?',
+          '点一次，打开的是正确结构吗？'
+        )
+        $('lead').textContent = tr(
+          'All papers have public experimental structures. The reader started with an empty local index and DOI lookup enabled. No test paper matched the built-in index.',
+          '论文均有公开实验结构。测试开启了 DOI 检索，每篇从空白本机索引开始，均未命中内置索引。'
+        )
+        $('back').textContent = tr('Open reader', '打开阅读器')
+        $('back').href = zh ? '../?lang=zh' : '../'
+        $('repo').textContent = tr('Protocol and data', '评测规则与数据')
+        $('older').textContent = tr('Earlier index study', '早期索引评测')
+        $('csv').textContent = tr('View-level CSV ↓', '逐图数据 CSV ↓')
+        $('csv').href =
+          'https://raw.githubusercontent.com/XuJP264/FigOrbit/main/benchmark/orbit/' +
+          (key === 'confirm' ? 'confirm/' : '') +
+          'views.csv'
+        $('metrics').replaceChildren()
+        const card = (label, top, detail) => {
+          const box = tag($('metrics'), 'div', '')
+          tag(box, 'small', label)
+          tag(box, 'strong', top)
+          tag(box, 'small', detail)
+        }
+        card(
+          tr('Full workflow', '全流程命中率'),
+          m.percent + '%',
+          m.correct + ' / ' + m.n + tr(' views', ' 个视图')
+        )
+        card(
+          tr('Located', '找到图框'),
+          m.located + ' / ' + m.n,
+          tr('Box overlap ≥ 50%', '图框交并比 ≥ 50%')
+        )
+        card(
+          tr('Rendered', '实际打开'),
+          m.opened + ' / ' + m.n,
+          tr('One click, ≤ 60 s', '一次点击，≤ 60 秒')
+        )
+        card(tr('Correct among opens', '已打开中正确'), m.correct + ' / ' + m.opened, m.precision + '%')
+        const o = m.outcomes
+        $('outcome').textContent =
+          tr(
+            'Out of ' +
+              m.n +
+              ' views, ' +
+              m.correct +
+              ' were correct, ' +
+              (o.wrong || 0) +
+              ' were wrong, ' +
+              (o.abstain || 0) +
+              ' produced no model and ' +
+              (o.miss || 0) +
+              ' had no matching box.',
+            m.n +
+              ' 个视图中，正确 ' +
+              m.correct +
+              ' 个，错误 ' +
+              (o.wrong || 0) +
+              ' 个，未打开 ' +
+              (o.abstain || 0) +
+              ' 个，漏框 ' +
+              (o.miss || 0) +
+              ' 个。'
+          ) +
+          tr(' Exact overlays ', ' 叠合图完全正确 ') +
+          s.multi.correct +
+          '/' +
+          s.multi.n +
+          tr('. Correct local saves ', '。自动入库正确 ') +
+          (m.saved ? m.savedCorrect + '/' + m.saved : tr('—', '无记录')) +
+          tr('.', '。')
+        $('note').textContent =
+          key === 'release'
+            ? tr(
+                'These papers informed fixes. This replay cannot estimate performance on unseen papers.',
+                '这些论文已用于排错，回放成绩不能代表未读论文。'
+              )
+            : key === 'confirm'
+              ? tr(
+                  'This is the independent set of articles for the final build. All five wrong opens involved papers with multiple primary PDB entries.',
+                  '这是发布版额外测试的新论文。5 次误开均来自同文关联多个 PDB 的论文。'
+                )
+              : tr(
+                  'The two earlier builds were compared on the same frozen set. The release was subsequently adjusted using these errors.',
+                  '两个早期版本在同一批论文上做了配对盲测，后续发布版使用了这些错误进行调整。'
+                )
+        $('filter').textContent = tr('Show failures only', '只看未命中')
+        $('sub').textContent = tr('Results by paper', '按论文查看')
+        $('papers').replaceChildren()
+        const status = {
+          correct: tr('Correct', '正确'),
+          wrong: tr('Wrong', '错误'),
+          abstain: tr('No model', '未打开'),
+          miss: tr('Missed box', '漏框'),
+          ambiguous: tr('Unscored', '未评分')
+        }
+        for (const p of papers) {
+          const views = p.views.filter(
+            (v) => !$('failed').checked || !['correct', 'ambiguous'].includes(v[4])
+          )
+          if (!views.length) continue
+          const a = tag($('papers'), 'article', '')
+          tag(tag(a, 'h3', ''), 'a', p.title).href = 'https://doi.org/' + p.doi
+          tag(a, 'p', p.doi + ' · ' + tr('Article entries ', '论文关联 ') + p.ids.join(', '))
+          const table = tag(a, 'table', ''),
+            head = tag(table, 'tr', '')
+          for (const t of [
+            tr('Page / Fig.', '页 / 图'),
+            tr('Reference', '参考编号'),
+            tr('Opened', '打开编号'),
+            tr('Result', '结果')
+          ])
+            tag(head, 'th', t)
+          for (const [pg, fig, truth, actual, res, preview, saved] of views) {
+            const r = tag(table, 'tr', '')
+            tag(r, 'td', pg + ' / ' + fig)
+            for (const ids of [truth, actual]) {
+              const cell = tag(r, 'td', ids ? '' : '—')
+              ids
+                .split('+')
+                .filter(Boolean)
+                .forEach((id, i) => {
+                  if (i) cell.append(' + ')
+                  tag(cell, 'a', id).href = 'https://www.rcsb.org/structure/' + id
+                })
+            }
+            tag(
+              r,
+              'td',
+              status[res] +
+                (preview ? tr(' · preview', ' · 试看') : '') +
+                (saved ? tr(' · saved', ' · 已存') : ''),
+              res
+            )
+          }
+        }
+        $('method').textContent = tr(
+          'A single reviewer chose up to four views per paper. Correct previews count. Overlays require the exact set of IDs. This study does not score chain selection, camera angle, colors or extra hotspots. Samples are small and targeted.',
+          '由单一标注者每篇选取至多四幅视图。正确的试看也计入命中，叠合图需要全部编号一致。未评估链选择、视角、配色或多余图框。样本小且有选题限制。'
+        )
+      }
+      $('lang').onclick = () => {
+        zh = !zh
+        render()
+      }
+      $('arm').onchange = (e) => {
+        key = e.target.value
+        render()
+      }
+      $('failed').onchange = render
+      render()
+    </script>
+  </body>
+</html>
