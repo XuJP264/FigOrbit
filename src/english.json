@@ -604,6 +604,8 @@
   "用论文 DOI 补查 RCSB 实验结构": "Find experimental entries by DOI at RCSB",
   "使用已有图号索引和本机匹配记录": "Use the figure index and saved matches",
   "导出子图坐标与匹配": "Export panel coordinates and IDs",
+  "论文 DOI 与存档编号核对": "Entry checked against the article DOI",
+  "该编号的坐标文件引用了另一篇论文。请启用 DOI 查询后重新导入，或核对图注。": "This entry cites a different paper. Reopen the PDF with DOI lookup enabled or check the caption.",
   "子图内明示编号": "ID printed in this panel caption",
   "子图与存档名称": "Panel and entry name",
   "正文引用子图": "Panel cited in the text",

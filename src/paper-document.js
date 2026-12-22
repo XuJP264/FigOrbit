@@ -12,7 +12,7 @@ import { contextInsets } from './paper-insets.js'
 import { paperIndex } from './paper-ids.js'
 import { locatePanels } from './detect.js'
 import { paperPanels, captionPanels } from './paper-panels.js'
-import { chargeSurfaces, visionPanels, mergePanels } from './paper-vision.js'
+import { separateViews, chargeSurfaces, visionPanels, mergePanels } from './paper-vision.js'
 import { bitmapLabels } from './paper-glyphs.js'
 import { crop } from './util.js'
 
@@ -122,6 +122,8 @@ export class PaperDocument {
     this.primary = await query
     this.signal.throwIfAborted()
     const contextMap = ground(this.pages, this.primary)
+    const coverDOI = primaryDOI(this.pages[0])
+    const declared = this.primary?.ids?.length ? ground(this.pages).ids : contextMap.ids
     const evidence = primaryEvidence(this.pages, this.primary)
     const focus = figureContextMap(this.pages, evidence, !!query)
     const analyze = enhanced && pageAnalysis(this.pages, context, resolve)
@@ -143,6 +145,7 @@ export class PaperDocument {
             archived(rec.number, rect, { vision: true })
           )
         if (context.enabled) regions = contextInsets(bitmap, rec.items, regions)
+        if (contextMap.ids.length) regions = separateViews(bitmap, regions)
         rec.regions = regions
         rec.labels = bitmapLabels(bitmap, regions, rec.items)
         for (const region of regions) {
@@ -169,6 +172,38 @@ export class PaperDocument {
         applyPrimary(rec.panels, evidence)
         planFigureViews(rec.panels, focus)
         decide(rec, contextMap)
+        // Only primary claims are checked against the article DOI. A
+        // structure explicitly cited as a comparison has its own DOI.
+        for (const p of rec.panels) {
+          const id = p.id || p.suggestion?.id
+          if (
+            !id ||
+            !declared.includes(id) ||
+            p.ai ||
+            p.match.direct ||
+            p.match.captionIds?.includes(id)
+          )
+            continue
+          if (
+            this.primary?.ids?.length === 1 &&
+            declared.length === 1 &&
+            id !== this.primary.ids[0] &&
+            id.split('').sort().join('') === this.primary.ids[0].split('').sort().join('')
+          ) {
+            const replacement = this.primary.ids[0]
+            p.id = p.match.id = ''
+            p.suggestion = {
+              id: replacement,
+              source: '论文 DOI 与存档编号核对',
+              figure: p.match.figure,
+              caption: p.match.caption,
+              page: 1,
+              snippet: this.primary.doi
+            }
+            p.inference = { rule: 'citation', ids: [replacement, ...(p.overlay || [])], page: 1 }
+            delete p.compareIds
+          } else if (coverDOI) p.citationCheck = { id, doi: coverDOI }
+        }
         if (reuse) {
           indexedPanels(rec, source, this.paper, exact)
           indexedPanels(rec, source, this.library, true)

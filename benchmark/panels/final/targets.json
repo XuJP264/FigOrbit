@@ -1,0 +1,522 @@
+[
+  {
+    "key": "XT01",
+    "doi": "10.1186/s12915-020-00920-2",
+    "pmcid": "PMC7713142",
+    "title": "Crystal structure of the yeast heterodimeric ADAT2/3 deaminase.",
+    "journal": "BMC Biol",
+    "date": "2020-12-03",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7713142.1/PMC7713142.1.pdf",
+    "sha256": "d50007f0f4cbe84baa7b6e4961d9e5da5504d02d5a64bf01036f613ee1d9d4bb",
+    "pages": 14,
+    "entries": [
+      "7BV5"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "7BV5",
+        "rect": [
+          0.276667,
+          0.476703,
+          0.26,
+          0.140502
+        ],
+        "evidence": "Heterodimer and crystal copy, primary citation"
+      },
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "7BV5",
+        "rect": [
+          0.216667,
+          0.689965,
+          0.183333,
+          0.127957
+        ],
+        "evidence": "Orthogonal view in A"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "",
+        "rect": [
+          0.4,
+          0.689965,
+          0.153333,
+          0.127957
+        ],
+        "evidence": "Heterodimer compared with named TadA entry",
+        "overlay": [
+          "7BV5",
+          "1WWR"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "XT02",
+    "doi": "10.1107/s2059798320011298",
+    "pmcid": "PMC7543661",
+    "title": "The crystal structure of the tetrameric human vasohibin-1-SVBP complex reveals a variable arm region within the structural core.",
+    "journal": "Acta Crystallogr D Struct Biol",
+    "date": "2020-09-16",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7543661.1/PMC7543661.1.pdf",
+    "sha256": "b23e7e73ec8e41654c9c1680eefb4f3f40227c5e9f9d941a18a335081d01c2f1",
+    "pages": 8,
+    "entries": [
+      "6LPG"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "6LPG",
+        "rect": [
+          0.28,
+          0.304696,
+          0.18,
+          0.16131
+        ],
+        "evidence": "VASH1c and SVBP in asymmetric unit"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "",
+        "rect": [
+          0.54,
+          0.307257,
+          0.216667,
+          0.158749
+        ],
+        "evidence": "B overlays A and the previous crystal entry",
+        "overlay": [
+          "6LPG",
+          "6J7B"
+        ]
+      },
+      {
+        "page": 3,
+        "figure": "1d",
+        "id": "6LPG",
+        "rect": [
+          0.16,
+          0.655481,
+          0.3,
+          0.158749
+        ],
+        "evidence": "Crystal neighbours of the same entry in D"
+      }
+    ]
+  },
+  {
+    "key": "XT03",
+    "doi": "10.1093/nar/gkaa688",
+    "pmcid": "PMC7515719",
+    "title": "The crystal structure of human XPG, the xeroderma pigmentosum group G endonuclease, provides insight into nucleotide excision DNA repair.",
+    "journal": "Nucleic Acids Res",
+    "date": "2020-09-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7515719.1/PMC7515719.1.pdf",
+    "sha256": "f3bad2e1544e14775c0ab58128635f0c8559632f50a449b4471ee1a78451099b",
+    "pages": 16,
+    "entries": [
+      "6TUR",
+      "6TUS",
+      "6TUW",
+      "6TUX"
+    ],
+    "targets": [
+      {
+        "page": 5,
+        "figure": "1b",
+        "id": "6TUR",
+        "rect": [
+          0.12,
+          0.227097,
+          0.36,
+          0.180645
+        ],
+        "evidence": "F1 is Free1 in the data availability list"
+      },
+      {
+        "page": 5,
+        "figure": "1b",
+        "id": "6TUR",
+        "rect": [
+          0.57,
+          0.175484,
+          0.293333,
+          0.296774
+        ],
+        "evidence": "Second F1 view, same deposit"
+      },
+      {
+        "page": 5,
+        "figure": "1c",
+        "id": "6TUR",
+        "rect": [
+          0.386667,
+          0.490323,
+          0.213333,
+          0.224516
+        ],
+        "evidence": "Right surface of closed F1 in C"
+      }
+    ]
+  },
+  {
+    "key": "XT04",
+    "doi": "10.1126/sciadv.abb5419",
+    "pmcid": "PMC7439316",
+    "title": "Crystal structure of the human oxytocin receptor.",
+    "journal": "Sci Adv",
+    "date": "2020-07-15",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7439316.1/PMC7439316.1.pdf",
+    "sha256": "f8e78360136005479fa874bce44ef3bbd82ffafda522769c8f4f05aad9f99aa7",
+    "pages": 11,
+    "entries": [
+      "6TPK"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "6TPK",
+        "rect": [
+          0.083333,
+          0.091667,
+          0.173333,
+          0.217381
+        ],
+        "evidence": "OTR in side view with retosiban"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "6TPK",
+        "rect": [
+          0.283333,
+          0.123095,
+          0.183333,
+          0.13619
+        ],
+        "evidence": "Same receptor in a second orientation"
+      }
+    ]
+  },
+  {
+    "key": "XT05",
+    "doi": "10.1107/s205225252000696x",
+    "pmcid": "PMC7340257",
+    "title": "Crystal structure and interaction studies of human DHTKD1 provide insight into a mitochondrial megacomplex in lysine catabolism.",
+    "journal": "IUCrJ",
+    "date": "2020-06-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7340257.1/PMC7340257.1.pdf",
+    "sha256": "3a0ade6c98edec4a23b7479c96cf5f3491188ba78f5da43ab6854a847f5c836c",
+    "pages": 14,
+    "entries": [
+      "6SY1"
+    ],
+    "targets": [
+      {
+        "page": 6,
+        "figure": "1b",
+        "id": "6SY1",
+        "rect": [
+          0.093333,
+          0.186915,
+          0.29,
+          0.238124
+        ],
+        "evidence": "Human DHTKD1 dimer"
+      },
+      {
+        "page": 6,
+        "figure": "1c",
+        "id": "6SY1",
+        "rect": [
+          0.4,
+          0.186915,
+          0.26,
+          0.238124
+        ],
+        "evidence": "One protomer of the same dimer"
+      },
+      {
+        "page": 6,
+        "figure": "1d",
+        "id": "",
+        "rect": [
+          0.67,
+          0.194596,
+          0.233333,
+          0.235564
+        ],
+        "evidence": "D aligns the deposited model with two named structures",
+        "overlay": [
+          "6SY1",
+          "2JGD",
+          "6R2B"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "YT01",
+    "doi": "10.1038/s41467-021-27693-8",
+    "pmcid": "PMC8748809",
+    "title": "Cryo-EM structure of native human thyroglobulin.",
+    "journal": "Nat Commun",
+    "date": "2022-01-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8748809.1/PMC8748809.1.pdf",
+    "sha256": "9eddbed8792b1cd6210e7cbf99a448efb48d772d458b0c639f416e8262ea8785",
+    "pages": 11,
+    "entries": [
+      "7B75"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1",
+        "id": "7B75",
+        "rect": [
+          0.203333,
+          0.073551,
+          0.276667,
+          0.101449
+        ],
+        "evidence": "Atomic model at left of map, top row"
+      },
+      {
+        "page": 3,
+        "figure": "1",
+        "id": "7B75",
+        "rect": [
+          0.206667,
+          0.210507,
+          0.276667,
+          0.111594
+        ],
+        "evidence": "Same model in second row"
+      },
+      {
+        "page": 3,
+        "figure": "1",
+        "id": "7B75",
+        "rect": [
+          0.203333,
+          0.35,
+          0.283333,
+          0.136957
+        ],
+        "evidence": "Same model in third row"
+      }
+    ]
+  },
+  {
+    "key": "YT02",
+    "doi": "10.1038/s41594-021-00693-4",
+    "pmcid": "PMC8660638",
+    "title": "Cryo-EM structures of human RNA polymerase I.",
+    "journal": "Nat Struct Mol Biol",
+    "date": "2021-12-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8660638.1/PMC8660638.1.pdf",
+    "sha256": "2b0e510b555d108963e6f80786e85b182a7a2506d4055b2c0dedd5d4b5fc9b96",
+    "pages": 27,
+    "entries": [
+      "7OB9",
+      "7OBA",
+      "7OBB"
+    ],
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1e",
+        "id": "7OB9",
+        "rect": [
+          0.433333,
+          0.301076,
+          0.226667,
+          0.203226
+        ],
+        "evidence": "Elongation complex, Map A and coordinates in Table 1"
+      },
+      {
+        "page": 2,
+        "figure": "1e",
+        "id": "7OB9",
+        "rect": [
+          0.67,
+          0.326165,
+          0.256667,
+          0.180645
+        ],
+        "evidence": "Elongation complex, alternate view"
+      }
+    ]
+  },
+  {
+    "key": "YT03",
+    "doi": "10.7554/elife.73368",
+    "pmcid": "PMC8641951",
+    "title": "Cryo-EM structures of CTP synthase filaments reveal mechanism of pH-sensitive assembly during budding yeast starvation.",
+    "journal": "Elife",
+    "date": "2021-11-04",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8641951.1/PMC8641951.1.pdf",
+    "sha256": "d612c84a4865254470bc7b93a9a5a9cf21252ee14f9806a13c02489d5b02183c",
+    "pages": 27,
+    "entries": [
+      "7RKH",
+      "7RL0",
+      "7RL5",
+      "7RMC",
+      "7RMF",
+      "7RMK",
+      "7RMO",
+      "7RMV",
+      "7RNL",
+      "7RNR"
+    ],
+    "scope": "These are references. The article also deposits new experimental structures.",
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "6PK4",
+        "rect": [
+          0.363333,
+          0.090152,
+          0.23,
+          0.177727
+        ],
+        "evidence": "Human CTPS2 monomer in B. Only protein coordinates count, not the separately modeled glutamine ligand."
+      },
+      {
+        "page": 2,
+        "figure": "1c",
+        "id": "6PK4",
+        "rect": [
+          0.643333,
+          0.090152,
+          0.253333,
+          0.172576
+        ],
+        "evidence": "Tetramer of same entry in C"
+      },
+      {
+        "page": 2,
+        "figure": "1d",
+        "id": "5U3C",
+        "rect": [
+          0.086667,
+          0.298788,
+          0.226667,
+          0.162273
+        ],
+        "evidence": "Filament of named E. coli reference structure"
+      }
+    ]
+  },
+  {
+    "key": "YT04",
+    "doi": "10.1038/s41421-021-00334-6",
+    "pmcid": "PMC8564547",
+    "title": "Cryo-EM structures and transport mechanism of human P5B type ATPase ATP13A2.",
+    "journal": "Cell Discov",
+    "date": "2021-11-02",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8564547.1/PMC8564547.1.pdf",
+    "sha256": "a8b8c7df229d76394a11a60068520586e3c2cb1e8a1a65bc26522c9248229f19",
+    "pages": 12,
+    "entries": [
+      "7FJM",
+      "7FJP",
+      "7FJQ"
+    ],
+    "scope": "A and D are maps and C illustrates topology.",
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "7FJP",
+        "rect": [
+          0.126667,
+          0.31362,
+          0.153333,
+          0.170609
+        ],
+        "evidence": "E1P-ADP state per data availability"
+      },
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "7FJP",
+        "rect": [
+          0.333333,
+          0.31362,
+          0.17,
+          0.173118
+        ],
+        "evidence": "Second view of that state"
+      }
+    ]
+  },
+  {
+    "key": "YT05",
+    "doi": "10.1038/s41467-021-26251-6",
+    "pmcid": "PMC8526622",
+    "title": "Cryo-EM structure of human Pol κ bound to DNA and mono-ubiquitylated PCNA.",
+    "journal": "Nat Commun",
+    "date": "2021-10-19",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8526622.1/PMC8526622.1.pdf",
+    "sha256": "2faede64214db1f0a814dccea341afc22af1756fa6aa485cee3a446cc8f065fc",
+    "pages": 14,
+    "entries": [
+      "7NV0",
+      "7NV1"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "",
+        "rect": [
+          0.71,
+          0.073551,
+          0.173333,
+          0.114131
+        ],
+        "evidence": "Two named experimental Pol kappa references",
+        "overlay": [
+          "1T94",
+          "2OH2"
+        ]
+      },
+      {
+        "page": 3,
+        "figure": "1d",
+        "id": "7NV0",
+        "rect": [
+          0.373333,
+          0.382971,
+          0.19,
+          0.144565
+        ],
+        "evidence": "Fitted WT-PCNA model, confirmed by entry title"
+      },
+      {
+        "page": 3,
+        "figure": "1e",
+        "id": "7NV0",
+        "rect": [
+          0.613333,
+          0.225725,
+          0.203333,
+          0.139493
+        ],
+        "evidence": "Domain colours on the WT-PCNA complex"
+      }
+    ]
+  }
+]

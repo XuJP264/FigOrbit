@@ -1,0 +1,47 @@
+{
+  "key": "YH03",
+  "browser": "161.0.8219.4",
+  "networkRequests": 2,
+  "views": [
+    {
+      "i": 0,
+      "box": 4,
+      "state": "ready",
+      "id": "7VCU",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 2158,
+      "ink": 21587,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.673077,
+        0.336227,
+        0.199231,
+        0.162037
+      ]
+    },
+    {
+      "i": 1,
+      "box": 7,
+      "state": "ready",
+      "id": "7VCS",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 3727,
+      "ink": 23931,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.673077,
+        0.510417,
+        0.199231,
+        0.186343
+      ]
+    }
+  ]
+}

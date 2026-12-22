@@ -107,3 +107,60 @@ test('uniform red/blue bar does not generate an electrostatic surface', () => {
     []
   )
 })
+
+import { conflictsWithCitation } from '../src/paper-primary.js'
+import { separateViews } from '../src/paper-vision.js'
+
+test('A primary DOI mismatch is a conflict. Secondary citations and absent metadata are ignored.', () => {
+  const cif = {
+    categories: {
+      citation: {
+        rowCount: 2,
+        getField: (k) => ({
+          str: (i) =>
+            ({ id: ['secondary', 'primary'], pdbx_database_id_DOI: ['10.1234/old', '10.1234/new'] })[k][
+              i
+            ]
+        })
+      }
+    }
+  }
+  assert.equal(conflictsWithCitation(cif, { doi: '10.1234/NEW' }), false)
+  assert.equal(conflictsWithCitation(cif, { doi: '10.1234/old' }), true)
+  assert.equal(conflictsWithCitation({}, { doi: '10.1234/other' }), false)
+})
+test('suffix clauses resolve different ligands, Roman numerals and reference models', () => {
+  const a = splitLegend(
+    'Fig. 1 | Complexes. a, b Models of X with glucose (a, violet) and sorbitol (b, green). c Comparison.'
+  )
+  assert.match(a.sections.get('a'), /glucose/)
+  assert.doesNotMatch(a.sections.get('a'), /sorbitol/)
+  assert.match(a.sections.get('b'), /sorbitol/)
+  const b = splitLegend(
+    'Figure 3 (a) Overall structure of X. Alignment with the old form (PDB entry 2AAA) shown in (b), and its second form (PDB entry 3BBB) in (c).'
+  )
+  assert.deepEqual([...b.sections.keys()], ['a', 'b', 'c'])
+  assert(!b.sections.get('a').includes('PDB'))
+  assert(!b.sections.get('b').includes('3BBB'))
+  assert.match(b.sections.get('c'), /3BBB/)
+  const d = splitLegend(
+    'Figure 4. Receptor. a Overview of both structures. Ribbon views of HP I (b) and HP II (c).'
+  )
+  assert.match(d.sections.get('c'), /HP II/)
+})
+test('a wide gutter between upright views splits the box, a connected silhouette stays whole', () => {
+  const width = 400,
+    height = 400,
+    data = new Uint8ClampedArray(width * height * 4)
+  const regions = [{ rect: [50, 50, 300, 245] }]
+  const fill = (a, b) => {
+    for (let y = 50; y < 295; y++) for (let x = a; x < b; x++) data[4 * (y * width + x)] = 230
+  }
+  fill(65, 171)
+  fill(228, 340)
+  const pair = separateViews({ data, width, height }, regions)
+  assert.equal(pair.length, 2)
+  assert.equal(pair[0].rect[2] + pair[1].rect[2], 300)
+  fill(171, 228)
+  assert.equal(separateViews({ data, width, height }, regions).length, 1)
+})

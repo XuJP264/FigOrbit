@@ -1,4 +1,4 @@
-"""Run from the project root with Python 3.10+. Use --collect after running Chromium."""
+"""Run from the project root with Python 3.10+. Use --collect-final after running Chromium."""
 import csv
 import hashlib
 import json
@@ -9,10 +9,12 @@ from pathlib import Path
 root = Path("benchmark/panels")
 work = Path(".work/ground")
 collect = "--collect" in sys.argv
-for line in (root / "lock.sha256").read_text().splitlines():
-    expected, path = line.split()
-    if collect or path.startswith("benchmark/"):
-        assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected, path
+final_only = "--collect-final" in sys.argv
+for lock in (root / "lock.sha256", root / "final/lock.sha256"):
+    for line in lock.read_text().splitlines():
+        expected, path = line.split()
+        if path.startswith("benchmark/") or ((collect or final_only) and lock.parent.name == "final"):
+            assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected, path
 
 
 def iou(a, b):
@@ -23,7 +25,7 @@ def iou(a, b):
     return shared / (a[2]*a[3] + b[2]*b[3] - shared)
 
 
-def score(papers, data, arm):
+def score(papers, data, arm, collect=False):
     records = []
     for p in papers:
         key = p["key"]
@@ -33,9 +35,17 @@ def score(papers, data, arm):
             # Publish only geometry and minimal click telemetry. No extracted text.
             path.parent.mkdir(exist_ok=True)
             assert r["key"] == key and not r.get("failure") and not r["errors"]
-            assert not r["doi"] and not r["indexed"] and not r["entries"] and not r["saved"]
-            assert all(q["target"] >= 0 and q["url"].startswith("https://files.rcsb.org/download/") for q in r["requests"])
+            assert not r["doi"] and not r["indexed"] and not r["saved"]
+            search = [q for q in r["requests"] if q["target"] < 0]
+            if arm == "final/doi":
+                assert len(search) <= 1
+                assert all(q["url"] == "https://search.rcsb.org/rcsbsearch/v2/query" for q in search)
+            else:
+                assert not search and not r["entries"]
+            assert all(q["target"] >= 0 and q["url"].startswith("https://files.rcsb.org/download/") for q in r["requests"] if q not in search)
             obs = {"key":key, "browser":r["version"], "networkRequests":len(r["requests"]), "views":[]}
+            if arm == "final/doi":
+                obs.update(searches=len(search),primaryEntries=r["entries"])
             for v in r["views"]:
                 row = {k:v[k] for k in ("i","box","state","id","layers","origin","ms","ink","form","preview","opened") if k in v}
                 if "box" in v:
@@ -72,14 +82,26 @@ def score(papers, data, arm):
     return records
 
 
-papers=json.loads((root/"targets.json").read_text())
-assert [p["sha256"] for p in papers]==[p["sha256"] for p in json.loads((root/"sample.json").read_text())]
+def load(group):
+    papers=json.loads((group/"targets.json").read_text())
+    sample=json.loads((group/"sample.json").read_text())
+    assert [p["sha256"] for p in papers]==[p["sha256"] for p in sample]
+    return papers
+
+papers=load(root)
+final=load(root/"final")
 dev=json.loads(Path("benchmark/orbit/confirm/targets.json").read_text())
+for field in ("doi","pmcid","sha256"):
+    assert len({r[field] for r in papers+dev+final})==len(papers+dev+final)
+
+# First candidate runs are immutable. Its --collect recipe lives at bbaa978.
 rows=[]
-for arm,source,refs in [("before",work/"before",papers),("after",work/"after",papers),
-                        ("development13",Path(".work/status13/default"),dev),
-                        ("development14",work/"dev14",dev)]:
-    rows.extend(score(refs,source,arm))
+for arm,refs in [("before",papers),("after",papers),("development13",dev),("development14",dev)]:
+    rows.extend(score(refs,None,arm))
+for arm,source,refs in [("replay",work/"replay",papers),("regression",work/"old",dev),
+                        ("final/before",Path(".work/novel/before"),final),
+                        ("final/after",Path(".work/novel/after"),final),("final/doi",Path(".work/novel/doi"),final)]:
+    rows.extend(score(refs,source,arm,collect or (final_only and arm.startswith("final/"))))
 with (root/"views.csv").open("w", newline="") as f:
     writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator="\n")
     writer.writeheader()

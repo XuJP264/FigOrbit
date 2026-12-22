@@ -1,0 +1,87 @@
+{
+  "key": "YP10",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 2,
+      "state": "ready",
+      "id": "7VF2",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 937,
+      "ink": 12334,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.296154,
+        0.178241,
+        0.231538,
+        0.141782
+      ]
+    },
+    {
+      "i": 1,
+      "box": 4,
+      "state": "ready",
+      "id": "7VF2",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1356,
+      "ink": 11936,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.737692,
+        0.182292,
+        0.177692,
+        0.145833
+      ]
+    },
+    {
+      "i": 2,
+      "box": 9,
+      "state": "ready",
+      "id": "7VF2",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 846,
+      "ink": 14130,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.096154,
+        0.332755,
+        0.238462,
+        0.138889
+      ]
+    },
+    {
+      "i": 3,
+      "box": 12,
+      "state": "ready",
+      "id": "7VF2",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1655,
+      "ink": 19429,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.307692,
+        0.329861,
+        0.2,
+        0.144676
+      ]
+    }
+  ]
+}

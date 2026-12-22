@@ -198,3 +198,20 @@ export function applyPrimary(panels, primary) {
     delete p.compareIds
   }
 }
+
+// Check the primary citation already in a downloaded mmCIF. Deliberately
+// ignore bibliography rows. A missing DOI is not a contradiction.
+export function conflictsWithCitation(cif, check) {
+  if (!check?.doi) return false
+  const table = cif?.categories?.citation
+  if (!table) return false
+  const kind = table.getField('id')
+  const field = table.getField('pdbx_database_id_DOI') || table.getField('pdbx_database_id_doi')
+  if (!field || !kind) return false
+  for (let i = 0; i < table.rowCount; i++) {
+    if (kind.str(i)?.toLowerCase() !== 'primary') continue
+    const doi = field.str(i)?.trim().toLowerCase()
+    if (doi && format.test(doi)) return doi !== check.doi.toLowerCase()
+  }
+  return false
+}

@@ -1,0 +1,55 @@
+{
+  "key": "YT05",
+  "browser": "161.0.8219.4",
+  "networkRequests": 2,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "1T94",
+      "layers": [
+        "2OH2"
+      ],
+      "origin": "pdb",
+      "ms": 1894,
+      "ink": 21264,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.694615,
+        0.065535,
+        0.183077,
+        0.114687
+      ]
+    },
+    {
+      "i": 1,
+      "box": 5,
+      "state": "review",
+      "ms": 38,
+      "page": 3,
+      "rect": [
+        0.373077,
+        0.377414,
+        0.2,
+        0.157987
+      ]
+    },
+    {
+      "i": 2,
+      "box": 3,
+      "state": "review",
+      "ms": 65,
+      "page": 3,
+      "rect": [
+        0.608462,
+        0.221182,
+        0.204615,
+        0.159743
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "key": "XT01",
+  "browser": "161.0.8219.4",
+  "networkRequests": 2,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "7BV5",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 901,
+      "ink": 18582,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.204615,
+        0.469907,
+        0.285385,
+        0.17419
+      ]
+    },
+    {
+      "i": 1
+    },
+    {
+      "i": 2
+    }
+  ],
+  "searches": 1,
+  "primaryEntries": [
+    "7BV5"
+  ]
+}

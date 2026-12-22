@@ -1,0 +1,53 @@
+{
+  "key": "XT02",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 1,
+      "state": "ready",
+      "id": "6J7B",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 952,
+      "ink": 8044,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.231538,
+        0.305966,
+        0.231538,
+        0.161252
+      ]
+    },
+    {
+      "i": 1,
+      "box": 4,
+      "state": "review",
+      "ms": 66,
+      "page": 3,
+      "rect": [
+        0.534615,
+        0.3101,
+        0.215385,
+        0.153574
+      ]
+    },
+    {
+      "i": 2,
+      "box": 2,
+      "state": "review",
+      "ms": 87,
+      "page": 3,
+      "rect": [
+        0.161538,
+        0.649144,
+        0.301538,
+        0.169522
+      ]
+    }
+  ]
+}

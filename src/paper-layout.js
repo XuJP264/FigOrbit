@@ -12,7 +12,7 @@ export const tidy = (s) =>
 
 // Extract candidate caption starts in PDF content order, which keeps the two
 // copies of a printed and an invisible OCR layer apart on many publisher PDFs.
-const head = /^(?:fig(?:ure)?\.?|图)\s*(\d{1,3})\s*(?:[.:|]\s*|(?=\s[A-Z]))/i
+const head = /^(?:fig(?:ure)?\.?|图)\s*(\d{1,3})\s*(?:[.:|]\s*|(?=\s(?:[A-Z]|\([aA]\))))/i
 export function streamCaptions(page) {
   const items = page.items,
     out = []
@@ -92,6 +92,7 @@ export function splitLegend(text) {
   const clean = tidy(text)
     .replace(head, '')
     .replace(/^\s*[.:|]\s*/, '')
+    .trim()
   // Prefer explicit, ordered markers over isolated chain names and
   // back-references such as "the same as (a)". Expand ranges only in-order.
   const matches = [
@@ -129,9 +130,61 @@ export function splitLegend(text) {
       const part = clean.slice(s.begin, spans[i + 1]?.at).trim()
       for (const label of s.labels) sections.set(label, part)
     }
+  // Inline labels can follow the subject, including a reference PDB
+  // or the colour key. Keep "X (a, blue) and Y (b, red)" separate.
+  const suffix = new Map()
+  for (const sentence of clean.split(/(?<=[.?!])\s+(?=[A-Z])/)) {
+    const tails = [...sentence.matchAll(/\(([a-p])(?:,\s*[^()]{1,90})?\)/gi)]
+    if (!tails.length) continue
+    let at = 0
+    for (const m of tails) {
+      const key = m[1].toLowerCase()
+      const before = sentence.slice(at, m.index).trim()
+      at = m.index + m[0].length
+      if (
+        !before ||
+        /[.?!]$/.test(before) ||
+        /^(?:as|in|and|see|panel|panels?|of|same as)$/i.test(before)
+      )
+        continue
+      const clause = before.replace(/^\s*(?:,?\s*(?:and|with)\s+|,\s*)/i, '')
+      if (!clause || suffix.has(key)) continue
+      if (tails.length >= 2 || /\bPDB\b.{0,90}(?:shown|depicted) in$/i.test(before)) {
+        suffix.set(key, clause + (m[0].includes(',') ? ' ' + m[0].slice(3, -1) : ''))
+      }
+    }
+  }
+  // A leading (a) followed by reference-specific (b), (c), … at
+  // clause ends is common in journal plates with labels under the image.
+  const first = clean.match(/^\(a\)\s+(.+?\.)\s+/i)
+  if (first && suffix.has('b') && /\bPDB\b/i.test(suffix.get('b'))) suffix.set('a', first[1])
+  const grouped = new Set(
+    [...sections]
+      .filter(([, v]) => [...sections.values()].filter((q) => v === q).length > 1)
+      .map(([k]) => k)
+  )
+  const selected = new Map()
+  if (suffix.size >= 2) {
+    for (const [key, value] of suffix) {
+      if (
+        !sections.has(key) &&
+        !sections.has(abc[abc.indexOf(key) - 1]) &&
+        !suffix.has(abc[abc.indexOf(key) - 1]) &&
+        key !== 'a'
+      )
+        continue
+      const shared = grouped.has(key)
+      if (!shared && !/\b[A-Z\d]{2,}\s+[IVX]+\s*$/.test(value) && !first) continue
+      if (!sections.has(key) && !first && !/PDB|\b[A-Z\d]{2,}\s+[IVX]+\s*$/i.test(value)) continue
+      sections.set(key, value)
+      selected.set(key, value)
+    }
+  }
+  const ordered = new Map([...sections].sort(([a], [b]) => a.localeCompare(b)))
   return {
+    suffix: selected,
     heading: sections.size ? clean.slice(0, spans[0].at).trim() : clean.split(/\.\s/)[0],
-    sections,
+    sections: ordered,
     full: clean
   }
 }
@@ -153,7 +206,7 @@ function anchor(row, labels, allowed) {
       if (!allowed.has(l.text) || l.h < 9) continue
       const dx = l.x - x,
         dy = l.y - y
-      const top = dy >= -Math.min(h * 0.38, 100) && dy < h * 0.22 && dx <= w * 0.19 && dx >= -w * 0.36
+      const top = dy >= -Math.min(h * 0.5, 105) && dy < h * 0.22 && dx <= w * 0.19 && dx >= -w * 0.36
       const under = l.bracket && Math.abs(dx - w / 2) < w * 0.3 && Math.abs(dy - h) < h * 0.3
       if (!top && !under) continue
       picks.push({ p, l, dist: under ? Math.hypot(dx - w / 2, dy - h) : Math.hypot(dx, dy) })
@@ -191,6 +244,25 @@ export function panelScopes(rec) {
     ]
     const lines = rows(group.map((g) => g.p))
     const grid = lines.map((row) => anchor(row, labels, best.sections))
+    const ordered = lines.flat()
+    const letters = [...best.sections.keys()]
+    // If the first rows are diagrams, only the bottom molecular rows
+    // survive detection. Infer this offset only with an observed anchor.
+    const offset = letters.length - lines.length
+    const skipped =
+      offset > 0 &&
+      letters
+        .slice(0, offset)
+        .every((k) => /schematic|diagram|domain composition|assay|workflow/i.test(best.sections.get(k)))
+    const lowerRows =
+      skipped &&
+      lines.every(
+        (r, i) =>
+          r.some((p) => p.match.mark === letters[i + offset]) ||
+          [...grid[i].values()].includes(letters[i + offset]) ||
+          !grid[i].size
+      ) &&
+      lines[0].some((p) => p.match.mark === letters[offset] || grid[0].get(p) === letters[offset])
     for (const [i, row] of lines.entries()) {
       const current = grid[i]
       let last
@@ -199,6 +271,20 @@ export function panelScopes(rec) {
         const prior = m.mark?.toLowerCase()
         let mark = current.get(p)
         let how = 'glyph'
+        if (
+          best.suffix?.size >= 2 &&
+          letters.length === ordered.length &&
+          best.suffix.has('a') &&
+          best.suffix.has('b') &&
+          /PDB/i.test(best.suffix.get('b'))
+        ) {
+          mark = letters[ordered.indexOf(p)]
+          how = 'order'
+        }
+        if (!mark && lowerRows) {
+          mark = letters[offset + i]
+          how = 'row'
+        }
         if (!mark && last && best.sections.has(last) && row.length >= 2) {
           const prev = row[row.indexOf(p) - 1].rect
           const sameRow = p.rect[0] - prev[0] - prev[2] < Math.max(p.rect[2], prev[2]) * 0.85
@@ -263,12 +349,20 @@ export function panelScopes(rec) {
         }
         last = mark
         const specific = mark && best.sections.get(mark)
+        const siblings = row.filter(
+          (q) =>
+            q === p ||
+            current.get(q) === mark ||
+            (!current.has(q) && (!q.match.mark || q.match.mark === mark))
+        )
         const part = specific || (!best.sections.size ? m.part : '') || ''
         result.set(p, {
           ...best,
           figure: id + (mark || (!best.sections.size && prior) || ''),
           mark,
           part,
+          position: siblings.indexOf(p),
+          count: siblings.length,
           how: mark ? how : 'figure'
         })
       }

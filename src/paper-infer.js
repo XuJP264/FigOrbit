@@ -13,7 +13,7 @@ const valid = (s) =>
   normalizeId(s)
 const codes = (s) => unique([...s.matchAll(accession)].map((m) => valid(m[0])).filter(Boolean))
 const pdb =
-  /\b(?:PDB\)?\s*(?:under (?:the )?accession (?:codes?|numbers?)(?: of)?|accession (?:codes?|numbers?))|(?:wwPDB\.\s*org\) with the accession code)|PDB(?:\s*(?:accession\s*)?(?:codes?|entry|entries|ids?|numbers?)?)?|Protein Data Bank(?: under (?:the )?accession (?:codes?|numbers?))?)\s*[:=]?\s*/gi
+  /\b(?:PDB\)?\s*(?:under (?:the )?accession (?:codes?|numbers?)(?: of)?|accession (?:codes?|numbers?))|(?:wwPDB\.\s*org\) with the accession code)|PDB(?:[-\s]*(?:accession\s*)?(?:codes?|entry|entries|ids?|numbers?)?)?|Protein Data Bank(?: (?:under|with) (?:the )?accession (?:codes?|numbers?|nos?\.?))?)\s*[:=]?\s*/gi
 const generic =
   /^(?:the|of|and|in|at|for|from|with|type|under|one|two|both|but|was|were|free|the|structure|crystal|domain|complex|protein|model|chain|class|state|form|human|binding|ligand|bound|wild|study|our|pdb|entry|shown|residues?|protomers?|subunits?|representations?|cartoon|surface|model|resolution|cryo|maps?|data|this|structures|using|code|density|analysis|atomic|overall|which|light|dark|novel|assembly|figure|fig|table|also|that|previously|color|colour|respectively|left|right|are|can|individual|containing|proteins|enzyme|conformation|crystallographic|complexes|models|blue|yellow|green|red|named|colored|coloured|here|high|low|view|wildtype|cofactor|site|have|their|has|these|between|monomeric|obtained|corresponding|together|experimental|determined|solved|used|studied|cell|found|containing|monomer|homolog|each|file|terminal|wildtype|purified|only|shown|those|comparison|letters?|interaction)$/i
 const words = (s) =>
@@ -105,6 +105,9 @@ export function ground(pages, primary) {
   }
   for (const [i, text] of texts.entries()) {
     for (const hit of deposits(text, i + 1)) add(hit.id, '', i, hit.snippet, 'possible')
+    if (i === 0)
+      for (const ref of text.matchAll(/\bPDB reference\s*:\s*([^;]{2,130}?),\s*([1-9][a-z\d]{3})\b/gi))
+        add(valid(ref[2]), ref[1], i, ref[0], 'deposition')
     for (const m of text.matchAll(pdb)) {
       const cursor = m.index + m[0].length
       const after = text
@@ -235,6 +238,24 @@ export function namesIn(s, ctx, ids) {
           weight = Math.max(weight, t.length)
         }
       }
+      if (a.kind === 'deposition') {
+        const state = key.match(
+          /\b([a-z\d]{2,})\s+(?:conformer|conformation|form|state|class)\s+([ivx]+|\d+)\b/i
+        )
+        if (state && new RegExp('\\b' + state[1] + '\\s+' + state[2] + '\\b', 'i').test(s)) weight = 15
+        const bound = key.match(/\b([a-z\d]{2,})[- ](bound|free)\b/)
+        if (bound && norm(s).includes(bound[0])) weight = 15
+        // A ligand may be in the title. Only use a unique long suffix
+        // when the caption actually contains it as a full word.
+        const ligand = key.match(/[- ]([a-z]{6,})$/)?.[1]
+        if (
+          ligand &&
+          !generic.test(ligand) &&
+          words(s).includes(ligand) &&
+          !ids.some((k) => k !== id && ctx.alias.get(k)?.some((v) => words(v.name).includes(ligand)))
+        )
+          weight = Math.max(weight, ligand.length)
+      }
       if (weight) matches.push({ ...a, id, weight, label })
     }
   }
@@ -332,6 +353,11 @@ export function decide(rec, ctx) {
       !/\b(?:ribbon|cartoon|molecular surface|three-dimensional structure)\b/i.test(text)
     )
       continue
+    if (
+      /\b(?:local resolution maps?|class averages?|3D reconstruction of)\b/i.test(text) &&
+      !/\bribbon|cartoon|atomic model/i.test(text)
+    )
+      continue
     const head = s.heading || ''
     const scope = head + ' ' + text
     const known = new Set([...ctx.known, ...m.choices.map((x) => x.id)])
@@ -340,6 +366,34 @@ export function decide(rec, ctx) {
     const all = printed(s.full)
     const single = ctx.ids.length === 1 ? ctx.ids[0] : null
     const rowSpecific = !!s.part || s.sections.size === 0
+    // Separately named structures in a shared caption are ordered left
+    // to right. Never apply this to a superposition or a list of deposits.
+    if (
+      s.mark &&
+      s.count === local.length &&
+      s.count >= 2 &&
+      s.position >= 0 &&
+      !overlay.test(text) &&
+      !reference.test(text) &&
+      structure.test(text) &&
+      (text.match(/\bPDB\b/gi) || []).length === s.count
+    ) {
+      accept(p, s, ctx, [local[s.position]], 'label')
+      continue
+    }
+    if (
+      s.mark &&
+      s.suffix?.has(s.mark) &&
+      s.suffix.size >= 2 &&
+      local.length === 1 &&
+      single &&
+      local[0] !== single &&
+      /alignment|superposition|superimposed/i.test(s.full) &&
+      /PDB/i.test(text)
+    ) {
+      accept(p, s, ctx, [single, local[0]], 'layers')
+      continue
+    }
     const diagram =
       overlay.test(text) &&
       !/\b(?:superposition of (?:the )?chains? [a-z] and (?:chain )?[a-z]\b|overlay (?:of|with) (?:the )?(?:density|map))|(?:structures?|models?) (?:superimposed|overlaid) (?:on|with) (?:the )?(?:density|map)/i.test(
@@ -383,7 +437,66 @@ export function decide(rec, ctx) {
         text
       )
     if (!rowSpecific && s.sections.size > 1 && (all.length || ctx.ids.length !== 1)) continue
+    if (
+      label &&
+      ctx.ids.includes(label.id) &&
+      s.mark &&
+      s.suffix?.has(s.mark) &&
+      !local.length &&
+      !diagram &&
+      !comparison &&
+      label.kind === 'deposition' &&
+      label.weight >= 6
+    ) {
+      accept(p, s, ctx, [label.id], 'label', label)
+      continue
+    }
+    if (
+      s.how === 'order' &&
+      s.suffix?.has(s.mark) &&
+      single &&
+      !local.length &&
+      !diagram &&
+      /\boverall (?:structure|model)\b/i.test(text) &&
+      ctx.alias
+        .get(single)
+        ?.some(
+          (v) =>
+            v.kind === 'deposition' &&
+            words(v.name).some((k) => /\d/.test(k) && compact(text).includes(k))
+        )
+    ) {
+      accept(p, s, ctx, [single], 'subject')
+      continue
+    }
     if (diagram && rowSpecific) {
+      if (
+        own &&
+        !local.length &&
+        /\b(?:hal(?:f|ves)|repeat|domain|chain)s?\s*[a-z\d]+.{0,64}\band\s+(?:half|repeat|domain|chain)\s*[a-z\d]+\b/i.test(
+          text
+        ) &&
+        label
+      ) {
+        accept(p, s, ctx, [own], 'label', label)
+        continue
+      }
+      const others = all.filter((k) => !ctx.ids.includes(k))
+      if (
+        single &&
+        !local.length &&
+        others.length === 1 &&
+        s.mark &&
+        /superposition|alignment of/i.test(text) &&
+        /\band (?:the )?\w+\b/i.test(text) &&
+        [...s.sections.values()].some(
+          (v) =>
+            printed(v).includes(others[0]) && words(v).filter((k) => words(text).includes(k)).length >= 2
+        )
+      ) {
+        accept(p, s, ctx, [single, others[0]], 'layers')
+        continue
+      }
       if (
         !overlay.test(firstSentence) &&
         /\b(?:model|structure) of\b/i.test(firstSentence) &&

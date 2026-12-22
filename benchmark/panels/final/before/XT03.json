@@ -1,0 +1,67 @@
+{
+  "key": "XT03",
+  "browser": "161.0.8219.4",
+  "networkRequests": 6,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "6TUS",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 2397,
+      "ink": 21065,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 5,
+      "rect": [
+        0.177692,
+        0.2375,
+        0.296154,
+        0.175
+      ]
+    },
+    {
+      "i": 1,
+      "box": 3,
+      "state": "ready",
+      "id": "6TUW",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 2014,
+      "ink": 23125,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 5,
+      "rect": [
+        0.557692,
+        0.169643,
+        0.315385,
+        0.309524
+      ]
+    },
+    {
+      "i": 2,
+      "box": 1,
+      "state": "ready",
+      "id": "6TUW",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1381,
+      "ink": 17076,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 5,
+      "rect": [
+        0.376923,
+        0.479167,
+        0.236923,
+        0.25
+      ]
+    }
+  ]
+}

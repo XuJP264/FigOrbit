@@ -1,0 +1,67 @@
+{
+  "key": "YH01",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 3,
+      "state": "ready",
+      "id": "7W01",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1381,
+      "ink": 17724,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 4,
+      "rect": [
+        0.219231,
+        0.081571,
+        0.201538,
+        0.259819
+      ]
+    },
+    {
+      "i": 1,
+      "box": 4,
+      "state": "ready",
+      "id": "7W01",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 892,
+      "ink": 18794,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 4,
+      "rect": [
+        0.420769,
+        0.081571,
+        0.183077,
+        0.259819
+      ]
+    },
+    {
+      "i": 2,
+      "box": 2,
+      "state": "ready",
+      "id": "7W01",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1319,
+      "ink": 15621,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 4,
+      "rect": [
+        0.642308,
+        0.075529,
+        0.153846,
+        0.253776
+      ]
+    }
+  ]
+}

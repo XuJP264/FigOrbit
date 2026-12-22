@@ -1,0 +1,67 @@
+{
+  "key": "YT01",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "7B75",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1728,
+      "ink": 17309,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.247692,
+        0.077823,
+        0.183077,
+        0.102399
+      ]
+    },
+    {
+      "i": 1,
+      "box": 2,
+      "state": "ready",
+      "id": "7B75",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 2357,
+      "ink": 14745,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.231538,
+        0.204798,
+        0.247692,
+        0.135167
+      ]
+    },
+    {
+      "i": 2,
+      "box": 3,
+      "state": "ready",
+      "id": "7B75",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 2552,
+      "ink": 14737,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.193846,
+        0.348157,
+        0.301538,
+        0.143359
+      ]
+    }
+  ]
+}

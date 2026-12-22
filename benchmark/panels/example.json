@@ -1,0 +1,98 @@
+{
+  "format": "FigOrbit panels 1",
+  "coordinates": "Top-left origin, [x,y,width,height] in upright raster pixels and fractions of page width/height",
+  "panels": [
+    {
+      "page": 5,
+      "figure": "1d",
+      "pagePixels": [
+        1300,
+        1680
+      ],
+      "rect": [
+        693,
+        350,
+        308,
+        196
+      ],
+      "normalized": [
+        0.5330769230769231,
+        0.20833333333333334,
+        0.23692307692307693,
+        0.11666666666666667
+      ],
+      "ids": [
+        "4B8C"
+      ],
+      "opened": [
+        "4B8C"
+      ],
+      "status": "preview",
+      "method": "label",
+      "layout": "glyph",
+      "evidencePage": 3
+    },
+    {
+      "page": 5,
+      "figure": "1e",
+      "pagePixels": [
+        1300,
+        1680
+      ],
+      "rect": [
+        343,
+        532,
+        287,
+        315
+      ],
+      "normalized": [
+        0.26384615384615384,
+        0.31666666666666665,
+        0.22076923076923077,
+        0.1875
+      ],
+      "ids": [
+        "7AX1",
+        "4B8C"
+      ],
+      "opened": [
+        "7AX1",
+        "4B8C"
+      ],
+      "status": "preview",
+      "method": "layers",
+      "layout": "glyph",
+      "evidencePage": 19
+    },
+    {
+      "page": 5,
+      "figure": "1c",
+      "pagePixels": [
+        1300,
+        1680
+      ],
+      "rect": [
+        325,
+        235,
+        310,
+        310
+      ],
+      "normalized": [
+        0.25,
+        0.13988095238095238,
+        0.23846153846153847,
+        0.18452380952380953
+      ],
+      "ids": [
+        "7AX1"
+      ],
+      "opened": [
+        "7AX1"
+      ],
+      "status": "preview",
+      "method": "subject",
+      "layout": "glyph",
+      "evidencePage": 19
+    }
+  ]
+}

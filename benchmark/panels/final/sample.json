@@ -1,0 +1,159 @@
+[
+  {
+    "key": "XT01",
+    "doi": "10.1186/s12915-020-00920-2",
+    "pmcid": "PMC7713142",
+    "title": "Crystal structure of the yeast heterodimeric ADAT2/3 deaminase.",
+    "journal": "BMC Biol",
+    "date": "2020-12-03",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7713142.1/PMC7713142.1.pdf",
+    "sha256": "d50007f0f4cbe84baa7b6e4961d9e5da5504d02d5a64bf01036f613ee1d9d4bb",
+    "pages": 14,
+    "entries": [
+      "7BV5"
+    ]
+  },
+  {
+    "key": "XT02",
+    "doi": "10.1107/s2059798320011298",
+    "pmcid": "PMC7543661",
+    "title": "The crystal structure of the tetrameric human vasohibin-1-SVBP complex reveals a variable arm region within the structural core.",
+    "journal": "Acta Crystallogr D Struct Biol",
+    "date": "2020-09-16",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7543661.1/PMC7543661.1.pdf",
+    "sha256": "b23e7e73ec8e41654c9c1680eefb4f3f40227c5e9f9d941a18a335081d01c2f1",
+    "pages": 8,
+    "entries": [
+      "6LPG"
+    ]
+  },
+  {
+    "key": "XT03",
+    "doi": "10.1093/nar/gkaa688",
+    "pmcid": "PMC7515719",
+    "title": "The crystal structure of human XPG, the xeroderma pigmentosum group G endonuclease, provides insight into nucleotide excision DNA repair.",
+    "journal": "Nucleic Acids Res",
+    "date": "2020-09-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7515719.1/PMC7515719.1.pdf",
+    "sha256": "f3bad2e1544e14775c0ab58128635f0c8559632f50a449b4471ee1a78451099b",
+    "pages": 16,
+    "entries": [
+      "6TUR",
+      "6TUS",
+      "6TUW",
+      "6TUX"
+    ]
+  },
+  {
+    "key": "XT04",
+    "doi": "10.1126/sciadv.abb5419",
+    "pmcid": "PMC7439316",
+    "title": "Crystal structure of the human oxytocin receptor.",
+    "journal": "Sci Adv",
+    "date": "2020-07-15",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7439316.1/PMC7439316.1.pdf",
+    "sha256": "f8e78360136005479fa874bce44ef3bbd82ffafda522769c8f4f05aad9f99aa7",
+    "pages": 11,
+    "entries": [
+      "6TPK"
+    ]
+  },
+  {
+    "key": "XT05",
+    "doi": "10.1107/s205225252000696x",
+    "pmcid": "PMC7340257",
+    "title": "Crystal structure and interaction studies of human DHTKD1 provide insight into a mitochondrial megacomplex in lysine catabolism.",
+    "journal": "IUCrJ",
+    "date": "2020-06-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7340257.1/PMC7340257.1.pdf",
+    "sha256": "3a0ade6c98edec4a23b7479c96cf5f3491188ba78f5da43ab6854a847f5c836c",
+    "pages": 14,
+    "entries": [
+      "6SY1"
+    ]
+  },
+  {
+    "key": "YT01",
+    "doi": "10.1038/s41467-021-27693-8",
+    "pmcid": "PMC8748809",
+    "title": "Cryo-EM structure of native human thyroglobulin.",
+    "journal": "Nat Commun",
+    "date": "2022-01-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8748809.1/PMC8748809.1.pdf",
+    "sha256": "9eddbed8792b1cd6210e7cbf99a448efb48d772d458b0c639f416e8262ea8785",
+    "pages": 11,
+    "entries": [
+      "7B75"
+    ]
+  },
+  {
+    "key": "YT02",
+    "doi": "10.1038/s41594-021-00693-4",
+    "pmcid": "PMC8660638",
+    "title": "Cryo-EM structures of human RNA polymerase I.",
+    "journal": "Nat Struct Mol Biol",
+    "date": "2021-12-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8660638.1/PMC8660638.1.pdf",
+    "sha256": "2b0e510b555d108963e6f80786e85b182a7a2506d4055b2c0dedd5d4b5fc9b96",
+    "pages": 27,
+    "entries": [
+      "7OB9",
+      "7OBA",
+      "7OBB"
+    ]
+  },
+  {
+    "key": "YT03",
+    "doi": "10.7554/elife.73368",
+    "pmcid": "PMC8641951",
+    "title": "Cryo-EM structures of CTP synthase filaments reveal mechanism of pH-sensitive assembly during budding yeast starvation.",
+    "journal": "Elife",
+    "date": "2021-11-04",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8641951.1/PMC8641951.1.pdf",
+    "sha256": "d612c84a4865254470bc7b93a9a5a9cf21252ee14f9806a13c02489d5b02183c",
+    "pages": 27,
+    "entries": [
+      "7RKH",
+      "7RL0",
+      "7RL5",
+      "7RMC",
+      "7RMF",
+      "7RMK",
+      "7RMO",
+      "7RMV",
+      "7RNL",
+      "7RNR"
+    ]
+  },
+  {
+    "key": "YT04",
+    "doi": "10.1038/s41421-021-00334-6",
+    "pmcid": "PMC8564547",
+    "title": "Cryo-EM structures and transport mechanism of human P5B type ATPase ATP13A2.",
+    "journal": "Cell Discov",
+    "date": "2021-11-02",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8564547.1/PMC8564547.1.pdf",
+    "sha256": "a8b8c7df229d76394a11a60068520586e3c2cb1e8a1a65bc26522c9248229f19",
+    "pages": 12,
+    "entries": [
+      "7FJM",
+      "7FJP",
+      "7FJQ"
+    ]
+  },
+  {
+    "key": "YT05",
+    "doi": "10.1038/s41467-021-26251-6",
+    "pmcid": "PMC8526622",
+    "title": "Cryo-EM structure of human Pol κ bound to DNA and mono-ubiquitylated PCNA.",
+    "journal": "Nat Commun",
+    "date": "2021-10-19",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8526622.1/PMC8526622.1.pdf",
+    "sha256": "2faede64214db1f0a814dccea341afc22af1756fa6aa485cee3a446cc8f065fc",
+    "pages": 14,
+    "entries": [
+      "7NV0",
+      "7NV1"
+    ]
+  }
+]

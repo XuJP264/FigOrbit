@@ -1,0 +1,47 @@
+{
+  "key": "XT04",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 0,
+      "state": "ready",
+      "id": "6TPK",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1403,
+      "ink": 17313,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.075385,
+        0.080363,
+        0.188462,
+        0.241088
+      ]
+    },
+    {
+      "i": 1,
+      "box": 1,
+      "state": "ready",
+      "id": "6TPK",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 859,
+      "ink": 10760,
+      "form": false,
+      "preview": false,
+      "opened": true,
+      "page": 3,
+      "rect": [
+        0.274615,
+        0.118429,
+        0.204615,
+        0.139577
+      ]
+    }
+  ]
+}

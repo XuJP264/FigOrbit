@@ -179,6 +179,23 @@ try {
   await reader.reload()
   await reader.getByText(/图像已过期/).waitFor()
   await reader.close()
+  // Even a known image gets no saved or bundled panel with the default settings.
+  await page.goto(url(article) + '/indexed')
+  await activate()
+  assert.equal(await page.getByRole('checkbox', { name: /使用图号索引/ }).isChecked(), false)
+  assert.equal(await page.getByRole('checkbox', { name: /RCSB/ }).isChecked(), false)
+  await img.hover()
+  const [fresh] = await Promise.all([
+    ctx.waitForEvent('page'),
+    img.click({ position: { x: 80, y: 184 } })
+  ])
+  const unindexed = fresh.frameLocator('iframe')
+  await unindexed.locator('#paperDock[data-state=ready]').waitFor()
+  assert.equal(await unindexed.locator('#paperDock').getAttribute('data-displayed'), '6IV9')
+  assert.equal(await unindexed.locator('.paper-hotspot[data-doi]').count(), 0)
+  assert.equal(await unindexed.locator('#paperDock').getAttribute('data-saved'), 'false')
+  await fresh.close()
+  console.log('PASS default image selection uses caption without DOI search or stored panels')
   await page.goto(url(article) + '/indexed')
   await activate()
   await page.getByRole('checkbox', { name: /使用图号索引/ }).check()

@@ -1,0 +1,39 @@
+{
+  "key": "YT02",
+  "browser": "161.0.8219.4",
+  "networkRequests": 1,
+  "views": [
+    {
+      "i": 0,
+      "box": 2,
+      "state": "review",
+      "ms": 249,
+      "page": 2,
+      "rect": [
+        0.425385,
+        0.295718,
+        0.231538,
+        0.21875
+      ]
+    },
+    {
+      "i": 1,
+      "box": 3,
+      "state": "review",
+      "ms": 585,
+      "page": 2,
+      "rect": [
+        0.651538,
+        0.332176,
+        0.28,
+        0.17419
+      ]
+    }
+  ],
+  "searches": 1,
+  "primaryEntries": [
+    "7OB9",
+    "7OBA",
+    "7OBB"
+  ]
+}

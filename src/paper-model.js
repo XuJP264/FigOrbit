@@ -1,3 +1,4 @@
+import { conflictsWithCitation } from './paper-primary.js'
 import { visualScore, foreground } from './paper-visual.js'
 import { overlayModels, representativePair, pairView } from './paper-overlay.js'
 import { singleUnitCaption } from './paper-caption.js'
@@ -74,7 +75,7 @@ export class PaperModel {
     element.tabIndex = 0
   }
 
-  async show({ id, canvas, style = 'cartoon', signal, evidence, overlay = [] }) {
+  async show({ id, canvas, style = 'cartoon', signal, evidence, citationCheck, overlay = [] }) {
     const view = this.view
     if (!view) throw new DOMException('阅读器已关闭', 'AbortError')
     this.job?.abort()
@@ -90,6 +91,11 @@ export class PaperModel {
     const reuse = view.model?.id === id
     const model = reuse ? view.model : await (predicted(id) ? loadPrediction : loadStructure)(id, active)
     try {
+      if (
+        citationCheck?.id === id &&
+        conflictsWithCitation(model.structure.extraData?.cif, citationCheck)
+      )
+        throw Error('该编号的坐标文件引用了另一篇论文。请启用 DOI 查询后重新导入，或核对图注。')
       const group = !overlay.length && representative(model, evidence)
       const full = await panelView(model, canvas, style, active)
       const single =

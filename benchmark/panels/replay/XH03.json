@@ -1,0 +1,71 @@
+{
+  "key": "XH03",
+  "browser": "161.0.8219.4",
+  "networkRequests": 3,
+  "views": [
+    {
+      "i": 0,
+      "box": 5,
+      "state": "ready",
+      "id": "7B51",
+      "layers": [],
+      "origin": "pdb",
+      "ms": 1530,
+      "ink": 55330,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 7,
+      "rect": [
+        0.247692,
+        0.082693,
+        0.468462,
+        0.260484
+      ]
+    },
+    {
+      "i": 1,
+      "box": 6,
+      "state": "ready",
+      "id": "7B51",
+      "layers": [
+        "3M1I"
+      ],
+      "origin": "pdb",
+      "ms": 1763,
+      "ink": 34841,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 7,
+      "rect": [
+        0.14,
+        0.384525,
+        0.21,
+        0.24808
+      ]
+    },
+    {
+      "i": 2,
+      "box": 8,
+      "state": "ready",
+      "id": "7B51",
+      "layers": [
+        "6TVO"
+      ],
+      "origin": "pdb",
+      "ms": 1196,
+      "ink": 27463,
+      "form": false,
+      "preview": true,
+      "opened": true,
+      "page": 7,
+      "rect": [
+        0.426923,
+        0.392794,
+        0.176923,
+        0.24808
+      ]
+    }
+  ]
+}

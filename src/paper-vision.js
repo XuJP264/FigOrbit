@@ -263,3 +263,59 @@ export function chargeSurfaces({ data, width, height }, items) {
   }
   return boxes
 }
+
+// In a single panel, adjacent orthogonal views can share a frame and
+// lettering. Split only across a wide, nearly colourless central gutter
+// flanked by two full-height, balanced coloured silhouettes.
+export function separateViews({ data, width, height }, regions) {
+  return regions.flatMap((region) => {
+    const [x, y, w, h] = region.rect.map(Math.round)
+    if (
+      w < width * 0.27 ||
+      h < height * 0.15 ||
+      w / h < 1.04 ||
+      w / h > 2.55 ||
+      x < 0 ||
+      y < 0 ||
+      x + w > width ||
+      y + h > height
+    )
+      return [region]
+    const profile = new Uint32Array(w),
+      bands = [new Uint8Array(10), new Uint8Array(10)]
+    for (let row = 0; row < h; row += 2) {
+      for (let col = 0; col < w; col++) {
+        const off = ((y + row) * width + x + col) * 4
+        const r = data[off],
+          g = data[off + 1],
+          b = data[off + 2]
+        if (Math.max(r, g, b) - Math.min(r, g, b) < 21) continue
+        profile[col]++
+        bands[Number(col >= w * 0.5)][Math.floor((10 * row) / h)] = 1
+      }
+    }
+    if (bands.some((b) => b.reduce((a, x) => a + x, 0) < 8)) return [region]
+    let start = -1,
+      end = -1
+    for (let i = Math.floor(0.37 * w); i < 0.63 * w; i++) {
+      if (profile[i] > h * 0.014) continue
+      const a = i
+      while (i < 0.63 * w && profile[i] <= h * 0.014) i++
+      if (i - a > end - start) {
+        start = a
+        end = i
+      }
+    }
+    if (end - start < w * 0.045) return [region]
+    const center = Math.round((start + end) / 2)
+    const count = (a) => a.reduce((n, v) => n + v, 0)
+    const left = count(profile.slice(0, center)),
+      right = count(profile.slice(center))
+    if (Math.min(left, right) < w * h * 0.018 || Math.min(left, right) < 0.5 * Math.max(left, right))
+      return [region]
+    return [
+      { ...region, rect: [x, y, center, h] },
+      { ...region, rect: [x + center, y, w - center, h] }
+    ]
+  })
+}
