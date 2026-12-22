@@ -1,0 +1,245 @@
+{
+  "X": {
+    "papers": 7,
+    "pages": 47,
+    "papersScored": 7,
+    "papersHit": 4,
+    "papersAll": 2,
+    "selected": 23,
+    "scored": 16,
+    "found": 15,
+    "offered": 11,
+    "opened": 11,
+    "correct": 8,
+    "percent": 50.0,
+    "CI95": [
+      14.3,
+      81.0
+    ],
+    "errors": {
+      "wrong": 3,
+      "miss": 1,
+      "abstain": 4
+    },
+    "direct": 2,
+    "tentative": 6,
+    "eachMode": {
+      "open": {
+        "targets": 3,
+        "opened": 3,
+        "correct": 2
+      },
+      "preview": {
+        "targets": 8,
+        "opened": 8,
+        "correct": 6
+      },
+      "info": {
+        "targets": 4,
+        "opened": 0,
+        "correct": 0
+      },
+      "miss": {
+        "targets": 1,
+        "opened": 0,
+        "correct": 0
+      }
+    },
+    "medianMs": 1290,
+    "supplementaryHits": 0
+  },
+  "Y": {
+    "papers": 9,
+    "pages": 123,
+    "papersScored": 8,
+    "papersHit": 3,
+    "papersAll": 2,
+    "selected": 31,
+    "scored": 25,
+    "found": 19,
+    "offered": 9,
+    "opened": 9,
+    "correct": 9,
+    "percent": 36.0,
+    "CI95": [
+      0.0,
+      70.4
+    ],
+    "errors": {
+      "abstain": 10,
+      "miss": 6
+    },
+    "direct": 7,
+    "tentative": 2,
+    "eachMode": {
+      "open": {
+        "targets": 7,
+        "opened": 7,
+        "correct": 7
+      },
+      "preview": {
+        "targets": 2,
+        "opened": 2,
+        "correct": 2
+      },
+      "info": {
+        "targets": 10,
+        "opened": 0,
+        "correct": 0
+      },
+      "miss": {
+        "targets": 6,
+        "opened": 0,
+        "correct": 0
+      }
+    },
+    "medianMs": 1804,
+    "supplementaryHits": 0
+  },
+  "XY": {
+    "papers": 16,
+    "pages": 170,
+    "papersScored": 15,
+    "papersHit": 7,
+    "papersAll": 4,
+    "selected": 54,
+    "scored": 41,
+    "found": 34,
+    "offered": 20,
+    "opened": 20,
+    "correct": 17,
+    "percent": 41.5,
+    "CI95": [
+      17.6,
+      65.9
+    ],
+    "errors": {
+      "wrong": 3,
+      "miss": 7,
+      "abstain": 14
+    },
+    "direct": 9,
+    "tentative": 8,
+    "eachMode": {
+      "open": {
+        "targets": 10,
+        "opened": 10,
+        "correct": 9
+      },
+      "preview": {
+        "targets": 10,
+        "opened": 10,
+        "correct": 8
+      },
+      "info": {
+        "targets": 14,
+        "opened": 0,
+        "correct": 0
+      },
+      "miss": {
+        "targets": 7,
+        "opened": 0,
+        "correct": 0
+      }
+    },
+    "medianMs": 1435.0,
+    "supplementaryHits": 0
+  },
+  "Z": {
+    "papers": 10,
+    "pages": 143,
+    "papersScored": 9,
+    "papersHit": 6,
+    "papersAll": 5,
+    "selected": 15,
+    "scored": 15,
+    "found": 9,
+    "offered": 8,
+    "opened": 8,
+    "correct": 8,
+    "percent": 53.3,
+    "CI95": [
+      25.0,
+      88.9
+    ],
+    "errors": {
+      "miss": 6,
+      "abstain": 1
+    },
+    "direct": 6,
+    "tentative": 2,
+    "eachMode": {
+      "open": {
+        "targets": 6,
+        "opened": 6,
+        "correct": 6
+      },
+      "preview": {
+        "targets": 2,
+        "opened": 2,
+        "correct": 2
+      },
+      "info": {
+        "targets": 1,
+        "opened": 0,
+        "correct": 0
+      },
+      "miss": {
+        "targets": 6,
+        "opened": 0,
+        "correct": 0
+      }
+    },
+    "medianMs": 1757.0,
+    "supplementaryHits": 1
+  },
+  "XYZ": {
+    "papers": 26,
+    "pages": 313,
+    "papersScored": 24,
+    "papersHit": 13,
+    "papersAll": 9,
+    "selected": 69,
+    "scored": 56,
+    "found": 43,
+    "offered": 28,
+    "opened": 28,
+    "correct": 25,
+    "percent": 44.6,
+    "CI95": [
+      25.4,
+      64.4
+    ],
+    "errors": {
+      "wrong": 3,
+      "miss": 13,
+      "abstain": 15
+    },
+    "direct": 15,
+    "tentative": 10,
+    "eachMode": {
+      "open": {
+        "targets": 16,
+        "opened": 16,
+        "correct": 15
+      },
+      "preview": {
+        "targets": 12,
+        "opened": 12,
+        "correct": 10
+      },
+      "info": {
+        "targets": 15,
+        "opened": 0,
+        "correct": 0
+      },
+      "miss": {
+        "targets": 13,
+        "opened": 0,
+        "correct": 0
+      }
+    },
+    "medianMs": 1481.5,
+    "supplementaryHits": 1
+  }
+}

@@ -2,6 +2,8 @@
 
 [点开两页 PDF 试读](https://xujp264.github.io/FigOrbit/?lang=zh#paper) · [打开自己的论文](https://xujp264.github.io/FigOrbit/?lang=zh) · [31 秒整篇 PDF 演示](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [离线下载](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [English](README.md) · [14 篇新论文盲测](https://xujp264.github.io/FigOrbit/vision-study/)
 
+[本机 AI 阅读器](docs/local-ai.md)可结合页面、图注、正文和数据库记录推测结构，支持多结构叠合。[查看 18 篇论文的同卷盲测](benchmark/multimodal/README.md)。公开网页仍使用基础模式。
+
 阅读器首次打开默认显示英文。点右上角的 **中文** 或 **EN** 可随时切换，无须重新打开论文。首页的 **复制示例链接** 会复制当前语言的 Cas13d 示例地址，链接不包含你自己的 PDF、标注或项目。
 
 **拖入 PDF → 点原图里的 3D 框 → 拖动旋转。** 紫色打开 PDB 实验结构，青色打开 AlphaFold 预测模型。橙色「试看 3D」会自动尝试最符合图注和图像的候选，并标明「推测匹配」。点编号可查看图注、核对依据或更正。只有线索时可以跳过，漏掉的图可以框选。

@@ -1,0 +1,70 @@
+﻿key,group,page,figure,idx,expected,actual,result,mode,iou,evidence,reason,ms,supplementary,doi,centerActual,centerResult
+X1,X,4,2,0,7K7W,7K7W,correct,preview,0.8702,Native model after refinement p5,多个存档,2403,,10.1107/s2053230x20015216,7K7W,correct
+X1,X,4,2,1,7K7W,7K7W,correct,preview,0.8358,Native second orientation,多个存档,896,,10.1107/s2053230x20015216,7K7W,correct
+X1,X,4,2,2,7K7W,7K7W,correct,preview,0.8897,Native third orientation,多个存档,1290,,10.1107/s2053230x20015216,7K7W,correct
+X1,X,4,2,3,7K7W,7K7W,correct,preview,0.9421,Same native model electrostatic surface,多个存档,1360,,10.1107/s2053230x20015216,7K7W,correct
+X4,X,3,1b,0,6S8X,6S8X,correct,open,0.628,Unbound asymmetric unit,,1397,,10.1107/s2053230x20009164,6S8X,correct
+X4,X,3,1c,1,2K6S,6S8X,wrong,open,0.6513,Wei NMR p6 UniProt Q7L804,,536,,10.1107/s2053230x20009164,6S8X,wrong
+X4,X,3,1d,2,,,ambiguous,ambiguous,0.604,Rab11 bound comparison multiple crystal entries,,,,10.1107/s2053230x20009164,,
+X4,X,4,2a,3,6S8X,6S8X,correct,preview,0.5732,FIP2 tetramer,图注证据不足,1324,,10.1107/s2053230x20009164,6S8X,correct
+X5,X,3,1,0,6PRX,6PRX,correct,preview,0.8923,Mutant dimer,多个构象,1490,,10.1107/s2053230x19016480,6PRX,correct
+X6,X,4,1b,0,6OP8,,miss,miss,0,S pombe complex,,,,10.1107/s2053230x19009786,,miss
+X6,X,4,1b,1,6OP8,,abstain,info,0.5,Same complex rotated,结构叠合,216,,10.1107/s2053230x19009786,,abstain
+X6,X,4,1b,2,,,ambiguous,ambiguous,0,Superposed 6OP8 3H8K 4JQU,,,,10.1107/s2053230x19009786,,
+X6,X,4,1b,3,,,ambiguous,ambiguous,0.9249,Same overlay rotated,多结构比较,,,10.1107/s2053230x19009786,,
+X7,X,4,3a,0,6HIT,,abstain,info,0.845,Cod asymmetric unit,结构叠合,63,,10.1107/s2053230x1900904x,,abstain
+X7,X,4,3b,1,,,ambiguous,ambiguous,0.8287,Cod and perch superposition,结构叠合,,,10.1107/s2053230x1900904x,,
+X7,X,4,3b,2,,,ambiguous,ambiguous,0.8492,Same overlay stereo,结构叠合,,,10.1107/s2053230x1900904x,,
+X13,X,3,1,0,5XCZ,5XCY,wrong,preview,0.861,Cellobiose bound,多个存档,1113,,10.1107/s2053230x17008093,5XCY,wrong
+X13,X,3,1,1,5XCZ,5XCY,wrong,preview,0.8891,Bound rotated,多个存档,844,,10.1107/s2053230x17008093,5XCY,wrong
+X13,X,5,4a,2,5XCY,,abstain,info,0.908,Two apo conformations same entry,结构叠合,68,,10.1107/s2053230x17008093,,abstain
+X13,X,5,4b,3,,,ambiguous,ambiguous,0.8564,Apo and bound overlay,结构叠合,,,10.1107/s2053230x17008093,,
+X16,X,3,1a,0,,,ambiguous,ambiguous,0.672,CD27 TNFR1 overlay,结构叠合,,,10.1107/s2053230x17005957,,
+X16,X,3,1b,1,5TL5,,abstain,info,0.7465,CD27 ECD in this study,结构叠合,126,,10.1107/s2053230x17005957,,abstain
+X16,X,4,2a,2,5TL5,5TL5,correct,open,0.7136,Fab complex overview,,937,,10.1107/s2053230x17005957,5TL5,correct
+Y2,Y,5,2A,0,9NBB,,abstain,info,0.6536,Closed V junction Table1,多个存档,74,,10.1038/s41467-025-66332-4,,abstain
+Y2,Y,5,2A,1,9NBB,,abstain,info,0.7977,Closed V junction side,多个存档,87,,10.1038/s41467-025-66332-4,,abstain
+Y2,Y,5,2A,2,9NBB,,miss,miss,0,Closed V junction rotated,,,,10.1038/s41467-025-66332-4,,miss
+Y2,Y,5,2A,3,9NBA,,abstain,info,0.9006,Open V junction Table1,结构叠合,373,,10.1038/s41467-025-66332-4,,abstain
+Y3,Y,2,1b,0,9LLK,,abstain,info,0.8441,Derlin p97 six six,缺少图注,184,,10.1038/s42003-025-08880-5,,abstain
+Y3,Y,2,1b,1,9LLK,,abstain,info,0.7266,Same model top,缺少图注,474,,10.1038/s42003-025-08880-5,,abstain
+Y3,Y,4,2a,2,,,ambiguous,ambiguous,0.6884,Overlaid state A and six six,结构叠合,,,10.1038/s42003-025-08880-5,,
+Y3,Y,4,2b,3,,,ambiguous,ambiguous,0.7514,Overlaid state U and six six,结构叠合,,,10.1038/s42003-025-08880-5,,
+Y5,Y,3,2c,0,9LGO,9LGO,correct,open,0.6772,SPATA5 complex side,,2210,,10.1038/s41467-025-58894-0,9LGO,correct
+Y5,Y,3,2c,1,9LGO,9LGO,correct,open,0.7588,SPATA5 complex rotated,,1854,,10.1038/s41467-025-58894-0,9LGO,correct
+Y5,Y,3,2d,2,9LGO,9LGO,correct,open,0.5154,SPATA5 complex top,,1804,,10.1038/s41467-025-58894-0,9LGO,correct
+Y5,Y,3,2d,3,9LGO,9LGO,correct,open,0.5446,SPATA5 complex bottom,,1248,,10.1038/s41467-025-58894-0,9LGO,correct
+Y7,Y,3,1d,0,8ZXD,8ZXD,correct,open,0.9113,Vangl1 hexamer ribbon,,1603,,10.1038/s41467-024-55397-2,8ZXD,correct
+Y7,Y,4,2a,1,8ZXD,8ZXD,correct,open,0.8292,Vangl1 trimer,,1473,,10.1038/s41467-024-55397-2,8ZXD,correct
+Y7,Y,4,3a,2,8ZXD,8ZXD,correct,open,0.8346,Vangl1 surface,,2387,,10.1038/s41467-024-55397-2,8ZXD,correct
+Y7,Y,5,4a,3,8ZXD,,miss,miss,0,Vangl1 trimer residue labels,,,,10.1038/s41467-024-55397-2,,miss
+Y8,Y,4,3a,0,,,ambiguous,ambiguous,0.8627,CD163 subunit A dimer or trimer unspecified,,,,10.1038/s41467-024-55171-4,,
+Y8,Y,5,4a,1,,,ambiguous,ambiguous,0,Trimer plus superposed full HpHb,,,,10.1038/s41467-024-55171-4,,
+Y10,Y,2,1A,0,9C2A,9C2A,correct,preview,0.8581,Apo closed,多个存档,1931,,10.1038/s41467-024-52636-4,9C2A,correct
+Y10,Y,4,2A,1,9C2B,9C2B,correct,preview,0.9462,ATP desensitized,多个存档,1509,,10.1038/s41467-024-52636-4,9C2B,correct
+Y10,Y,5,3A,2,,,ambiguous,ambiguous,0.8106,Apo P2X1 and P2X3 overlay,结构叠合,,,10.1038/s41467-024-52636-4,,
+Y10,Y,5,3D,3,,,ambiguous,ambiguous,0.8575,ATP P2X1 and P2X3 overlay,结构叠合,,,10.1038/s41467-024-52636-4,,
+Y11,Y,2,1c,0,8IRJ,,miss,miss,0,Apo GPR179 front,,,,10.1038/s41467-024-52584-z,,miss
+Y11,Y,3,2e,1,8IRJ,,miss,miss,0,Membrane orientation GPR179,,,,10.1038/s41467-024-52584-z,,abstain
+Y11,Y,3,2e,2,7SHE,,abstain,info,0.7584,Membrane orientation mGlyR,结构叠合,154,,10.1038/s41467-024-52584-z,,abstain
+Y11,Y,3,2e,3,6N52,,abstain,info,0.7716,Membrane orientation mGluR5,结构叠合,97,,10.1038/s41467-024-52584-z,,abstain
+Y12,Y,5,2b,0,8YR3,,abstain,info,0.8869,ABCB6 GSH,缺少图注,145,,10.1038/s42003-024-06377-1,,abstain
+Y12,Y,5,2d,1,8YR4,,abstain,info,0.8777,ABCB6 PC2,缺少图注,130,,10.1038/s42003-024-06377-1,,abstain
+Y12,Y,6,3a,2,7EKM,,abstain,info,0.8752,ABCB6 apo,缺少图注,166,,10.1038/s42003-024-06377-1,,abstain
+Y12,Y,6,3a,3,8YR3,,miss,miss,0,ABCB6 GSH cavity,,,,10.1038/s42003-024-06377-1,,abstain
+Y13,Y,3,1d,0,8PTX,,miss,miss,0,ELP123 tRNA acetyl CoA right atomic model,,,,10.1038/s41467-024-48251-y,,miss
+Z2,Z,8,2B,0,AF-Q5TIA1-F1,AF-Q5TIA1-F1,correct,open,0.6051,Left WT detail MEI1,,1942,,10.1186/s13048-025-01890-1,AF-Q5TIA1-F1,correct
+Z2,Z,8,2B,1,AF-Q5TIA1-F1,,miss,miss,0,MEI1 overview,,,,10.1186/s13048-025-01890-1,,miss
+Z2,Z,8,2B,2,AF-Q5TIA1-F1,,miss,miss,0,Right WT detail MEI1,,,,10.1186/s13048-025-01890-1,,miss
+Z3,Z,5,3A,0,AF-P42263-F1,AF-P42263-F1,correct,open,0.5878,GRIA3 AF database,,2059,,10.3390/children12121654,AF-P42263-F1,correct
+Z3,Z,5,3B,1,AF-P42263-F1,AF-P42263-F1,correct,preview,0.5805,GRIA3 reference closeup,图文证据不足,473,,10.3390/children12121654,AF-P42263-F1,correct
+Z4,Z,5,3,0,AF-Q9HCK8-F1,AF-Q9HCK8-F1,correct,open,0.8251,CHD8 reference,,2872,,10.1002/mgg3.70165,AF-Q9HCK8-F1,correct
+Z4,Z,5,3,1,AF-Q9HCK8-F1,AF-Q9HCK8-F1,correct,open,0.9258,CHD8 reference closeup,,873,,10.1002/mgg3.70165,AF-Q9HCK8-F1,correct
+Z5,Z,3,1A,0,AF-Q9UIX4-F1,AF-Q9UIX4-F1,correct,open,0.8342,Kv6.1 explicit identifier,,2392,,10.1016/j.jbc.2025.110943,AF-Q9UIX4-F1,correct
+Z6,Z,5,3B,0,AF-Q8N6M0-F1,AF-Q8N6M0-F1,correct,open,0.511,OTUD6B Y160 left WT,,1572,,10.1186/s12887-025-06272-6,AF-Q8N6M0-F1,correct
+Z8,Z,8,3A,0,AF-Q8IZ09-F1,,miss,miss,0,SH3GL2 explicit accession takes priority over gene,,,,10.1007/s13760-025-02897-7,,abstain
+Z10,Z,5,1B,0,AF-Q92673-F1,,miss,miss,0,SORLA reference left,,,AF-Q92673-F1,10.1002/alz.70591,AF-Q92673-F1,correct
+Z11,Z,6,2A,0,AF-Q96L58-F1,AF-Q96L58-F1,correct,preview,0.7202,Beta3GalT6 reference p4,图文证据不足,1220,,10.1172/jci.insight.179474,AF-Q96L58-F1,correct
+Z12,Z,8,3I,0,AF-Q9C0J9-F1,,abstain,info,0.8141,Human DEC2 WT reference,预测或动态模型,531,,10.1016/j.isci.2025.113388,,abstain
+Z12,Z,8,3J,1,AF-Q9C0J9-F1,,miss,miss,0,WT bHLH detail,,,,10.1016/j.isci.2025.113388,,abstain
+Z12,Z,8,3J,2,AF-Q9C0J9-F1,,miss,miss,0,WT Orange detail,,,,10.1016/j.isci.2025.113388,,abstain

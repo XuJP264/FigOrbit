@@ -575,5 +575,11 @@
   "暂无匹配": "No match",
   "没有找到足够接近的三维结构。请检查网络，或查看其他候选。": "No close match was available. Check your connection or inspect the candidates.",
   "这幅图可能包含多个结构，单个模型无法完整还原。": "This figure may combine several structures. A single model cannot reproduce it.",
-  "图注和正文没有提供足够的结构线索。可以继续看下一幅图。": "The caption and text give too little evidence to open a model. Try the next figure."
+  "图注和正文没有提供足够的结构线索。可以继续看下一幅图。": "The caption and text give too little evidence to open a model. Try the next figure.",
+  "本机 AI 读图 · 仅发送结构编号查询数据库": "Read with local AI · Only structure IDs are sent for database lookup",
+  "本机 AI 读图": "Local AI analysis",
+  "本机视觉模型": "Local vision model",
+  "页已回退到基础识别": "pages used basic detection",
+  "显示或隐藏叠合结构": "Show or hide aligned structure",
+  "未能叠合": "Could not align"
 }

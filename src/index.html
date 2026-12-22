@@ -64,6 +64,10 @@
         <div class="start-copy">
           <h2>点一下论文里的蛋白质，让它转起来</h2>
           <p>拖入 PDF，点击图中的 3D 框，再拖动模型。图注和正文在本机分析。</p>
+          <label id="aiMode" hidden>
+            <input type="checkbox" id="enableAI" checked />
+            本机 AI 读图 · 仅发送结构编号查询数据库
+          </label>
         </div>
         <div class="start-actions">
           <button id="readPaper" class="primary">
@@ -534,6 +538,7 @@
           tabindex="0"
           aria-label="三维结构，拖动或按方向键旋转，加减键缩放，Home 复位"
         ></div>
+        <div id="paperLayers" hidden></div>
         <button id="paperSuggestion" hidden>推测匹配 · 查看依据</button>
         <div id="paperNotice" role="status" hidden>
           <p></p>
@@ -560,6 +565,7 @@
         </div>
         <form id="paperEvidence" hidden>
           <b id="paperReason"></b>
+          <p id="paperAI" hidden></p>
           <p id="paperPrediction" hidden></p>
           <a id="paperEntry" target="_blank" rel="noopener noreferrer" hidden></a>
           <div id="paperContext" hidden>

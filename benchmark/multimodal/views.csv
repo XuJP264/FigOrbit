@@ -1,0 +1,54 @@
+﻿key,idx,page,figure,doi,evidence,kind,expected,actual,result,mode,iou,ms,reason,old_actual,old_result,old_mode,old_iou
+X002,0,4,2a,10.1107/s2053230x16013418,Grx6C dimer holo deposit p1,single,5J3R,5J3R,correct,open,0.9044,886,,5J3R,correct,open,0.9044
+X002,1,4,2b,10.1107/s2053230x16013418,holo and GSH Grx6C p3 p4,multi,5J3R+3L4N,5J3R,wrong,open,0.7903,367,,5J3R,wrong,open,0.7903
+X002,2,5,3a,10.1107/s2053230x16013418,Grx6C with human Grx2 and Grx5 p2,multi,5J3R+2HT9+2WUL,5J3R,wrong,preview,0.8407,427,结构叠合,,abstain,info,0.8407
+X003,0,2,1,10.1107/s2053230x16012012,ZpPDC dimer p1,single,5EUJ,5EUJ,correct,open,0.9199,4556,,5EUJ,correct,open,0.9199
+X003,1,4,2,10.1107/s2053230x16012012,all six tetramers of the deposited asymmetric unit p1,single,5EUJ,5EUJ,correct,open,0.7511,5792,,5EUJ,correct,open,0.7511
+X004,0,4,2a,10.1107/s2053230x16009419,human EAG PAS p1,single,5J7E,5J7E,correct,preview,0.8986,1071,结构叠合,,abstain,info,0.8986
+X004,1,4,2b,10.1107/s2053230x16009419,hEAG over mEAG caption,multi,5J7E+4HOI,5J7E+4HOI,correct,preview,0.9061,1023,图注证据不足,,abstain,info,0.9061
+X004,2,5,3a-L,10.1107/s2053230x16009419,three-way overlay hERG accession unspecified,unclear,,,ambiguous,ambiguous,0.8648,,结构叠合,,ambiguous,ambiguous,0.8648
+X004,3,5,3a-R,10.1107/s2053230x16009419,three-way overlay hERG accession unspecified,unclear,,,ambiguous,ambiguous,0.8772,,结构叠合,,ambiguous,ambiguous,0.8772
+X005,0,3,2a,10.1107/s2053230x16007263,AtGSA1 dimer p1,single,5HDM,5HDM,correct,preview,0.8857,857,多结构比较,,abstain,info,0.8857
+X005,1,3,2b-A,10.1107/s2053230x16007263,subunit A same entry,single,5HDM,,miss,miss,0,,,,miss,miss,0
+X005,2,3,2b-B,10.1107/s2053230x16007263,subunit B same entry,single,5HDM,5HDM,correct,open,0.8214,826,,5HDM,correct,open,0.8214
+X008,0,3,1-L,10.1107/s2053230x1600426x,CotA ABTS complex green ligand p1,single,4YVN,4YVN,correct,preview,0.8875,1032,多个存档,4YVN,correct,preview,0.8875
+X008,1,3,1-R,10.1107/s2053230x1600426x,same ABTS complex rotated,single,4YVN,,miss,miss,0,,,,miss,miss,0
+X008,2,4,2a,10.1107/s2053230x1600426x,Tvl caption,single,1GYC,1GYC,correct,preview,0.8688,884,多结构比较,2XU9,wrong,preview,0.8688
+X008,3,4,2b,10.1107/s2053230x1600426x,CueO caption,single,1N68,1GYC,wrong,open,0.9059,432,,1GYC,wrong,open,0.9059
+X010,0,4,1,10.1107/s2053230x15003337,HoAraf43 with HEPES p1,single,4QQS,4QQS,correct,open,0.9486,948,,4QQS,correct,open,0.9486
+Y014,0,3,1a-L,10.1038/s41467-024-47468-1,D-Ser complex p8,single,8WNY,8WNT,wrong,preview,0.7751,853,预测或动态模型,,abstain,info,0.7751
+Y014,1,3,1a-M,10.1038/s41467-024-47468-1,D-Ser surface p8,single,8WNY,,miss,miss,0,,,,miss,miss,0
+Y014,2,3,1b-L,10.1038/s41467-024-47468-1,L-Ala complex p8,single,8WNT,8WNT,correct,preview,0.761,485,预测或动态模型,,abstain,info,0.761
+Y014,3,3,1b-M,10.1038/s41467-024-47468-1,L-Ala surface p8,single,8WNT,8WNT,correct,preview,0.8052,494,多个存档,8WNT,correct,preview,0.8052
+Y015,0,5,3b-top,10.1038/s41467-024-46096-z,H2R atomic model p13,single,8POK,8POK,correct,open,0.8626,870,,8POK,correct,open,0.8626
+Y015,1,5,3b-bottom,10.1038/s41467-024-46096-z,H2R rotated p13,single,8POK,8POK,correct,open,0.8504,562,,8POK,correct,open,0.8504
+Y015,2,9,8a-L,10.1038/s41467-024-46096-z,H2R-Gs over H1R-Gq p3 p13,multi,8POK+7DFL,,miss,miss,0,,,,miss,miss,0
+Y015,3,9,8a-R,10.1038/s41467-024-46096-z,same overlay rotated,multi,8POK+7DFL,,abstain,info,0.8561,38,多结构比较,,abstain,info,0.8561
+Y016,0,2,1e-L,10.1038/s41467-024-45002-x,consensus semi-closed p8 p13,single,8OUE,8OUE,correct,preview,0.8699,1373,多个存档,8OUE,correct,preview,0.8699
+Y016,1,2,1e-R,10.1038/s41467-024-45002-x,consensus semi-closed p8 p13,single,8OUE,8OUF,wrong,preview,0.704,1489,多个存档,8OUF,wrong,preview,0.704
+Y016,2,3,2b-L,10.1038/s41467-024-45002-x,dyskerins consensus Supplementary Data 1 p3 p8 p13,single,8OUE,,miss,miss,0,,,,miss,miss,0
+Y016,3,3,2b-R,10.1038/s41467-024-45002-x,dyskerins consensus ribbon same model,single,8OUE,,miss,miss,0,,,,miss,miss,0
+Y017,0,3,1d,10.1038/s41467-023-43193-3,closed 6D deposit p14,single,8GW6,8GW6,correct,preview,0.5794,890,多个构象,,abstain,info,0.5794
+Y017,1,3,1e,10.1038/s41467-023-43193-3,open 6D deposit p14,single,8GW7,8GW7,correct,preview,0.5716,844,多个构象,,abstain,info,0.5716
+Y017,2,7,3a-L,10.1038/s41467-023-43193-3,protomer A closed 6D p14,single,8GW6,8GW6,correct,preview,0.8261,1495,多个存档,,abstain,preview,0.8261
+Y017,3,7,3a-R,10.1038/s41467-023-43193-3,protomer A open 6D p14,single,8GW7,8GW7,correct,preview,0.9304,884,多个存档,,abstain,preview,0.9304
+Y018,0,3,1b,10.1038/s41467-023-42599-3,Mg bound MRS2 pentamer p8,single,8TUL,8TUL,correct,preview,0.9592,856,多个存档,8TUL,correct,preview,0.9592
+Y018,1,3,1c,10.1038/s41467-023-42599-3,Mg bound subunit p8,single,8TUL,,miss,miss,0,,,,miss,miss,0
+Y018,2,4,2a-top,10.1038/s41467-023-42599-3,Mg translocation sliced side p8,single,8TUL,8TUL,correct,preview,0.7813,876,多个存档,8TUL,correct,preview,0.7813
+Y018,3,4,2a-bottom,10.1038/s41467-023-42599-3,Mg translocation end view p8,single,8TUL,8TUL,correct,preview,0.9194,1827,多个存档,8TUP,wrong,preview,0.9194
+Y019,0,2,1d-R,10.1038/s41467-023-42427-8,fitted OGT dimer p3 p10,single,7YEA,7YEH,wrong,preview,0.8643,1101,缺少图注,,abstain,info,0.8643
+Y019,1,2,1g-R,10.1038/s41467-023-42427-8,fitted OGT-OGA only deposited complex p3 p10,single,7YEH,3PE3,wrong,preview,0.9112,1674,缺少图注,,abstain,info,0.9112
+Y019,2,2,1h,10.1038/s41467-023-42427-8,OGT complex over dimer caption p3,multi,7YEH+7YEA,5UN9,wrong,preview,0.8874,1185,缺少图注,,abstain,info,0.8874
+Y019,3,4,2b,10.1038/s41467-023-42427-8,OGA bound OGT p10,single,7YEH,7YEH,correct,preview,0.8677,1311,多个存档,7YEH,correct,preview,0.8677
+Z014,0,8,5A,10.3390/jcm14165618,ABCB5 caption p8,single,AF-Q2M3G0-F1,AF-Q2M3G0-F1,correct,preview,0.8962,2373,预测或动态模型,AF-Q2M3G0-F1,correct,preview,0.8962
+Z014,1,8,5A-detail,10.3390/jcm14165618,ABCB5 Arg537 detail p8,single,AF-Q2M3G0-F1,,abstain,info,0.8902,38,预测或动态模型,,abstain,info,0.8902
+Z020,0,14,6A,10.3390/ijms26104925,WT NFXL1 p13 p20,single,AF-Q6ZNB6-F1,,abstain,info,0.927,49,缺少图注,,abstain,info,0.927
+Z020,1,14,6B,10.3390/ijms26104925,WT Cys441 detail p13,single,AF-Q6ZNB6-F1,,abstain,info,0.927,34,多结构比较,,abstain,info,0.927
+Z020,2,16,8A,10.3390/ijms26104925,WT RYR1 Val370 p20,single,AF-P21817-F1,,miss,miss,0,,,,miss,miss,0
+Z021,0,5,4A,10.1186/s40348-025-00193-1,WAC full 647 residues p3 p4,single,AF-Q9BTA9-F1,,miss,miss,0,,,,miss,miss,0
+Z022,0,5,2C,10.3389/fgene.2025.1591409,green WT Leu177 detail p4 p5,single,AF-Q8WWY8-F1,AF-Q8WWY8-F1,correct,open,0.7934,1410,,AF-Q8WWY8-F1,correct,open,0.7934
+Z023,0,9,5A-WT,10.3390/biomedicines13040919,human CBS original p7 p9,single,AF-P35520-F1,AF-P35520-F1,correct,open,0.7896,1413,,AF-P35520-F1,correct,open,0.7896
+Z023,1,9,5A-detail,10.3390/biomedicines13040919,WT detail I278 p9,single,AF-P35520-F1,,miss,miss,0,,,,miss,miss,0
+Z023,2,9,5B-WT,10.3390/biomedicines13040919,human CBS WT p7 p9,single,AF-P35520-F1,AF-P35520-F1,correct,open,0.6327,424,,AF-P35520-F1,correct,open,0.6327
+Z024,0,5,2b,10.1002/mgg3.70099,PAK2 full reference p2,single,AF-Q13177-F1,,miss,miss,0,,,,miss,miss,0
+Z024,1,5,2b-top,10.1002/mgg3.70099,Arg350 original top detail p2 p3,single,AF-Q13177-F1,,miss,miss,0,,,,miss,miss,0

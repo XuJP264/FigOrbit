@@ -1,0 +1,13 @@
+﻿key,figure,page,expected,actual,result,type
+Z014,5A,8,AF-Q2M3G0-F1,AF-Q2M3G0-F1,correct,post-test QA
+Z014,5A-detail,8,AF-Q2M3G0-F1,,abstain,post-test QA
+Z020,6A,14,AF-Q6ZNB6-F1,AF-Q6ZNB6-F1,correct,post-test QA
+Z020,6B,14,AF-Q6ZNB6-F1,AF-Q6ZNB6-F1,correct,post-test QA
+Z020,8A,16,AF-P21817-F1,,miss,post-test QA
+Z021,4A,5,AF-Q9BTA9-F1,,miss,post-test QA
+Z022,2C,5,AF-Q8WWY8-F1,AF-Q8WWY8-F1,correct,post-test QA
+Z023,5A-WT,9,AF-P35520-F1,AF-P35520-F1,correct,post-test QA
+Z023,5A-detail,9,AF-P35520-F1,,miss,post-test QA
+Z023,5B-WT,9,AF-P35520-F1,AF-P35520-F1,correct,post-test QA
+Z024,2b,5,AF-Q13177-F1,,miss,post-test QA
+Z024,2b-top,5,AF-Q13177-F1,,miss,post-test QA

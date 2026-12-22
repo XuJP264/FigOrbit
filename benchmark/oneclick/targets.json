@@ -1,0 +1,1168 @@
+[
+  {
+    "key": "X1",
+    "doi": "10.1107/s2053230x20015216",
+    "pmcid": "PMC7716260",
+    "title": "The X-ray crystal structure of the N-terminal domain of Ssr4, a Schizosaccharomyces pombe chromatin-remodelling protein.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2020-11-25",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7716260.1/PMC7716260.1.pdf",
+    "sha256": "4d911fecade61d7640f85a0fb40342f49c99e6702ab6b0b5655f887c36c44c09",
+    "pages": 7,
+    "targets": [
+      {
+        "page": 4,
+        "figure": "2",
+        "id": "7K7W",
+        "rect": [
+          0.090625,
+          0.43448,
+          0.246875,
+          0.204038
+        ],
+        "evidence": "Native model after refinement p5"
+      },
+      {
+        "page": 4,
+        "figure": "2",
+        "id": "7K7W",
+        "rect": [
+          0.36875,
+          0.43448,
+          0.225,
+          0.201637
+        ],
+        "evidence": "Native second orientation"
+      },
+      {
+        "page": 4,
+        "figure": "2",
+        "id": "7K7W",
+        "rect": [
+          0.68125,
+          0.429679,
+          0.23125,
+          0.208839
+        ],
+        "evidence": "Native third orientation"
+      },
+      {
+        "page": 4,
+        "figure": "2",
+        "id": "7K7W",
+        "rect": [
+          0.115625,
+          0.679325,
+          0.19375,
+          0.16083
+        ],
+        "evidence": "Same native model electrostatic surface"
+      }
+    ]
+  },
+  {
+    "key": "X4",
+    "doi": "10.1107/s2053230x20009164",
+    "pmcid": "PMC7397465",
+    "title": "Crystal structure of the Rab-binding domain of Rab11 family-interacting protein 2.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2020-07-28",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7397465.1/PMC7397465.1.pdf",
+    "sha256": "0645fc3a61c41b133c954cf1d4814845bda63de312bfb94cee47aa40e47a1499",
+    "pages": 7,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "6S8X",
+        "rect": [
+          0.575,
+          0.100819,
+          0.159375,
+          0.290454
+        ],
+        "evidence": "Unbound asymmetric unit"
+      },
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "2K6S",
+        "rect": [
+          0.25,
+          0.424878,
+          0.225,
+          0.242445
+        ],
+        "evidence": "Wei NMR p6 UniProt Q7L804"
+      },
+      {
+        "page": 3,
+        "figure": "1d",
+        "id": "",
+        "rect": [
+          0.565625,
+          0.410476,
+          0.16875,
+          0.27125
+        ],
+        "evidence": "Rab11 bound comparison multiple crystal entries"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "6S8X",
+        "rect": [
+          0.196875,
+          0.424878,
+          0.25,
+          0.412876
+        ],
+        "evidence": "FIP2 tetramer"
+      }
+    ]
+  },
+  {
+    "key": "X5",
+    "doi": "10.1107/s2053230x19016480",
+    "pmcid": "PMC6957111",
+    "title": "Crystal structure of an oxidized mutant of human mitochondrial branched-chain aminotransferase.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2020-01-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6957111.1/PMC6957111.1.pdf",
+    "sha256": "99d5ca4c1b348f679382164155a09039a3a9942d8b8a3a71c48793ecf9d6fcf5",
+    "pages": 6,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1",
+        "id": "6PRX",
+        "rect": [
+          0.515625,
+          0.59771,
+          0.4125,
+          0.249646
+        ],
+        "evidence": "Mutant dimer"
+      }
+    ]
+  },
+  {
+    "key": "X6",
+    "doi": "10.1107/s2053230x19009786",
+    "pmcid": "PMC6688661",
+    "title": "Crystal structure of the Schizosaccharomyces pombe U7BR E2-binding region in complex with Ubc7.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2019-08-02",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6688661.1/PMC6688661.1.pdf",
+    "sha256": "b56b20ef7d0e58046911c3620b9d7a62e303970529d9665d4eb0ea09e57d327e",
+    "pages": 9,
+    "targets": [
+      {
+        "page": 4,
+        "figure": "1b",
+        "id": "6OP8",
+        "rect": [
+          0.1125,
+          0.458485,
+          0.303125,
+          0.175232
+        ],
+        "evidence": "S pombe complex"
+      },
+      {
+        "page": 4,
+        "figure": "1b",
+        "id": "6OP8",
+        "rect": [
+          0.53125,
+          0.475288,
+          0.325,
+          0.148827
+        ],
+        "evidence": "Same complex rotated"
+      },
+      {
+        "page": 4,
+        "figure": "1b",
+        "id": "",
+        "rect": [
+          0.109375,
+          0.643319,
+          0.303125,
+          0.206438
+        ],
+        "evidence": "Superposed 6OP8 3H8K 4JQU"
+      },
+      {
+        "page": 4,
+        "figure": "1b",
+        "id": "",
+        "rect": [
+          0.5375,
+          0.681726,
+          0.31875,
+          0.129624
+        ],
+        "evidence": "Same overlay rotated"
+      }
+    ]
+  },
+  {
+    "key": "X7",
+    "doi": "10.1107/s2053230x1900904x",
+    "pmcid": "PMC6688665",
+    "title": "The crystal structure of haemoglobin from Atlantic cod.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2019-07-16",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6688665.1/PMC6688665.1.pdf",
+    "sha256": "10099e36714c57d7c4f393295e1926548d184f143228287a283671491766a6e4",
+    "pages": 6,
+    "targets": [
+      {
+        "page": 4,
+        "figure": "3a",
+        "id": "6HIT",
+        "rect": [
+          0.290625,
+          0.470487,
+          0.4125,
+          0.182434
+        ],
+        "evidence": "Cod asymmetric unit"
+      },
+      {
+        "page": 4,
+        "figure": "3b",
+        "id": "",
+        "rect": [
+          0.2375,
+          0.681726,
+          0.253125,
+          0.21604
+        ],
+        "evidence": "Cod and perch superposition"
+      },
+      {
+        "page": 4,
+        "figure": "3b",
+        "id": "",
+        "rect": [
+          0.50625,
+          0.681726,
+          0.259375,
+          0.21604
+        ],
+        "evidence": "Same overlay stereo"
+      }
+    ]
+  },
+  {
+    "key": "X13",
+    "doi": "10.1107/s2053230x17008093",
+    "pmcid": "PMC5505244",
+    "title": "Crystal structure of a family 6 cellobiohydrolase from the basidiomycete Phanerochaete chrysosporium.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2017-06-17",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5505244.1/PMC5505244.1.pdf",
+    "sha256": "0fee7c4a8fa30f065019df07b0ce5d7d4458948711ee73a1a31d18959e888b3b",
+    "pages": 6,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1",
+        "id": "5XCZ",
+        "rect": [
+          0.18125,
+          0.448883,
+          0.290625,
+          0.244845
+        ],
+        "evidence": "Cellobiose bound"
+      },
+      {
+        "page": 3,
+        "figure": "1",
+        "id": "5XCZ",
+        "rect": [
+          0.53125,
+          0.451283,
+          0.2875,
+          0.247246
+        ],
+        "evidence": "Bound rotated"
+      },
+      {
+        "page": 5,
+        "figure": "4a",
+        "id": "5XCY",
+        "rect": [
+          0.075,
+          0.088816,
+          0.25625,
+          0.237644
+        ],
+        "evidence": "Two apo conformations same entry"
+      },
+      {
+        "page": 5,
+        "figure": "4b",
+        "id": "",
+        "rect": [
+          0.340625,
+          0.088816,
+          0.259375,
+          0.237644
+        ],
+        "evidence": "Apo and bound overlay"
+      }
+    ]
+  },
+  {
+    "key": "X16",
+    "doi": "10.1107/s2053230x17005957",
+    "pmcid": "PMC5417320",
+    "title": "Crystal structure of CD27 in complex with a neutralizing noncompeting antibody.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2017-04-26",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5417320.1/PMC5417320.1.pdf",
+    "sha256": "be90ca2dc98c25c7f2667068eff4dcbfc5ad3eb154bd943fd83156d87d4d7224",
+    "pages": 6,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "",
+        "rect": [
+          0.25,
+          0.532898,
+          0.15625,
+          0.345664
+        ],
+        "evidence": "CD27 TNFR1 overlay"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "5TL5",
+        "rect": [
+          0.55,
+          0.5425,
+          0.209375,
+          0.328861
+        ],
+        "evidence": "CD27 ECD in this study"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "5TL5",
+        "rect": [
+          0.153125,
+          0.626516,
+          0.128125,
+          0.261648
+        ],
+        "evidence": "Fab complex overview"
+      }
+    ]
+  },
+  {
+    "key": "Y2",
+    "doi": "10.1038/s41467-025-66332-4",
+    "pmcid": "PMC12748588",
+    "title": "Cryo-EM structures of plant Augmin reveal coiled-coil assembly, antiparallel dimerization, and NEDD1 binding.",
+    "journal": "Nat Commun",
+    "date": "2025-12-12",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12748588.1/PMC12748588.1.pdf",
+    "sha256": "fcda065e1453c72b8fba1cdcc96e706b44d96cbbd2ef7aa1802839e4cfab3086",
+    "pages": 20,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2A",
+        "id": "9NBB",
+        "rect": [
+          0.134375,
+          0.077621,
+          0.08125,
+          0.167003
+        ],
+        "evidence": "Closed V junction Table1"
+      },
+      {
+        "page": 5,
+        "figure": "2A",
+        "id": "9NBB",
+        "rect": [
+          0.278125,
+          0.077621,
+          0.19375,
+          0.169355
+        ],
+        "evidence": "Closed V junction side"
+      },
+      {
+        "page": 5,
+        "figure": "2A",
+        "id": "9NBB",
+        "rect": [
+          0.509375,
+          0.070565,
+          0.08125,
+          0.176411
+        ],
+        "evidence": "Closed V junction rotated"
+      },
+      {
+        "page": 5,
+        "figure": "2A",
+        "id": "9NBA",
+        "rect": [
+          0.634375,
+          0.063508,
+          0.215625,
+          0.178764
+        ],
+        "evidence": "Open V junction Table1"
+      }
+    ]
+  },
+  {
+    "key": "Y3",
+    "doi": "10.1038/s42003-025-08880-5",
+    "pmcid": "PMC12534507",
+    "title": "Cryo-EM structure of the human Derlin-1/p97 complex reveals a hexameric channel in ERAD.",
+    "journal": "Commun Biol",
+    "date": "2025-10-17",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12534507.1/PMC12534507.1.pdf",
+    "sha256": "fc1f69463b52ecc0b106bd086e57cbeb268569ac9cb1c0af1a6ea89d31a8e828",
+    "pages": 9,
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "9LLK",
+        "rect": [
+          0.41875,
+          0.752689,
+          0.23125,
+          0.164651
+        ],
+        "evidence": "Derlin p97 six six"
+      },
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "9LLK",
+        "rect": [
+          0.69375,
+          0.755041,
+          0.2375,
+          0.167003
+        ],
+        "evidence": "Same model top"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "",
+        "rect": [
+          0.21875,
+          0.061156,
+          0.315625,
+          0.25168
+        ],
+        "evidence": "Overlaid state A and six six"
+      },
+      {
+        "page": 4,
+        "figure": "2b",
+        "id": "",
+        "rect": [
+          0.21875,
+          0.345766,
+          0.315625,
+          0.254032
+        ],
+        "evidence": "Overlaid state U and six six"
+      }
+    ]
+  },
+  {
+    "key": "Y5",
+    "doi": "10.1038/s41467-025-58894-0",
+    "pmcid": "PMC12019325",
+    "title": "Cryo-EM structure of the AAA+ SPATA5 complex and its role in human cytoplasmic pre-60S maturation.",
+    "journal": "Nat Commun",
+    "date": "2025-04-23",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12019325.1/PMC12019325.1.pdf",
+    "sha256": "de792db4edc55a9097203d677ffa567efc18867b17e3dd551322ac5f5d1be076",
+    "pages": 14,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "2c",
+        "id": "9LGO",
+        "rect": [
+          0.165625,
+          0.206989,
+          0.103125,
+          0.089382
+        ],
+        "evidence": "SPATA5 complex side"
+      },
+      {
+        "page": 3,
+        "figure": "2c",
+        "id": "9LGO",
+        "rect": [
+          0.325,
+          0.204637,
+          0.11875,
+          0.094086
+        ],
+        "evidence": "SPATA5 complex rotated"
+      },
+      {
+        "page": 3,
+        "figure": "2d",
+        "id": "9LGO",
+        "rect": [
+          0.54375,
+          0.209342,
+          0.125,
+          0.091734
+        ],
+        "evidence": "SPATA5 complex top"
+      },
+      {
+        "page": 3,
+        "figure": "2d",
+        "id": "9LGO",
+        "rect": [
+          0.76875,
+          0.209342,
+          0.115625,
+          0.089382
+        ],
+        "evidence": "SPATA5 complex bottom"
+      }
+    ]
+  },
+  {
+    "key": "Y7",
+    "doi": "10.1038/s41467-024-55397-2",
+    "pmcid": "PMC11698883",
+    "title": "Cryo-EM structure and oligomerization of the human planar cell polarity core protein Vangl1.",
+    "journal": "Nat Commun",
+    "date": "2025-01-03",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11698883.1/PMC11698883.1.pdf",
+    "sha256": "478fb2c8616f0ce248631f6ba9c6bfda6c21c4379b60231a5fa2db1dbfb2fa04",
+    "pages": 11,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1d",
+        "id": "8ZXD",
+        "rect": [
+          0.64375,
+          0.620968,
+          0.15,
+          0.228159
+        ],
+        "evidence": "Vangl1 hexamer ribbon"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "8ZXD",
+        "rect": [
+          0.078125,
+          0.075269,
+          0.18125,
+          0.18582
+        ],
+        "evidence": "Vangl1 trimer"
+      },
+      {
+        "page": 4,
+        "figure": "3a",
+        "id": "8ZXD",
+        "rect": [
+          0.55,
+          0.068212,
+          0.18125,
+          0.192877
+        ],
+        "evidence": "Vangl1 surface"
+      },
+      {
+        "page": 5,
+        "figure": "4a",
+        "id": "8ZXD",
+        "rect": [
+          0.08125,
+          0.06586,
+          0.234375,
+          0.202285
+        ],
+        "evidence": "Vangl1 trimer residue labels"
+      }
+    ]
+  },
+  {
+    "key": "Y8",
+    "doi": "10.1038/s41467-024-55171-4",
+    "pmcid": "PMC11685794",
+    "title": "The Cryo-EM structure of human CD163 bound to haptoglobin-hemoglobin reveals molecular mechanisms of hemoglobin scavenging.",
+    "journal": "Nat Commun",
+    "date": "2024-12-30",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11685794.1/PMC11685794.1.pdf",
+    "sha256": "120df1af8a66c972a4767fd4a0ce42fcfeaf9eb8d739ccc79d599ca0b030eeec",
+    "pages": 13,
+    "targets": [
+      {
+        "page": 4,
+        "figure": "3a",
+        "id": "",
+        "rect": [
+          0.121875,
+          0.072917,
+          0.265625,
+          0.383401
+        ],
+        "evidence": "CD163 subunit A dimer or trimer unspecified"
+      },
+      {
+        "page": 5,
+        "figure": "4a",
+        "id": "",
+        "rect": [
+          0.1125,
+          0.079973,
+          0.403125,
+          0.369288
+        ],
+        "evidence": "Trimer plus superposed full HpHb"
+      }
+    ]
+  },
+  {
+    "key": "Y10",
+    "doi": "10.1038/s41467-024-52636-4",
+    "pmcid": "PMC11448502",
+    "title": "Cryo-EM structures of the human P2X1 receptor reveal subtype-specific architecture and antagonism by supramolecular ligand-binding.",
+    "journal": "Nat Commun",
+    "date": "2024-10-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11448502.1/PMC11448502.1.pdf",
+    "sha256": "bece5590f72d0a5175ff63aa246b12dde000999c7d919257369df24cbe1e4ad3",
+    "pages": 14,
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1A",
+        "id": "9C2A",
+        "rect": [
+          0.215625,
+          0.435148,
+          0.290625,
+          0.331654
+        ],
+        "evidence": "Apo closed"
+      },
+      {
+        "page": 4,
+        "figure": "2A",
+        "id": "9C2B",
+        "rect": [
+          0.196875,
+          0.061156,
+          0.303125,
+          0.334006
+        ],
+        "evidence": "ATP desensitized"
+      },
+      {
+        "page": 5,
+        "figure": "3A",
+        "id": "",
+        "rect": [
+          0.20625,
+          0.063508,
+          0.178125,
+          0.209342
+        ],
+        "evidence": "Apo P2X1 and P2X3 overlay"
+      },
+      {
+        "page": 5,
+        "figure": "3D",
+        "id": "",
+        "rect": [
+          0.20625,
+          0.282258,
+          0.178125,
+          0.211694
+        ],
+        "evidence": "ATP P2X1 and P2X3 overlay"
+      }
+    ]
+  },
+  {
+    "key": "Y11",
+    "doi": "10.1038/s41467-024-52584-z",
+    "pmcid": "PMC11437087",
+    "title": "Cryo-EM structure of human class C orphan GPCR GPR179 involved in visual processing.",
+    "journal": "Nat Commun",
+    "date": "2024-09-27",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11437087.1/PMC11437087.1.pdf",
+    "sha256": "fa12dbfcee63fcd5135cffe1dd8335f1f01620ba8595e797f36cf640d4805ed3",
+    "pages": 13,
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1c",
+        "id": "8IRJ",
+        "rect": [
+          0.65,
+          0.569221,
+          0.209375,
+          0.298723
+        ],
+        "evidence": "Apo GPR179 front"
+      },
+      {
+        "page": 3,
+        "figure": "2e",
+        "id": "8IRJ",
+        "rect": [
+          0.1625,
+          0.47043,
+          0.15625,
+          0.162299
+        ],
+        "evidence": "Membrane orientation GPR179"
+      },
+      {
+        "page": 3,
+        "figure": "2e",
+        "id": "7SHE",
+        "rect": [
+          0.3375,
+          0.47043,
+          0.134375,
+          0.162299
+        ],
+        "evidence": "Membrane orientation mGlyR"
+      },
+      {
+        "page": 3,
+        "figure": "2e",
+        "id": "6N52",
+        "rect": [
+          0.496875,
+          0.449261,
+          0.171875,
+          0.183468
+        ],
+        "evidence": "Membrane orientation mGluR5"
+      }
+    ]
+  },
+  {
+    "key": "Y12",
+    "doi": "10.1038/s42003-024-06377-1",
+    "pmcid": "PMC11143254",
+    "title": "Cryo-EM structure of cadmium-bound human ABCB6.",
+    "journal": "Commun Biol",
+    "date": "2024-05-31",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11143254.1/PMC11143254.1.pdf",
+    "sha256": "2bef341d10a81fb982075b90b1131ea306a283f8928bb84da281117d5c21d644",
+    "pages": 13,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "8YR3",
+        "rect": [
+          0.7125,
+          0.075269,
+          0.21875,
+          0.228159
+        ],
+        "evidence": "ABCB6 GSH"
+      },
+      {
+        "page": 5,
+        "figure": "2d",
+        "id": "8YR4",
+        "rect": [
+          0.7125,
+          0.326949,
+          0.21875,
+          0.225807
+        ],
+        "evidence": "ABCB6 PC2"
+      },
+      {
+        "page": 6,
+        "figure": "3a",
+        "id": "7EKM",
+        "rect": [
+          0.340625,
+          0.06586,
+          0.125,
+          0.122312
+        ],
+        "evidence": "ABCB6 apo"
+      },
+      {
+        "page": 6,
+        "figure": "3a",
+        "id": "8YR3",
+        "rect": [
+          0.4625,
+          0.06586,
+          0.121875,
+          0.122312
+        ],
+        "evidence": "ABCB6 GSH cavity"
+      }
+    ]
+  },
+  {
+    "key": "Y13",
+    "doi": "10.1038/s41467-024-48251-y",
+    "pmcid": "PMC11096365",
+    "title": "Cryo-EM structures of the human Elongator complex at work.",
+    "journal": "Nat Commun",
+    "date": "2024-05-15",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11096365.1/PMC11096365.1.pdf",
+    "sha256": "77dbe2062d0aaaebde319a728ec16f37158b935586f63c37e51e6f900433c896",
+    "pages": 16,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1d",
+        "id": "8PTX",
+        "rect": [
+          0.5125,
+          0.237567,
+          0.34375,
+          0.221102
+        ],
+        "evidence": "ELP123 tRNA acetyl CoA right atomic model"
+      }
+    ]
+  },
+  {
+    "key": "Z2",
+    "doi": "10.1186/s13048-025-01890-1",
+    "pmcid": "PMC12729177",
+    "title": "Novel biallelic MEI1 variants cause female infertility characterized by multiple pronuclei formation and aberrant embryonic development.",
+    "journal": "J Ovarian Res",
+    "date": "2025-12-24",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12729177.1/PMC12729177.1.pdf",
+    "sha256": "7406414ca98caabffcad5f41e4d6d701d1a686a3692a659396dfae7906e40a5d",
+    "pages": 13,
+    "targets": [
+      {
+        "page": 8,
+        "figure": "2B",
+        "id": "AF-Q5TIA1-F1",
+        "rect": [
+          0.428571,
+          0.118831,
+          0.096104,
+          0.075974
+        ],
+        "evidence": "Left WT detail MEI1"
+      },
+      {
+        "page": 8,
+        "figure": "2B",
+        "id": "AF-Q5TIA1-F1",
+        "rect": [
+          0.561039,
+          0.114935,
+          0.088312,
+          0.161688
+        ],
+        "evidence": "MEI1 overview"
+      },
+      {
+        "page": 8,
+        "figure": "2B",
+        "id": "AF-Q5TIA1-F1",
+        "rect": [
+          0.672727,
+          0.118831,
+          0.098701,
+          0.075974
+        ],
+        "evidence": "Right WT detail MEI1"
+      }
+    ]
+  },
+  {
+    "key": "Z3",
+    "doi": "10.3390/children12121654",
+    "pmcid": "PMC12731577",
+    "title": "Non-Convulsive Status Epilepticus and Mild Neurodevelopmental Phenotype in a Female with a Novel p.Thr657Ala Variant in the GRIA3 Gene.",
+    "journal": "Children (Basel)",
+    "date": "2025-12-05",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12731577.1/PMC12731577.1.pdf",
+    "sha256": "740746957b6a417f0df056fddcdffd13c4119dc8c704de608ffed5a2875ad3f2",
+    "pages": 11,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "3A",
+        "id": "AF-P42263-F1",
+        "rect": [
+          0.14026,
+          0.310377,
+          0.322078,
+          0.185491
+        ],
+        "evidence": "GRIA3 AF database"
+      },
+      {
+        "page": 5,
+        "figure": "3B",
+        "id": "AF-P42263-F1",
+        "rect": [
+          0.545455,
+          0.279155,
+          0.215584,
+          0.14876
+        ],
+        "evidence": "GRIA3 reference closeup"
+      }
+    ]
+  },
+  {
+    "key": "Z4",
+    "doi": "10.1002/mgg3.70165",
+    "pmcid": "PMC12711360",
+    "title": "Phenotypic Variability and Paternal Inheritance of a CHD8 Variant Causing Intellectual Developmental Disorder With Autism and Macrocephaly Confirmed by Epigenetic and Structural Analyses.",
+    "journal": "Mol Genet Genomic Med",
+    "date": "2025-12-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12711360.1/PMC12711360.1.pdf",
+    "sha256": "4a7dda195120d5722bc1bbe6937d2aafe0d4c9607e4e803cd1781b2599717067",
+    "pages": 8,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "3",
+        "id": "AF-Q9HCK8-F1",
+        "rect": [
+          0.145455,
+          0.045455,
+          0.275325,
+          0.363637
+        ],
+        "evidence": "CHD8 reference"
+      },
+      {
+        "page": 5,
+        "figure": "3",
+        "id": "AF-Q9HCK8-F1",
+        "rect": [
+          0.462338,
+          0.059289,
+          0.392208,
+          0.282609
+        ],
+        "evidence": "CHD8 reference closeup"
+      }
+    ]
+  },
+  {
+    "key": "Z5",
+    "doi": "10.1016/j.jbc.2025.110943",
+    "pmcid": "PMC12743448",
+    "title": "Regulation of Kv2.1 biogenesis and gating by candidate disease-linked Kv6.1 variants.",
+    "journal": "J Biol Chem",
+    "date": "2025-11-13",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12743448.1/PMC12743448.1.pdf",
+    "sha256": "c5be4fc0f9ad52930101bf891ab17520636af6ab0b4dd70ed98f16c34b94c931",
+    "pages": 18,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1A",
+        "id": "AF-Q9UIX4-F1",
+        "rect": [
+          0.096104,
+          0.108371,
+          0.212987,
+          0.173394
+        ],
+        "evidence": "Kv6.1 explicit identifier"
+      }
+    ]
+  },
+  {
+    "key": "Z6",
+    "doi": "10.1186/s12887-025-06272-6",
+    "pmcid": "PMC12584513",
+    "title": "Novel variant causing OTUD6B-related syndrome with ocular dysplasia and hypothyroidism: the first Chinese case.",
+    "journal": "BMC Pediatr",
+    "date": "2025-11-04",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12584513.1/PMC12584513.1.pdf",
+    "sha256": "9c338944fce94c5bbd517a9f12303c5be729eae2dfc1819b6d6eb69e16ff518d",
+    "pages": 9,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "3B",
+        "id": "AF-Q8N6M0-F1",
+        "rect": [
+          0.272727,
+          0.311688,
+          0.225974,
+          0.179221
+        ],
+        "evidence": "OTUD6B Y160 left WT"
+      }
+    ]
+  },
+  {
+    "key": "Z8",
+    "doi": "10.1007/s13760-025-02897-7",
+    "pmcid": "PMC12644238",
+    "title": "Elucidate biomarkers and the molecular pathways associated with genetic variants that contribute to the etiology of Parkinson's disease.",
+    "journal": "Acta Neurol Belg",
+    "date": "2025-09-30",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12644238.1/PMC12644238.1.pdf",
+    "sha256": "738bbfc2850b2e8ba25cffc3cde5511c99c08108b10c1d70510923e8abc4f8fc",
+    "pages": 21,
+    "targets": [
+      {
+        "page": 8,
+        "figure": "3A",
+        "id": "AF-Q8IZ09-F1",
+        "rect": [
+          0.084706,
+          0.099178,
+          0.115294,
+          0.097407
+        ],
+        "evidence": "SH3GL2 explicit accession takes priority over gene"
+      }
+    ]
+  },
+  {
+    "key": "Z10",
+    "doi": "10.1002/alz.70591",
+    "pmcid": "PMC12421412",
+    "title": "Familial Alzheimer's disease mutation identifies novel role of SORLA in release of neurotrophic exosomes.",
+    "journal": "Alzheimers Dement",
+    "date": "2025-09-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12421412.1/PMC12421412.1.pdf",
+    "sha256": "059587f3b6be4114fc3cc0d1fdaed0aea934adc8adc811bd1821399f94908b9a",
+    "pages": 15,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "1B",
+        "id": "AF-Q92673-F1",
+        "rect": [
+          0.221176,
+          0.221995,
+          0.103529,
+          0.080563
+        ],
+        "evidence": "SORLA reference left"
+      }
+    ]
+  },
+  {
+    "key": "Z11",
+    "doi": "10.1172/jci.insight.179474",
+    "pmcid": "PMC12406734",
+    "title": "B3GALT6 mutations lead to compromised connective tissue biomechanics in Ehlers-Danlos syndrome.",
+    "journal": "JCI Insight",
+    "date": "2025-08-22",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12406734.1/PMC12406734.1.pdf",
+    "sha256": "3c3e95cd56d268c380245ddb09ad6a4048f364e55696719c5ac9319db32f3bd0",
+    "pages": 21,
+    "targets": [
+      {
+        "page": 6,
+        "figure": "2A",
+        "id": "AF-Q96L58-F1",
+        "rect": [
+          0.150588,
+          0.084381,
+          0.197647,
+          0.142394
+        ],
+        "evidence": "Beta3GalT6 reference p4"
+      }
+    ]
+  },
+  {
+    "key": "Z12",
+    "doi": "10.1016/j.isci.2025.113388",
+    "pmcid": "PMC12450728",
+    "title": "A familial natural short sleep mutation in dec2 extends healthspan and lifespan in Drosophila.",
+    "journal": "iScience",
+    "date": "2025-08-21",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12450728.1/PMC12450728.1.pdf",
+    "sha256": "fc95a26dfe2c6f9d4e89f5daeda6ad16a50a640ce5f3ef26946cfa8333775a9b",
+    "pages": 20,
+    "targets": [
+      {
+        "page": 8,
+        "figure": "3I",
+        "id": "AF-Q9C0J9-F1",
+        "rect": [
+          0.105882,
+          0.552668,
+          0.150588,
+          0.12503
+        ],
+        "evidence": "Human DEC2 WT reference"
+      },
+      {
+        "page": 8,
+        "figure": "3J",
+        "id": "AF-Q9C0J9-F1",
+        "rect": [
+          0.625882,
+          0.552668,
+          0.082353,
+          0.059797
+        ],
+        "evidence": "WT bHLH detail"
+      },
+      {
+        "page": 8,
+        "figure": "3J",
+        "id": "AF-Q9C0J9-F1",
+        "rect": [
+          0.717647,
+          0.561728,
+          0.084706,
+          0.050737
+        ],
+        "evidence": "WT Orange detail"
+      }
+    ]
+  },
+  {
+    "key": "Z13",
+    "doi": "10.1111/cge.70043",
+    "pmcid": "PMC12779229",
+    "title": "Biallelic COL4A2 Variants Associated With Brain Small Vessel Disease and Brain Malformations.",
+    "journal": "Clin Genet",
+    "date": "2025-08-13",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779229.1/PMC12779229.1.pdf",
+    "sha256": "d6b2f5b6855edb47cc6eb187c69961ce9593a4c27f9a15b37abe81737dd64397",
+    "pages": 7,
+    "targets": [],
+    "note": "Mutant-only rendering. No separable wild-type target."
+  }
+]

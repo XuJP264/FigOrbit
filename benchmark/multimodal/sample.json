@@ -1,0 +1,200 @@
+[
+  {
+    "key": "X002",
+    "doi": "10.1107/s2053230x16013418",
+    "pmcid": "PMC5053157",
+    "title": "Crystal structure of yeast monothiol glutaredoxin Grx6 in complex with a glutathione-coordinated [2Fe-2S] cluster.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-09-22",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5053157.1/PMC5053157.1.pdf",
+    "sha256": "f970340ff6160c85030779b4cb877eb1856f4421f19232b1f596a1288287b79d",
+    "pages": 6
+  },
+  {
+    "key": "X003",
+    "doi": "10.1107/s2053230x16012012",
+    "pmcid": "PMC5012210",
+    "title": "Crystal structure of pyruvate decarboxylase from Zymobacter palmae.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-08-26",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5012210.1/PMC5012210.1.pdf",
+    "sha256": "53089c59aebd17c94ad60f25db2ee4522859b0865ccece95bfee393d20393525",
+    "pages": 7
+  },
+  {
+    "key": "X004",
+    "doi": "10.1107/s2053230x16009419",
+    "pmcid": "PMC4973297",
+    "title": "Crystal structure of the PAS domain of the hEAG potassium channel.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-07-13",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4973297.1/PMC4973297.1.pdf",
+    "sha256": "a812b53c2e599c810ef16ab64f3bc7eb1700fe5b896faa683ce607ac9bed9b3e",
+    "pages": 8
+  },
+  {
+    "key": "X005",
+    "doi": "10.1107/s2053230x16007263",
+    "pmcid": "PMC4909244",
+    "title": "Crystal structure of glutamate-1-semialdehyde-2,1-aminomutase from Arabidopsis thaliana.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-05-23",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4909244.1/PMC4909244.1.pdf",
+    "sha256": "c9ea61e4ec586079261ef9feab5301dd9aaaeb5098340a286a316b640c40118f",
+    "pages": 9
+  },
+  {
+    "key": "X008",
+    "doi": "10.1107/s2053230x1600426x",
+    "pmcid": "PMC4822991",
+    "title": "Crystal structure of CotA laccase complexed with 2,2-azinobis-(3-ethylbenzothiazoline-6-sulfonate) at a novel binding site.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-03-24",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4822991.1/PMC4822991.1.pdf",
+    "sha256": "80414dc15257de8173ffed48ded77a3c5cbd8b136062fd9661d821b7a40c4487",
+    "pages": 8
+  },
+  {
+    "key": "X010",
+    "doi": "10.1107/s2053230x15003337",
+    "pmcid": "PMC4356313",
+    "title": "High-resolution crystal structure of a polyextreme GH43 glycosidase from Halothermothrix orenii with α-L-arabinofuranosidase activity.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2015-02-19",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4356313.1/PMC4356313.1.pdf",
+    "sha256": "52845581cffa09570b9ca527b9885bdc1b9851948d6a74ea736c205b7e135cb2",
+    "pages": 8
+  },
+  {
+    "key": "Y014",
+    "doi": "10.1038/s41467-024-47468-1",
+    "pmcid": "PMC11001984",
+    "title": "Cryo-EM structure of the human Asc-1 transporter complex.",
+    "journal": "Nat Commun",
+    "date": "2024-04-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11001984.1/PMC11001984.1.pdf",
+    "sha256": "96aa00a11d704752f7bdda99da26f9b07b3a3d32a69b38ea23b6aeeef4d93e20",
+    "pages": 10
+  },
+  {
+    "key": "Y015",
+    "doi": "10.1038/s41467-024-46096-z",
+    "pmcid": "PMC10901899",
+    "title": "Cryo-EM structure of cell-free synthesized human histamine 2 receptor/Gs complex in nanodisc environment.",
+    "journal": "Nat Commun",
+    "date": "2024-02-28",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10901899.1/PMC10901899.1.pdf",
+    "sha256": "f0c416d08b039eba4062b1da7510c8ae8247916f74df5817824f7124fe951ca0",
+    "pages": 15
+  },
+  {
+    "key": "Y016",
+    "doi": "10.1038/s41467-024-45002-x",
+    "pmcid": "PMC10811338",
+    "title": "2.7 Å cryo-EM structure of human telomerase H/ACA ribonucleoprotein.",
+    "journal": "Nat Commun",
+    "date": "2024-01-25",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10811338.1/PMC10811338.1.pdf",
+    "sha256": "7cc37e2eca3512c2ad2a91a9e1d80770d01b068a6b7f93cca569607fd07eba16",
+    "pages": 16
+  },
+  {
+    "key": "Y017",
+    "doi": "10.1038/s41467-023-43193-3",
+    "pmcid": "PMC10645844",
+    "title": "Cryo-EM structures of the plant anion channel SLAC1 from Arabidopsis thaliana suggest a combined activation model.",
+    "journal": "Nat Commun",
+    "date": "2023-11-14",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10645844.1/PMC10645844.1.pdf",
+    "sha256": "d32c0d88bc8c6ca9eea82b08bb6c30ec66f6e5ca9498414353576bbbb8d15a90",
+    "pages": 16
+  },
+  {
+    "key": "Y018",
+    "doi": "10.1038/s41467-023-42599-3",
+    "pmcid": "PMC10632456",
+    "title": "Cryo-EM structures of human magnesium channel MRS2 reveal gating and regulatory mechanisms.",
+    "journal": "Nat Commun",
+    "date": "2023-11-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10632456.1/PMC10632456.1.pdf",
+    "sha256": "8cfc7fa8426f7f93d564f8c29cb1e8de16e2edc5938cc571547f6f8f1dee8f8f",
+    "pages": 10
+  },
+  {
+    "key": "Y019",
+    "doi": "10.1038/s41467-023-42427-8",
+    "pmcid": "PMC10618255",
+    "title": "Cryo-EM structure of human O-GlcNAcylation enzyme pair OGT-OGA complex.",
+    "journal": "Nat Commun",
+    "date": "2023-10-31",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10618255.1/PMC10618255.1.pdf",
+    "sha256": "6a61039238145624aeb0636c556d1a193528310dc2ee4a77d9ca65a26e11e8bf",
+    "pages": 12
+  },
+  {
+    "key": "Z014",
+    "doi": "10.3390/jcm14165618",
+    "pmcid": "PMC12386353",
+    "title": "A Rare ABCB5 Variant in a Familial Case of Intrahepatic Cholestasis of Pregnancy: A Potential Novel Genetic Contributor.",
+    "journal": "J Clin Med",
+    "date": "2025-08-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12386353.1/PMC12386353.1.pdf",
+    "sha256": "49911831241cb7c7fe2ac21bd34009f4f79c9da8c712c90a0013f77f4c1a42e3",
+    "pages": 14
+  },
+  {
+    "key": "Z020",
+    "doi": "10.3390/ijms26104925",
+    "pmcid": "PMC12111829",
+    "title": "Rare Homozygous Variants in INSR and NFXL1 Are Associated with Severe Treatment-Resistant Psychosis.",
+    "journal": "Int J Mol Sci",
+    "date": "2025-05-21",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12111829.1/PMC12111829.1.pdf",
+    "sha256": "5242fcfdd7c6fbaf0c7afc2178ddd44303034722aaad490c0168086850599994",
+    "pages": 24
+  },
+  {
+    "key": "Z021",
+    "doi": "10.1186/s40348-025-00193-1",
+    "pmcid": "PMC12065696",
+    "title": "Novel WAC gene variant identified in the first documented case of DeSanto-Shinawi Syndrome in India.",
+    "journal": "Mol Cell Pediatr",
+    "date": "2025-05-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12065696.1/PMC12065696.1.pdf",
+    "sha256": "5aa2b648e8ecef17183c38ac5bcc23b9fe2b9ca02dd4d927ab6f98fca023c5b0",
+    "pages": 9
+  },
+  {
+    "key": "Z022",
+    "doi": "10.3389/fgene.2025.1591409",
+    "pmcid": "PMC12098026",
+    "title": "Complete defect in PA-PLA1α secretion function leading to autosomal recessive woolly hair and hypotrichosis: insights from a novel compound heterozygous LIPH variant study in a Chinese pedigree.",
+    "journal": "Front Genet",
+    "date": "2025-05-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12098026.1/PMC12098026.1.pdf",
+    "sha256": "db2cb46531e28f7cec5461f614ef65f6f7ec0723adbab75cf10728bad79b4bce",
+    "pages": 8
+  },
+  {
+    "key": "Z023",
+    "doi": "10.3390/biomedicines13040919",
+    "pmcid": "PMC12024673",
+    "title": "Identification and Functional Analysis of Cystathionine Beta-Synthase Gene Mutations in Chinese Families with Classical Homocystinuria.",
+    "journal": "Biomedicines",
+    "date": "2025-04-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12024673.1/PMC12024673.1.pdf",
+    "sha256": "224e3ec32ff866a461179651b70c4950f5a333095d4e4d97c791dd301cd612c0",
+    "pages": 13
+  },
+  {
+    "key": "Z024",
+    "doi": "10.1002/mgg3.70099",
+    "pmcid": "PMC12006727",
+    "title": "Chinese Family With Knobloch Syndrome Associated With a Novel PAK2 Variant Leading to Reduced Phosphorylation Levels.",
+    "journal": "Mol Genet Genomic Med",
+    "date": "2025-04-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12006727.1/PMC12006727.1.pdf",
+    "sha256": "e89df1f005d820a1bee22f2cd9c4ad6d98e79cc4e8d182631ac174db85c73cfe",
+    "pages": 7
+  }
+]

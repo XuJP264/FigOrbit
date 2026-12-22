@@ -1,0 +1,17 @@
+{
+  "X": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=JOURNAL%3A%22Acta+Crystallogr+F+Struct+Biol+Commun%22+AND+TITLE%3A%22crystal+structure%22+AND+FIRST_PDATE%3A%5B2014-01-01+TO+2016-12-31%5D+AND+HAS_PDF%3AY+AND+OPEN_ACCESS%3AY+NOT+PUB_TYPE%3Areview+NOT+%28TITLE%3Avirus+OR+TITLE%3Aviral+OR+TITLE%3Atoxin+OR+TITLE%3Apathogen%2A+OR+TITLE%3Acovid+OR+TITLE%3Acoronavirus+OR+TITLE%3ASARS+OR+TITLE%3Acancer%29&format=json&pageSize=500",
+    "q": "JOURNAL:\"Acta Crystallogr F Struct Biol Commun\" AND TITLE:\"crystal structure\" AND FIRST_PDATE:[2014-01-01 TO 2016-12-31] AND HAS_PDF:Y AND OPEN_ACCESS:Y NOT PUB_TYPE:review NOT (TITLE:virus OR TITLE:viral OR TITLE:toxin OR TITLE:pathogen* OR TITLE:covid OR TITLE:coronavirus OR TITLE:SARS OR TITLE:cancer)",
+    "count": 11
+  },
+  "Y": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28JOURNAL%3A%22Commun+Biol%22+OR+JOURNAL%3A%22Nat+Commun%22%29+AND+%28TITLE%3A%22cryo-EM+structure%22+OR+TITLE%3A%22cryo-EM+structures%22%29+AND+%28TITLE%3Ahuman+OR+TITLE%3Ayeast+OR+TITLE%3Aplant+OR+TITLE%3Aphotosystem+OR+TITLE%3AArabidopsis%29+AND+FIRST_PDATE%3A%5B2023-01-01+TO+2025-12-31%5D+AND+HAS_PDF%3AY+AND+OPEN_ACCESS%3AY+NOT+PUB_TYPE%3Areview+NOT+%28TITLE%3Avirus+OR+TITLE%3Aviral+OR+TITLE%3Atoxin+OR+TITLE%3Apathogen%2A+OR+TITLE%3Acovid+OR+TITLE%3Acoronavirus+OR+TITLE%3ASARS+OR+TITLE%3Acancer%29&format=json&pageSize=500",
+    "q": "(JOURNAL:\"Commun Biol\" OR JOURNAL:\"Nat Commun\") AND (TITLE:\"cryo-EM structure\" OR TITLE:\"cryo-EM structures\") AND (TITLE:human OR TITLE:yeast OR TITLE:plant OR TITLE:photosystem OR TITLE:Arabidopsis) AND FIRST_PDATE:[2023-01-01 TO 2025-12-31] AND HAS_PDF:Y AND OPEN_ACCESS:Y NOT PUB_TYPE:review NOT (TITLE:virus OR TITLE:viral OR TITLE:toxin OR TITLE:pathogen* OR TITLE:covid OR TITLE:coronavirus OR TITLE:SARS OR TITLE:cancer)",
+    "count": 26
+  },
+  "Z": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE%3Avariant%2A+OR+TITLE%3Amissense+OR+TITLE%3Amutation%2A%29+AND+%22AlphaFold%22+AND+%28%22predicted+structure%22+OR+%22structural+model%22+OR+%22protein+structure%22+OR+%223D+structure%22%29+AND+%28%22UniProt%22+OR+%22AlphaFold+Protein+Structure+Database%22%29+AND+FIRST_PDATE%3A%5B2023-01-01+TO+2025-12-31%5D+NOT+%28PDB+OR+cancer+OR+docking+OR+vaccine+OR+microbial+OR+antibiotic+OR+infection%29+AND+HAS_PDF%3AY+AND+OPEN_ACCESS%3AY+NOT+PUB_TYPE%3Areview+NOT+%28TITLE%3Avirus+OR+TITLE%3Aviral+OR+TITLE%3Atoxin+OR+TITLE%3Apathogen%2A+OR+TITLE%3Acovid+OR+TITLE%3Acoronavirus+OR+TITLE%3ASARS+OR+TITLE%3Acancer%29&format=json&pageSize=500",
+    "q": "(TITLE:variant* OR TITLE:missense OR TITLE:mutation*) AND \"AlphaFold\" AND (\"predicted structure\" OR \"structural model\" OR \"protein structure\" OR \"3D structure\") AND (\"UniProt\" OR \"AlphaFold Protein Structure Database\") AND FIRST_PDATE:[2023-01-01 TO 2025-12-31] NOT (PDB OR cancer OR docking OR vaccine OR microbial OR antibiotic OR infection) AND HAS_PDF:Y AND OPEN_ACCESS:Y NOT PUB_TYPE:review NOT (TITLE:virus OR TITLE:viral OR TITLE:toxin OR TITLE:pathogen* OR TITLE:covid OR TITLE:coronavirus OR TITLE:SARS OR TITLE:cancer)",
+    "count": 96
+  }
+}

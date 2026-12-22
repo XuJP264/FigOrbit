@@ -2,6 +2,8 @@
 
 **Rotate a protein directly on a PDF page.** Drop in a paper, click a **3D** box and drag. Purple opens a PDB structure. Teal opens an AlphaFold DB prediction. Amber **Preview 3D** automatically tries the best supported candidate and labels the result as tentative. Click the identifier to see the caption, check the evidence or switch models.
 
+[Run the optional local AI reader](docs/local-ai.md) to analyze illustrated pages, check database titles and show aligned structures. [Review the paired 18-paper test](benchmark/multimodal/README.md).
+
 [**Try a two-page PDF**](https://xujp264.github.io/FigOrbit/#paper) · [**Open your own PDF**](https://xujp264.github.io/FigOrbit/) · [31-second full-paper demo](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [Offline reader](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [中文指南](README.zh-CN.md)
 
 Use **Copy demo link** to share the built-in example in [English](https://xujp264.github.io/FigOrbit/?lang=en#paper) or [Chinese](https://xujp264.github.io/FigOrbit/?lang=zh#paper). The link contains no file, project, or annotations. The browser remembers your language choice when storage is available.

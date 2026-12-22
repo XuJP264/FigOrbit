@@ -1,3 +1,4 @@
+import { pageAnalysis, localAI } from './paper-ai.js'
 import { planPage } from './paper-caption.js'
 import { loadPdfJS, pageInfo, pdfOptions } from './pdf.js'
 import { predictionIndex, predictionRows } from './alphafold.js'
@@ -50,6 +51,7 @@ export class PaperDocument {
     const pdf = await this.task.promise
     this.signal.throwIfAborted()
     const count = pdf.numPages
+    const enhanced = localAI() && document.querySelector('#enableAI')?.checked
     for (let number = 1; number <= count; number++) {
       let info
       try {
@@ -75,6 +77,7 @@ export class PaperDocument {
       context = contextIndex(this.pages)
     const resolve = (this.resolve = (number, rect, optical) =>
       predict(archived(number, rect, optical), this.pages[number - 1], rect))
+    const analyze = enhanced && pageAnalysis(this.pages, context, resolve)
     for (const rec of this.pages) {
       this.signal.throwIfAborted()
       rec.scanning = true
@@ -107,6 +110,15 @@ export class PaperDocument {
         predictionRows(rec.panels)
         if (context.enabled) linkContext(rec.panels, context)
         planPage(rec.panels)
+        if (analyze) {
+          this.progress('ai', rec.number, count)
+          try {
+            await analyze(rec, source, bitmap, this.signal)
+          } catch {
+            this.signal.throwIfAborted()
+            rec.ai = 'error'
+          }
+        }
         this.onPanels(rec, rec.panels)
       } catch (e) {
         this.signal.throwIfAborted()

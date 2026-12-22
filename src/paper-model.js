@@ -1,3 +1,4 @@
+import { overlayModels, representativePair, pairView } from './paper-overlay.js'
 import { singleUnitCaption } from './paper-caption.js'
 import { structureId, predicted, loadPrediction } from './alphafold.js'
 import { loadStructure, estimate } from './structure.js'
@@ -67,14 +68,17 @@ function representative(model, evidence) {
 // and disposes it when replaced, so never share one with the main viewer.
 export class PaperModel {
   constructor(element) {
+    this.extras = []
     this.view = new MolecularView(element, { inline: true })
     element.tabIndex = 0
   }
 
-  async show({ id, canvas, style = 'cartoon', signal, evidence }) {
+  async show({ id, canvas, style = 'cartoon', signal, evidence, overlay = [] }) {
     const view = this.view
     if (!view) throw new DOMException('阅读器已关闭', 'AbortError')
     this.job?.abort()
+    for (const layer of this.extras) view.stage.removeComponent(layer.comp)
+    this.extras = []
     this.job = new AbortController()
     const active = signal ? AbortSignal.any([signal, this.job.signal]) : this.job.signal
     active.throwIfAborted()
@@ -85,7 +89,7 @@ export class PaperModel {
     const reuse = view.model?.id === id
     const model = reuse ? view.model : await (predicted(id) ? loadPrediction : loadStructure)(id, active)
     try {
-      const group = representative(model, evidence)
+      const group = !overlay.length && representative(model, evidence)
       const full = await panelView(model, canvas, style, active)
       const single =
         group && (await panelView({ ...model, points: group.points }, canvas, style, active))
@@ -111,16 +115,33 @@ export class PaperModel {
         0,
         colors.map((c) => c.color)
       )
+      const composition = overlay.length
+        ? await overlayModels(view, overlay, this.extras, active, loadStructure)
+        : { failed: [], layers: [] }
+      active.throwIfAborted()
+      const pair = representativePair(model, this.extras, evidence?.caption || '')
+      if (pair) {
+        const matched = await panelView({ ...model, points: pair.points }, canvas, style, active)
+        active.throwIfAborted()
+        if (matched.aligned) {
+          matched.result.chain = pair.chain
+          this.full = full
+          this.single = matched
+          this.toggleChain()
+        }
+      }
       display.visibility = ''
+
       return {
+        ...composition,
         aligned,
         prediction: model.prediction,
         chainChoice: !!this.single,
-        chain: result.chain,
+        chain: view.result.chain,
         warning: [warning, mode !== style && mode === 'cartoon' ? '大型结构已改用丝带显示。' : '']
           .filter(Boolean)
           .join(' '),
-        score: result.poses[0].score,
+        score: view.result.poses[0].score,
         style: mode,
         colors: colors.filter((c) => c.reliable).length
       }
@@ -141,6 +162,7 @@ export class PaperModel {
       0,
       next.colors.map((c) => c.color)
     )
+    if (this.extras.length) pairView(view, this.extras, !!next.result.chain)
     return { chain: next.result.chain, warning: next.warning, aligned: next.aligned }
   }
 

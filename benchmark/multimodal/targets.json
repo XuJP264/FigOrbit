@@ -1,0 +1,897 @@
+[
+  {
+    "key": "X002",
+    "doi": "10.1107/s2053230x16013418",
+    "pmcid": "PMC5053157",
+    "title": "Crystal structure of yeast monothiol glutaredoxin Grx6 in complex with a glutathione-coordinated [2Fe-2S] cluster.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-09-22",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5053157.1/PMC5053157.1.pdf",
+    "sha256": "f970340ff6160c85030779b4cb877eb1856f4421f19232b1f596a1288287b79d",
+    "pages": 6,
+    "targets": [
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "5J3R",
+        "rect": [
+          0.07,
+          0.307257,
+          0.426667,
+          0.243245
+        ],
+        "evidence": "Grx6C dimer holo deposit p1"
+      },
+      {
+        "page": 4,
+        "figure": "2b",
+        "id": "",
+        "overlay": [
+          "5J3R",
+          "3L4N"
+        ],
+        "rect": [
+          0.606667,
+          0.309817,
+          0.266667,
+          0.240684
+        ],
+        "evidence": "holo and GSH Grx6C p3 p4"
+      },
+      {
+        "page": 5,
+        "figure": "3a",
+        "id": "",
+        "overlay": [
+          "5J3R",
+          "2HT9",
+          "2WUL"
+        ],
+        "rect": [
+          0.266667,
+          0.102419,
+          0.466667,
+          0.250926
+        ],
+        "evidence": "Grx6C with human Grx2 and Grx5 p2"
+      }
+    ]
+  },
+  {
+    "key": "X003",
+    "doi": "10.1107/s2053230x16012012",
+    "pmcid": "PMC5012210",
+    "title": "Crystal structure of pyruvate decarboxylase from Zymobacter palmae.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-08-26",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5012210.1/PMC5012210.1.pdf",
+    "sha256": "53089c59aebd17c94ad60f25db2ee4522859b0865ccece95bfee393d20393525",
+    "pages": 7,
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1",
+        "id": "5EUJ",
+        "rect": [
+          0.07,
+          0.591469,
+          0.416667,
+          0.220201
+        ],
+        "evidence": "ZpPDC dimer p1"
+      },
+      {
+        "page": 4,
+        "figure": "2",
+        "id": "5EUJ",
+        "rect": [
+          0.073333,
+          0.530018,
+          0.413333,
+          0.350785
+        ],
+        "evidence": "all six tetramers of the deposited asymmetric unit p1"
+      }
+    ]
+  },
+  {
+    "key": "X004",
+    "doi": "10.1107/s2053230x16009419",
+    "pmcid": "PMC4973297",
+    "title": "Crystal structure of the PAS domain of the hEAG potassium channel.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-07-13",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4973297.1/PMC4973297.1.pdf",
+    "sha256": "a812b53c2e599c810ef16ab64f3bc7eb1700fe5b896faa683ce607ac9bed9b3e",
+    "pages": 8,
+    "targets": [
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "5J7E",
+        "rect": [
+          0.16,
+          0.240684,
+          0.266667,
+          0.302136
+        ],
+        "evidence": "human EAG PAS p1"
+      },
+      {
+        "page": 4,
+        "figure": "2b",
+        "id": "",
+        "overlay": [
+          "5J7E",
+          "4HOI"
+        ],
+        "rect": [
+          0.543333,
+          0.235564,
+          0.26,
+          0.304696
+        ],
+        "evidence": "hEAG over mEAG caption"
+      },
+      {
+        "page": 5,
+        "figure": "3a-L",
+        "id": "",
+        "rect": [
+          0.23,
+          0.289333,
+          0.233333,
+          0.263729
+        ],
+        "evidence": "three-way overlay hERG accession unspecified"
+      },
+      {
+        "page": 5,
+        "figure": "3a-R",
+        "id": "",
+        "rect": [
+          0.533333,
+          0.289333,
+          0.236667,
+          0.263729
+        ],
+        "evidence": "three-way overlay hERG accession unspecified"
+      }
+    ]
+  },
+  {
+    "key": "X005",
+    "doi": "10.1107/s2053230x16007263",
+    "pmcid": "PMC4909244",
+    "title": "Crystal structure of glutamate-1-semialdehyde-2,1-aminomutase from Arabidopsis thaliana.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-05-23",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4909244.1/PMC4909244.1.pdf",
+    "sha256": "c9ea61e4ec586079261ef9feab5301dd9aaaeb5098340a286a316b640c40118f",
+    "pages": 9,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "2a",
+        "id": "5HDM",
+        "rect": [
+          0.073333,
+          0.099858,
+          0.3,
+          0.168991
+        ],
+        "evidence": "AtGSA1 dimer p1"
+      },
+      {
+        "page": 3,
+        "figure": "2b-A",
+        "id": "5HDM",
+        "rect": [
+          0.373333,
+          0.099858,
+          0.276667,
+          0.171552
+        ],
+        "evidence": "subunit A same entry"
+      },
+      {
+        "page": 3,
+        "figure": "2b-B",
+        "id": "5HDM",
+        "rect": [
+          0.65,
+          0.099858,
+          0.28,
+          0.171552
+        ],
+        "evidence": "subunit B same entry"
+      }
+    ]
+  },
+  {
+    "key": "X008",
+    "doi": "10.1107/s2053230x1600426x",
+    "pmcid": "PMC4822991",
+    "title": "Crystal structure of CotA laccase complexed with 2,2-azinobis-(3-ethylbenzothiazoline-6-sulfonate) at a novel binding site.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2016-03-24",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4822991.1/PMC4822991.1.pdf",
+    "sha256": "80414dc15257de8173ffed48ded77a3c5cbd8b136062fd9661d821b7a40c4487",
+    "pages": 8,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1-L",
+        "id": "4YVN",
+        "rect": [
+          0.1,
+          0.599151,
+          0.366667,
+          0.309817
+        ],
+        "evidence": "CotA ABTS complex green ligand p1"
+      },
+      {
+        "page": 3,
+        "figure": "1-R",
+        "id": "4YVN",
+        "rect": [
+          0.55,
+          0.599151,
+          0.376667,
+          0.309817
+        ],
+        "evidence": "same ABTS complex rotated"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "1GYC",
+        "rect": [
+          0.22,
+          0.366148,
+          0.24,
+          0.233003
+        ],
+        "evidence": "Tvl caption"
+      },
+      {
+        "page": 4,
+        "figure": "2b",
+        "id": "1N68",
+        "rect": [
+          0.523333,
+          0.366148,
+          0.25,
+          0.240684
+        ],
+        "evidence": "CueO caption"
+      }
+    ]
+  },
+  {
+    "key": "X010",
+    "doi": "10.1107/s2053230x15003337",
+    "pmcid": "PMC4356313",
+    "title": "High-resolution crystal structure of a polyextreme GH43 glycosidase from Halothermothrix orenii with α-L-arabinofuranosidase activity.",
+    "journal": "Acta Crystallogr F Struct Biol Commun",
+    "date": "2015-02-19",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4356313.1/PMC4356313.1.pdf",
+    "sha256": "52845581cffa09570b9ca527b9885bdc1b9851948d6a74ea736c205b7e135cb2",
+    "pages": 8,
+    "targets": [
+      {
+        "page": 4,
+        "figure": "1",
+        "id": "4QQS",
+        "rect": [
+          0.073333,
+          0.358466,
+          0.413333,
+          0.302136
+        ],
+        "evidence": "HoAraf43 with HEPES p1"
+      }
+    ]
+  },
+  {
+    "key": "Y014",
+    "doi": "10.1038/s41467-024-47468-1",
+    "pmcid": "PMC11001984",
+    "title": "Cryo-EM structure of the human Asc-1 transporter complex.",
+    "journal": "Nat Commun",
+    "date": "2024-04-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11001984.1/PMC11001984.1.pdf",
+    "sha256": "96aa00a11d704752f7bdda99da26f9b07b3a3d32a69b38ea23b6aeeef4d93e20",
+    "pages": 10,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a-L",
+        "id": "8WNY",
+        "rect": [
+          0.236667,
+          0.060215,
+          0.156667,
+          0.160574
+        ],
+        "evidence": "D-Ser complex p8"
+      },
+      {
+        "page": 3,
+        "figure": "1a-M",
+        "id": "8WNY",
+        "rect": [
+          0.39,
+          0.067742,
+          0.163333,
+          0.155556
+        ],
+        "evidence": "D-Ser surface p8"
+      },
+      {
+        "page": 3,
+        "figure": "1b-L",
+        "id": "8WNT",
+        "rect": [
+          0.23,
+          0.286022,
+          0.15,
+          0.1681
+        ],
+        "evidence": "L-Ala complex p8"
+      },
+      {
+        "page": 3,
+        "figure": "1b-M",
+        "id": "8WNT",
+        "rect": [
+          0.386667,
+          0.286022,
+          0.166667,
+          0.178136
+        ],
+        "evidence": "L-Ala surface p8"
+      }
+    ]
+  },
+  {
+    "key": "Y015",
+    "doi": "10.1038/s41467-024-46096-z",
+    "pmcid": "PMC10901899",
+    "title": "Cryo-EM structure of cell-free synthesized human histamine 2 receptor/Gs complex in nanodisc environment.",
+    "journal": "Nat Commun",
+    "date": "2024-02-28",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10901899.1/PMC10901899.1.pdf",
+    "sha256": "f0c416d08b039eba4062b1da7510c8ae8247916f74df5817824f7124fe951ca0",
+    "pages": 15,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "3b-top",
+        "id": "8POK",
+        "rect": [
+          0.57,
+          0.090323,
+          0.203333,
+          0.198208
+        ],
+        "evidence": "H2R atomic model p13"
+      },
+      {
+        "page": 5,
+        "figure": "3b-bottom",
+        "id": "8POK",
+        "rect": [
+          0.576667,
+          0.356273,
+          0.18,
+          0.117921
+        ],
+        "evidence": "H2R rotated p13"
+      },
+      {
+        "page": 9,
+        "figure": "8a-L",
+        "id": "",
+        "overlay": [
+          "8POK",
+          "7DFL"
+        ],
+        "rect": [
+          0.18,
+          0.060215,
+          0.323333,
+          0.185663
+        ],
+        "evidence": "H2R-Gs over H1R-Gq p3 p13"
+      },
+      {
+        "page": 9,
+        "figure": "8a-R",
+        "id": "",
+        "overlay": [
+          "8POK",
+          "7DFL"
+        ],
+        "rect": [
+          0.533333,
+          0.075269,
+          0.366667,
+          0.143011
+        ],
+        "evidence": "same overlay rotated"
+      }
+    ]
+  },
+  {
+    "key": "Y016",
+    "doi": "10.1038/s41467-024-45002-x",
+    "pmcid": "PMC10811338",
+    "title": "2.7 Å cryo-EM structure of human telomerase H/ACA ribonucleoprotein.",
+    "journal": "Nat Commun",
+    "date": "2024-01-25",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10811338.1/PMC10811338.1.pdf",
+    "sha256": "7cc37e2eca3512c2ad2a91a9e1d80770d01b068a6b7f93cca569607fd07eba16",
+    "pages": 16,
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1e-L",
+        "id": "8OUE",
+        "rect": [
+          0.433333,
+          0.273477,
+          0.206667,
+          0.180645
+        ],
+        "evidence": "consensus semi-closed p8 p13"
+      },
+      {
+        "page": 2,
+        "figure": "1e-R",
+        "id": "8OUE",
+        "rect": [
+          0.64,
+          0.273477,
+          0.203333,
+          0.180645
+        ],
+        "evidence": "consensus semi-closed p8 p13"
+      },
+      {
+        "page": 3,
+        "figure": "2b-L",
+        "id": "8OUE",
+        "rect": [
+          0.233333,
+          0.132975,
+          0.26,
+          0.208244
+        ],
+        "evidence": "dyskerins consensus Supplementary Data 1 p3 p8 p13"
+      },
+      {
+        "page": 3,
+        "figure": "2b-R",
+        "id": "8OUE",
+        "rect": [
+          0.53,
+          0.132975,
+          0.253333,
+          0.208244
+        ],
+        "evidence": "dyskerins consensus ribbon same model"
+      }
+    ]
+  },
+  {
+    "key": "Y017",
+    "doi": "10.1038/s41467-023-43193-3",
+    "pmcid": "PMC10645844",
+    "title": "Cryo-EM structures of the plant anion channel SLAC1 from Arabidopsis thaliana suggest a combined activation model.",
+    "journal": "Nat Commun",
+    "date": "2023-11-14",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10645844.1/PMC10645844.1.pdf",
+    "sha256": "d32c0d88bc8c6ca9eea82b08bb6c30ec66f6e5ca9498414353576bbbb8d15a90",
+    "pages": 16,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1d",
+        "id": "8GW6",
+        "rect": [
+          0.156667,
+          0.288531,
+          0.293333,
+          0.1681
+        ],
+        "evidence": "closed 6D deposit p14"
+      },
+      {
+        "page": 3,
+        "figure": "1e",
+        "id": "8GW7",
+        "rect": [
+          0.546667,
+          0.288531,
+          0.296667,
+          0.170609
+        ],
+        "evidence": "open 6D deposit p14"
+      },
+      {
+        "page": 7,
+        "figure": "3a-L",
+        "id": "8GW6",
+        "rect": [
+          0.13,
+          0.085305,
+          0.25,
+          0.293549
+        ],
+        "evidence": "protomer A closed 6D p14"
+      },
+      {
+        "page": 7,
+        "figure": "3a-R",
+        "id": "8GW7",
+        "rect": [
+          0.39,
+          0.085305,
+          0.246667,
+          0.255914
+        ],
+        "evidence": "protomer A open 6D p14"
+      }
+    ]
+  },
+  {
+    "key": "Y018",
+    "doi": "10.1038/s41467-023-42599-3",
+    "pmcid": "PMC10632456",
+    "title": "Cryo-EM structures of human magnesium channel MRS2 reveal gating and regulatory mechanisms.",
+    "journal": "Nat Commun",
+    "date": "2023-11-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10632456.1/PMC10632456.1.pdf",
+    "sha256": "8cfc7fa8426f7f93d564f8c29cb1e8de16e2edc5938cc571547f6f8f1dee8f8f",
+    "pages": 10,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "8TUL",
+        "rect": [
+          0.45,
+          0.080287,
+          0.273333,
+          0.293549
+        ],
+        "evidence": "Mg bound MRS2 pentamer p8"
+      },
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "8TUL",
+        "rect": [
+          0.72,
+          0.080287,
+          0.19,
+          0.293549
+        ],
+        "evidence": "Mg bound subunit p8"
+      },
+      {
+        "page": 4,
+        "figure": "2a-top",
+        "id": "8TUL",
+        "rect": [
+          0.11,
+          0.070251,
+          0.173333,
+          0.155556
+        ],
+        "evidence": "Mg translocation sliced side p8"
+      },
+      {
+        "page": 4,
+        "figure": "2a-bottom",
+        "id": "8TUL",
+        "rect": [
+          0.096667,
+          0.235842,
+          0.19,
+          0.158065
+        ],
+        "evidence": "Mg translocation end view p8"
+      }
+    ]
+  },
+  {
+    "key": "Y019",
+    "doi": "10.1038/s41467-023-42427-8",
+    "pmcid": "PMC10618255",
+    "title": "Cryo-EM structure of human O-GlcNAcylation enzyme pair OGT-OGA complex.",
+    "journal": "Nat Commun",
+    "date": "2023-10-31",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10618255.1/PMC10618255.1.pdf",
+    "sha256": "6a61039238145624aeb0636c556d1a193528310dc2ee4a77d9ca65a26e11e8bf",
+    "pages": 12,
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1d-R",
+        "id": "7YEA",
+        "rect": [
+          0.673333,
+          0.208244,
+          0.23,
+          0.112903
+        ],
+        "evidence": "fitted OGT dimer p3 p10"
+      },
+      {
+        "page": 2,
+        "figure": "1g-R",
+        "id": "7YEH",
+        "rect": [
+          0.676667,
+          0.489248,
+          0.206667,
+          0.115412
+        ],
+        "evidence": "fitted OGT-OGA only deposited complex p3 p10"
+      },
+      {
+        "page": 2,
+        "figure": "1h",
+        "id": "",
+        "overlay": [
+          "7YEH",
+          "7YEA"
+        ],
+        "rect": [
+          0.126667,
+          0.65233,
+          0.473333,
+          0.160574
+        ],
+        "evidence": "OGT complex over dimer caption p3"
+      },
+      {
+        "page": 4,
+        "figure": "2b",
+        "id": "7YEH",
+        "rect": [
+          0.25,
+          0.403943,
+          0.55,
+          0.215771
+        ],
+        "evidence": "OGA bound OGT p10"
+      }
+    ]
+  },
+  {
+    "key": "Z014",
+    "doi": "10.3390/jcm14165618",
+    "pmcid": "PMC12386353",
+    "title": "A Rare ABCB5 Variant in a Familial Case of Intrahepatic Cholestasis of Pregnancy: A Potential Novel Genetic Contributor.",
+    "journal": "J Clin Med",
+    "date": "2025-08-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12386353.1/PMC12386353.1.pdf",
+    "sha256": "49911831241cb7c7fe2ac21bd34009f4f79c9da8c712c90a0013f77f4c1a42e3",
+    "pages": 14,
+    "targets": [
+      {
+        "page": 8,
+        "figure": "5A",
+        "id": "AF-Q2M3G0-F1",
+        "rect": [
+          0.273333,
+          0.110774,
+          0.34,
+          0.139057
+        ],
+        "evidence": "ABCB5 caption p8"
+      },
+      {
+        "page": 8,
+        "figure": "5A-detail",
+        "id": "AF-Q2M3G0-F1",
+        "rect": [
+          0.686667,
+          0.162626,
+          0.233333,
+          0.091919
+        ],
+        "evidence": "ABCB5 Arg537 detail p8"
+      }
+    ]
+  },
+  {
+    "key": "Z020",
+    "doi": "10.3390/ijms26104925",
+    "pmcid": "PMC12111829",
+    "title": "Rare Homozygous Variants in INSR and NFXL1 Are Associated with Severe Treatment-Resistant Psychosis.",
+    "journal": "Int J Mol Sci",
+    "date": "2025-05-21",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12111829.1/PMC12111829.1.pdf",
+    "sha256": "5242fcfdd7c6fbaf0c7afc2178ddd44303034722aaad490c0168086850599994",
+    "pages": 24,
+    "targets": [
+      {
+        "page": 14,
+        "figure": "6A",
+        "id": "AF-Q6ZNB6-F1",
+        "rect": [
+          0.086667,
+          0.110774,
+          0.27,
+          0.160269
+        ],
+        "evidence": "WT NFXL1 p13 p20"
+      },
+      {
+        "page": 14,
+        "figure": "6B",
+        "id": "AF-Q6ZNB6-F1",
+        "rect": [
+          0.363333,
+          0.110774,
+          0.27,
+          0.160269
+        ],
+        "evidence": "WT Cys441 detail p13"
+      },
+      {
+        "page": 16,
+        "figure": "8A",
+        "id": "AF-P21817-F1",
+        "rect": [
+          0.096667,
+          0.09899,
+          0.173333,
+          0.09899
+        ],
+        "evidence": "WT RYR1 Val370 p20"
+      }
+    ]
+  },
+  {
+    "key": "Z021",
+    "doi": "10.1186/s40348-025-00193-1",
+    "pmcid": "PMC12065696",
+    "title": "Novel WAC gene variant identified in the first documented case of DeSanto-Shinawi Syndrome in India.",
+    "journal": "Mol Cell Pediatr",
+    "date": "2025-05-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12065696.1/PMC12065696.1.pdf",
+    "sha256": "5aa2b648e8ecef17183c38ac5bcc23b9fe2b9ca02dd4d927ab6f98fca023c5b0",
+    "pages": 9,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "4A",
+        "id": "AF-Q9BTA9-F1",
+        "rect": [
+          0.543333,
+          0.398925,
+          0.35,
+          0.235842
+        ],
+        "evidence": "WAC full 647 residues p3 p4"
+      }
+    ]
+  },
+  {
+    "key": "Z022",
+    "doi": "10.3389/fgene.2025.1591409",
+    "pmcid": "PMC12098026",
+    "title": "Complete defect in PA-PLA1α secretion function leading to autosomal recessive woolly hair and hypotrichosis: insights from a novel compound heterozygous LIPH variant study in a Chinese pedigree.",
+    "journal": "Front Genet",
+    "date": "2025-05-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12098026.1/PMC12098026.1.pdf",
+    "sha256": "db2cb46531e28f7cec5461f614ef65f6f7ec0723adbab75cf10728bad79b4bce",
+    "pages": 8,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2C",
+        "id": "AF-Q8WWY8-F1",
+        "rect": [
+          0.21,
+          0.26633,
+          0.286667,
+          0.143771
+        ],
+        "evidence": "green WT Leu177 detail p4 p5"
+      }
+    ]
+  },
+  {
+    "key": "Z023",
+    "doi": "10.3390/biomedicines13040919",
+    "pmcid": "PMC12024673",
+    "title": "Identification and Functional Analysis of Cystathionine Beta-Synthase Gene Mutations in Chinese Families with Classical Homocystinuria.",
+    "journal": "Biomedicines",
+    "date": "2025-04-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12024673.1/PMC12024673.1.pdf",
+    "sha256": "224e3ec32ff866a461179651b70c4950f5a333095d4e4d97c791dd301cd612c0",
+    "pages": 13,
+    "targets": [
+      {
+        "page": 9,
+        "figure": "5A-WT",
+        "id": "AF-P35520-F1",
+        "rect": [
+          0.29,
+          0.436027,
+          0.156667,
+          0.075421
+        ],
+        "evidence": "human CBS original p7 p9"
+      },
+      {
+        "page": 9,
+        "figure": "5A-detail",
+        "id": "AF-P35520-F1",
+        "rect": [
+          0.29,
+          0.511448,
+          0.156667,
+          0.044781
+        ],
+        "evidence": "WT detail I278 p9"
+      },
+      {
+        "page": 9,
+        "figure": "5B-WT",
+        "id": "AF-P35520-F1",
+        "rect": [
+          0.643333,
+          0.436027,
+          0.14,
+          0.075421
+        ],
+        "evidence": "human CBS WT p7 p9"
+      }
+    ]
+  },
+  {
+    "key": "Z024",
+    "doi": "10.1002/mgg3.70099",
+    "pmcid": "PMC12006727",
+    "title": "Chinese Family With Knobloch Syndrome Associated With a Novel PAK2 Variant Leading to Reduced Phosphorylation Levels.",
+    "journal": "Mol Genet Genomic Med",
+    "date": "2025-04-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12006727.1/PMC12006727.1.pdf",
+    "sha256": "e89df1f005d820a1bee22f2cd9c4ad6d98e79cc4e8d182631ac174db85c73cfe",
+    "pages": 7,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "AF-Q13177-F1",
+        "rect": [
+          0.203333,
+          0.258696,
+          0.343333,
+          0.27645
+        ],
+        "evidence": "PAK2 full reference p2"
+      },
+      {
+        "page": 5,
+        "figure": "2b-top",
+        "id": "AF-Q13177-F1",
+        "rect": [
+          0.55,
+          0.258696,
+          0.28,
+          0.13442
+        ],
+        "evidence": "Arg350 original top detail p2 p3"
+      }
+    ]
+  }
+]

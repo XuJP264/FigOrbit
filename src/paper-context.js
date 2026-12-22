@@ -228,7 +228,7 @@ export function contextIndex(pages) {
     }
     return result.sort((a, b) => b.score - a.score)
   }
-  return Object.assign(candidates, { enabled })
+  return Object.assign(candidates, { enabled, common })
 }
 
 function side(s) {

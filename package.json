@@ -33,7 +33,8 @@
     "cameras": "node scripts/cameras.mjs",
     "test:cameras": "npm run cameras && node tests/cameras.mjs",
     "release": "npm run extension && npm run report && npm run cameras",
-    "test:languages": "npm run build && node tests/languages.mjs"
+    "test:languages": "npm run build && node tests/languages.mjs",
+    "ai": "npm run build && node scripts/ai-reader.mjs"
   },
   "dependencies": {
     "lucide": "1.94.0",

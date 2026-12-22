@@ -95,6 +95,20 @@ export function paperDock({ getDocument, changed, remove }) {
   input.oninput = () => source(structureId(input.value))
   function describe(item) {
     source(item?.id || '')
+    const note = $('#paperAI')
+    note.hidden = !panel.ai || panel.corrected
+    if (!note.hidden)
+      withQuote(
+        note,
+        '本机视觉模型 · ',
+        [
+          panel.ai.figure,
+          panel.ai.reason,
+          ...panel.ai.records.map(
+            (r) => r.id + ' ' + (r.title || '') + (r.resolution ? ' · ' + r.resolution + ' Å' : '')
+          )
+        ].join('\n')
+      )
     $('#paperReason').textContent = item?.id
       ? item.id + ' · ' + item.source + (item.page ? ' · 第 ' + item.page + ' 页' : '')
       : panel.match.choices.length || panel.match.predictions?.length
@@ -163,6 +177,10 @@ export function paperDock({ getDocument, changed, remove }) {
   }
 
   async function match() {
+    const layers = $('#paperLayers')
+    layers.hidden = true
+    layers.replaceChildren()
+    dock.dataset.overlays = ''
     work?.abort()
     work = new AbortController()
     const { signal } = work
@@ -219,9 +237,40 @@ export function paperDock({ getDocument, changed, remove }) {
       if (!image) throw Error('此页无法读取。')
       const canvas = crop(image, target.rect)
       engine ??= new PaperModel(viewport)
-      const outcome = await engine.show({ id, canvas, style: target.style, signal, evidence: displayed })
+      const outcome = await engine.show({
+        id,
+        canvas,
+        style: target.style,
+        signal,
+        evidence: displayed,
+        overlay: target.corrected ? [] : target.overlay
+      })
       signal.throwIfAborted()
       result = outcome
+      dock.dataset.overlays = result.layers
+        .slice(1)
+        .map((x) => x.id)
+        .join(',')
+      for (const layer of result.layers) {
+        const b = document.createElement('button')
+        b.textContent = layer.id
+        b.style.color = layer.color
+        b.title = '显示或隐藏叠合结构'
+        pressed(b, true)
+        b.onclick = () => {
+          const visible = b.getAttribute('aria-pressed') !== 'true'
+          if (!visible && layers.querySelectorAll('[aria-pressed=true]').length === 1) return
+          layer.comp.setVisibility(visible)
+          pressed(b, visible)
+        }
+        layers.append(b)
+      }
+      if (result.failed.length) {
+        const msg = document.createElement('span')
+        msg.textContent = '未能叠合 ' + result.failed.join(', ')
+        layers.append(msg)
+      }
+      layers.hidden = !layers.childElementCount
       chainView()
       $('#paperStyle').value = result.style
       help.textContent = !result.aligned ? '默认方向' : result.warning ? '视角需核对' : '拖动旋转'

@@ -1,0 +1,229 @@
+{
+  "pool": [
+    {
+      "key": "X1",
+      "doi": "10.1107/s2053230x20015216",
+      "pmcid": "PMC7716260",
+      "title": "The X-ray crystal structure of the N-terminal domain of Ssr4, a Schizosaccharomyces pombe chromatin-remodelling protein.",
+      "journal": "Acta Crystallogr F Struct Biol Commun",
+      "date": "2020-11-25"
+    },
+    {
+      "key": "X4",
+      "doi": "10.1107/s2053230x20009164",
+      "pmcid": "PMC7397465",
+      "title": "Crystal structure of the Rab-binding domain of Rab11 family-interacting protein 2.",
+      "journal": "Acta Crystallogr F Struct Biol Commun",
+      "date": "2020-07-28"
+    },
+    {
+      "key": "X5",
+      "doi": "10.1107/s2053230x19016480",
+      "pmcid": "PMC6957111",
+      "title": "Crystal structure of an oxidized mutant of human mitochondrial branched-chain aminotransferase.",
+      "journal": "Acta Crystallogr F Struct Biol Commun",
+      "date": "2020-01-01"
+    },
+    {
+      "key": "X6",
+      "doi": "10.1107/s2053230x19009786",
+      "pmcid": "PMC6688661",
+      "title": "Crystal structure of the Schizosaccharomyces pombe U7BR E2-binding region in complex with Ubc7.",
+      "journal": "Acta Crystallogr F Struct Biol Commun",
+      "date": "2019-08-02"
+    },
+    {
+      "key": "X7",
+      "doi": "10.1107/s2053230x1900904x",
+      "pmcid": "PMC6688665",
+      "title": "The crystal structure of haemoglobin from Atlantic cod.",
+      "journal": "Acta Crystallogr F Struct Biol Commun",
+      "date": "2019-07-16"
+    },
+    {
+      "key": "X13",
+      "doi": "10.1107/s2053230x17008093",
+      "pmcid": "PMC5505244",
+      "title": "Crystal structure of a family 6 cellobiohydrolase from the basidiomycete Phanerochaete chrysosporium.",
+      "journal": "Acta Crystallogr F Struct Biol Commun",
+      "date": "2017-06-17"
+    },
+    {
+      "key": "X16",
+      "doi": "10.1107/s2053230x17005957",
+      "pmcid": "PMC5417320",
+      "title": "Crystal structure of CD27 in complex with a neutralizing noncompeting antibody.",
+      "journal": "Acta Crystallogr F Struct Biol Commun",
+      "date": "2017-04-26"
+    },
+    {
+      "key": "Y2",
+      "doi": "10.1038/s41467-025-66332-4",
+      "pmcid": "PMC12748588",
+      "title": "Cryo-EM structures of plant Augmin reveal coiled-coil assembly, antiparallel dimerization, and NEDD1 binding.",
+      "journal": "Nat Commun",
+      "date": "2025-12-12"
+    },
+    {
+      "key": "Y3",
+      "doi": "10.1038/s42003-025-08880-5",
+      "pmcid": "PMC12534507",
+      "title": "Cryo-EM structure of the human Derlin-1/p97 complex reveals a hexameric channel in ERAD.",
+      "journal": "Commun Biol",
+      "date": "2025-10-17"
+    },
+    {
+      "key": "Y5",
+      "doi": "10.1038/s41467-025-58894-0",
+      "pmcid": "PMC12019325",
+      "title": "Cryo-EM structure of the AAA+ SPATA5 complex and its role in human cytoplasmic pre-60S maturation.",
+      "journal": "Nat Commun",
+      "date": "2025-04-23"
+    },
+    {
+      "key": "Y7",
+      "doi": "10.1038/s41467-024-55397-2",
+      "pmcid": "PMC11698883",
+      "title": "Cryo-EM structure and oligomerization of the human planar cell polarity core protein Vangl1.",
+      "journal": "Nat Commun",
+      "date": "2025-01-03"
+    },
+    {
+      "key": "Y8",
+      "doi": "10.1038/s41467-024-55171-4",
+      "pmcid": "PMC11685794",
+      "title": "The Cryo-EM structure of human CD163 bound to haptoglobin-hemoglobin reveals molecular mechanisms of hemoglobin scavenging.",
+      "journal": "Nat Commun",
+      "date": "2024-12-30"
+    },
+    {
+      "key": "Y10",
+      "doi": "10.1038/s41467-024-52636-4",
+      "pmcid": "PMC11448502",
+      "title": "Cryo-EM structures of the human P2X1 receptor reveal subtype-specific architecture and antagonism by supramolecular ligand-binding.",
+      "journal": "Nat Commun",
+      "date": "2024-10-01"
+    },
+    {
+      "key": "Y11",
+      "doi": "10.1038/s41467-024-52584-z",
+      "pmcid": "PMC11437087",
+      "title": "Cryo-EM structure of human class C orphan GPCR GPR179 involved in visual processing.",
+      "journal": "Nat Commun",
+      "date": "2024-09-27"
+    },
+    {
+      "key": "Y12",
+      "doi": "10.1038/s42003-024-06377-1",
+      "pmcid": "PMC11143254",
+      "title": "Cryo-EM structure of cadmium-bound human ABCB6.",
+      "journal": "Commun Biol",
+      "date": "2024-05-31"
+    },
+    {
+      "key": "Y13",
+      "doi": "10.1038/s41467-024-48251-y",
+      "pmcid": "PMC11096365",
+      "title": "Cryo-EM structures of the human Elongator complex at work.",
+      "journal": "Nat Commun",
+      "date": "2024-05-15"
+    },
+    {
+      "key": "Z2",
+      "doi": "10.1186/s13048-025-01890-1",
+      "pmcid": "PMC12729177",
+      "title": "Novel biallelic MEI1 variants cause female infertility characterized by multiple pronuclei formation and aberrant embryonic development.",
+      "journal": "J Ovarian Res",
+      "date": "2025-12-24"
+    },
+    {
+      "key": "Z3",
+      "doi": "10.3390/children12121654",
+      "pmcid": "PMC12731577",
+      "title": "Non-Convulsive Status Epilepticus and Mild Neurodevelopmental Phenotype in a Female with a Novel p.Thr657Ala Variant in the GRIA3 Gene.",
+      "journal": "Children (Basel)",
+      "date": "2025-12-05"
+    },
+    {
+      "key": "Z4",
+      "doi": "10.1002/mgg3.70165",
+      "pmcid": "PMC12711360",
+      "title": "Phenotypic Variability and Paternal Inheritance of a CHD8 Variant Causing Intellectual Developmental Disorder With Autism and Macrocephaly Confirmed by Epigenetic and Structural Analyses.",
+      "journal": "Mol Genet Genomic Med",
+      "date": "2025-12-01"
+    },
+    {
+      "key": "Z5",
+      "doi": "10.1016/j.jbc.2025.110943",
+      "pmcid": "PMC12743448",
+      "title": "Regulation of Kv2.1 biogenesis and gating by candidate disease-linked Kv6.1 variants.",
+      "journal": "J Biol Chem",
+      "date": "2025-11-13"
+    },
+    {
+      "key": "Z6",
+      "doi": "10.1186/s12887-025-06272-6",
+      "pmcid": "PMC12584513",
+      "title": "Novel variant causing OTUD6B-related syndrome with ocular dysplasia and hypothyroidism: the first Chinese case.",
+      "journal": "BMC Pediatr",
+      "date": "2025-11-04"
+    },
+    {
+      "key": "Z8",
+      "doi": "10.1007/s13760-025-02897-7",
+      "pmcid": "PMC12644238",
+      "title": "Elucidate biomarkers and the molecular pathways associated with genetic variants that contribute to the etiology of Parkinson's disease.",
+      "journal": "Acta Neurol Belg",
+      "date": "2025-09-30"
+    },
+    {
+      "key": "Z10",
+      "doi": "10.1002/alz.70591",
+      "pmcid": "PMC12421412",
+      "title": "Familial Alzheimer's disease mutation identifies novel role of SORLA in release of neurotrophic exosomes.",
+      "journal": "Alzheimers Dement",
+      "date": "2025-09-01"
+    },
+    {
+      "key": "Z11",
+      "doi": "10.1172/jci.insight.179474",
+      "pmcid": "PMC12406734",
+      "title": "B3GALT6 mutations lead to compromised connective tissue biomechanics in Ehlers-Danlos syndrome.",
+      "journal": "JCI Insight",
+      "date": "2025-08-22"
+    },
+    {
+      "key": "Z12",
+      "doi": "10.1016/j.isci.2025.113388",
+      "pmcid": "PMC12450728",
+      "title": "A familial natural short sleep mutation in dec2 extends healthspan and lifespan in Drosophila.",
+      "journal": "iScience",
+      "date": "2025-08-21"
+    },
+    {
+      "key": "Z13",
+      "doi": "10.1111/cge.70043",
+      "pmcid": "PMC12779229",
+      "title": "Biallelic COL4A2 Variants Associated With Brain Small Vessel Disease and Brain Malformations.",
+      "journal": "Clin Genet",
+      "date": "2025-08-13"
+    }
+  ],
+  "groups": {
+    "X": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=JOURNAL%3A%22Acta+Crystallogr+F+Struct+Biol+Commun%22+AND+TITLE%3A%22crystal+structure%22+AND+FIRST_PDATE%3A%5B2017-01-01+TO+2020-12-31%5D+AND+HAS_PDF%3AY+AND+OPEN_ACCESS%3AY+NOT+PUB_TYPE%3Areview+NOT+%28TITLE%3Avirus+OR+TITLE%3Aviral+OR+TITLE%3Atoxin+OR+TITLE%3Apathogen%2A+OR+TITLE%3Acovid+OR+TITLE%3Acoronavirus+OR+TITLE%3ASARS+OR+TITLE%3Acancer%29&format=json&pageSize=500",
+      "q": "JOURNAL:\"Acta Crystallogr F Struct Biol Commun\" AND TITLE:\"crystal structure\" AND FIRST_PDATE:[2017-01-01 TO 2020-12-31] AND HAS_PDF:Y AND OPEN_ACCESS:Y NOT PUB_TYPE:review NOT (TITLE:virus OR TITLE:viral OR TITLE:toxin OR TITLE:pathogen* OR TITLE:covid OR TITLE:coronavirus OR TITLE:SARS OR TITLE:cancer)",
+      "count": 18
+    },
+    "Y": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28JOURNAL%3A%22Commun+Biol%22+OR+JOURNAL%3A%22Nat+Commun%22%29+AND+%28TITLE%3A%22cryo-EM+structure%22+OR+TITLE%3A%22cryo-EM+structures%22%29+AND+%28TITLE%3Ahuman+OR+TITLE%3Ayeast+OR+TITLE%3Aplant+OR+TITLE%3Aphotosystem+OR+TITLE%3AArabidopsis%29+AND+FIRST_PDATE%3A%5B2023-01-01+TO+2025-12-31%5D+AND+HAS_PDF%3AY+AND+OPEN_ACCESS%3AY+NOT+PUB_TYPE%3Areview+NOT+%28TITLE%3Avirus+OR+TITLE%3Aviral+OR+TITLE%3Atoxin+OR+TITLE%3Apathogen%2A+OR+TITLE%3Acovid+OR+TITLE%3Acoronavirus+OR+TITLE%3ASARS+OR+TITLE%3Acancer%29&format=json&pageSize=500",
+      "q": "(JOURNAL:\"Commun Biol\" OR JOURNAL:\"Nat Commun\") AND (TITLE:\"cryo-EM structure\" OR TITLE:\"cryo-EM structures\") AND (TITLE:human OR TITLE:yeast OR TITLE:plant OR TITLE:photosystem OR TITLE:Arabidopsis) AND FIRST_PDATE:[2023-01-01 TO 2025-12-31] AND HAS_PDF:Y AND OPEN_ACCESS:Y NOT PUB_TYPE:review NOT (TITLE:virus OR TITLE:viral OR TITLE:toxin OR TITLE:pathogen* OR TITLE:covid OR TITLE:coronavirus OR TITLE:SARS OR TITLE:cancer)",
+      "count": 26
+    },
+    "Z": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE%3Avariant%2A+OR+TITLE%3Amissense+OR+TITLE%3Amutation%2A%29+AND+%22AlphaFold%22+AND+%28%22predicted+structure%22+OR+%22structural+model%22+OR+%22protein+structure%22+OR+%223D+structure%22%29+AND+%28%22UniProt%22+OR+%22AlphaFold+Protein+Structure+Database%22%29+AND+FIRST_PDATE%3A%5B2023-01-01+TO+2025-12-31%5D+NOT+%28PDB+OR+cancer+OR+docking+OR+vaccine+OR+microbial+OR+antibiotic+OR+infection%29+AND+HAS_PDF%3AY+AND+OPEN_ACCESS%3AY+NOT+PUB_TYPE%3Areview+NOT+%28TITLE%3Avirus+OR+TITLE%3Aviral+OR+TITLE%3Atoxin+OR+TITLE%3Apathogen%2A+OR+TITLE%3Acovid+OR+TITLE%3Acoronavirus+OR+TITLE%3ASARS+OR+TITLE%3Acancer%29&format=json&pageSize=500",
+      "q": "(TITLE:variant* OR TITLE:missense OR TITLE:mutation*) AND \"AlphaFold\" AND (\"predicted structure\" OR \"structural model\" OR \"protein structure\" OR \"3D structure\") AND (\"UniProt\" OR \"AlphaFold Protein Structure Database\") AND FIRST_PDATE:[2023-01-01 TO 2025-12-31] NOT (PDB OR cancer OR docking OR vaccine OR microbial OR antibiotic OR infection) AND HAS_PDF:Y AND OPEN_ACCESS:Y NOT PUB_TYPE:review NOT (TITLE:virus OR TITLE:viral OR TITLE:toxin OR TITLE:pathogen* OR TITLE:covid OR TITLE:coronavirus OR TITLE:SARS OR TITLE:cancer)",
+      "count": 96
+    }
+  }
+}

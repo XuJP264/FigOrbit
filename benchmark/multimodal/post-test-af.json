@@ -1,0 +1,1149 @@
+{
+  "stage": "Non-blind replay after browser metadata fix",
+  "hashes": [
+    "65efee47aaacb8fa896ea9dc2894a45ff68c54ad0050c25f098270abed6b55fa  benchmark/multimodal/run.mjs",
+    "cbf185d7c5dbfaecf8ba65c3996ea6834aeaad75982b78059f6b96a2041f662f  benchmark/multimodal/targets.json",
+    "b070a8653603ded97558c5fded65a42e9bb83926658fc89baa287844b0b5a936  .work/fresh/locked.html",
+    "9a27d5f0f01c7ea4bc1aa5cbea02eed9a38f68ed76cd64f45282769b5058724c  scripts/ai-page.mjs",
+    "308d87df91ebd30b09a79c2ec418d16eacb5d1a0cdc621b21e572dd4d16dc126  scripts/ai-reader.mjs",
+    "1a0f124228c0e6ed5e60058b42740e1036ae551545f6f6a76e2bf6bb55841d86  src/paper-ai.js",
+    "d2bd4e0e97a1f4c1bdfc5411222c4fda9fb6d0ab433ab0f7f6b8eae84adb1db0  src/paper-overlay.js",
+    "3da90a93946a58e92c3b43775bf696c98559957e2a06bb06b0859b37e167befc  src/paper-model.js",
+    "53a07ff76109f4a3c98b66fa7c8e024c01df00a4a98db6e4ac48f4a476d92903  dist/FigOrbit.html"
+  ],
+  "observations": [
+    {
+      "key": "Z014",
+      "version": "161.0.8219.4",
+      "requests": [
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q2M3G0"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/P21439"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/O95342"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/O43520"
+        },
+        {
+          "target": 0,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q2M3G0"
+        },
+        {
+          "target": 0,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/files/AF-Q2M3G0-F1-model_v6.cif"
+        }
+      ],
+      "errors": [],
+      "boxes": [
+        {
+          "page": 7,
+          "rect": [
+            0.403846,
+            0.339859,
+            0.392308,
+            0.11963
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "无存档依据"
+        },
+        {
+          "page": 8,
+          "rect": [
+            0.269231,
+            0.10658,
+            0.355385,
+            0.14845
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "预测或动态模型"
+        },
+        {
+          "page": 8,
+          "rect": [
+            0.680769,
+            0.160413,
+            0.246154,
+            0.097879
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "预测或动态模型"
+        }
+      ],
+      "views": [
+        {
+          "i": 0,
+          "action": "preview",
+          "iou": 0.8962,
+          "box": 1,
+          "state": "ready",
+          "ms": 1349,
+          "id": "AF-Q2M3G0-F1",
+          "layers": [],
+          "origin": "af",
+          "preview": true,
+          "form": false,
+          "ink": 21734,
+          "opened": true
+        },
+        {
+          "i": 1,
+          "action": "info",
+          "iou": 0.8902,
+          "box": 2,
+          "state": "review",
+          "ms": 37
+        }
+      ],
+      "analysis": [
+        {
+          "status": 200,
+          "records": [
+            "AF-Q2M3G0-F1",
+            "AF-P21439-F1",
+            "AF-O95342-F1",
+            "AF-O43520-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q2M3G0-F1",
+            "AF-P21439-F1",
+            "AF-O95342-F1",
+            "AF-O43520-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q2M3G0-F1",
+            "AF-P21439-F1",
+            "AF-O95342-F1",
+            "AF-O43520-F1"
+          ],
+          "count": 1
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q2M3G0-F1",
+            "AF-P21439-F1",
+            "AF-O95342-F1",
+            "AF-O43520-F1"
+          ],
+          "count": 1
+        }
+      ],
+      "scanMs": 14147,
+      "pages": 14,
+      "scan": "14 pages · 0 linked · 1 to preview · AI × 4"
+    },
+    {
+      "key": "Z020",
+      "version": "161.0.8219.4",
+      "requests": [
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/P06213"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q6ZNB6"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q12955"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/O60391"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/P21817"
+        },
+        {
+          "target": 0,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q6ZNB6"
+        },
+        {
+          "target": 0,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/files/AF-Q6ZNB6-F1-model_v6.cif"
+        }
+      ],
+      "errors": [],
+      "boxes": [
+        {
+          "page": 12,
+          "rect": [
+            0.096154,
+            0.1441,
+            0.130769,
+            0.087004
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "缺少图注"
+        },
+        {
+          "page": 14,
+          "rect": [
+            0.134615,
+            0.301794,
+            0.130769,
+            0.103317
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "缺少图注"
+        },
+        {
+          "page": 14,
+          "rect": [
+            0.357692,
+            0.106036,
+            0.276923,
+            0.16857
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "多结构比较"
+        },
+        {
+          "page": 14,
+          "rect": [
+            0.080769,
+            0.106036,
+            0.276923,
+            0.16857
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "缺少图注"
+        },
+        {
+          "page": 14,
+          "rect": [
+            0.635385,
+            0.106036,
+            0.174615,
+            0.169114
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "多结构比较"
+        },
+        {
+          "page": 15,
+          "rect": [
+            0.565385,
+            0.546493,
+            0.1,
+            0.081566
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "多结构比较"
+        },
+        {
+          "page": 15,
+          "rect": [
+            0.303846,
+            0.541055,
+            0.146154,
+            0.11963
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "多结构比较"
+        },
+        {
+          "page": 16,
+          "rect": [
+            0.296154,
+            0.116911,
+            0.1,
+            0.081566
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "图文证据不足"
+        },
+        {
+          "page": 16,
+          "rect": [
+            0.511538,
+            0.084285,
+            0.161538,
+            0.092441
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "图文证据不足"
+        },
+        {
+          "page": 16,
+          "rect": [
+            0.088461,
+            0.084285,
+            0.153846,
+            0.081566
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "缺少图注"
+        },
+        {
+          "page": 16,
+          "rect": [
+            0.719231,
+            0.084285,
+            0.192308,
+            0.087004
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "图文证据不足"
+        }
+      ],
+      "views": [
+        {
+          "i": 0,
+          "action": "preview",
+          "iou": 0.927,
+          "box": 3,
+          "state": "ready",
+          "ms": 1355,
+          "id": "AF-Q6ZNB6-F1",
+          "layers": [],
+          "origin": "af",
+          "preview": true,
+          "form": false,
+          "ink": 11698,
+          "opened": true
+        },
+        {
+          "i": 1,
+          "action": "preview",
+          "iou": 0.927,
+          "box": 2,
+          "state": "ready",
+          "ms": 1349,
+          "id": "AF-Q6ZNB6-F1",
+          "layers": [],
+          "origin": "af",
+          "preview": true,
+          "form": false,
+          "ink": 20208,
+          "opened": true
+        },
+        {
+          "i": 2,
+          "action": "miss",
+          "iou": 0
+        }
+      ],
+      "analysis": [
+        {
+          "status": 200,
+          "records": [
+            "AF-P06213-F1",
+            "AF-Q6ZNB6-F1",
+            "AF-O60391-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-P06213-F1",
+            "AF-Q6ZNB6-F1",
+            "AF-O60391-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q6ZNB6-F1",
+            "AF-P06213-F1",
+            "AF-O60391-F1"
+          ],
+          "count": 3
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-P06213-F1",
+            "AF-Q6ZNB6-F1",
+            "AF-O60391-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q6ZNB6-F1",
+            "AF-P06213-F1",
+            "AF-O60391-F1"
+          ],
+          "count": 2
+        }
+      ],
+      "scanMs": 21392,
+      "pages": 24,
+      "scan": "24 pages · 0 linked · 2 to preview · AI × 5"
+    },
+    {
+      "key": "Z021",
+      "version": "161.0.8219.4",
+      "requests": [
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9BTA9"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q5VTR2"
+        }
+      ],
+      "errors": [],
+      "boxes": [
+        {
+          "page": 2,
+          "rect": [
+            0.134615,
+            0.26331,
+            0.092308,
+            0.121528
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "缺少图注"
+        },
+        {
+          "page": 2,
+          "rect": [
+            0.219231,
+            0.130208,
+            0.184615,
+            0.092593
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "缺少图注"
+        },
+        {
+          "page": 2,
+          "rect": [
+            0.126923,
+            0.477431,
+            0.184615,
+            0.133102
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "缺少图注"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.557692,
+            0.367477,
+            0.230769,
+            0.09838
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "图文证据不足"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.442308,
+            0.639468,
+            0.230769,
+            0.133102
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "图文证据不足"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.570769,
+            0.478009,
+            0.220769,
+            0.076968
+          ],
+          "action": "open",
+          "id": "AF-Q9BTA9-F1",
+          "source": "本机 AI · WAC · 人",
+          "reason": ""
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.557692,
+            0.662616,
+            0.323077,
+            0.219907
+          ],
+          "action": "open",
+          "id": "AF-Q9BTA9-F1",
+          "source": "本机 AI · WAC · 人",
+          "reason": ""
+        }
+      ],
+      "views": [
+        {
+          "i": 0,
+          "action": "miss",
+          "iou": 0
+        }
+      ],
+      "analysis": [
+        {
+          "status": 200,
+          "records": [
+            "AF-Q9BTA9-F1",
+            "AF-Q5VTR2-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q9BTA9-F1",
+            "AF-Q5VTR2-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q9BTA9-F1",
+            "AF-Q5VTR2-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q9BTA9-F1",
+            "AF-Q5VTR2-F1"
+          ],
+          "count": 2
+        }
+      ],
+      "scanMs": 9118,
+      "pages": 9,
+      "scan": "9 pages · 2 linked · AI × 4"
+    },
+    {
+      "key": "Z022",
+      "version": "161.0.8219.4",
+      "requests": [
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q8WWY8"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/P08519"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/P43657"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q7Z3Z0"
+        },
+        {
+          "target": 0,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q8WWY8"
+        },
+        {
+          "target": 0,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/files/AF-Q8WWY8-F1-model_v6.cif"
+        }
+      ],
+      "errors": [],
+      "boxes": [
+        {
+          "page": 3,
+          "rect": [
+            0.096154,
+            0.106036,
+            0.215385,
+            0.130506
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "无存档依据"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.526923,
+            0.26373,
+            0.292308,
+            0.152257
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "图文证据不足"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.211538,
+            0.252855,
+            0.315385,
+            0.163132
+          ],
+          "action": "open",
+          "id": "AF-Q8WWY8-F1",
+          "source": "本机 AI · LIPH · 人 · 推断左侧为参考",
+          "reason": ""
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.473077,
+            0.595432,
+            0.092308,
+            0.081566
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "无存档依据"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.519231,
+            0.122349,
+            0.284615,
+            0.125068
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "图文证据不足"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.196154,
+            0.127787,
+            0.323077,
+            0.114192
+          ],
+          "action": "open",
+          "id": "AF-Q8WWY8-F1",
+          "source": "本机 AI · LIPH · 人 · 推断左侧为参考",
+          "reason": ""
+        }
+      ],
+      "views": [
+        {
+          "i": 0,
+          "action": "open",
+          "iou": 0.7934,
+          "box": 2,
+          "state": "ready",
+          "ms": 867,
+          "id": "AF-Q8WWY8-F1",
+          "layers": [],
+          "origin": "af",
+          "preview": false,
+          "form": false,
+          "ink": 6360,
+          "opened": true
+        }
+      ],
+      "analysis": [
+        {
+          "status": 200,
+          "records": [
+            "AF-Q8WWY8-F1",
+            "AF-P08519-F1",
+            "AF-P43657-F1",
+            "AF-Q7Z3Z0-F1"
+          ],
+          "count": 1
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q8WWY8-F1",
+            "AF-P08519-F1",
+            "AF-P43657-F1",
+            "AF-Q7Z3Z0-F1"
+          ],
+          "count": 1
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q8WWY8-F1",
+            "AF-P08519-F1",
+            "AF-P43657-F1",
+            "AF-Q7Z3Z0-F1"
+          ],
+          "count": 4
+        }
+      ],
+      "scanMs": 13608,
+      "pages": 8,
+      "scan": "8 pages · 2 linked · 2 to preview · AI × 3"
+    },
+    {
+      "key": "Z023",
+      "version": "161.0.8219.4",
+      "requests": [
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/P35520"
+        },
+        {
+          "target": 0,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/P35520"
+        },
+        {
+          "target": 0,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/files/AF-P35520-F1-model_v6.cif"
+        }
+      ],
+      "errors": [],
+      "boxes": [
+        {
+          "page": 6,
+          "rect": [
+            0.434615,
+            0.225666,
+            0.161538,
+            0.070691
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "多结构比较"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.757692,
+            0.100598,
+            0.138462,
+            0.125068
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "多结构比较"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.765385,
+            0.220228,
+            0.130769,
+            0.076128
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "多结构比较"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.280769,
+            0.220228,
+            0.153846,
+            0.065253
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "无存档依据"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.619231,
+            0.220228,
+            0.138462,
+            0.076128
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "无存档依据"
+        },
+        {
+          "page": 9,
+          "rect": [
+            0.436154,
+            0.422512,
+            0.177692,
+            0.079935
+          ],
+          "action": "open",
+          "id": "AF-P35520-F1",
+          "source": "本机 AI · CBS · 人",
+          "reason": ""
+        },
+        {
+          "page": 9,
+          "rect": [
+            0.280769,
+            0.426862,
+            0.161538,
+            0.081566
+          ],
+          "action": "open",
+          "id": "AF-P35520-F1",
+          "source": "本机 AI · CBS · 人",
+          "reason": ""
+        },
+        {
+          "page": 9,
+          "rect": [
+            0.534615,
+            0.258293,
+            0.192308,
+            0.059815
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "无存档依据"
+        },
+        {
+          "page": 9,
+          "rect": [
+            0.311538,
+            0.60087,
+            0.184615,
+            0.087004
+          ],
+          "action": "open",
+          "id": "AF-P35520-F1",
+          "source": "本机 AI · CBS · 人 · 推断左侧为参考",
+          "reason": ""
+        },
+        {
+          "page": 9,
+          "rect": [
+            0.526923,
+            0.595432,
+            0.192308,
+            0.108755
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "预测或动态模型"
+        },
+        {
+          "page": 9,
+          "rect": [
+            0.642308,
+            0.426862,
+            0.146154,
+            0.114192
+          ],
+          "action": "open",
+          "id": "AF-P35520-F1",
+          "source": "本机 AI · CBS · 人 · 推断左侧为参考",
+          "reason": ""
+        },
+        {
+          "page": 9,
+          "rect": [
+            0.780769,
+            0.4323,
+            0.161538,
+            0.097879
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "多个构象"
+        }
+      ],
+      "views": [
+        {
+          "i": 0,
+          "action": "open",
+          "iou": 0.7896,
+          "box": 6,
+          "state": "ready",
+          "ms": 1623,
+          "id": "AF-P35520-F1",
+          "layers": [],
+          "origin": "af",
+          "preview": false,
+          "form": false,
+          "ink": 9886,
+          "opened": true
+        },
+        {
+          "i": 1,
+          "action": "miss",
+          "iou": 0
+        },
+        {
+          "i": 2,
+          "action": "open",
+          "iou": 0.6327,
+          "box": 10,
+          "state": "ready",
+          "ms": 456,
+          "id": "AF-P35520-F1",
+          "layers": [],
+          "origin": "af",
+          "preview": false,
+          "form": false,
+          "ink": 4036,
+          "opened": true
+        }
+      ],
+      "analysis": [
+        {
+          "status": 200,
+          "records": [
+            "AF-P35520-F1"
+          ],
+          "count": 5
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-P35520-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-P35520-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-P35520-F1"
+          ],
+          "count": 7
+        }
+      ],
+      "scanMs": 19819,
+      "pages": 13,
+      "scan": "13 pages · 4 linked · 4 to preview · AI × 4"
+    },
+    {
+      "key": "Z024",
+      "version": "161.0.8219.4",
+      "requests": [
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/Q13177"
+        },
+        {
+          "target": -1,
+          "method": "GET",
+          "url": "https://alphafold.ebi.ac.uk/api/prediction/P39060"
+        }
+      ],
+      "errors": [],
+      "boxes": [
+        {
+          "page": 4,
+          "rect": [
+            0.25,
+            0.236981,
+            0.207692,
+            0.122879
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "无存档依据"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.188462,
+            0.038034,
+            0.084615,
+            0.111176
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "无存档依据"
+        },
+        {
+          "page": 4,
+          "rect": [
+            0.280769,
+            0.038034,
+            0.092308,
+            0.122879
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "无存档依据"
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.396154,
+            0.114102,
+            0.430769,
+            0.134582
+          ],
+          "action": "open",
+          "id": "AF-Q13177-F1",
+          "source": "本机 AI · PAK2 · 人",
+          "reason": ""
+        },
+        {
+          "page": 5,
+          "rect": [
+            0.342308,
+            0.354008,
+            0.115385,
+            0.093622
+          ],
+          "action": "preview",
+          "id": "",
+          "source": "无编号",
+          "reason": "图文证据不足"
+        },
+        {
+          "page": 6,
+          "rect": [
+            0.357692,
+            0.137507,
+            0.230769,
+            0.081919
+          ],
+          "action": "info",
+          "id": "",
+          "source": "无编号",
+          "reason": "多个构象"
+        }
+      ],
+      "views": [
+        {
+          "i": 0,
+          "action": "miss",
+          "iou": 0
+        },
+        {
+          "i": 1,
+          "action": "miss",
+          "iou": 0
+        }
+      ],
+      "analysis": [
+        {
+          "status": 200,
+          "records": [
+            "AF-Q13177-F1",
+            "AF-P39060-F1"
+          ],
+          "count": 0
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q13177-F1",
+            "AF-P39060-F1"
+          ],
+          "count": 1
+        },
+        {
+          "status": 200,
+          "records": [
+            "AF-Q13177-F1",
+            "AF-P39060-F1"
+          ],
+          "count": 1
+        }
+      ],
+      "scanMs": 11300,
+      "pages": 7,
+      "scan": "7 pages · 1 linked · 1 to preview · AI × 3"
+    }
+  ]
+}

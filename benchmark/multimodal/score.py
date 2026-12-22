@@ -1,0 +1,129 @@
+"""Score two paired one-click runs. No PDF, network or model is needed for rescoring."""
+from collections import Counter
+from pathlib import Path
+from statistics import median, quantiles
+import csv
+import hashlib
+import json
+import random
+import sys
+
+root = Path(__file__).parent
+work = Path('.work/fresh')
+collect = '--collect' in sys.argv
+refs = json.loads((root/'targets.json').read_text(encoding='utf-8'))
+for line in (root/'lock.sha256').read_text().splitlines():
+    expected, name = line.split()
+    if name.startswith('benchmark/'):
+        assert hashlib.sha256((root/Path(name).name).read_bytes()).hexdigest() == expected, name
+
+def data(arm):
+    file = root / (arm+'.json')
+    if collect:
+        records = [json.loads((work/arm/(p['key']+'.json')).read_text()) for p in refs]
+        file.write_text(json.dumps(records, ensure_ascii=False, indent=2)+'\n',encoding='utf-8')
+    return json.loads(file.read_text(encoding='utf-8'))
+
+def classify(t, v, r, seen):
+    group = 'single' if t['id'] else 'multi' if t.get('overlay') else 'unclear'
+    truth = [t['id']] if t['id'] else t.get('overlay',[])
+    b = {}
+    if 'box' in v:
+        i = v['box']
+        b = r['boxes'][i]
+        assert b['page']==t['page'] and i not in seen and v['iou']>=.5
+        seen.add(i)
+    actual = []
+    if v.get('opened'):
+        assert v['state']=='ready' and v['ink']>50 and not v['form']
+        assert v['origin']==('af' if v['id'].startswith('AF-') else 'pdb')
+        if v['ms']<=60000:
+            actual = [v['id'],*v['layers']]
+    if not truth:
+        result='ambiguous'
+    elif not b:
+        result='miss'
+    elif actual:
+        result='correct' if sorted(truth)==sorted(actual) else 'wrong'
+    else:
+        result='abstain' if v.get('state')=='review' else 'error'
+    return dict(kind=group,expected='+'.join(truth),actual='+'.join(actual),
+                result=result,mode=v['action'],iou=v['iou'],ms=v.get('ms',''),
+                reason=v.get('error') or b.get('reason',''))
+
+def evaluate(arm):
+    raw=data(arm)
+    rows={}
+    for ref,r in zip(refs,raw,strict=True):
+        key=ref['key']
+        assert r['key']==key and ref['pages']==r['pages'] and 'failure' not in r
+        assert not r['errors'], (key,r['errors'])
+        assert all(q['target']!=-1 and q['method']=='GET' for q in r['requests']), key
+        assert sorted(v['i'] for v in r['views'])==list(range(len(ref['targets'])))
+        seen=set()
+        for v in sorted(r['views'],key=lambda z:z['i']):
+            i=v['i']
+            t=ref['targets'][i]
+            rows[key,i]=dict(key=key,idx=i,page=t['page'],figure=t['figure'],doi=ref['doi'],
+                             evidence=t['evidence'],**classify(t,v,r,seen))
+    return raw,rows
+
+def interval(group,obs,field):
+    rng=random.Random(8199)
+    strata=[[p['key'] for p in refs if p['key'][0]==g] for g in group]
+    total=Counter(o['key'] for o in obs)
+    scores=Counter()
+    for o in obs:
+        scores[o['key']]+=field(o)
+    draws=[]
+    for _ in range(10000):
+        sample=[rng.choice(keys) for keys in strata for _ in keys]
+        size=sum(total[k] for k in sample)
+        if size:
+            draws.append(100*sum(scores[k] for k in sample)/size)
+    cuts=quantiles(draws,n=40,method='inclusive')
+    return [round(cuts[i],1) for i in (0,-1)]
+
+def aggregate(group,rows,raw,kind='single'):
+    p=[r for r in rows.values() if r['key'][0] in group and r['kind']==kind]
+    docs=[d for d in raw if d['key'][0] in group]
+    hits=[r for r in p if r['result']=='correct']
+    opened=[r for r in p if r['actual']]
+    outcomes=Counter(r['result'] for r in p)
+    calls=[call['status'] for r in docs for call in r['analysis']]
+    return dict(n=len(p),papers=len(docs),pages=sum(d['pages'] for d in docs),
+        located=len(p)-outcomes['miss'],opened=len(opened),correct=len(hits),
+        percent=round(100*len(hits)/len(p),1),
+        precision=round(100*len(hits)/len(opened),1) if opened else None,
+        interval=interval(group,p,lambda r:int(r['result']=='correct')),
+        outcomes=dict(outcomes),actions={m:dict(Counter(r['result'] for r in p if r['mode']==m))
+            for m in ['open','preview','info','miss']},
+        papersHit=len(set(r['key'] for r in hits)),
+        papersAll=sum(all(r['result']=='correct' for r in p if r['key']==k) for k in {r['key'] for r in p}),
+        medianScanSec=round(median(r['scanMs'] for r in docs)/1000,1),
+        medianOpenSec=round(median(r['ms'] for r in opened)/1000,1) if opened else None,
+        analysisCalls=len(calls),analysisFailures=sum(n!=200 for n in calls))
+
+summary={}
+joined={}
+for arm in ['baseline','results']:
+    raw,rows=evaluate(arm)
+    stats=summary[arm]={g:aggregate(g,rows,raw) for g in ('X','Y','XY','Z','XYZ')}
+    stats['multi']=aggregate('XYZ',rows,raw,'multi')
+    for group,a in stats.items():
+        print(arm,group,a['correct'],a['n'],a['percent'],a['outcomes'],a['interval'])
+    for k,row in rows.items():
+        if arm=='baseline':
+            joined[k]={'old_'+name:row[name] for name in ['actual','result','mode','iou']}
+        else:
+            joined[k]={**row,**joined[k]}
+p=[r for r in joined.values() if r['kind']=='single']
+delta=lambda r:int(r['result']=='correct')-int(r['old_result']=='correct')
+summary['paired']=dict(gained=sum(delta(r)==1 for r in p),lost=sum(delta(r)==-1 for r in p),
+    points=round(sum(map(delta,p))*100/len(p),1),interval=interval('XYZ',p,delta))
+print('paired',summary['paired'])
+(root/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+with (root/'views.csv').open('w',encoding='utf-8-sig',newline='') as f:
+    writer=csv.DictWriter(f,fieldnames=next(iter(joined.values())).keys(),lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(joined.values())

@@ -1,0 +1,175 @@
+--- a/scripts/ai-page.mjs
++++ b/scripts/ai-page.mjs
+@@ -52,21 +52,9 @@
+   )
+     throw Error('Invalid input')
+   const records = []
+-  // Browser-verified AlphaFold entries. Only accept candidate IDs, never URLs.
+-  for (const pred of Array.isArray(data.predictions) ? data.predictions.slice(0, 12) : []) {
+-    if (
+-      ids.includes(pred?.id) &&
+-      pred.id.startsWith('AF-') &&
+-      typeof pred.title === 'string' &&
+-      !records.some((r) => r.id === pred.id)
+-    ) {
+-      records.push({ id: pred.id, title: pred.title.slice(0, 240) })
+-    }
+-  }
+-  const missing = ids.filter((id) => !records.some((r) => r.id === id))
+-  for (let i = 0; i < missing.length; i += 4)
++  for (let i = 0; i < ids.length; i += 4)
+     records.push(
+-      ...(await Promise.all(missing.slice(i, i + 4).map((id) => describe(id, signal)))).filter(Boolean)
++      ...(await Promise.all(ids.slice(i, i + 4).map((id) => describe(id, signal)))).filter(Boolean)
+     )
+   const schema = {
+     type: 'object',
+--- a/src/paper-ai.js
++++ b/src/paper-ai.js
+@@ -1,4 +1,3 @@
+-import { metadata, predicted } from './alphafold.js'
+ import { crop } from './util.js'
+ const unique = (xs) => [...new Set(xs.filter(Boolean))]
+ const valid = /^(?:[1-9][A-Z0-9]{3}|AF-[A-Z0-9]{6,10}-F1)$/
+@@ -167,30 +166,7 @@
+   }
+   return false
+ }
+-// Use the same official browser endpoint and complete-monomer checks as
+-// the coordinate loader. The loopback service may not have database access.
+-export function predictionRecords(lookup = metadata) {
+-  const cache = new Map()
+-  return async (ids, signal) => {
+-    const found = []
+-    for (const id of ids.filter(predicted)) {
+-      signal.throwIfAborted()
+-      if (!cache.has(id)) {
+-        try {
+-          const entry = await lookup(id, AbortSignal.any([signal, AbortSignal.timeout(5000)]))
+-          cache.set(id, { id, title: entry.description.slice(0, 240) })
+-        } catch {
+-          signal.throwIfAborted()
+-          cache.set(id, null)
+-        }
+-      }
+-      if (cache.get(id)) found.push(cache.get(id))
+-    }
+-    return found
+-  }
+-}
+ export function pageAnalysis(pages, index, resolve) {
+-  const verifyPredictions = predictionRecords()
+   const texts = pages.map((p) =>
+     p.items
+       .map((t) => t.text)
+@@ -246,12 +222,11 @@
+       'Page ' + rec.number + ': ' + (legends ? body.slice(0, 950) : body.slice(0, 3400))
+     ].join('\n')
+     rec.ai = 'pending'
+-    const predictions = await verifyPredictions(ids, signal)
+     const r = await fetch('/analyze', {
+       method: 'POST',
+       headers: { 'x-figorbit': 'page', 'content-type': 'application/json' },
+       signal,
+-      body: JSON.stringify({ image: canvas.toDataURL('image/jpeg', 0.9), context, ids, predictions })
++      body: JSON.stringify({ image: canvas.toDataURL('image/jpeg', 0.9), context, ids })
+     })
+     if (!r.ok) throw Error('AI page')
+     const { views, records } = await r.json()
+--- a/src/paper-model.js
++++ b/src/paper-model.js
+@@ -1,4 +1,4 @@
+-import { overlayModels, representativePair, pairView } from './paper-overlay.js'
++import { overlayModels } from './paper-overlay.js'
+ import { singleUnitCaption } from './paper-caption.js'
+ import { structureId, predicted, loadPrediction } from './alphafold.js'
+ import { loadStructure, estimate } from './structure.js'
+@@ -119,17 +119,6 @@
+         ? await overlayModels(view, overlay, this.extras, active, loadStructure)
+         : { failed: [], layers: [] }
+       active.throwIfAborted()
+-      const pair = representativePair(model, this.extras, evidence?.caption || '')
+-      if (pair) {
+-        const matched = await panelView({ ...model, points: pair.points }, canvas, style, active)
+-        active.throwIfAborted()
+-        if (matched.aligned) {
+-          matched.result.chain = pair.chain
+-          this.full = full
+-          this.single = matched
+-          this.toggleChain()
+-        }
+-      }
+       display.visibility = ''
+ 
+       return {
+@@ -137,11 +126,11 @@
+         aligned,
+         prediction: model.prediction,
+         chainChoice: !!this.single,
+-        chain: view.result.chain,
++        chain: result.chain,
+         warning: [warning, mode !== style && mode === 'cartoon' ? '大型结构已改用丝带显示。' : '']
+           .filter(Boolean)
+           .join(' '),
+-        score: view.result.poses[0].score,
++        score: result.poses[0].score,
+         style: mode,
+         colors: colors.filter((c) => c.reliable).length
+       }
+@@ -162,7 +151,6 @@
+       0,
+       next.colors.map((c) => c.color)
+     )
+-    if (this.extras.length) pairView(view, this.extras, !!next.result.chain)
+     return { chain: next.result.chain, warning: next.warning, aligned: next.aligned }
+   }
+ 
+--- a/src/paper-overlay.js
++++ b/src/paper-overlay.js
+@@ -52,12 +52,8 @@
+       comp.superpose(view.component, true, ':' + b + ' and /0', ':' + a + ' and /0')
+       if (!other.structure.center.toArray().every(Number.isFinite)) throw Error('coordinates')
+       const color = colors[extras.length + 1]
+-      const repr = comp.addRepresentation('cartoon', {
+-        sele: 'protein and /0',
+-        quality: 'medium',
+-        color
+-      })
+-      extras.push({ id, color, comp, repr, primary: a, secondary: b, copies: onlyOneProtein(other) })
++      comp.addRepresentation('cartoon', { sele: 'protein and /0', quality: 'medium', color })
++      extras.push({ id, color, comp })
+     } catch {
+       if (comp) view.stage.removeComponent(comp)
+       else other?.structure.dispose()
+@@ -73,31 +69,3 @@
+       : []
+   }
+ }
+-
+-// Keep complete complexes and distinct subunits. Offer a pair view for
+-// repeated copies of the same crystallographic protein.
+-function onlyOneProtein(model) {
+-  const poly = model.structure.extraData?.cif?.categories?.entity_poly
+-  return !model.known && !model.hasRNA && poly?.rowCount === 1
+-}
+-export function representativePair(model, extras, caption) {
+-  if (
+-    !extras.length ||
+-    !onlyOneProtein(model) ||
+-    !extras.every((x) => x.copies && x.primary === extras[0].primary)
+-  )
+-    return
+-  if (
+-    /(?:dimer|trimer|tetramer|oligomer|pentamer|hexamer|assembly|interface|multimer|complex|subunits|聚体|复合物|界面)/i.test(
+-      caption
+-    )
+-  )
+-    return
+-  if (model.groups.length === 1 && extras.every((x) => x.comp.structure.chainStore.count === 1)) return
+-  return model.groups.find((g) => g.chain === extras[0].primary)
+-}
+-export function pairView(view, extras, single) {
+-  for (const layer of extras)
+-    layer.repr.setSelection('protein and /0' + (single ? ' and :' + layer.secondary : ''))
+-  view.setPalette(view.model.groups.map(() => colors[0]))
+-}

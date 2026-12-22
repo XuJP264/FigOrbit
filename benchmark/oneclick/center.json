@@ -1,0 +1,1199 @@
+[
+  {
+    "key": "X1",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7K7W.cif"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7K7V.cif"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7K82.cif"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7K7W.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          577.2969,
+          510.0829
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 1726,
+        "id": "7K7W",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 14634,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "point": [
+          820.4375,
+          509.6602
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 1339,
+        "id": "7K7W",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 13742,
+        "opened": true
+      },
+      {
+        "i": 2,
+        "point": [
+          1107.6563,
+          510.238
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 1290,
+        "id": "7K7W",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 16872,
+        "opened": true
+      },
+      {
+        "i": 3,
+        "point": [
+          575.875,
+          509.6444
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 1727,
+        "id": "7K7W",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 21152,
+        "opened": true
+      }
+    ],
+    "scanMs": 3342,
+    "pages": 7,
+    "scan": "7 pages · 0 linked · 6 to preview"
+  },
+  {
+    "key": "X4",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/6S8X.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          978.2656,
+          509.7751
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 870,
+        "id": "6S8X",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 13131,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "point": [
+          712.375,
+          510.3678
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 697,
+        "id": "6S8X",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 8125,
+        "opened": true
+      },
+      {
+        "i": 3,
+        "point": [
+          675.4063,
+          510.4499
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 817,
+        "id": "6S8X",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 18724,
+        "opened": true
+      }
+    ],
+    "scanMs": 3255,
+    "pages": 7,
+    "scan": "7 pages · 5 linked · 3 to preview"
+  },
+  {
+    "key": "X5",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/6PRX.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          1039.4063,
+          510.4568
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 1248,
+        "id": "6PRX",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 34095,
+        "opened": true
+      }
+    ],
+    "scanMs": 2448,
+    "pages": 6,
+    "scan": "6 pages · 0 linked · 5 to preview"
+  },
+  {
+    "key": "X6",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          622.7969,
+          510.4621
+        ],
+        "action": "empty",
+        "state": "no model"
+      },
+      {
+        "i": 1,
+        "point": [
+          1013.8125,
+          509.7291
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 419
+      }
+    ],
+    "scanMs": 2103,
+    "pages": 9,
+    "scan": "9 pages · 11 linked"
+  },
+  {
+    "key": "X7",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          834.6563,
+          509.9531
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 454
+      }
+    ],
+    "scanMs": 1551,
+    "pages": 6,
+    "scan": "6 pages · 4 linked · 1 to preview"
+  },
+  {
+    "key": "X13",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/5XCY.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          679.6719,
+          510.2381
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 1554,
+        "id": "5XCY",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 28534,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "point": [
+          996.75,
+          509.505
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 776,
+        "id": "5XCY",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 27007,
+        "opened": true
+      },
+      {
+        "i": 2,
+        "point": [
+          567.3438,
+          510.4455
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 421
+      }
+    ],
+    "scanMs": 1564,
+    "pages": 6,
+    "scan": "6 pages · 0 linked · 3 to preview"
+  },
+  {
+    "key": "X16",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 2,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/5TL5.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 1,
+        "point": [
+          978.2656,
+          509.9664
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 434
+      },
+      {
+        "i": 2,
+        "point": [
+          580.1406,
+          509.8002
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 1257,
+        "id": "5TL5",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 9226,
+        "opened": true
+      }
+    ],
+    "scanMs": 2042,
+    "pages": 6,
+    "scan": "6 pages · 2 linked"
+  },
+  {
+    "key": "Y2",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          541.75,
+          510.2678
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 444
+      },
+      {
+        "i": 1,
+        "point": [
+          723.75,
+          509.6903
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 405
+      },
+      {
+        "i": 2,
+        "point": [
+          883,
+          510.4228
+        ],
+        "action": "empty",
+        "state": "no model"
+      },
+      {
+        "i": 3,
+        "point": [
+          1057.8906,
+          510.3098
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 415
+      }
+    ],
+    "scanMs": 3700,
+    "pages": 20,
+    "scan": "20 pages · 0 linked"
+  },
+  {
+    "key": "Y3",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          868.7813,
+          509.6221
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 433
+      },
+      {
+        "i": 1,
+        "point": [
+          1121.875,
+          509.8895
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 410
+      }
+    ],
+    "scanMs": 2749,
+    "pages": 9,
+    "scan": "9 pages · 0 linked · 4 to preview"
+  },
+  {
+    "key": "Y5",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/9LGO.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          580.1406,
+          509.6181
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 1941,
+        "id": "9LGO",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 15048,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "point": [
+          732.2813,
+          509.6181
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 1465,
+        "id": "9LGO",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 14693,
+        "opened": true
+      },
+      {
+        "i": 2,
+        "point": [
+          934.1875,
+          509.8867
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 1996,
+        "id": "9LGO",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 10667,
+        "opened": true
+      },
+      {
+        "i": 3,
+        "point": [
+          1134.6719,
+          510.4642
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 1424,
+        "id": "9LGO",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 12343,
+        "opened": true
+      }
+    ],
+    "scanMs": 3507,
+    "pages": 14,
+    "scan": "14 pages · 33 linked · 6 to preview"
+  },
+  {
+    "key": "Y7",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/8ZXD.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          1036.5625,
+          510.2964
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 1307,
+        "id": "8ZXD",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 21133,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "point": [
+          536.0625,
+          510.2095
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 1535,
+        "id": "8ZXD",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 8223,
+        "opened": true
+      },
+      {
+        "i": 2,
+        "point": [
+          965.4688,
+          509.9415
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 3726,
+        "id": "8ZXD",
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 19867,
+        "opened": true
+      },
+      {
+        "i": 3,
+        "point": [
+          563.0781,
+          510.3802
+        ],
+        "action": "empty",
+        "state": "no model"
+      }
+    ],
+    "scanMs": 2802,
+    "pages": 11,
+    "scan": "11 pages · 15 linked"
+  },
+  {
+    "key": "Y8",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [],
+    "scanMs": 3385,
+    "pages": 13,
+    "scan": "13 pages · 12 linked"
+  },
+  {
+    "key": "Y10",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/9C2A.cif"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/9C2B.cif"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/9C2C.cif"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/9C2A.cif"
+      },
+      {
+        "target": 1,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/9C2B.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          710.9531,
+          509.5294
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 2286,
+        "id": "9C2A",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 35409,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "point": [
+          699.5781,
+          509.761
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 1711,
+        "id": "9C2B",
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 37296,
+        "opened": true
+      }
+    ],
+    "scanMs": 4281,
+    "pages": 14,
+    "scan": "14 pages · 0 linked · 19 to preview"
+  },
+  {
+    "key": "Y11",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          1069.2656,
+          509.7867
+        ],
+        "action": "empty",
+        "state": "no model"
+      },
+      {
+        "i": 1,
+        "point": [
+          601.4688,
+          510.3746
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 429
+      },
+      {
+        "i": 2,
+        "point": [
+          750.7656,
+          510.3746
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 427
+      },
+      {
+        "i": 3,
+        "point": [
+          912.8594,
+          509.5717
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 420
+      }
+    ],
+    "scanMs": 4002,
+    "pages": 13,
+    "scan": "13 pages · 18 linked · 5 to preview"
+  },
+  {
+    "key": "Y12",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          1130.4063,
+          510.4098
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 446
+      },
+      {
+        "i": 1,
+        "point": [
+          1130.4063,
+          510.4178
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 426
+      },
+      {
+        "i": 2,
+        "point": [
+          749.3438,
+          509.6065
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 418
+      },
+      {
+        "i": 3,
+        "point": [
+          858.8281,
+          509.6065
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 420
+      }
+    ],
+    "scanMs": 3514,
+    "pages": 13,
+    "scan": "13 pages · 1 linked · 4 to preview"
+  },
+  {
+    "key": "Y13",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          1005.2813,
+          510.2689
+        ],
+        "action": "empty",
+        "state": "no model"
+      }
+    ],
+    "scanMs": 4378,
+    "pages": 16,
+    "scan": "16 pages · 0 linked · 22 to preview"
+  },
+  {
+    "key": "Z2",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q5TIA1"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q5TIA1-F1-model_v6.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          816.2269,
+          509.9233
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 2476,
+        "id": "AF-Q5TIA1-F1",
+        "origin": "af",
+        "preview": false,
+        "form": false,
+        "ink": 7913,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "point": [
+          933.2275,
+          510.2141
+        ],
+        "action": "empty",
+        "state": "no model"
+      },
+      {
+        "i": 2,
+        "point": [
+          1039.5905,
+          509.9233
+        ],
+        "action": "empty",
+        "state": "no model"
+      }
+    ],
+    "scanMs": 3312,
+    "pages": 13,
+    "scan": "13 pages · 1 linked · 4 to preview"
+  },
+  {
+    "key": "Z3",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P42263"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/files/AF-P42263-F1-model_v6.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          656.6821,
+          510.1258
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 2350,
+        "id": "AF-P42263-F1",
+        "origin": "af",
+        "preview": false,
+        "form": false,
+        "ink": 13193,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "point": [
+          976.9548,
+          510.292
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 908,
+        "id": "AF-P42263-F1",
+        "origin": "af",
+        "preview": true,
+        "form": false,
+        "ink": 10057,
+        "opened": true
+      }
+    ],
+    "scanMs": 2326,
+    "pages": 11,
+    "scan": "11 pages · 1 linked · 1 to preview"
+  },
+  {
+    "key": "Z4",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9HCK8"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q9HCK8-F1-model_v6.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          640.1369,
+          510.0741
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 2512,
+        "id": "AF-Q9HCK8-F1",
+        "origin": "af",
+        "preview": false,
+        "form": false,
+        "ink": 20684,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "point": [
+          981.6822,
+          510.1569
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 2148,
+        "id": "AF-Q9HCK8-F1",
+        "origin": "af",
+        "preview": false,
+        "form": false,
+        "ink": 26467,
+        "opened": true
+      }
+    ],
+    "scanMs": 2567,
+    "pages": 8,
+    "scan": "8 pages · 2 linked"
+  },
+  {
+    "key": "Z5",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9UIX4"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q9UIX4-F1-model_v6.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          566.8637,
+          509.6357
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 1924,
+        "id": "AF-Q9UIX4-F1",
+        "origin": "af",
+        "preview": false,
+        "form": false,
+        "ink": 7993,
+        "opened": true
+      }
+    ],
+    "scanMs": 7235,
+    "pages": 18,
+    "scan": "18 pages · 2 linked"
+  },
+  {
+    "key": "Z6",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q8N6M0"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q8N6M0-F1-model_v6.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          733.4997,
+          510.2824
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 2128,
+        "id": "AF-Q8N6M0-F1",
+        "origin": "af",
+        "preview": false,
+        "form": false,
+        "ink": 5333,
+        "opened": true
+      }
+    ],
+    "scanMs": 2361,
+    "pages": 9,
+    "scan": "9 pages · 3 linked"
+  },
+  {
+    "key": "Z8",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          512.0412,
+          510.0328
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 483
+      }
+    ],
+    "scanMs": 3590,
+    "pages": 21,
+    "scan": "21 pages · 0 linked"
+  },
+  {
+    "key": "Z10",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q92673"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q92673-F1-model_v6.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          630.8759,
+          509.9481
+        ],
+        "action": "open",
+        "state": "ready",
+        "ms": 2333,
+        "id": "AF-Q92673-F1",
+        "origin": "af",
+        "preview": false,
+        "form": false,
+        "ink": 13326,
+        "opened": true
+      }
+    ],
+    "scanMs": 4996,
+    "pages": 15,
+    "scan": "15 pages · 4 linked"
+  },
+  {
+    "key": "Z11",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q96L58"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q96L58-F1-model_v6.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          609.4645,
+          510.494
+        ],
+        "action": "preview",
+        "state": "ready",
+        "ms": 1373,
+        "id": "AF-Q96L58-F1",
+        "origin": "af",
+        "preview": true,
+        "form": false,
+        "ink": 9687,
+        "opened": true
+      }
+    ],
+    "scanMs": 3554,
+    "pages": 21,
+    "scan": "21 pages · 1 linked · 1 to preview"
+  },
+  {
+    "key": "Z12",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [
+      {
+        "i": 0,
+        "point": [
+          547.3702,
+          510.4071
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 451
+      },
+      {
+        "i": 1,
+        "point": [
+          989.5232,
+          509.8447
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 449
+      },
+      {
+        "i": 2,
+        "point": [
+          1074.1,
+          510.2005
+        ],
+        "action": "info",
+        "state": "review",
+        "ms": 416
+      }
+    ],
+    "scanMs": 5142,
+    "pages": 20,
+    "scan": "20 pages · 0 linked"
+  },
+  {
+    "key": "Z13",
+    "version": "161.0.8219.4",
+    "requests": [],
+    "errors": [],
+    "boxes": [],
+    "views": [],
+    "scanMs": 1595,
+    "pages": 7,
+    "scan": "7 pages · 0 linked"
+  }
+]

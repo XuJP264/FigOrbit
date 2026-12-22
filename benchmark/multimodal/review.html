@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>FigOrbit 盲测复核 · 本机 AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#20233e;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1260px;margin:auto;padding:28px 32px}h1{font-size:clamp(23px,3vw,34px);line-height:1.35;margin:10px 0 12px}
+.brand{font-weight:760;letter-spacing:1px;color:#5240b4}h2{font-size:18px;margin:0}p{margin:7px 0}
+.muted,small{color:#646984;font-size:13px}article,aside,.stat{border-radius:16px;border:1px solid #e0e2ef;background:white}
+.cards{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:14px;margin:22px 0 12px}
+.stat{padding:16px 18px}.stat:first-child{background:#29234f;color:white;border-color:#29234f}
+.stat strong{display:block;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.5}.stat:first-child small{color:#dcd8ff}
+.grid{display:grid;grid-template-columns:minmax(276px,29%) 1fr;gap:15px;margin-top:18px}
+aside,article{min-width:0;padding:16px}article{padding:22px}
+.search{display:flex;flex-wrap:wrap;gap:7px}
+input,select,button{font:inherit;font-size:14px;background:white;color:inherit;border:1px solid #dddfee;padding:7px 9px;border-radius:8px;min-width:0;cursor:pointer}
+input{width:100%;cursor:text}select{flex:1}button:hover{background:#f4f3ff}
+#list{height:446px;overflow-y:auto;padding-right:5px}#list button{text-align:left;width:100%;display:grid;grid-template-columns:1fr auto;gap:1px;margin-bottom:5px;border:1px solid transparent}
+#list button[aria-current=true]{background:#efedff;border-color:#c7c1ff}
+#list small{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{display:flex;gap:10px;align-items:center;justify-content:space-between}
+a{color:#4d3cc2;text-decoration:none}a:hover{text-decoration:underline}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+figure{margin:0;min-width:0;border-radius:12px;border:1px solid #e5e5f0;overflow:hidden}
+.pic{height:275px;display:grid;place-items:center;color:#70738e;background:white;padding:8px;text-align:center}
+.pic img{max-width:100%;max-height:255px;object-fit:contain}
+figcaption{padding:9px 12px;background:#f5f6fb;font-size:13px;overflow-wrap:anywhere}
+figcaption b{display:block;font-size:16px}#paper{display:block;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.good{color:#007565}.bad{color:#b02d4b}.warn{color:#a35c10}
+.foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#toggle{color:#563cc7;margin-left:auto}#summary{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{padding:9px 12px;text-align:right;border-bottom:1px solid #e7e7f1}th:first-child,td:first-child{text-align:left}
+details{margin:14px 0}summary{font-weight:650;cursor:pointer}
+#outcome{font-weight:650}#note{overflow-wrap:anywhere}
+@media(max-width:820px){main{padding:18px 14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px}.stat strong{font-size:24px}.grid{display:flex;flex-direction:column}article{padding:13px;order:-1}.pics{gap:6px}.pic{height:185px;padding:2px}.pic img{max-height:171px}figcaption{padding:7px;font-size:12px}figcaption b{font-size:13px}#list{height:260px}h2{font-size:15px}nav{gap:4px}nav button{white-space:nowrap;padding:6px}.muted,small{font-size:12px}}
+</style></head>
+<body><main>
+<header><div class="brand">FigOrbit　/　内部盲测</div>
+<h1>点一次论文插图，打开的结构对吗？</h1>
+<p id="lead"></p></header>
+<div class="cards" id="cards"></div><p class="muted" id="paired"></p>
+<div class="grid">
+<aside>
+<div class="search">
+<select id="subset" aria-label="筛选类别"><option value="">全部类别</option><option value="X">晶体结构</option><option value="Y">冷冻电镜</option><option value="Z">AlphaFold</option><option value="multi">叠合图</option></select>
+<select id="filter" aria-label="筛选结果"><option value="">全部结果</option><option value="correct">命中</option><option value="wrong">错号或缺层</option><option value="miss">漏框</option><option value="abstain">未给出模型</option><option value="error">加载失败</option><option value="ambiguous">无法判定</option><option value="gain">新版新增命中</option><option value="loss">新版退步</option></select>
+<input type="search" id="query" placeholder="按编号、论文标题或 DOI 搜索" aria-label="搜索">
+</div>
+<p id="count" class="muted"></p><div id="list"></div></aside>
+<article><div id="empty" hidden>没有符合筛选条件的视图。</div><div id="chosen">
+<nav><button id="prev">← 上一幅</button><h2 id="where"></h2><button id="next">下一幅 →</button></nav>
+<p><a target="_blank" rel="noreferrer" id="paper"></a></p>
+<div id="outcome"></div>
+<div class="pics">
+<figure><div class="pic" id="original"></div><figcaption>原文截图 · 参考答案<b id="expected"></b></figcaption></figure>
+<figure><div class="pic" id="screen"></div><figcaption><span id="version"></span><b id="actual"></b></figcaption></figure>
+</div>
+<div class="foot"><span class="muted" id="detail"></span><button id="toggle">查看旧版截图</button></div>
+<p id="note" class="muted"></p><p class="muted" id="why"></p>
+</div></article></div>
+<div id="summary"></div>
+<details open><summary>怎样计算命中率</summary>
+<p>整篇 PDF 匿名导入 Chromium。参考框与程序框的交并比至少 0.50，且一对一配对，才算找到。只点一次原图上的框。60 秒内出现非空三维画布、无需手选、结构编号完全一致才算命中。橙色推测预览也计入。图中展示的是当时的静态截图。</p>
+<p>主指标只含唯一答案。叠合图要求所有已知编号同时载入，不多不少。无法判断完整编号的图单列。AlphaFold 按原型蛋白参考编号核对，不代表与论文中的局部、突变体或预测版本相同。未评估视角、配色、链、装配体和原子坐标重合精度。</p>
+<p>这是内部留出测试。先锁定阅读器和名单，再由一个 AI 评阅者对照论文和存档标注，最后才运行两版程序。抽取每篇前几幅符合条件的视图，未统计所有误报。论文未用于本项目以往评测，无法排除通用模型在预训练时接触过。区间以论文为单位，分三组有放回重采样一万次。</p>
+</details>
+<p class="muted">本轮 98 次本机分析中 1 次回退。AlphaFold 组的本机服务未返回可用的预测条目资料，浏览器仍可尝试加载模型。盲测结束后已改进预测资料查询和叠合单链显示，本报告的原始成绩和截图均未替换。</p>
+<footer class="muted">本地复核文件包含论文局部截图，建议仅在本机查看。点击论文标题会前往出版社。</footer>
+</main>
+<script>
+const data=/*DATA*/null;
+const $=s=>document.getElementById(s),set=(k,v)=>$(k).textContent=v
+const {rows,summary:s}=data,a=s.results.XYZ,b=s.baseline.XYZ,delta=s.paired
+const statuses={correct:'命中',wrong:'错号或缺层',miss:'漏框',error:'加载失败',abstain:'未给出模型',ambiguous:'无法判定'}
+const actions={open:'直接关联',preview:'自动预览',info:'只给线索',miss:'未配对',ambiguous:'未测试'}
+const percent=(x,n)=>n?(x*100/n).toFixed(1)+'%':'—'
+const tone=r=>r==='correct'?'good':r==='wrong'?'bad':'warn'
+const el=(tag,t,cls)=>{const node=document.createElement(tag);node.textContent=t;if(cls)node.className=cls;return node}
+set('lead',a.papers+' 篇新论文，'+a.pages+' 页。'+a.n+' 幅有唯一参考答案，另有 '+s.results.multi.n+' 幅可核验的叠合图和 '+rows.filter(r=>r.kind==='unclear').length+' 幅无法判定的视图。')
+for(const [k,v,t] of [['新版全流程命中率',a.percent+'%',a.correct+' / '+a.n+' · 目标 90%'],['旧版同卷',b.percent+'%',b.correct+' / '+b.n+' 幅'],['已打开模型中正确',a.precision+'%',a.correct+' / '+a.opened+' 幅'],['叠合图完整命中',s.results.multi.correct+' / '+s.results.multi.n,'独立计分']]){
+const c=el('div',k,'stat');c.append(el('strong',v),el('small',t));$('cards').append(c)}
+set('paired','新版多答对 '+delta.gained+' 幅，原本命中、这次未命中 '+delta.lost+' 幅。净变化 '+delta.points+' 个百分点，95% 区间 '+delta.interval.join(' 至 ')+' 个百分点。新版扫描中位数 '+a.medianScanSec+' 秒，点击后打开中位数 '+a.medianOpenSec+' 秒。')
+let visible=[],current,old=false
+function draw(k,source,alt){
+ const cell=$(k);cell.replaceChildren()
+ if(source){const img=new Image();img.src=source;img.alt=alt;cell.append(img)}else cell.textContent=alt
+}
+function choose(index){
+ if(!visible.length)return
+ current=(index+visible.length)%visible.length
+ const r=visible[current],pre=old?'old_':'',status=r[pre+'result']
+ set('where',r.key+' · p.'+r.page+' · Fig. '+r.figure)
+ set('paper',r.title);$('paper').href='https://doi.org/'+encodeURI(r.doi)
+ const text=status==='wrong'&&r.kind==='multi'?'叠合编号不完整或不一致':statuses[status]
+ set('outcome',text+'　'+(r.kind==='multi'?'叠合图':r.kind==='unclear'?'未计分':r.key.startsWith('Z')?'预测参考':'实验结构'))
+ $('outcome').className=tone(status)
+ draw('original',r.original,'论文原图')
+ draw('screen',r[old?'baseline':'results'],text)
+ set('version',(old?'旧版':'本机 AI 版')+' · 单击结果')
+ set('actual',r[pre+'actual']||'—');set('expected',r.expected||'缺少完整编号')
+ set('detail',actions[r[pre+'mode']]+' · IoU '+r[pre+'iou']+(!old&&r.ms?' · '+(Number(r.ms)/1000).toFixed(1)+' 秒':''))
+ set('note','参考依据　'+r.evidence)
+ set('why','旧版 '+(r.old_actual||statuses[r.old_result])+'　→　新版 '+(r.actual||statuses[r.result]))
+ set('toggle',old?'查看新版截图':'查看旧版截图')
+ Array.from($('list').children).forEach((b,i)=>b.setAttribute('aria-current',i===current))
+ const li=$('list').children[current];$('list').scrollTop=li.offsetTop-$('list').firstElementChild.offsetTop-85
+}
+function filter(first=false){
+ const q=$('query').value.trim().toLowerCase(),f=$('filter').value,g=$('subset').value
+ visible=rows.filter(r=>(!g||r.key.startsWith(g)||g===r.kind)&&(!f||r.result===f||f==='gain'&&r.result==='correct'&&r.old_result!=='correct'||f==='loss'&&r.result!=='correct'&&r.old_result==='correct')&&[r.key,r.title,r.doi,r.actual,r.expected,r.old_actual].join(' ').toLowerCase().includes(q))
+ $('list').replaceChildren();set('count','筛选到 '+visible.length+' 幅 · 列表显示新版结果')
+ $('empty').hidden=!!visible.length;$('chosen').hidden=!visible.length
+ visible.forEach((r,i)=>{const b=el('button',r.key+'　'+r.figure);b.append(el('b',statuses[r.result],tone(r.result)),el('small',r.expected||'未计分'));b.onclick=()=>choose(i);$('list').append(b)})
+ choose(first?Math.max(0,visible.findIndex(r=>r.kind==='multi'&&r.result==='correct')):0)
+}
+$('toggle').onclick=()=>{old=!old;choose(current)}
+$('next').onclick=()=>choose(current+1);$('prev').onclick=()=>choose(current-1)
+for(const id of ['filter','subset','query'])$(id).oninput=()=>{old=false;filter()}
+const table=el('table','')
+const header=el('tr','');for(const t of ['单结构视图','命中 / 总数','旧版','新版','95% 区间','漏框','错号','未打开'])header.append(el('th',t));table.append(header)
+for(const [g,title] of [['X','晶体结构'],['Y','冷冻电镜'],['XY','实验结构合计'],['Z','AlphaFold 参考'],['XYZ','总体']]){
+const d=s.results[g],p=s.baseline[g],tr=el('tr','')
+for(const t of [title,d.correct+' / '+d.n,p.percent+'%',d.percent+'%',d.interval.join('–')+'%',d.outcomes.miss||0,d.outcomes.wrong||0,(d.outcomes.abstain||0)+(d.outcomes.error||0)])tr.append(el('td',t));table.append(tr)
+}
+$('summary').append(table)
+filter(true)
+</script></body></html>

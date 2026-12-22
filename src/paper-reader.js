@@ -1,6 +1,7 @@
 import { withQuote } from './i18n.js'
 import { $, $$, toast } from './util.js'
 import { isPdf } from './pdf.js'
+import { localAI } from './paper-ai.js'
 import { PaperDocument } from './paper-document.js'
 import { predicted, originLabel, lookupGene, metadata } from './alphafold.js'
 import { comparePanels } from './paper-compare.js'
@@ -16,6 +17,7 @@ function element(type, cls = '', text = '') {
 }
 
 export function setupPaperReader({ pause, manual, available }) {
+  $('#aiMode').hidden = !localAI()
   const reader = $('#paper'),
     scroll = $('#paperScroll'),
     stack = $('#paperPages'),
@@ -190,6 +192,8 @@ export function setupPaperReader({ pause, manual, available }) {
     if (p.supplemental) button.dataset.supplemental = 'true'
     button.classList.toggle('uncertain', !!suggested)
     button.classList.toggle('unavailable', !id && !suggested)
+    button.dataset.proposal = p.suggestion?.id || ''
+    button.dataset.ai = String(!!p.ai)
     button.dataset.action = row.dataset.action = id ? 'open' : suggested ? 'preview' : 'info'
     button.querySelector('span').textContent = id
       ? predicted(id)
@@ -300,10 +304,13 @@ export function setupPaperReader({ pause, manual, available }) {
     const text = phase === 'text'
     progress.max = total * 5
     progress.value = text ? n : total + 4 * n
-    status.textContent = (text ? '提取图注' : '扫描结构图') + '　' + n + ' / ' + total
+    status.textContent =
+      (text ? '提取图注' : phase === 'ai' ? '本机 AI 读图' : '扫描结构图') + '　' + n + ' / ' + total
     if (!panels.length && !text) hint.textContent = '正在各页查找结构图…'
   }
   function summary() {
+    const errors = doc.pages.filter((p) => p.ai === 'error').length
+    const analyzed = doc.pages.filter((p) => p.ai === 'ok').length
     const failed = doc.pages.filter((p) => p.failed || p.scanFailed).length
     const linked = panels.filter((p) => p.id).length
     const previews = panels.filter((p) => !p.id && (p.suggestion || p.compareIds)).length
@@ -313,6 +320,8 @@ export function setupPaperReader({ pause, manual, available }) {
       linked +
       ' 个已关联' +
       (previews ? ' · ' + previews + ' 个可预览' : '') +
+      (analyzed ? ' · AI × ' + analyzed : '') +
+      (errors ? ' · ' + errors + ' 页已回退到基础识别' : '') +
       (failed ? ' · ' + failed + ' 页未识别' : '')
   }
   let comparing
