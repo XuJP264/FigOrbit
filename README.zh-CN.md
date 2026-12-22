@@ -1,5 +1,11 @@
 # FigOrbit · 论文里的蛋白质，转起来看
 
+[**查询结构图索引**](https://xujp264.github.io/FigOrbit/?lang=zh#atlas) · [下载浏览器插件](https://xujp264.github.io/FigOrbit/FigOrbit-extension.zip) · [安装说明](extension/README.md) · [数据库与来源](registry/) · [逐图评测](https://xujp264.github.io/FigOrbit/atlas/?lang=zh)
+
+1.1 版已收录 196 篇论文的 532 个视图，涉及 172 个 PDB 编号和 102 个预测蛋白参考编号。试试[这篇 IRG1 论文](https://doi.org/10.1371/journal.pone.0242383)的原始 PDF，点第 6 页图 2a 即可旋转 7BR9。使用网页插件时先点工具栏图标，再点击蛋白质。多数模型需联网加载公开坐标。
+
+[18 篇新论文盲测](benchmark/atlas/)中，网页首次打开正确模型的比例是 **14/46（30.4%）**，本机 AI 为 **18/46（39.1%）**。收录同一批文件后为 **43/46（93.5%）**。含多结构叠合时依次是 14/53、18/53、48/53。收录后成绩仅衡量已知文件的查找与显示。
+
 [点开两页 PDF 试读](https://xujp264.github.io/FigOrbit/?lang=zh#paper) · [打开自己的论文](https://xujp264.github.io/FigOrbit/?lang=zh) · [31 秒整篇 PDF 演示](https://xujp264.github.io/FigOrbit/demo/FigOrbit-PDF.mp4) · [离线下载](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [English](README.md) · [14 篇新论文盲测](https://xujp264.github.io/FigOrbit/vision-study/)
 
 [本机 AI 阅读器](docs/local-ai.md)可结合页面、图注、正文和数据库记录推测结构，支持多结构叠合。[查看 18 篇论文的同卷盲测](benchmark/multimodal/README.md)。公开网页仍使用基础模式。

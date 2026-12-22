@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FigOrbit · One-click study</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f8fc;
+        color: #22203b;
+        font:
+          15px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px clamp(14px, 4vw, 40px) 65px;
+      }
+      nav,
+      header,
+      .tools,
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav {
+        margin-bottom: 40px;
+      }
+      a {
+        color: #5544b9;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      nav a {
+        font-weight: 750;
+      }
+      button,
+      select,
+      input {
+        border: 1px solid #dcddeb;
+        padding: 9px 14px;
+        border-radius: 10px;
+        background: white;
+        color: inherit;
+        font: inherit;
+        max-width: 100%;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      h1 {
+        font-size: clamp(27px, 4vw, 43px);
+        letter-spacing: -0.035em;
+        line-height: 1.16;
+        margin: 7px 0 16px;
+      }
+      h2 {
+        font-size: 21px;
+        margin: 32px 0 12px;
+      }
+      p,
+      small {
+        color: #62617b;
+      }
+      p {
+        margin: 6px 0 20px;
+        max-width: 840px;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 20px;
+      }
+      article,
+      .table {
+        border-radius: 17px;
+        border: 1px solid #e3e3f1;
+        background: white;
+      }
+      article {
+        padding: 19px;
+      }
+      article b {
+        display: block;
+        font-size: 36px;
+        letter-spacing: -0.04em;
+      }
+      article:last-child {
+        background: #f1effc;
+        border: 1px dashed #afa8d8;
+      }
+      article:last-child b {
+        color: #594c9c;
+      }
+      .bar {
+        height: 7px;
+        background: #e9e6f3;
+        border-radius: 6px;
+        margin: 10px 0;
+      }
+      .bar i {
+        background: #6754d0;
+        display: block;
+        border-radius: inherit;
+        height: 100%;
+      }
+      .table {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+        text-align: left;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        padding: 12px 14px;
+        white-space: nowrap;
+      }
+      th {
+        font-weight: 550;
+        color: #655f81;
+        background: #f0f0fa;
+      }
+      td {
+        border-top: 1px solid #eeeef6;
+      }
+      td small {
+        display: block;
+      }
+      td.correct {
+        color: #00745e;
+      }
+      td.wrong,
+      td.error {
+        color: #a43712;
+      }
+      .tools {
+        margin-bottom: 12px;
+        justify-content: flex-start;
+      }
+      #matches {
+        margin-left: auto;
+      }
+      #detail {
+        max-height: 64vh;
+      }
+      #detail thead {
+        position: sticky;
+        top: 0;
+      }
+      @media (max-width: 680px) {
+        #cards {
+          grid-template-columns: 1fr;
+        }
+        article {
+          padding: 14px;
+        }
+        nav {
+          margin-bottom: 22px;
+        }
+        article b {
+          font-size: 27px;
+        }
+        .tools {
+          gap: 5px;
+        }
+        td,
+        th {
+          padding: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="https://xujp264.github.io/FigOrbit/#atlas">← FigOrbit</a>
+        <button id="toggle">中文</button>
+      </nav>
+      <header>
+        <small id="deck"></small>
+        <a id="repo" href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/atlas"></a>
+      </header>
+      <h1 id="headline"></h1>
+      <p id="scope"></p>
+      <div id="cards"></div>
+      <h2 id="split"></h2>
+      <div class="table"><table id="totals"></table></div>
+      <h2 id="browse"></h2>
+      <div class="tools">
+        <input type="search" id="query" />
+        <select id="filter"></select>
+        <small id="matches"></small>
+      </div>
+      <div class="table" id="detail"><table id="results"></table></div>
+      <h2 id="method"></h2>
+      <p id="note"></p>
+      <a id="csv" href="https://github.com/XuJP264/FigOrbit/blob/main/benchmark/atlas/views.csv"></a>
+    </main>
+    <script type="application/json" id="study">
+      <!--data-->
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        study = JSON.parse($('study').textContent)
+      let zh = new URLSearchParams(location.search).get('lang') === 'zh'
+      const tr = (a, b) => (zh ? b : a)
+      const arms = ['cold', 'ai', 'warm']
+      const names = () => [
+        tr('Web · unseen', '网页 · 首次识别'),
+        tr('Local AI · unseen', '本机 AI · 首次识别'),
+        tr('Web · indexed replay', '网页 · 收录后复测')
+      ]
+      const label = () => ({
+        correct: tr('Correct', '正确'),
+        wrong: tr('Wrong set', '编号不符'),
+        miss: tr('Missed', '没定位'),
+        abstain: tr('No model', '未自动打开'),
+        error: tr('Error', '加载失败'),
+        ambiguous: tr('Unscored', '不计分')
+      })
+      function el(tag, value) {
+        const e = document.createElement(tag)
+        e.textContent = value
+        return e
+      }
+      function init(id, first) {
+        const table = $(id)
+        table.replaceChildren()
+        const h = table.createTHead().insertRow()
+        for (const s of [...first, ...names()]) h.append(el('th', s))
+        return table.createTBody()
+      }
+      function fill() {
+        const how = $('filter').value,
+          q = $('query').value.trim().toLowerCase()
+        const body = init('results', [tr('Paper / figure', '论文与图号'), tr('Reference', '参考编号')])
+        for (const r of study.rows) {
+          if (
+            !Object.values(r).join(' ').toLowerCase().includes(q) ||
+            (how && r.kind !== how && r.cold_result !== how)
+          )
+            continue
+          const row = body.insertRow(),
+            cell = row.insertCell(),
+            link = el('a', r.key + ' · p.' + r.page + ' · Fig. ' + r.figure)
+          link.href = 'https://doi.org/' + r.doi
+          link.title = r.doi
+          link.target = '_blank'
+          link.rel = 'noopener'
+          cell.append(link, el('small', r.doi))
+          row.insertCell().textContent = r.expected || '—'
+          for (const arm of arms) {
+            const td = row.insertCell(),
+              kind = r[arm + '_result']
+            td.className = kind
+            td.textContent = label()[kind]
+            if (r[arm + '_actual']) td.append(el('small', r[arm + '_actual']))
+          }
+        }
+        $('matches').textContent = body.rows.length + ' / ' + study.rows.length
+      }
+      function render() {
+        document.documentElement.lang = zh ? 'zh-CN' : 'en'
+        $('toggle').textContent = tr('中文', 'English')
+        $('deck').textContent = tr(
+          '18 PAPERS   /   219 PAGES   /   57 VIEWS',
+          '18 篇论文  /  219 页  /  57 个视图'
+        )
+        $('repo').textContent = tr('Protocol and code ↗', '方法与源码 ↗')
+        $('headline').textContent = tr(
+          'Did one click open the right structure?',
+          '点一次，打开的是正确结构吗？'
+        )
+        $('scope').textContent = tr(
+          'The first two runs used 18 previously unseen papers. The last run used the same PDFs after importing their reference boxes and identifiers. Replay measures retrieval and display only.',
+          '前两轮使用未收录的 18 篇论文。最后一轮先导入这批论文的参考框和编号，再用相同 PDF 复测，只衡量索引查找和模型显示。'
+        )
+        $('cards').replaceChildren()
+        for (const [i, arm] of arms.entries()) {
+          const stat = study[arm].XYZ,
+            card = el('article', names()[i]),
+            line = el('div', ''),
+            bar = el('div', ''),
+            part = el('i', '')
+          line.className = 'line'
+          bar.className = 'bar'
+          part.style.width = stat.percent + '%'
+          bar.append(part)
+          line.append(el('b', stat.percent + '%'), el('span', stat.correct + ' / ' + stat.n))
+          card.append(line, bar)
+          card.append(
+            el(
+              'small',
+              i === 2
+                ? tr('Known PDFs only', '仅限已收录文件')
+                : tr('95% interval ', '95% 区间 ') + stat.interval.join('–') + '%'
+            )
+          )
+          $('cards').append(card)
+        }
+        $('split').textContent = tr('Single structures and overlays', '单结构与多结构叠合')
+        const body = init('totals', [tr('Measure', '指标')])
+        for (const [name, key, field] of [
+          [tr('Crystallography', '晶体结构'), 'X'],
+          [tr('Cryo-EM', '冷冻电镜'), 'Y'],
+          [tr('AlphaFold reference', 'AlphaFold 参考模型'), 'Z'],
+          [tr('Single reference', '单结构合计'), 'XYZ'],
+          [tr('Correct among opened singles', '单结构已打开时的正确率'), 'XYZ', 'opened'],
+          [tr('Complete overlay', '叠合编号全部正确'), 'multi'],
+          [tr('All answerable views', '全部可判定视图'), 'resolved']
+        ]) {
+          const row = body.insertRow()
+          row.insertCell().textContent = name
+          for (const arm of arms) {
+            const s = study[arm][key]
+            row.insertCell().textContent =
+              s.correct + ' / ' + s[field || 'n'] + '  (' + (field ? s.precision : s.percent) + '%)'
+          }
+        }
+        $('browse').textContent = tr('Inspect every click', '逐图核对')
+        $('query').placeholder = tr('DOI, key or ID', '搜索 DOI、论文或编号')
+        $('query').setAttribute('aria-label', $('query').placeholder)
+        $('filter').setAttribute(
+          'aria-label',
+          tr('Filter by type or first web result', '按类型或网页盲测结果筛选')
+        )
+        $('filter').replaceChildren()
+        for (const [value, text] of Object.entries({
+          '': tr('All views', '全部视图'),
+          single: tr('Single', '单结构'),
+          multi: tr('Overlay', '叠合'),
+          ...Object.fromEntries(
+            Object.entries(label()).map(([k, v]) => [k, tr('Web · ', '网页 · ') + v])
+          )
+        })) {
+          const option = el('option', text)
+          option.value = value
+          $('filter').append(option)
+        }
+        $('method').textContent = tr('How we scored', '如何计分')
+        $('note').textContent = tr(
+          'We paired one hotspot per annotated view on the same page at IoU ≥ 0.50. A click had to open a rendered viewport and the exact model IDs within 60 seconds, without edits. Tentative previews count. Four ambiguous views are listed separately. AlphaFold scores protein identity only. Poses, chain selection and alignment were not scored. One AI reviewer labeled a purposive sample. Intervals resample papers within groups.',
+          '同页选框按重叠度 IoU ≥ 0.50 一一配对。一次点击后须在 60 秒内显示非空三维视窗，编号集合完全正确，全程无需手动选择。自动试看计入，4 个歧义视图单列。AlphaFold 只考核蛋白身份。未评估视角、链和叠合质量。样本按用途挑选，由一个 AI 标注，区间按组内论文重采样估计。'
+        )
+        $('csv').textContent = tr('View the full CSV ↗', '查看完整 CSV ↗')
+        fill()
+      }
+      $('query').oninput = fill
+      $('filter').onchange = fill
+      $('toggle').onclick = () => {
+        zh = !zh
+        render()
+      }
+      render()
+    </script>
+  </body>
+</html>

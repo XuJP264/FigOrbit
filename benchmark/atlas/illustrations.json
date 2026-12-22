@@ -1,0 +1,232 @@
+[
+  {
+    "key": "XN02-1",
+    "doi": "10.1002/pro.4887",
+    "label": "FIGURE 1",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10804666.1/PRO-33-e4887-g001.jpg",
+    "width": 709,
+    "height": 415,
+    "fig": "1",
+    "sha256": "41cee69ccd4c7de39ef779bbf23b5891d9637b6856ae0bf2d44220a1329f04ad"
+  },
+  {
+    "key": "XN04-2",
+    "doi": "10.1002/pro.4085",
+    "label": "FIGURE 2",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8138528.1/PRO-30-1196-g007.jpg",
+    "width": 709,
+    "height": 535,
+    "fig": "2",
+    "sha256": "057f62854666d217bc688255bec3127b2adb88f1d8174a5e4b8e90f2e2927d1b"
+  },
+  {
+    "key": "XN05-2",
+    "doi": "10.1371/journal.pone.0242383",
+    "label": "Fig 2",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7707506.1/pone.0242383.g002.jpg",
+    "width": 740,
+    "height": 265,
+    "fig": "2",
+    "sha256": "67f5c87df029ccd4ec228f4703cb443790b40ff5ddc53f5ed7fb9eda74717e9b"
+  },
+  {
+    "key": "XN08-1",
+    "doi": "10.1371/journal.pone.0215140",
+    "label": "Fig 1",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6457566.1/pone.0215140.g001.jpg",
+    "width": 655,
+    "height": 816,
+    "fig": "1",
+    "sha256": "117e94f87211c81701f36a4f8277a021f7dba0753814fe2a27e9607b4b9feab2"
+  },
+  {
+    "key": "XN08-3",
+    "doi": "10.1371/journal.pone.0215140",
+    "label": "Fig 3",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6457566.1/pone.0215140.g003.jpg",
+    "width": 700,
+    "height": 344,
+    "fig": "3",
+    "sha256": "db90bde02084a0f2e8076540a82f5c3dc83763a75b85d302ba925b88b6403a3b"
+  },
+  {
+    "key": "XN09-3",
+    "doi": "10.1038/s41598-018-35783-9",
+    "label": "Figure 3",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6255837.1/41598_2018_35783_Fig3_HTML.jpg",
+    "width": 652,
+    "height": 439,
+    "fig": "3",
+    "sha256": "155db25b4a2110c410a245fee413415006d2e8d8f14f53cf6c4162750280fa61"
+  },
+  {
+    "key": "XN10-1",
+    "doi": "10.1038/s41598-018-34615-0",
+    "label": "Figure 1",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6214945.1/41598_2018_34615_Fig1_HTML.jpg",
+    "width": 675,
+    "height": 364,
+    "fig": "1",
+    "sha256": "4790f08e30fb7bb36776a0fe0c023055a7d628db4f3de71a326e162127b1b51b"
+  },
+  {
+    "key": "XN10-2",
+    "doi": "10.1038/s41598-018-34615-0",
+    "label": "Figure 2",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6214945.1/41598_2018_34615_Fig2_HTML.jpg",
+    "width": 659,
+    "height": 561,
+    "fig": "2",
+    "sha256": "4be8aa441c41d34cb97c4a0ba511a7f686792cc72b571d90a605e189f832cb13"
+  },
+  {
+    "key": "YN20-1",
+    "doi": "10.1038/s41467-023-41734-4",
+    "label": "Fig. 1",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10520083.1/41467_2023_41734_Fig1_HTML.jpg",
+    "width": 787,
+    "height": 548,
+    "fig": "1",
+    "sha256": "ce03291d35fa55ea19381aa147c7e25aeadf019d688c8b8349bae25af4bb0d4a"
+  },
+  {
+    "key": "YN21-2",
+    "doi": "10.1038/s41467-023-40521-5",
+    "label": "Fig. 2",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10409766.1/41467_2023_40521_Fig2_HTML.jpg",
+    "width": 800,
+    "height": 632,
+    "fig": "2",
+    "sha256": "0cd5705d89a49502f82f56a0563f9adc609914f9e6a6dbd3bdf554becab17097"
+  },
+  {
+    "key": "YN21-3",
+    "doi": "10.1038/s41467-023-40521-5",
+    "label": "Fig. 3",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10409766.1/41467_2023_40521_Fig3_HTML.jpg",
+    "width": 768,
+    "height": 999,
+    "fig": "3",
+    "sha256": "96c0c889048a3941ce61b841e77bfe1715892de68ba259e04e771c68f7562a2d"
+  },
+  {
+    "key": "YN22-1",
+    "doi": "10.1038/s41467-023-38698-w",
+    "label": "Fig. 1",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10232470.1/41467_2023_38698_Fig1_HTML.jpg",
+    "width": 628,
+    "height": 975,
+    "fig": "1",
+    "sha256": "8d0e6b7cb1e6c8fe684cd6e97819de24d21a0ebc688dd028df9e4d4451863e4a"
+  },
+  {
+    "key": "YN22-2",
+    "doi": "10.1038/s41467-023-38698-w",
+    "label": "Fig. 2",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10232470.1/41467_2023_38698_Fig2_HTML.jpg",
+    "width": 747,
+    "height": 809,
+    "fig": "2",
+    "sha256": "654ae6c53d7674a11785a76dede37ba774eebaf39743bd03b232dc677ad6d003"
+  },
+  {
+    "key": "YN24-1",
+    "doi": "10.1038/s41467-023-37305-2",
+    "label": "Fig. 1",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10042821.1/41467_2023_37305_Fig1_HTML.jpg",
+    "width": 687,
+    "height": 1005,
+    "fig": "1",
+    "sha256": "ab49cc43e7329fc15a36b7e12521d3b28d8c086c3999574476d6c5dd6858af24"
+  },
+  {
+    "key": "YN24-6",
+    "doi": "10.1038/s41467-023-37305-2",
+    "label": "Fig. 6",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10042821.1/41467_2023_37305_Fig6_HTML.jpg",
+    "width": 676,
+    "height": 679,
+    "fig": "6",
+    "sha256": "a9d8e849a544bb05743b510368e4ea6fd4fa87b9b2c1b4a35360bb3aa67eef3e"
+  },
+  {
+    "key": "YN25-1",
+    "doi": "10.1038/s41467-023-37040-8",
+    "label": "Fig. 1",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10008584.1/41467_2023_37040_Fig1_HTML.jpg",
+    "width": 800,
+    "height": 686,
+    "fig": "1",
+    "sha256": "224442e95bf3a430c2decd9a44c3d1ef99b988f44e16898f32b475fe31e5c252"
+  },
+  {
+    "key": "YN26-1",
+    "doi": "10.1038/s41467-023-36861-x",
+    "label": "Fig. 1",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9984531.1/41467_2023_36861_Fig1_HTML.jpg",
+    "width": 683,
+    "height": 507,
+    "fig": "1",
+    "sha256": "b5bbb0dc7271c8ded815b2988be915b6debbcfc28e91bfee88b974c1f99c14b0"
+  },
+  {
+    "key": "YN26-2",
+    "doi": "10.1038/s41467-023-36861-x",
+    "label": "Fig. 2",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9984531.1/41467_2023_36861_Fig2_HTML.jpg",
+    "width": 670,
+    "height": 1020,
+    "fig": "2",
+    "sha256": "b3acb4746db3c3f45e186ecbeccc7989c8decce9cb441a35415a01734225da38"
+  },
+  {
+    "key": "ZN25-2",
+    "doi": "10.1186/s12864-025-11471-7",
+    "label": "Fig. 2",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11931800.1/12864_2025_11471_Fig2_HTML.jpg",
+    "width": 724,
+    "height": 1016,
+    "fig": "2",
+    "sha256": "693a8f26145911135f47d7a217d9e216b8c3098397414f1bc0977eaf014f70b7"
+  },
+  {
+    "key": "ZN26-1",
+    "doi": "10.1186/s13023-025-03639-x",
+    "label": "Fig.\u00a01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11912596.1/13023_2025_3639_Fig1_HTML.jpg",
+    "width": 784,
+    "height": 864,
+    "fig": "1",
+    "sha256": "d92ea95e42abb44e08cdf586eebc24f61b8799fe666324e7c319cd66c428312f"
+  },
+  {
+    "key": "ZN27-4",
+    "doi": "10.1186/s13023-025-03578-7",
+    "label": "Fig. 4",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11921505.1/13023_2025_3578_Fig4_HTML.jpg",
+    "width": 744,
+    "height": 622,
+    "fig": "4",
+    "sha256": "0c3f83f8cba7bb6c25504889843d15c647eed0624e46187289f8b65d0b748f77"
+  },
+  {
+    "key": "ZN30-2",
+    "doi": "10.1186/s13052-025-01877-0",
+    "label": "Fig. 2",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11806549.1/13052_2025_1877_Fig2_HTML.jpg",
+    "width": 669,
+    "height": 483,
+    "fig": "2",
+    "sha256": "76f0853dbc4e351b1173f80aed574261e1637bd2bdb01a1cc349e29628f1fd6e"
+  },
+  {
+    "key": "ZN32-1",
+    "doi": "10.1007/s00467-025-06682-9",
+    "label": "Fig.\u00a01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12116697.1/467_2025_6682_Fig1_HTML.jpg",
+    "width": 677,
+    "height": 169,
+    "fig": "1",
+    "sha256": "cf7b311d0055645f509ca077bee88e7f0585e0151e56555cf26b162ed39f4e48"
+  }
+]

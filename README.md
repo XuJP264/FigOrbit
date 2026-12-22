@@ -1,5 +1,11 @@
 # FigOrbit
 
+[**Search the figure index**](https://xujp264.github.io/FigOrbit/#atlas) · [Chromium extension](https://xujp264.github.io/FigOrbit/FigOrbit-extension.zip) · [Install](extension/README.md) · [Database and provenance](registry/) · [Interactive evaluation](https://xujp264.github.io/FigOrbit/atlas/)
+
+Version 1.1 links 532 selected views from 196 papers to 172 PDB accessions and 102 predicted protein references. Try [the IRG1 paper](https://doi.org/10.1371/journal.pone.0242383) in the reader and click Figure 2a on page 6 of the indexed PDF. It opens 7BR9. The extension can also recognize supported article illustrations after you activate the toolbar button. Access to a matching public coordinate file is required for most structures.
+
+In the [18-paper holdout](benchmark/atlas/), a single click on a novel PDF opened the right model for **14/46 views (30.4%)** on the website and **18/46 (39.1%)** with optional local AI. After indexing the same files it reached **43/46 (93.5%)**. Including multi-structure overlays, the respective totals were 14/53, 18/53 and 48/53. The last score measures retrieval on known files only.
+
 **Rotate a protein directly on a PDF page.** Drop in a paper, click a **3D** box and drag. Purple opens a PDB structure. Teal opens an AlphaFold DB prediction. Amber **Preview 3D** automatically tries the best supported candidate and labels the result as tentative. Click the identifier to see the caption, check the evidence or switch models.
 
 [Run the optional local AI reader](docs/local-ai.md) to analyze illustrated pages, check database titles and show aligned structures. [Review the paired 18-paper test](benchmark/multimodal/README.md).
@@ -48,8 +54,8 @@ The current reader can compare candidates automatically when you click a figure.
 | Task | Where to start |
 | --- | --- |
 | Use a local PDF or screenshot | [Standalone HTML (ZIP)](https://xujp264.github.io/FigOrbit/FigOrbit-reader.zip) · [Reader guide](docs/reader.md) |
-| Pick figures on a paper's web page | [Chromium extension ZIP](https://github.com/XuJP264/FigOrbit/releases/download/v1.0.0-rc.1/FigOrbit-extension.zip) · [Install locally](extension/README.md) |
-| Use the full offline bundle | [Download the ZIP](https://github.com/XuJP264/FigOrbit/releases/download/v1.0.0-rc.1/FigOrbit-1.0.0.zip), extract it, then open `START.html` |
+| Pick figures on a paper's web page | [Chromium extension ZIP](https://xujp264.github.io/FigOrbit/FigOrbit-extension.zip) · [Install locally](extension/README.md) |
+| Use the archived 1.0 offline bundle | [Download the ZIP](https://github.com/XuJP264/FigOrbit/releases/download/v1.0.0-rc.1/FigOrbit-1.0.0.zip), extract it, then open `START.html` |
 | Process local images in batches | [Python client and CLI](python/README.md) · [Example jobs](python/example.json) |
 | Examine published figures | [13-paper benchmark](https://xujp264.github.io/FigOrbit/benchmark/) · [Panel sources and licenses](benchmark/README.md) |
 | Compare estimates with known cameras | [40-pair viewer](https://xujp264.github.io/FigOrbit/cameras/) · [Methods and raw data](benchmark/cameras/README.md) |

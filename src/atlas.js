@@ -39,12 +39,18 @@ export function coverArticle(firstPage) {
     .join(' ')
     .normalize('NFKC')
     .toLowerCase()
-  const compact = (s) => s.replace(/[^a-z0-9]/g, '')
+  const compact = (s) =>
+    s
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '')
   const terms = compact(body)
   const candidates = [
     ...new Set((body.match(/10\.\d{4,9}\/[-._;()/:a-z0-9]+/gi) || []).map(findArticle).filter(Boolean))
   ]
-  const hits = candidates.filter((r) => terms.includes(compact(r.title).slice(0, 42)))
+  const hits = candidates.filter(
+    (r) => compact(r.title).length >= 12 && terms.includes(compact(r.title).slice(0, 42))
+  )
   return hits.length === 1 ? hits[0] : undefined
 }
 function fraction(a, b) {

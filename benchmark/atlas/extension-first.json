@@ -1,0 +1,202 @@
+[
+  {
+    "key": "XN02-1",
+    "doi": "10.1002/pro.4887",
+    "fig": "1",
+    "status": "no signature"
+  },
+  {
+    "key": "XN04-2",
+    "doi": "10.1002/pro.4085",
+    "fig": "2",
+    "expected": "6Z9C",
+    "boxes": 4,
+    "status": "matched",
+    "actual": "6Z9C"
+  },
+  {
+    "key": "XN05-2",
+    "doi": "10.1371/journal.pone.0242383",
+    "fig": "2",
+    "expected": "7BR9",
+    "boxes": 3,
+    "status": "matched",
+    "actual": "7BR9"
+  },
+  {
+    "key": "XN08-1",
+    "doi": "10.1371/journal.pone.0215140",
+    "fig": "1",
+    "expected": "6NMW",
+    "boxes": 1,
+    "status": "matched",
+    "actual": "6NMW"
+  },
+  {
+    "key": "XN08-3",
+    "doi": "10.1371/journal.pone.0215140",
+    "fig": "3",
+    "expected": "6NMW",
+    "boxes": 1,
+    "status": "matched",
+    "actual": "6NMW"
+  },
+  {
+    "key": "XN09-3",
+    "doi": "10.1038/s41598-018-35783-9",
+    "fig": "3",
+    "expected": "6A22",
+    "boxes": 2,
+    "status": "matched",
+    "actual": "6A22"
+  },
+  {
+    "key": "XN10-1",
+    "doi": "10.1038/s41598-018-34615-0",
+    "fig": "1",
+    "expected": "6MAL",
+    "boxes": 1,
+    "status": "matched",
+    "actual": "6MAL"
+  },
+  {
+    "key": "XN10-2",
+    "doi": "10.1038/s41598-018-34615-0",
+    "fig": "2",
+    "expected": "6MAL",
+    "boxes": 3,
+    "status": "matched",
+    "actual": "6MAL"
+  },
+  {
+    "key": "YN20-1",
+    "doi": "10.1038/s41467-023-41734-4",
+    "fig": "1",
+    "expected": "8C9X",
+    "boxes": 4,
+    "status": "matched",
+    "actual": "8C9X"
+  },
+  {
+    "key": "YN21-2",
+    "doi": "10.1038/s41467-023-40521-5",
+    "fig": "2",
+    "expected": "8J7T",
+    "boxes": 3,
+    "status": "matched",
+    "actual": "8J7T"
+  },
+  {
+    "key": "YN21-3",
+    "doi": "10.1038/s41467-023-40521-5",
+    "fig": "3",
+    "expected": "8J7V",
+    "boxes": 0,
+    "status": "fallback"
+  },
+  {
+    "key": "YN22-1",
+    "doi": "10.1038/s41467-023-38698-w",
+    "fig": "1",
+    "expected": "8ACT",
+    "boxes": 3,
+    "status": "matched",
+    "actual": "8ACT"
+  },
+  {
+    "key": "YN22-2",
+    "doi": "10.1038/s41467-023-38698-w",
+    "fig": "2",
+    "expected": "8ACT",
+    "boxes": 1,
+    "status": "matched",
+    "actual": "8ACT"
+  },
+  {
+    "key": "YN24-1",
+    "doi": "10.1038/s41467-023-37305-2",
+    "fig": "1",
+    "expected": "8A0E",
+    "boxes": 2,
+    "status": "matched",
+    "actual": "8A0E"
+  },
+  {
+    "key": "YN24-6",
+    "doi": "10.1038/s41467-023-37305-2",
+    "fig": "6",
+    "expected": "8A0E",
+    "boxes": 1,
+    "status": "matched",
+    "actual": "8A0E"
+  },
+  {
+    "key": "YN25-1",
+    "doi": "10.1038/s41467-023-37040-8",
+    "fig": "1",
+    "expected": "7XKT",
+    "boxes": 0,
+    "status": "fallback"
+  },
+  {
+    "key": "YN26-1",
+    "doi": "10.1038/s41467-023-36861-x",
+    "fig": "1",
+    "expected": "7XLB",
+    "boxes": 3,
+    "status": "matched",
+    "actual": "7XLB"
+  },
+  {
+    "key": "YN26-2",
+    "doi": "10.1038/s41467-023-36861-x",
+    "fig": "2",
+    "expected": "7XLB",
+    "boxes": 1,
+    "status": "matched",
+    "actual": "7XLB"
+  },
+  {
+    "key": "ZN25-2",
+    "doi": "10.1186/s12864-025-11471-7",
+    "fig": "2",
+    "expected": "AF-P35555-F1",
+    "boxes": 3,
+    "status": "error"
+  },
+  {
+    "key": "ZN26-1",
+    "doi": "10.1186/s13023-025-03639-x",
+    "fig": "1",
+    "expected": "AF-O00142-F1",
+    "boxes": 2,
+    "status": "matched",
+    "actual": "AF-O00142-F1"
+  },
+  {
+    "key": "ZN27-4",
+    "doi": "10.1186/s13023-025-03578-7",
+    "fig": "4",
+    "expected": "AF-Q9UKY4-F1",
+    "boxes": 2,
+    "status": "matched",
+    "actual": "AF-Q9UKY4-F1"
+  },
+  {
+    "key": "ZN30-2",
+    "doi": "10.1186/s13052-025-01877-0",
+    "fig": "2",
+    "expected": "AF-Q8WXI2-F1",
+    "boxes": 1,
+    "status": "matched",
+    "actual": "AF-Q8WXI2-F1"
+  },
+  {
+    "key": "ZN32-1",
+    "doi": "10.1007/s00467-025-06682-9",
+    "fig": "1",
+    "expected": "AF-Q9Y6R1-F1",
+    "boxes": 0,
+    "status": "fallback"
+  }
+]

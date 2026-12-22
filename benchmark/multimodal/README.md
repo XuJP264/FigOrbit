@@ -31,7 +31,7 @@ Run commands from the repository root. Only Python 3.10+ is required to recomput
 
     python benchmark/multimodal/score.py
 
-To rerun the browser test use the pinned weights and runtime in the [setup guide](../../docs/local-ai.md), Node 24, Chromium via Playwright, GNU patch and Linux. Run npm ci, install the Playwright Chromium build and provide the checked llama-server build in .work/ai/runtime/. The following command prepares a separate local build using the pre-repair code and checks every frozen file. Existing files with different hashes are rejected.
+To reproduce the historical source, check out commit `cd21804` in a separate worktree. To rerun the browser test use the pinned weights and runtime in the [setup guide](../../docs/local-ai.md), Node 24, Chromium via Playwright, GNU patch and Linux. Run npm ci, install the Playwright Chromium build and provide the checked llama-server build in .work/ai/runtime/. The following command prepares a separate local build using the pre-repair code and checks every frozen file. Existing files with different hashes are rejected.
 
     python benchmark/multimodal/replay.py
     cd .work/scored-build
