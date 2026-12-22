@@ -153,6 +153,21 @@ try {
   await $('#sheet').waitFor({ state: 'hidden' })
   assert.equal(await $('#pdbId').textContent(), '6IV9')
   console.log('PASS sandbox project download and restore with local storage disabled')
+  await $('#studioTabs a[href="#studio"]').click()
+  await $('#sRows button').first().click()
+  assert.match(await $('#sScore').textContent(), /154/)
+  await $('#sCapture').click()
+  await $('#fPreview').waitFor()
+  const [plate] = await Promise.all([reader.waitForEvent('download'), $('#fPDF').click()])
+  assert.equal(
+    readFileSync(await plate.path())
+      .subarray(0, 4)
+      .toString(),
+    '%PDF'
+  )
+  await $('#studioTabs a[href="#reader"]').click()
+  await $('#open').waitFor()
+  console.log('PASS extension structure inspection, figure PDF and reader return')
   if (process.env.FIGORBIT_PDF) {
     await $('#open').click()
     await $('#manualPdf').check()

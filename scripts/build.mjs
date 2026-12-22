@@ -34,7 +34,11 @@ const libraries = [
   'pdfjs-dist/LICENSE',
   'pdfjs-dist/wasm/LICENSE_OPENJPEG',
   'pdfjs-dist/wasm/LICENSE_PDFJS_OPENJPEG',
-  'molstar/LICENSE'
+  'molstar/LICENSE',
+  'pdf-lib/LICENSE.md',
+  '@pdf-lib/standard-fonts/LICENSE.md',
+  '@pdf-lib/upng/LICENSE',
+  'pako/LICENSE'
 ]
 const notices =
   read('LICENSE', 'utf8') +
@@ -45,9 +49,17 @@ const main = await bundled('src/main.js')
 const template = read('src/index.html', 'utf8')
 const script = (text) => '<script>' + text.replace(/<\/script/gi, '<\\/script') + '</script>'
 const out = template
+  .replace('<!--studios-->', () => read('src/studio.html', 'utf8'))
   .replace(
     '<!--style-->',
-    () => '<style>' + read('src/ui.css', 'utf8') + '\n' + read('src/paper.css', 'utf8') + '</style>'
+    () =>
+      '<style>' +
+      read('src/ui.css', 'utf8') +
+      '\n' +
+      read('src/paper.css', 'utf8') +
+      '\n' +
+      read('src/studio.css', 'utf8') +
+      '</style>'
   )
   .replace('<!--engine-->', () => script(read('node_modules/ngl/dist/ngl.js', 'utf8')))
   .replace('<!--app-->', () => script('const assets=' + JSON.stringify(assets) + ';\n' + main))

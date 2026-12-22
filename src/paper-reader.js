@@ -504,7 +504,7 @@ export function setupPaperReader({ pause, manual, available }) {
     file = null
   }
   reader.addEventListener('close', () => {
-    if (!reader.open) clear()
+    if (!reader.open && !reader.dataset.parked) clear()
   })
   function dismiss(e) {
     if (marking.enabled) {

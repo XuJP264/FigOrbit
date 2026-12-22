@@ -1,5 +1,9 @@
 # FigOrbit
 
+**[Open Structure](https://xujp264.github.io/FigOrbit/#cas13) · [Open Figures](https://xujp264.github.io/FigOrbit/#figure) · [Download the example PDF](https://xujp264.github.io/FigOrbit/studio/Cas13d.pdf)**
+
+Version 1.3 keeps the paper reader and adds two workspaces. Inspect a contact in a deposited complex, overlay two protein chains or turn a view into a labeled figure. Select **Build Cas13d figure** for a four-panel example using 6IV9 and 6E9F. See the [workflow, methods and limits](docs/studio.md). This update does not change the PDF matching benchmark.
+
 [**Search the figure index**](https://xujp264.github.io/FigOrbit/#atlas) · [Chromium extension](https://xujp264.github.io/FigOrbit/FigOrbit-extension.zip) · [Install](extension/README.md) · [Database and provenance](registry/) · [Interactive evaluation](https://xujp264.github.io/FigOrbit/atlas/)
 
 **[Version 1.2 · One-click evaluation](https://xujp264.github.io/FigOrbit/orbit/)** · The release opened the correct experimental structure for **4/30 views (13.3%)** in eight new articles. It located 29 views, opened nine and got five wrong. In particular, check conformations and ligands. [Study and limitations](benchmark/orbit/).

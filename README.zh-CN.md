@@ -1,5 +1,11 @@
 # FigOrbit · 论文里的蛋白质，转起来看
 
+**[打开蛋白质结构工作台](https://xujp264.github.io/FigOrbit/?lang=zh#cas13) · [打开论文作图工作台](https://xujp264.github.io/FigOrbit/?lang=zh#figure) · [下载示例 PDF](https://xujp264.github.io/FigOrbit/studio/Cas13d.pdf)**
+
+1.3 版保留原阅读器。从论文中的 3D 窗口点图层按钮，或直接拖入一至两个 PDB、mmCIF 文件。单个复合物可查看链间接触，两个模型可叠合蛋白链。点击列表放大查看距离，选择「将视图加入作图」后可编辑图题和图注，导出 PNG、SVG 或 PDF。排图项目保存视图快照和标注，重新旋转需要原坐标。查看[方法和限制](docs/studio.md)。
+
+点击「生成 Cas13d 四联图」即可复现 6IV9 和 6E9F 的示例。两者是不同的同源蛋白，整体差异不能归因于靶 RNA 结合。接触只表示同一模型内的几何邻近。此次更新未改动论文自动匹配算法。
+
 [**查询结构图索引**](https://xujp264.github.io/FigOrbit/?lang=zh#atlas) · [下载浏览器插件](https://xujp264.github.io/FigOrbit/FigOrbit-extension.zip) · [安装说明](extension/README.md) · [数据库与来源](registry/) · [逐图评测](https://xujp264.github.io/FigOrbit/atlas/?lang=zh)
 
 **[1.2 版逐图评测](https://xujp264.github.io/FigOrbit/orbit/?lang=zh)**。发布版在额外 8 篇新论文中找到了 29/30 个图框，点一次能打开正确实验结构的有 **4/30（13.3%）**。9 次打开中有 5 次选错，科研使用前请核对配体和构象。[查看评测方法](benchmark/orbit/)。

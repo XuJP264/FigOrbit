@@ -1,0 +1,225 @@
+<div id="lab" hidden translate="no">
+  <div class="labhead">
+    <div>
+      <h1 id="sHeading"></h1>
+      <div id="sDesc"></div>
+    </div>
+    <a id="sBack" href="#reader" hidden data-zh="返回论文">Return to PDF</a>
+    <button class="outline" id="sDemo">
+      <i data-lucide="layers"></i>
+      <span data-zh="生成 Cas13d 四联图">Build Cas13d figure</span>
+    </button>
+    <button class="primary" id="sCapture">
+      <i data-lucide="image"></i>
+      <span data-zh="将视图加入作图">Capture view</span>
+    </button>
+    <button class="outline" id="fRead">
+      <i data-lucide="folder-open"></i>
+      <span data-zh="打开排图项目">Open project</span>
+    </button>
+    <input id="fInput" type="file" accept=".json" hidden />
+    <button class="primary" id="fSave">
+      <i data-lucide="download"></i>
+      <span data-zh="保存排图项目">Save project</span>
+    </button>
+  </div>
+  <div id="sLayout">
+    <aside>
+      <div class="block">
+        <h3 data-zh="结构来源">Structures</h3>
+        <form id="sForm">
+          <div class="row">
+            <input
+              id="sID"
+              placeholder="PDB / UniProt"
+              aria-label="Structure I"
+              value="6IV9"
+              maxlength="24"
+            />
+            <button
+              type="button"
+              id="sLocal"
+              title="PDB / mmCIF"
+              class="outline"
+              aria-label="Local file I"
+            >
+              <i data-lucide="file-up"></i>
+            </button>
+          </div>
+          <div class="row">
+            <input id="sOther" placeholder="+ PDB / UniProt" aria-label="Structure II" maxlength="24" />
+            <button
+              type="button"
+              id="sLocal2"
+              title="PDB / mmCIF"
+              class="outline"
+              aria-label="Local file II"
+            >
+              <i data-lucide="file-up"></i>
+            </button>
+          </div>
+          <input id="sFile" type="file" accept=".cif,.mmcif,.pdb,.ent" multiple hidden />
+          <div class="row">
+            <button class="outline" data-zh="载入">Load</button>
+            <button type="button" id="sCompare" data-zh="对比两种 Cas13d">Compare Cas13d</button>
+          </div>
+        </form>
+        <p data-zh="拖入 1–2 个 PDB 或 mmCIF 文件。本地解析文件，仅按编号联网查询。">
+          Drop 1–2 PDB or mmCIF files. Files stay local. Only IDs are looked up online.
+        </p>
+      </div>
+      <div class="block">
+        <div class="row">
+          <h3 data-zh="分链显示">Layers</h3>
+          <select id="sStyle" aria-label="Representation">
+            <option value="cartoon" data-zh="卡通">Cartoon</option>
+            <option value="tube" data-zh="骨架">Backbone</option>
+            <option value="surface" data-zh="表面">Surface</option>
+            <option value="sticks" data-zh="棒状">Sticks</option>
+          </select>
+        </div>
+        <div id="sLayers"></div>
+      </div>
+      <div class="block">
+        <h3 data-zh="标注残基">Residue labels</h3>
+        <div class="row">
+          <select id="sChain" aria-label="Chain"></select>
+          <input id="sNum" aria-label="Residue" placeholder="123" maxlength="8" />
+        </div>
+        <div class="row">
+          <input id="sLabel" placeholder="Label" aria-label="Label" maxlength="24" />
+          <button id="sPin" data-zh="标注">Pin</button>
+        </div>
+        <details>
+          <summary data-zh="在这条链中查找序列">Locate a sequence</summary>
+          <textarea id="sSeq" aria-label="Sequence" placeholder="FASTA"></textarea>
+          <button id="sFind" data-zh="高亮已解析的匹配片段">Highlight exact match</button>
+          <p data-zh="只匹配现有坐标的连续残基，不预测折叠。">
+            Matches observed residues only. No folding prediction.
+          </p>
+        </details>
+      </div>
+    </aside>
+    <section id="sScene">
+      <div class="sceneTop">
+        <strong id="sNames"></strong>
+        <button id="sReset" data-zh="清除标注">Clear labels</button>
+      </div>
+      <div id="sFrame">
+        <div id="sCanvas" tabindex="0" aria-label="3D structure"></div>
+        <svg id="sInk" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div id="sHint"></div>
+      <div id="sTools">
+        <button id="sHome">
+          <i data-lucide="focus"></i>
+          <span data-zh="全景">Fit</span>
+        </button>
+        <button id="sTurn">
+          <i data-lucide="rotate-ccw"></i>
+          90°
+        </button>
+        <button id="sPlus" aria-label="Zoom in"><i data-lucide="plus"></i></button>
+        <button id="sMinus" aria-label="Zoom out"><i data-lucide="minus"></i></button>
+      </div>
+    </section>
+    <aside id="sResults">
+      <div class="block">
+        <div class="row">
+          <h3 id="sAnalysis"></h3>
+          <button id="sCsv">
+            <i data-lucide="download"></i>
+            CSV
+          </button>
+        </div>
+        <div class="row" id="sSelectors">
+          <select id="sA" aria-label="Chain 1"></select>
+          <select id="sB" aria-label="Chain 2"></select>
+        </div>
+        <label class="row" id="sThreshold">
+          <span data-zh="距离上限">Distance cutoff</span>
+          <input type="number" min="1" max="10" step=".5" id="sCut" value="4" />
+          Å
+        </label>
+        <div id="sScore"></div>
+        <svg id="sPlot" hidden viewBox="0 0 250 60" preserveAspectRatio="none"></svg>
+        <p id="sExplain"></p>
+      </div>
+      <div id="sRows"></div>
+    </aside>
+  </div>
+  <div id="fLayout" hidden>
+    <section id="fPaper">
+      <img id="fPreview" alt="Figure preview" hidden />
+      <div id="fEmpty">
+        <i data-lucide="image"></i>
+        <h2 data-zh="从一个三维视角开始">Start with a 3D view</h2>
+        <p data-zh="到结构工作台截取视图，或生成 Cas13d 示例。">
+          Capture views in Structure or build the Cas13d example.
+        </p>
+        <a href="#studio" data-zh="打开结构工作台">Open Structure</a>
+      </div>
+    </section>
+    <aside>
+      <div class="block">
+        <h3 data-zh="分图">Panels</h3>
+        <div id="fTabs"></div>
+        <div id="fEdit">
+          <label>
+            <span data-zh="标题">Title</span>
+            <input id="fTitle" maxlength="65" />
+          </label>
+          <label>
+            <span data-zh="图注">Caption</span>
+            <input id="fCaption" maxlength="95" />
+          </label>
+          <div class="row">
+            <button id="fEarlier" aria-label="Earlier"><i data-lucide="chevron-left"></i></button>
+            <button id="fLater" aria-label="Later"><i data-lucide="chevron-right"></i></button>
+            <button id="fRemove" data-zh="移除此图">Remove panel</button>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h3 data-zh="统一版式">Layout</h3>
+        <div class="row">
+          <select id="fCols" aria-label="Columns">
+            <option value="2" data-zh="双栏 · 180 mm">2 columns · 180 mm</option>
+            <option value="1" data-zh="单栏 · 90 mm">1 column · 90 mm</option>
+          </select>
+          <select id="fType" aria-label="Font size">
+            <option>8 pt</option>
+            <option>9 pt</option>
+            <option>10 pt</option>
+          </select>
+        </div>
+        <label>
+          <input type="checkbox" id="fBars" checked />
+          <span data-zh="比例尺">Scale bars</span>
+        </label>
+        <label>
+          <input type="checkbox" id="fKeys" checked />
+          <span data-zh="链颜色图例">Chain legends</span>
+        </label>
+        <label>
+          <input type="checkbox" id="fAlpha" />
+          <span data-zh="透明背景">Transparent background</span>
+        </label>
+      </div>
+      <div class="block">
+        <h3 data-zh="导出">Export</h3>
+        <div class="row">
+          <button class="primary" id="fPNG">PNG</button>
+          <button class="outline" id="fSVG">SVG</button>
+          <button class="outline" id="fPDF">PDF</button>
+        </div>
+        <p id="fSize"></p>
+        <p data-zh="项目保存分图快照和文字，不包含原始坐标。刷新前请保存。">
+          Save before reloading. Projects contain snapshots and text, without source coordinates.
+        </p>
+      </div>
+    </aside>
+  </div>
+  <div id="sBusy" hidden role="status"></div>
+  <div id="sAlert" hidden role="alert"></div>
+</div>

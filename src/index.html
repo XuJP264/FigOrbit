@@ -30,6 +30,21 @@
           </svg>
           FigOrbit
         </button>
+        <div id="studioTabs" translate="no">
+          <a href="#reader">
+            <i data-lucide="book-open"></i>
+            <span data-zh="论文阅读">Reader</span>
+          </a>
+          <a href="#studio">
+            <i data-lucide="box"></i>
+            <span data-zh="蛋白质结构">Structure</span>
+          </a>
+          <a href="#figure">
+            <i data-lucide="layers"></i>
+            <span data-zh="论文作图">Figures</span>
+            <b id="nShots" hidden></b>
+          </a>
+        </div>
         <span class="grow"></span>
         <button id="library" class="plain" aria-label="我的项目" title="保存或打开项目" disabled>
           <i data-lucide="folder-open"></i>
@@ -59,6 +74,7 @@
         </button>
       </nav>
     </header>
+    <!--studios-->
     <dialog id="atlas" aria-labelledby="atlasTitle">
       <div class="dialogHead">
         <h2 id="atlasTitle">结构图索引</h2>
@@ -568,6 +584,9 @@
             <i data-lucide="chevron-down"></i>
           </button>
           <span class="grow"></span>
+          <button id="toStudio" class="icon" translate="no" title="Structure" aria-label="Structure">
+            <i data-lucide="layers"></i>
+          </button>
           <button id="paperRemove" class="icon" hidden title="移除手动选框" aria-label="移除手动选框">
             <i data-lucide="minus"></i>
           </button>

@@ -1,5 +1,7 @@
 # FigOrbit 浏览器扩展
 
+1.3 版在阅读器顶部加入「蛋白质结构」和「论文作图」。在 PDF 的三维窗口点图层按钮，可用当前编号载入结构，再点「返回论文」回到原文。点「生成 Cas13d 四联图」即可试用排图和 PDF 导出。关闭标签页前，请单独保存排图项目。
+
 在网页论文中点工具栏图标，再点图中的蛋白质。扩展会核对 DOI、图号、图片比例和图像指纹。命中[结构图索引](https://xujp264.github.io/FigOrbit/?lang=zh#atlas)的单个视图会在新标签页打开三维模型。紫色为 PDB，青色为 AlphaFold 预测。未命中时进入选图和核对界面。
 
 [下载扩展 ZIP](https://xujp264.github.io/FigOrbit/FigOrbit-extension.zip) · [免安装在线体验](https://xujp264.github.io/FigOrbit/)

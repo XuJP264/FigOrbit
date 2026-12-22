@@ -1,3 +1,4 @@
+import { setupStudios } from './studio.js'
 import { setupAtlas } from './atlas-browser.js'
 import trpcImage from '../benchmark/sets/b/6g1k.jpg'
 import example from '../benchmark/sets/b/6g1k.json'
@@ -631,6 +632,7 @@ async function init() {
   const preview = () => openPaper(paperSample(figures[1], figures[7]))
   $('#samplePaper').onclick = $('#tryPaper').onclick = preview
   viewer = new MolecularView()
+  setupStudios(() => spin(false), () => viewer.model?.id)
   function fromLink() {
     if (location.hash === '#paper' && !document.querySelector('dialog[open]')) preview()
   }
