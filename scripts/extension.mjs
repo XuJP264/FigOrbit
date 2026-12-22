@@ -1,5 +1,6 @@
 // Build the unpacked extension and a reproducible ZIP from the same allowlist.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { build } from 'esbuild'
 import { crc32, deflateRawSync } from 'node:zlib'
 import { createCanvas, loadImage } from '@napi-rs/canvas'
 
@@ -12,9 +13,19 @@ for (const name of [
   'select.js',
   'reader.html',
   'reader.css',
-  'reader.js'
+  'options.html'
 ]) {
   files.set(name, readFileSync('extension/' + name))
+}
+for (const name of ['reader.js', 'options.js']) {
+  const bundle = await build({
+    entryPoints: ['extension/' + name],
+    write: false,
+    bundle: true,
+    format: 'iife',
+    target: 'chrome110'
+  })
+  files.set(name, Buffer.from(bundle.outputFiles[0].contents))
 }
 const html = readFileSync('dist/FigOrbit.html')
 if (!html.includes('figorbit:ready')) throw Error('Build the self-contained reader first: npm run build')

@@ -56,7 +56,28 @@ function header(items, i) {
     .slice(0, 900)
   return { figure: match[1], text, y: items[i].y, x: items[i].x }
 }
-export function figureContextMap(pages, primary) {
+// Some deposits use the format "domain, PDB: ...". Use these named records
+// locally when the article DOI is absent. They cannot seed saved matches.
+export function depositionLabels(pages) {
+  const labels = new Map()
+  for (const page of pages) {
+    const text = clean(page.items.map((i) => i.text).join(' '))
+    for (const m of text.matchAll(
+      /(?:^|[(;])\s*([A-Za-z][\w-]{1,24}),\s*PDB(?:\s+id)?\s*:\s*([1-9]\w{3})\b/gi
+    )) {
+      if (!/\bdeposited\b/i.test(text.slice(Math.max(0, m.index - 340), m.index + 400))) continue
+      const id = normalizeId(m[2])
+      if (!id) continue
+      const name = m[1].toLowerCase()
+      if (!labels.has(name)) labels.set(name, new Set())
+      labels.get(name).add(id)
+    }
+  }
+  if (labels.size < 2) return
+  return { ids: [...new Set([...labels.values()].flatMap((s) => [...s]))], labels, secondary: true }
+}
+export function figureContextMap(pages, primary, allowLocal = false) {
+  if (!primary && allowLocal) primary = depositionLabels(pages)
   if (!primary?.ids?.length) return
   const titles = new Map(primary.ids.map((id) => [id, new Set()]))
   const headers = new Map()
@@ -88,7 +109,12 @@ export function figureContextMap(pages, primary) {
         const name =
           next.match(/^\s*\(([^()]{3,98})\)/)?.[1] ||
           prev.match(/([^;,()]{3,85})\s*\(\s*(?:pdb(?:\s+(?:id|code|entry))?[: ]*)?$/i)?.[1]
-        if (name) for (const term of tokens(name)) titles.get(id).add(term)
+        if (name) {
+          for (const term of tokens(name)) titles.get(id).add(term)
+          for (const term of name.match(/\b(?:inhibited|inactive|active|apo|closed|open|unbound)\b/gi) ||
+            [])
+            titles.get(id).add(term.toLowerCase())
+        }
       }
     }
   }
@@ -103,19 +129,28 @@ function recover(p, ctx) {
     rec,
     rect: [x, y, w, h]
   } = p
-  if (m.fullCaption && m.figure) return
+  const next = ctx.headers.get(rec.number + 1) || []
+  const forward = next.filter((h) => h.y < rec.height * 0.33 && (!m.figure || h.figure === m.figure))
+  const note = /(?:see )?(?:legend|caption) (?:on|overleaf|continued)/i.test(m.fullCaption || '')
+  if (m.fullCaption && m.figure && !note) return
+  if (
+    forward.length === 1 &&
+    (note || (!m.figure && !(ctx.headers.get(rec.number) || []).length && y + h > rec.height * 0.12))
+  ) {
+    const h = forward[0]
+    m.figure = h.figure
+    m.fullCaption = m.caption = h.text
+    m.heading = h.text.split(/\.\s/)[0]
+    m.recovered = true
+    return
+  }
   const here = ctx.headers.get(rec.number) || []
   const near = here
     .filter(
       (s) => s.y >= y + h * 0.72 && s.y - y - h < rec.height * 0.58 && s.x < x + w + rec.width * 0.2
     )
     .sort((a, b) => a.y - b.y)
-  let best = near[0]
-  if (!best && !here.length && rec.number > 0) {
-    const after = ctx.headers.get(rec.number + 1) || []
-    const top = after.filter((s) => s.y < rec.height * 0.3)
-    if (top.length === 1 && y + h > rec.height * 0.32) best = top[0]
-  }
+  const best = near[0]
   if (!best) return
   m.figure = best.figure
   m.fullCaption = m.caption = best.text
@@ -125,8 +160,11 @@ function recover(p, ctx) {
 function section(p) {
   const m = p.match,
     full = m.fullCaption || m.caption || ''
-  if (m.part) return m.part
-  const marks = [...full.matchAll(/(?:^|\s)(?:\(([a-z])\)|([a-h])(?=\s+[A-Z]))\s+/gi)]
+  if (m.part || !m.figure) return m.part || ''
+  // Broken PDF runs can separate a marker from its comma or parentheses.
+  // Only use an ordered series and a nearby glyph.
+  const normalized = full.replace(/\(\s*([a-z])\s*\)/gi, '($1)').replace(/\b([a-z])\s+,/gi, '$1,')
+  const marks = [...normalized.matchAll(/(?:^|\s)(?:\(([a-z])\)|([a-h])(?:,|(?=\s+[A-Z])))\s+/gi)]
   const parts = []
   for (const mark of marks)
     if ((mark[1] || mark[2]).toLowerCase() === String.fromCharCode(97 + parts.length)) parts.push(mark)
@@ -137,7 +175,7 @@ function section(p) {
   if (index < 0) return m.part || ''
   m.figure = (m.figure || '').replace(/[a-z]$/i, '') + names[index]
   m.mark = names[index]
-  return full.slice(parts[index].index, parts[index + 1]?.index).trim()
+  return normalized.slice(parts[index].index, parts[index + 1]?.index).trim()
 }
 export function planFigureViews(panels, context) {
   if (!context) return
@@ -154,17 +192,49 @@ export function planFigureViews(panels, context) {
     )
       continue
     recover(p, context)
-    const part = section(p)
+    let part = section(p)
     const full = m.fullCaption || m.caption || ''
+    // A label immediately following a PDB parenthesis refers to the preceding
+    // molecule, e.g. "... (PDB: 1AAA) (A) and ... (PDB: 2BBB) (B)".
+    const post = [...full.matchAll(/\(\s*PDB(?:\s+ID)?\s*:?\s*([1-9][a-z\d]{3})\s*\)\s*\(([a-z])\)/gi)]
+    if (post.length >= 2 && m.mark) {
+      const match = post.find((t) => t[2].toLowerCase() === m.mark.toLowerCase())
+      if (match) part = match[0]
+    }
+    if (!part && !m.mark && m.figure) {
+      const letters = [...full.matchAll(/(?:^|[. ;])([a-z]),\s+/gi)]
+      const mark = nearbyMark(
+        p.rec.labels || [],
+        p.rect,
+        letters.map((x) => x[1].toLowerCase())
+      )
+      const i = letters.findIndex((x) => x[1].toLowerCase() === mark?.text)
+      if (i >= 0 && letters.length > 1) {
+        part = full.slice(letters[i].index, letters[i + 1]?.index)
+        m.mark = mark.text
+        m.figure = m.figure.replace(/[a-z]$/i, '') + m.mark
+      }
+    }
     if (
       !m.figure ||
       !full ||
       !molecule.test(full) ||
       reject.test(part || full) ||
-      reject.test(m.heading || '')
+      reject.test((m.heading || '').split(/\.\s+[A-Z],/)[0])
     )
       continue
     const scope = clean(part || full)
+    if (
+      p.id &&
+      /^同名图注/.test(m.source) &&
+      !primary.ids.includes(p.id) &&
+      !m.direct &&
+      !contrast.test(scope)
+    ) {
+      p.id = m.id = ''
+      m.reason = '跨图线索冲突'
+      delete p.suggestion
+    }
     const key = m.figure.toLowerCase()
     const ids = new Set([
       ...primary.ids,
@@ -189,6 +259,7 @@ export function planFigureViews(panels, context) {
     for (const id of allCodes) add(id, 1)
     for (const [id, terms] of names) if (terms.length) add(id, terms.some((t) => /\d/.test(t)) ? 5 : 3)
     for (const id of refs.get(key) || []) add(id, 4)
+    if (primary.secondary && !names.some(([, v]) => v.length)) continue
     add(p.id, 3)
     add(p.suggestion?.id, 2)
     const order = [...ranking.keys()].sort((a, b) => ranking.get(b) - ranking.get(a))
@@ -198,8 +269,8 @@ export function planFigureViews(panels, context) {
         m.choices.push({
           id,
           page: 1,
-          source: '论文 DOI 与图注',
-          snippet: 'RCSB · ' + primary.doi + ' · ' + id
+          source: primary.secondary ? '图注与论文存档' : '论文 DOI 与图注',
+          snippet: primary.secondary ? id : 'RCSB · ' + primary.doi + ' · ' + id
         })
     }
     const [first, second] = order
@@ -214,10 +285,35 @@ export function planFigureViews(panels, context) {
       gap,
       primary: primary.ids,
       explicit: !!direct || clearLabel,
-      comparison: multiple
+      comparison: multiple || allCodes.length > 1 || contrast.test(full),
+      secondary: !!primary.secondary,
+      truncated: order.length > 5
     }
     if (primary.ids.length === 1 && p.suggestion?.source === '论文 DOI 与图注') continue
     if (direct || m.direct || (p.id && !/^同名图注/.test(m.source))) continue
+    if (
+      part &&
+      printed.length === 1 &&
+      !overlay.test(scope) &&
+      !reject.test(part) &&
+      !p.id &&
+      !/冲突|预测|参考模型/.test(m.reason) &&
+      (!m.blocked || m.reason === '结构叠合')
+    ) {
+      p.suggestion = {
+        ...m.choices.find((c) => c.id === printed[0]),
+        caption: scope,
+        figure: m.figure,
+        source: '子图图注编号'
+      }
+      delete p.compareIds
+      continue
+    }
+    if (order.length > 5 && gap < 2 && !p.id && !printed.length) {
+      delete p.compareIds
+      delete p.suggestion
+      continue
+    }
     const combined =
       overlay.test(scope) && !/\b(?:overlay of (?:the )?(?:map|density)|on the map)\b/i.test(scope)
     if (combined) {

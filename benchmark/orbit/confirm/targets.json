@@ -1,0 +1,525 @@
+[
+  {
+    "key": "XP14",
+    "doi": "10.3390/biom12101494",
+    "pmcid": "PMC9599288",
+    "title": "Crystal Structure of the Human Copper Chaperone ATOX1 Bound to Zinc Ion.",
+    "journal": "Biomolecules",
+    "date": "2022-10-16",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9599288.1/PMC9599288.1.pdf",
+    "sha256": "96fe627779c84cb88d3a293bfc0319dd6ed2ad4d855c9f8b05294e9c2d77cba9",
+    "pages": 9,
+    "entries": [
+      "7ZC3"
+    ],
+    "targets": [
+      {
+        "page": 4,
+        "figure": "2",
+        "id": "7ZC3",
+        "rect": [
+          0.28,
+          0.579798,
+          0.466667,
+          0.193266
+        ],
+        "evidence": "Crystallographic Atox1 zinc dimer Fig2"
+      },
+      {
+        "page": 6,
+        "figure": "4",
+        "id": "",
+        "overlay": [
+          "7ZC3",
+          "1FEE",
+          "1FE0",
+          "1FE4",
+          "4QOT"
+        ],
+        "rect": [
+          0.28,
+          0.461953,
+          0.446667,
+          0.172054
+        ],
+        "evidence": "Five structures named in legend cadmium entry uses final zero confirmed by PDBe"
+      }
+    ]
+  },
+  {
+    "key": "XP20",
+    "doi": "10.1016/j.xplc.2022.100322",
+    "pmcid": "PMC9284294",
+    "title": "Crystal structure of Arabidopsis thaliana HPPK/DHPS, a bifunctional enzyme and target of the herbicide asulam.",
+    "journal": "Plant Commun",
+    "date": "2022-04-09",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9284294.1/PMC9284294.1.pdf",
+    "sha256": "1579616bd534ce9201657637774577280fb1ff9cc09705b6ae02dcbd2d3b4ce3",
+    "pages": 13,
+    "entries": [
+      "7MPY"
+    ],
+    "targets": [
+      {
+        "page": 4,
+        "figure": "3b",
+        "id": "7MPY",
+        "rect": [
+          0.1,
+          0.135481,
+          0.25,
+          0.169352
+        ],
+        "evidence": "Arabidopsis enzyme in asymmetric unit"
+      },
+      {
+        "page": 4,
+        "figure": "3c",
+        "id": "7MPY",
+        "rect": [
+          0.356667,
+          0.104216,
+          0.27,
+          0.174563
+        ],
+        "evidence": "Crystallographic dimer chain A and symmetry mate"
+      },
+      {
+        "page": 5,
+        "figure": "4a",
+        "id": "7MPY",
+        "rect": [
+          0.096667,
+          0.085979,
+          0.236667,
+          0.213644
+        ],
+        "evidence": "Chains A and B HPPK domains"
+      },
+      {
+        "page": 5,
+        "figure": "4c",
+        "id": "7MPY",
+        "rect": [
+          0.603333,
+          0.0964,
+          0.283333,
+          0.200617
+        ],
+        "evidence": "Cytosolic HPPK domain"
+      }
+    ]
+  },
+  {
+    "key": "XP22",
+    "doi": "10.1038/s42003-021-02890-9",
+    "pmcid": "PMC8642396",
+    "title": "Crystal structure of human METTL6, the m3C methyltransferase.",
+    "journal": "Commun Biol",
+    "date": "2021-12-03",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8642396.1/PMC8642396.1.pdf",
+    "sha256": "596c2fc150607d5f90402e4f418fda8c5f06ff183ba6de395122c332c687994b",
+    "pages": 10,
+    "entries": [
+      "7EZG"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "7EZG",
+        "rect": [
+          0.166667,
+          0.083696,
+          0.186667,
+          0.129348
+        ],
+        "evidence": "SAH bound Mettl6 left orientation"
+      },
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "7EZG",
+        "rect": [
+          0.38,
+          0.078623,
+          0.183333,
+          0.15471
+        ],
+        "evidence": "SAH bound Mettl6 orthogonal view"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "7EZG",
+        "rect": [
+          0.193333,
+          0.063406,
+          0.243333,
+          0.177536
+        ],
+        "evidence": "Mettl6 fold with bound ligand density"
+      },
+      {
+        "page": 5,
+        "figure": "4a",
+        "id": "7EZG",
+        "rect": [
+          0.186667,
+          0.063406,
+          0.296667,
+          0.304348
+        ],
+        "evidence": "Mettl6 crystal packing"
+      }
+    ]
+  },
+  {
+    "key": "XP12",
+    "doi": "10.3390/biom13010149",
+    "pmcid": "PMC9856072",
+    "title": "Complexed Crystal Structure of the Dihydroorotase Domain of Human CAD Protein with the Anticancer Drug 5-Fluorouracil.",
+    "journal": "Biomolecules",
+    "date": "2023-01-11",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9856072.1/PMC9856072.1.pdf",
+    "sha256": "d9801f4810b778c60f6daa08fbaad244fdc87bc8823db0e82be3b4c1336f098f",
+    "pages": 17,
+    "entries": [
+      "8GVZ",
+      "8GW0"
+    ],
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2a",
+        "id": "8GW0",
+        "rect": [
+          0.283333,
+          0.476094,
+          0.153333,
+          0.113131
+        ],
+        "evidence": "Malate complex deposition statement"
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "8GVZ",
+        "rect": [
+          0.456667,
+          0.476094,
+          0.16,
+          0.113131
+        ],
+        "evidence": "Fluorouracil complex deposition statement"
+      },
+      {
+        "page": 5,
+        "figure": "2c",
+        "id": "4C6C",
+        "rect": [
+          0.633333,
+          0.476094,
+          0.17,
+          0.113131
+        ],
+        "evidence": "Apo reference named on page 4"
+      },
+      {
+        "page": 5,
+        "figure": "2d",
+        "id": "",
+        "overlay": [
+          "4C6C",
+          "8GW0",
+          "8GVZ"
+        ],
+        "rect": [
+          0.31,
+          0.589226,
+          0.226667,
+          0.153199
+        ],
+        "evidence": "Apo and two bound structures"
+      }
+    ]
+  },
+  {
+    "key": "YP10",
+    "doi": "10.1038/s41422-022-00725-8",
+    "pmcid": "PMC9652331",
+    "title": "Cryo-EM structures of human m6A writer complexes.",
+    "journal": "Cell Res",
+    "date": "2022-09-27",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9652331.1/PMC9652331.1.pdf",
+    "sha256": "9f1a7f1bc6fc245801c907c5cd093e3d8eebae957862873c580a4311c9897504",
+    "pages": 13,
+    "entries": [
+      "7VF2",
+      "7VF5"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "2b",
+        "id": "7VF2",
+        "rect": [
+          0.313333,
+          0.185663,
+          0.196667,
+          0.130466
+        ],
+        "evidence": "HWVZ cartoon with ZC3H13"
+      },
+      {
+        "page": 3,
+        "figure": "2c",
+        "id": "7VF2",
+        "rect": [
+          0.726667,
+          0.185663,
+          0.18,
+          0.135484
+        ],
+        "evidence": "Alternate view HWVZ"
+      },
+      {
+        "page": 3,
+        "figure": "2d",
+        "id": "7VF2",
+        "rect": [
+          0.106667,
+          0.333692,
+          0.2,
+          0.130466
+        ],
+        "evidence": "HWVZ colored surface"
+      },
+      {
+        "page": 3,
+        "figure": "2d",
+        "id": "7VF2",
+        "rect": [
+          0.313333,
+          0.333692,
+          0.19,
+          0.130466
+        ],
+        "evidence": "HWVZ electrostatic surface"
+      }
+    ]
+  },
+  {
+    "key": "YP12",
+    "doi": "10.3389/fphar.2022.907437",
+    "pmcid": "PMC9420949",
+    "title": "Cryo-EM Structure and Activator Screening of Human Tryptophan Hydroxylase 2.",
+    "journal": "Front Pharmacol",
+    "date": "2022-08-15",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9420949.1/PMC9420949.1.pdf",
+    "sha256": "7fe6f13a9b94f45ea47b60c2b4a63de9fe886575361acb616c95837d5964010d",
+    "pages": 13,
+    "entries": [
+      "7WIY"
+    ],
+    "targets": [
+      {
+        "page": 6,
+        "figure": "2a",
+        "id": "7WIY",
+        "rect": [
+          0.206667,
+          0.091636,
+          0.24,
+          0.14
+        ],
+        "evidence": "TPH2 monomer of tetramer"
+      },
+      {
+        "page": 6,
+        "figure": "2b",
+        "id": "",
+        "overlay": [
+          "7WIY",
+          "4V06"
+        ],
+        "rect": [
+          0.52,
+          0.089091,
+          0.21,
+          0.142545
+        ],
+        "evidence": "Tetramer comparison with crystallographic reference"
+      },
+      {
+        "page": 6,
+        "figure": "2c",
+        "id": "7WIY",
+        "rect": [
+          0.303333,
+          0.302909,
+          0.2,
+          0.086545
+        ],
+        "evidence": "Chains A and B"
+      },
+      {
+        "page": 6,
+        "figure": "2c",
+        "id": "7WIY",
+        "rect": [
+          0.503333,
+          0.300364,
+          0.146667,
+          0.091636
+        ],
+        "evidence": "Chains A and C"
+      }
+    ]
+  },
+  {
+    "key": "YP13",
+    "doi": "10.1038/s41467-022-29594-w",
+    "pmcid": "PMC9287412",
+    "title": "Cryo-EM structure of the human Kv3.1 channel reveals gating control by the cytoplasmic T1 domain.",
+    "journal": "Nat Commun",
+    "date": "2022-07-15",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9287412.1/PMC9287412.1.pdf",
+    "sha256": "f0d74de9bb9e475c1e0180955585fd99181031d717ee1dfccd24423036493f43",
+    "pages": 15,
+    "entries": [
+      "7PHH",
+      "7PHI",
+      "7PHK",
+      "7PHL"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "",
+        "overlay": [
+          "7PHI",
+          "6EBK"
+        ],
+        "rect": [
+          0.493333,
+          0.071015,
+          0.176667,
+          0.182609
+        ],
+        "evidence": "Best resolved zinc condition page 2 and paddle chimera"
+      },
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "",
+        "overlay": [
+          "7PHI",
+          "6EBK"
+        ],
+        "rect": [
+          0.693333,
+          0.071015,
+          0.106667,
+          0.073551
+        ],
+        "evidence": "Same T1 alignment as 1b"
+      },
+      {
+        "page": 3,
+        "figure": "1d",
+        "id": "",
+        "overlay": [
+          "7PHI",
+          "6EBK"
+        ],
+        "rect": [
+          0.686667,
+          0.149638,
+          0.113333,
+          0.124275
+        ],
+        "evidence": "T1 protomer comparison"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "7PHI",
+        "rect": [
+          0.206667,
+          0.073551,
+          0.226667,
+          0.200363
+        ],
+        "evidence": "Best resolved zinc tetramer used for analysis page 2"
+      }
+    ]
+  },
+  {
+    "key": "YP14",
+    "doi": "10.1038/s41467-022-31602-y",
+    "pmcid": "PMC9270386",
+    "title": "Cryo-EM structures of recombinant human sodium-potassium pump determined in three different states.",
+    "journal": "Nat Commun",
+    "date": "2022-07-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9270386.1/PMC9270386.1.pdf",
+    "sha256": "8551b0d52a8e4cda68733701b4c97f244b2b1c9c65715fb0eabffc66f65a8747",
+    "pages": 9,
+    "entries": [
+      "7E1Z",
+      "7E20",
+      "7E21"
+    ],
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "7E1Z",
+        "rect": [
+          0.406667,
+          0.063406,
+          0.176667,
+          0.261232
+        ],
+        "evidence": "Sodium bound state middle"
+      },
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "7E1Z",
+        "rect": [
+          0.623333,
+          0.063406,
+          0.193333,
+          0.261232
+        ],
+        "evidence": "Sodium bound state right"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "7E21",
+        "rect": [
+          0.406667,
+          0.352537,
+          0.176667,
+          0.253623
+        ],
+        "evidence": "ATP analog bound state middle"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "7E21",
+        "rect": [
+          0.616667,
+          0.352537,
+          0.186667,
+          0.253623
+        ],
+        "evidence": "ATP analog bound state right"
+      }
+    ]
+  }
+]

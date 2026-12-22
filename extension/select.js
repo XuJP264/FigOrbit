@@ -37,6 +37,14 @@
   make('strong', bar, 'FigOrbit')
   const hint = make('span', bar, '悬停在论文图片上')
   hint.setAttribute('role', 'status')
+  const opt = make('label', bar)
+  const check = make('input', opt)
+  check.type = 'checkbox'
+  opt.append(' 用 DOI 查 RCSB 并在本机保存匹配')
+  let lookup = false
+  check.onchange = (e) => {
+    if (e.isTrusted) lookup = check.checked
+  }
   const crop = make('button', bar, '框选区域')
   const close = make('button', bar, '关闭')
   const view = make('button', root, '在 3D 中查看')
@@ -121,7 +129,7 @@
   async function submit(content, el) {
     if (busy) return
     busy = true
-    const data = { type: 'selection', ...describe(el), ...content }
+    const data = { type: 'selection', lookup, ...describe(el), ...content }
     host.style.setProperty('display', 'none', 'important')
     try {
       if (content.area) await paint()

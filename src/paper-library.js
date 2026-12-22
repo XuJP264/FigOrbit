@@ -1,7 +1,7 @@
 // Local observations stay separate from curated rows and never seed a different PDF.
 import { normalizeId } from './pdb.js'
 import { conflicts } from './paper-evidence.js'
-const key = 'figorbit.figure-library.1'
+const key = 'figorbit.figure-library.2'
 const limit = 750
 const floors = { printed: 0.5, single: 0.59, ranked: 0.62 }
 function clean(row) {
@@ -39,7 +39,27 @@ function clean(row) {
     return
   return { doi, sha, page, figure, rect, ids, fit, reason, time }
 }
+// Chrome's sandbox has an opaque origin. The parent grants this one image
+// a scoped store, never access to its own extension APIs or other papers.
+let imageStore
+export function attachImageStore(sha, records, origin) {
+  if (
+    !/^[0-9a-f]{64}$/.test(sha) ||
+    !Array.isArray(records) ||
+    !/^chrome-extension:\/\/[a-p]{32}$/.test(origin)
+  )
+    return
+  imageStore = { sha, origin, rows: records.map(clean).filter((r) => r?.sha === sha) }
+}
+export function storeImageRows(sha, records) {
+  if (!Array.isArray(records) || records.length > 100) return
+  const next = records.map(clean)
+  if (next.some((r) => !r || r.sha !== sha || r.page !== 1)) return
+  const rows = observations().filter((r) => r.sha !== sha)
+  localStorage.setItem(key, JSON.stringify([...rows, ...next].slice(-limit)))
+}
 export function observations() {
+  if (imageStore) return imageStore.rows
   try {
     const rows = JSON.parse(localStorage.getItem(key))
     return Array.isArray(rows) ? rows.slice(-limit).map(clean).filter(Boolean) : []
@@ -85,7 +105,11 @@ function rewrite(sha, p, add) {
       if (!row) return false
       rows.push(row)
     }
-    localStorage.setItem(key, JSON.stringify(rows.slice(-limit)))
+    if (imageStore) {
+      if (sha !== imageStore.sha) return false
+      imageStore.rows = rows
+      window.parent.postMessage({ type: 'figorbit:records', records: rows }, imageStore.origin)
+    } else localStorage.setItem(key, JSON.stringify(rows.slice(-limit)))
     return true
   } catch {
     return false
@@ -108,6 +132,11 @@ export function rememberPanel(sha, p, id, result) {
     !result.aligned ||
     !f.primary.includes(id) ||
     f.comparison ||
+    f.secondary ||
+    (m.recovered && !f.explicit) ||
+    f.truncated ||
+    m.captionIds?.some((code) => code !== id) ||
+    /多结构比较/.test(m.reason) ||
     !f.scope ||
     !m.figure ||
     /冲突|叠合|组合模型|参考模型/.test(m.reason) ||
@@ -120,8 +149,7 @@ export function rememberPanel(sha, p, id, result) {
   else if (
     f.primary.length === 1 &&
     f.total === 1 &&
-    (m.deposits?.includes(id) || p.suggestion?.source === '论文 DOI 与图注') &&
-    !m.captionIds?.some((code) => code !== id)
+    (m.deposits?.includes(id) || p.suggestion?.source === '论文 DOI 与图注')
   )
     reason = 'single'
   else {

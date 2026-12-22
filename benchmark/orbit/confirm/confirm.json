@@ -1,0 +1,3408 @@
+[
+  {
+    "key": "XP14",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": -1,
+        "method": "GET",
+        "url": "https://search.rcsb.org/rcsbsearch/v2/query"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7ZC3.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [
+      {
+        "page": 4,
+        "rect": [
+          0.274615,
+          0.582382,
+          0.479231,
+          0.194127
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7ZC3",
+        "source": "图 2 图注",
+        "reason": ""
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.496154,
+          0.318108,
+          0.146154,
+          0.070691
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7ZC3",
+        "source": "同名图注 · 图 2",
+        "reason": ""
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.280769,
+          0.296357,
+          0.153846,
+          0.092441
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7ZC3",
+        "source": "同名图注 · 图 2",
+        "reason": ""
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.680769,
+          0.296357,
+          0.153846,
+          0.092441
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7ZC3",
+        "source": "同名图注 · 图 2",
+        "reason": ""
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.280769,
+          0.464927,
+          0.423077,
+          0.16857
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "参考模型"
+      }
+    ],
+    "views": [
+      {
+        "i": 0,
+        "action": "open",
+        "iou": 0.9443,
+        "box": 0,
+        "state": "ready",
+        "ms": 856,
+        "id": "7ZC3",
+        "layers": [],
+        "fit": 0.8917,
+        "saved": true,
+        "compared": 0,
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 21488,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "action": "info",
+        "iou": 0.928,
+        "box": 4,
+        "state": "review",
+        "ms": 38
+      }
+    ],
+    "scanMs": 2206,
+    "pages": 9,
+    "indexed": 0,
+    "doi": "",
+    "entries": [
+      "7ZC3"
+    ],
+    "saved": 1
+  },
+  {
+    "key": "XP20",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": -1,
+        "method": "GET",
+        "url": "https://search.rcsb.org/rcsbsearch/v2/query"
+      },
+      {
+        "target": 3,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/3MCO.cif"
+      },
+      {
+        "target": 3,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7MPY.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [
+      {
+        "page": 4,
+        "rect": [
+          0.118462,
+          0.126202,
+          0.242308,
+          0.185096
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.344615,
+          0.100962,
+          0.285385,
+          0.168269
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.102308,
+          0.088341,
+          0.253077,
+          0.210337
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.603077,
+          0.079928,
+          0.290769,
+          0.210337
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "图注证据不足"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.342308,
+          0.099159,
+          0.261538,
+          0.198317
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.357692,
+          0.08113,
+          0.284615,
+          0.198317
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.111538,
+          0.099159,
+          0.261538,
+          0.180288
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.642308,
+          0.08113,
+          0.269231,
+          0.204327
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "图注证据不足"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.073077,
+          0.087139,
+          0.253846,
+          0.3125
+        ],
+        "primary": "7MPY",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.365385,
+          0.135216,
+          0.246154,
+          0.126202
+        ],
+        "primary": "7MPY",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.35,
+          0.171274,
+          0.284615,
+          0.204327
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.111538,
+          0.171274,
+          0.261538,
+          0.204327
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      }
+    ],
+    "views": [
+      {
+        "i": 0,
+        "action": "info",
+        "iou": 0.8173,
+        "box": 0,
+        "state": "review",
+        "ms": 212
+      },
+      {
+        "i": 1,
+        "action": "info",
+        "iou": 0.8805,
+        "box": 1,
+        "state": "review",
+        "ms": 64
+      },
+      {
+        "i": 2,
+        "action": "info",
+        "iou": 0.8803,
+        "box": 2,
+        "state": "review",
+        "ms": 282
+      },
+      {
+        "i": 3,
+        "action": "preview",
+        "iou": 0.8709,
+        "box": 3,
+        "state": "review",
+        "ms": 1333
+      }
+    ],
+    "scanMs": 3402,
+    "pages": 13,
+    "indexed": 0,
+    "doi": "",
+    "entries": [
+      "7MPY"
+    ],
+    "saved": 0
+  },
+  {
+    "key": "XP22",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": -1,
+        "method": "GET",
+        "url": "https://search.rcsb.org/rcsbsearch/v2/query"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7EZG.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [
+      {
+        "page": 3,
+        "rect": [
+          0.161538,
+          0.077823,
+          0.204615,
+          0.143359
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7EZG",
+        "source": "存档记录",
+        "reason": ""
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.226923,
+          0.330603,
+          0.207692,
+          0.099473
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.511538,
+          0.646577,
+          0.238462,
+          0.099473
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.419231,
+          0.541252,
+          0.253846,
+          0.099473
+        ],
+        "primary": "7EZG",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.665385,
+          0.547104,
+          0.169231,
+          0.093622
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.35,
+          0.061439,
+          0.246154,
+          0.16969
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.188462,
+          0.061439,
+          0.269231,
+          0.181393
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "图注证据不足"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.611538,
+          0.061439,
+          0.176923,
+          0.181393
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "图注证据不足"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.45,
+          0.061439,
+          0.169231,
+          0.181393
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "图注证据不足"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.183077,
+          0.057343,
+          0.312308,
+          0.323581
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7EZG",
+        "source": "存档记录",
+        "reason": ""
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.496154,
+          0.061439,
+          0.284615,
+          0.181393
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.219231,
+          0.061439,
+          0.284615,
+          0.187244
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.419231,
+          0.248683,
+          0.361538,
+          0.163839
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.215385,
+          0.057343,
+          0.274615,
+          0.23347
+        ],
+        "primary": "5WT1",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.25,
+          0.307197,
+          0.292308,
+          0.175541
+        ],
+        "primary": "5WT1",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.534615,
+          0.061439,
+          0.246154,
+          0.234055
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.557692,
+          0.289643,
+          0.215385,
+          0.181393
+        ],
+        "primary": "5WT1",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.215385,
+          0.053247,
+          0.204615,
+          0.245758
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7EZG",
+        "source": "存档记录",
+        "reason": ""
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.219231,
+          0.272089,
+          0.276923,
+          0.193095
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7EZG",
+        "source": "存档记录",
+        "reason": ""
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.55,
+          0.061439,
+          0.230769,
+          0.421299
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7EZG",
+        "source": "存档记录",
+        "reason": ""
+      }
+    ],
+    "views": [
+      {
+        "i": 0,
+        "action": "open",
+        "iou": 0.8231,
+        "box": 0,
+        "state": "ready",
+        "ms": 934,
+        "id": "7EZG",
+        "layers": [],
+        "fit": 0.9103,
+        "saved": true,
+        "compared": 0,
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 9185,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "action": "info",
+        "iou": 0.663,
+        "box": 5,
+        "state": "review",
+        "ms": 39
+      },
+      {
+        "i": 2,
+        "action": "info",
+        "iou": 0.8846,
+        "box": 6,
+        "state": "review",
+        "ms": 39
+      },
+      {
+        "i": 3,
+        "action": "open",
+        "iou": 0.8935,
+        "box": 9,
+        "state": "ready",
+        "ms": 380,
+        "id": "7EZG",
+        "layers": [],
+        "fit": 0.9026,
+        "saved": true,
+        "compared": 0,
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 29739,
+        "opened": true
+      }
+    ],
+    "scanMs": 2750,
+    "pages": 10,
+    "indexed": 0,
+    "doi": "",
+    "entries": [
+      "7EZG"
+    ],
+    "saved": 2
+  },
+  {
+    "key": "XP12",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": -1,
+        "method": "GET",
+        "url": "https://search.rcsb.org/rcsbsearch/v2/query"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/8GVZ.cif"
+      },
+      {
+        "target": 2,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/8GW0.cif"
+      },
+      {
+        "target": 2,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/8GVZ.cif"
+      },
+      {
+        "target": 2,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/8GW0.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [
+      {
+        "page": 5,
+        "rect": [
+          0.274615,
+          0.468189,
+          0.183077,
+          0.125612
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "8GVZ",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.452308,
+          0.468189,
+          0.177692,
+          0.125612
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "8GVZ",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.63,
+          0.468189,
+          0.177692,
+          0.125612
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.306923,
+          0.586188,
+          0.231538,
+          0.159869
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.543846,
+          0.589995,
+          0.193846,
+          0.125612
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.296154,
+          0.125612,
+          0.177692,
+          0.125612
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.495385,
+          0.121805,
+          0.188462,
+          0.091354
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.726923,
+          0.125612,
+          0.188462,
+          0.14845
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.28,
+          0.266449,
+          0.215385,
+          0.14845
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.619231,
+          0.274606,
+          0.130769,
+          0.081566
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.611538,
+          0.367047,
+          0.146154,
+          0.065253
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.188462,
+          0.156063,
+          0.199231,
+          0.152257
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.496154,
+          0.339859,
+          0.407692,
+          0.195759
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.096154,
+          0.470364,
+          0.146154,
+          0.065253
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.242308,
+          0.377923,
+          0.207692,
+          0.157694
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.526923,
+          0.127787,
+          0.307692,
+          0.184883
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 9,
+        "rect": [
+          0.086154,
+          0.369222,
+          0.301538,
+          0.152257
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 9,
+        "rect": [
+          0.634615,
+          0.307232,
+          0.146154,
+          0.04894
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 9,
+        "rect": [
+          0.088461,
+          0.203915,
+          0.292308,
+          0.146819
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 9,
+        "rect": [
+          0.419231,
+          0.388798,
+          0.107692,
+          0.103317
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 10,
+        "rect": [
+          0.173077,
+          0.464927,
+          0.230769,
+          0.152257
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "构象或配体冲突"
+      },
+      {
+        "page": 10,
+        "rect": [
+          0.580769,
+          0.258293,
+          0.269231,
+          0.135943
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "8GVZ",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 10,
+        "rect": [
+          0.173077,
+          0.258293,
+          0.238462,
+          0.152257
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "8GVZ",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 11,
+        "rect": [
+          0.503846,
+          0.687874,
+          0.107692,
+          0.070691
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 12,
+        "rect": [
+          0.426923,
+          0.301794,
+          0.153846,
+          0.04894
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 12,
+        "rect": [
+          0.326923,
+          0.1441,
+          0.284615,
+          0.146819
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多个存档"
+      },
+      {
+        "page": 13,
+        "rect": [
+          0.180769,
+          0.633496,
+          0.307692,
+          0.16857
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 13,
+        "rect": [
+          0.596154,
+          0.611746,
+          0.307692,
+          0.190321
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      }
+    ],
+    "views": [
+      {
+        "i": 0,
+        "action": "open",
+        "iou": 0.7543,
+        "box": 0,
+        "state": "ready",
+        "ms": 861,
+        "id": "8GVZ",
+        "layers": [],
+        "fit": 0.9313,
+        "saved": false,
+        "compared": 0,
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 10416,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "action": "open",
+        "iou": 0.811,
+        "box": 1,
+        "state": "ready",
+        "ms": 655,
+        "id": "8GVZ",
+        "layers": [],
+        "fit": 0.9322,
+        "saved": false,
+        "compared": 0,
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 10380,
+        "opened": true
+      },
+      {
+        "i": 2,
+        "action": "preview",
+        "iou": 0.8617,
+        "box": 2,
+        "state": "ready",
+        "ms": 1338,
+        "id": "8GW0",
+        "layers": [],
+        "fit": 0.9344,
+        "saved": false,
+        "compared": 2,
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 13373,
+        "opened": true
+      },
+      {
+        "i": 3,
+        "action": "info",
+        "iou": 0.9381,
+        "box": 3,
+        "state": "review",
+        "ms": 38
+      }
+    ],
+    "scanMs": 3093,
+    "pages": 17,
+    "indexed": 0,
+    "doi": "",
+    "entries": [
+      "8GVZ",
+      "8GW0"
+    ],
+    "saved": 0
+  },
+  {
+    "key": "YP10",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": -1,
+        "method": "GET",
+        "url": "https://search.rcsb.org/rcsbsearch/v2/query"
+      },
+      {
+        "target": 2,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7VF2.cif"
+      },
+      {
+        "target": 2,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7VF5.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [
+      {
+        "page": 2,
+        "rect": [
+          0.357692,
+          0.217014,
+          0.184615,
+          0.150463
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.091539,
+          0.178241,
+          0.231538,
+          0.141782
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.296154,
+          0.178241,
+          0.231538,
+          0.141782
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.549231,
+          0.178241,
+          0.177692,
+          0.145833
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.737692,
+          0.182292,
+          0.177692,
+          0.145833
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.511538,
+          0.328125,
+          0.220769,
+          0.145833
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.721538,
+          0.332176,
+          0.215385,
+          0.145833
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.522308,
+          0.490162,
+          0.204615,
+          0.145833
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.096923,
+          0.486111,
+          0.229231,
+          0.149884
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.096154,
+          0.332755,
+          0.238462,
+          0.138889
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.719231,
+          0.494792,
+          0.207692,
+          0.138889
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.303846,
+          0.489005,
+          0.2,
+          0.15625
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.21,
+          0.072917,
+          0.150769,
+          0.097222
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.580769,
+          0.072338,
+          0.161538,
+          0.109954
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.073077,
+          0.147569,
+          0.107692,
+          0.144676
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.426923,
+          0.176505,
+          0.107692,
+          0.121528
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.103846,
+          0.373264,
+          0.276923,
+          0.173611
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.726923,
+          0.072338,
+          0.184615,
+          0.133102
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.580769,
+          0.20544,
+          0.330769,
+          0.133102
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.726923,
+          0.373264,
+          0.161538,
+          0.167824
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.080769,
+          0.064815,
+          0.177692,
+          0.133681
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.247692,
+          0.064815,
+          0.150769,
+          0.12963
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.409231,
+          0.081019,
+          0.226154,
+          0.105324
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.7,
+          0.076968,
+          0.204615,
+          0.121528
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.086154,
+          0.202546,
+          0.328462,
+          0.157986
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.775385,
+          0.202546,
+          0.145385,
+          0.153935
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.096154,
+          0.373264,
+          0.276923,
+          0.144676
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.45,
+          0.217014,
+          0.184615,
+          0.104167
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.580769,
+          0.373264,
+          0.361538,
+          0.260417
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.103846,
+          0.529514,
+          0.261538,
+          0.092593
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.380769,
+          0.373264,
+          0.184615,
+          0.260417
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.096154,
+          0.390625,
+          0.253846,
+          0.162037
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.573077,
+          0.217014,
+          0.353846,
+          0.173611
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.703846,
+          0.390625,
+          0.215385,
+          0.150463
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.680769,
+          0.651042,
+          0.246154,
+          0.138889
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.380769,
+          0.581597,
+          0.284615,
+          0.179398
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.088461,
+          0.558449,
+          0.284615,
+          0.231481
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.511538,
+          0.078125,
+          0.207692,
+          0.127315
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.719231,
+          0.072338,
+          0.215385,
+          0.115741
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.075385,
+          0.08912,
+          0.226154,
+          0.190394
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.312308,
+          0.064815,
+          0.301538,
+          0.234954
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.608462,
+          0.08912,
+          0.274615,
+          0.202546
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.059231,
+          0.603588,
+          0.269231,
+          0.17419
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.619231,
+          0.581597,
+          0.230769,
+          0.202546
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.742308,
+          0.344329,
+          0.153846,
+          0.075232
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.326923,
+          0.604745,
+          0.238462,
+          0.179398
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.311538,
+          0.344329,
+          0.153846,
+          0.075232
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 10,
+        "rect": [
+          0.07,
+          0.21875,
+          0.344615,
+          0.247106
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 10,
+        "rect": [
+          0.533077,
+          0.21875,
+          0.393077,
+          0.234954
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      }
+    ],
+    "views": [
+      {
+        "i": 0,
+        "action": "info",
+        "iou": 0.7816,
+        "box": 2,
+        "state": "review",
+        "ms": 343
+      },
+      {
+        "i": 1,
+        "action": "info",
+        "iou": 0.8353,
+        "box": 4,
+        "state": "review",
+        "ms": 52
+      },
+      {
+        "i": 2,
+        "action": "preview",
+        "iou": 0.7878,
+        "box": 9,
+        "state": "review",
+        "ms": 830
+      },
+      {
+        "i": 3,
+        "action": "miss",
+        "iou": 0
+      }
+    ],
+    "scanMs": 4457,
+    "pages": 13,
+    "indexed": 0,
+    "doi": "",
+    "entries": [
+      "7VF2",
+      "7VF5"
+    ],
+    "saved": 0
+  },
+  {
+    "key": "YP12",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": -1,
+        "method": "GET",
+        "url": "https://search.rcsb.org/rcsbsearch/v2/query"
+      }
+    ],
+    "errors": [],
+    "boxes": [
+      {
+        "page": 5,
+        "rect": [
+          0.193846,
+          0.283617,
+          0.215385,
+          0.086318
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "同名图注 · 图 2",
+        "reason": "跨图线索冲突"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.436154,
+          0.263065,
+          0.199231,
+          0.135643
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "同名图注 · 图 2",
+        "reason": "跨图线索冲突"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.662308,
+          0.258955,
+          0.118462,
+          0.139753
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "同名图注 · 图 2",
+        "reason": "跨图线索冲突"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.516923,
+          0.090429,
+          0.220769,
+          0.164416
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.203846,
+          0.091016,
+          0.253846,
+          0.1468
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.303846,
+          0.290664,
+          0.192308,
+          0.099824
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.203846,
+          0.267176,
+          0.092308,
+          0.140928
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.488462,
+          0.284792,
+          0.176923,
+          0.129184
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.665385,
+          0.284792,
+          0.130769,
+          0.129184
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.150769,
+          0.110981,
+          0.231538,
+          0.123312
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.373077,
+          0.126248,
+          0.192308,
+          0.105696
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.611538,
+          0.120376,
+          0.146154,
+          0.111568
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.344615,
+          0.086318,
+          0.226154,
+          0.143864
+        ],
+        "primary": "7WIY",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.129231,
+          0.230182,
+          0.242308,
+          0.156195
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.111538,
+          0.096888,
+          0.207692,
+          0.129184
+        ],
+        "primary": "7WIY",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.742308,
+          0.10276,
+          0.146154,
+          0.129184
+        ],
+        "primary": "7WIY",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 9,
+        "rect": [
+          0.173077,
+          0.108632,
+          0.176923,
+          0.105696
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "4V06",
+        "source": "存档记录",
+        "reason": ""
+      },
+      {
+        "page": 9,
+        "rect": [
+          0.342308,
+          0.0734,
+          0.453846,
+          0.17616
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "4V06",
+        "source": "存档记录",
+        "reason": ""
+      }
+    ],
+    "views": [
+      {
+        "i": 0,
+        "action": "info",
+        "iou": 0.9017,
+        "box": 4,
+        "state": "review",
+        "ms": 79
+      },
+      {
+        "i": 1,
+        "action": "info",
+        "iou": 0.8107,
+        "box": 3,
+        "state": "review",
+        "ms": 96
+      },
+      {
+        "i": 2,
+        "action": "info",
+        "iou": 0.8379,
+        "box": 5,
+        "state": "review",
+        "ms": 36
+      },
+      {
+        "i": 3,
+        "action": "info",
+        "iou": 0.588,
+        "box": 7,
+        "state": "review",
+        "ms": 37
+      }
+    ],
+    "scanMs": 2152,
+    "pages": 13,
+    "indexed": 0,
+    "doi": "",
+    "entries": [
+      "7WIY"
+    ],
+    "saved": 0
+  },
+  {
+    "key": "YP13",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": -1,
+        "method": "GET",
+        "url": "https://search.rcsb.org/rcsbsearch/v2/query"
+      },
+      {
+        "target": 3,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7PHH.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [
+      {
+        "page": 3,
+        "rect": [
+          0.226154,
+          0.073727,
+          0.253077,
+          0.167934
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.203846,
+          0.283792,
+          0.223077,
+          0.234055
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.678462,
+          0.069631,
+          0.129231,
+          0.081919
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.419231,
+          0.27794,
+          0.392308,
+          0.234055
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.696154,
+          0.14921,
+          0.107692,
+          0.12873
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.488462,
+          0.061439,
+          0.184615,
+          0.21065
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.199231,
+          0.061439,
+          0.226154,
+          0.221182
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.452308,
+          0.122879,
+          0.360769,
+          0.151551
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.231538,
+          0.282621,
+          0.215385,
+          0.196606
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.557692,
+          0.272089,
+          0.230769,
+          0.222352
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.21,
+          0.057343,
+          0.414615,
+          0.237566
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "图注证据不足"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.193846,
+          0.360445,
+          0.285385,
+          0.23347
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "图注证据不足"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.480769,
+          0.354008,
+          0.330769,
+          0.216501
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "图注证据不足"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.21,
+          0.086015,
+          0.134615,
+          0.122879
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.576154,
+          0.090111,
+          0.236923,
+          0.139263
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.258462,
+          0.245758,
+          0.199231,
+          0.147455
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.211538,
+          0.236981,
+          0.223077,
+          0.181393
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.465385,
+          0.067291,
+          0.338462,
+          0.175541
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "构象或配体冲突"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.211538,
+          0.061439,
+          0.261538,
+          0.175541
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.319231,
+          0.084845,
+          0.184615,
+          0.122879
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.65,
+          0.465184,
+          0.1,
+          0.070217
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 8,
+        "rect": [
+          0.642308,
+          0.61732,
+          0.107692,
+          0.076068
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "缺少图注"
+      },
+      {
+        "page": 9,
+        "rect": [
+          0.111538,
+          0.313049,
+          0.223077,
+          0.140433
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "构象或配体冲突"
+      },
+      {
+        "page": 10,
+        "rect": [
+          0.196154,
+          0.078994,
+          0.330769,
+          0.198947
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 10,
+        "rect": [
+          0.196154,
+          0.418373,
+          0.292308,
+          0.134582
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 10,
+        "rect": [
+          0.534615,
+          0.067291,
+          0.276923,
+          0.315974
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "7PHH",
+        "source": "存档说明",
+        "reason": ""
+      },
+      {
+        "page": 10,
+        "rect": [
+          0.519231,
+          0.383265,
+          0.292308,
+          0.163839
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "预测或动态模型"
+      },
+      {
+        "page": 11,
+        "rect": [
+          0.188462,
+          0.061439,
+          0.338462,
+          0.222352
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "图注证据不足"
+      },
+      {
+        "page": 11,
+        "rect": [
+          0.55,
+          0.067291,
+          0.261538,
+          0.216501
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "open",
+        "id": "6UZ8",
+        "source": "图 9b 图注",
+        "reason": ""
+      }
+    ],
+    "views": [
+      {
+        "i": 0,
+        "action": "info",
+        "iou": 0.8296,
+        "box": 5,
+        "state": "review",
+        "ms": 62
+      },
+      {
+        "i": 1,
+        "action": "info",
+        "iou": 0.7411,
+        "box": 2,
+        "state": "review",
+        "ms": 38
+      },
+      {
+        "i": 2,
+        "action": "info",
+        "iou": 0.858,
+        "box": 4,
+        "state": "review",
+        "ms": 93
+      },
+      {
+        "i": 3,
+        "action": "open",
+        "iou": 0.8491,
+        "box": 6,
+        "state": "ready",
+        "ms": 1102,
+        "id": "7PHH",
+        "layers": [],
+        "fit": 0.907,
+        "saved": false,
+        "compared": 0,
+        "origin": "pdb",
+        "preview": false,
+        "form": false,
+        "ink": 17688,
+        "opened": true
+      }
+    ],
+    "scanMs": 3300,
+    "pages": 15,
+    "indexed": 0,
+    "doi": "",
+    "entries": [
+      "7PHH",
+      "7PHI",
+      "7PHK",
+      "7PHL"
+    ],
+    "saved": 0
+  },
+  {
+    "key": "YP14",
+    "version": "161.0.8219.4",
+    "requests": [
+      {
+        "target": -1,
+        "method": "GET",
+        "url": "https://search.rcsb.org/rcsbsearch/v2/query"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7E1Z.cif"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7E20.cif"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7E21.cif"
+      },
+      {
+        "target": 0,
+        "method": "GET",
+        "url": "https://files.rcsb.org/download/7E21.cif"
+      }
+    ],
+    "errors": [],
+    "boxes": [
+      {
+        "page": 3,
+        "rect": [
+          0.204615,
+          0.073727,
+          0.183077,
+          0.196606
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.409231,
+          0.077823,
+          0.177692,
+          0.204798
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.613846,
+          0.081919,
+          0.183077,
+          0.200702
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.215385,
+          0.356349,
+          0.188462,
+          0.208894
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.409231,
+          0.364541,
+          0.172308,
+          0.200702
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 3,
+        "rect": [
+          0.608462,
+          0.364541,
+          0.183077,
+          0.200702
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.25,
+          0.19017,
+          0.069231,
+          0.081919
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.611538,
+          0.389116,
+          0.230769,
+          0.134582
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.542308,
+          0.231129,
+          0.307692,
+          0.134582
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.180769,
+          0.383265,
+          0.3,
+          0.140433
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 4,
+        "rect": [
+          0.542308,
+          0.078994,
+          0.307692,
+          0.134582
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.172308,
+          0.061439,
+          0.206154,
+          0.200702
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.380769,
+          0.078994,
+          0.192308,
+          0.175541
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.673077,
+          0.073142,
+          0.184615,
+          0.099473
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.473077,
+          0.27794,
+          0.153846,
+          0.157987
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.242308,
+          0.27794,
+          0.1,
+          0.163839
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 5,
+        "rect": [
+          0.711538,
+          0.27794,
+          0.123077,
+          0.157987
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "多结构比较"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.075385,
+          0.073727,
+          0.166923,
+          0.19251
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.311538,
+          0.067291,
+          0.176923,
+          0.263312
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.319231,
+          0.330603,
+          0.153846,
+          0.16969
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 6,
+        "rect": [
+          0.103846,
+          0.342305,
+          0.161538,
+          0.093622
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "info",
+        "id": "",
+        "source": "待确认",
+        "reason": "结构叠合"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.166923,
+          0.090111,
+          0.215385,
+          0.21299
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.371538,
+          0.098303,
+          0.199231,
+          0.200702
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.619231,
+          0.098303,
+          0.193846,
+          0.200702
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.142308,
+          0.35986,
+          0.292308,
+          0.163839
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      },
+      {
+        "page": 7,
+        "rect": [
+          0.75,
+          0.424225,
+          0.107692,
+          0.081919
+        ],
+        "primary": "",
+        "indexed": false,
+        "action": "preview",
+        "id": "",
+        "source": "待确认",
+        "reason": "无存档依据"
+      }
+    ],
+    "views": [
+      {
+        "i": 0,
+        "action": "preview",
+        "iou": 0.7605,
+        "box": 1,
+        "state": "ready",
+        "ms": 1915,
+        "id": "7E21",
+        "layers": [],
+        "fit": 0.9111,
+        "saved": false,
+        "compared": 3,
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 10984,
+        "opened": true
+      },
+      {
+        "i": 1,
+        "action": "preview",
+        "iou": 0.6648,
+        "box": 2,
+        "state": "ready",
+        "ms": 1202,
+        "id": "7E21",
+        "layers": [],
+        "fit": 0.903,
+        "saved": false,
+        "compared": 3,
+        "origin": "pdb",
+        "preview": true,
+        "form": false,
+        "ink": 10678,
+        "opened": true
+      },
+      {
+        "i": 2,
+        "action": "preview",
+        "iou": 0.7718,
+        "box": 4,
+        "state": "review",
+        "ms": 827
+      },
+      {
+        "i": 3,
+        "action": "preview",
+        "iou": 0.7164,
+        "box": 5,
+        "state": "review",
+        "ms": 823
+      }
+    ],
+    "scanMs": 2434,
+    "pages": 9,
+    "indexed": 0,
+    "doi": "",
+    "entries": [
+      "7E1Z",
+      "7E20",
+      "7E21"
+    ],
+    "saved": 0
+  }
+]

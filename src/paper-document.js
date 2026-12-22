@@ -62,7 +62,9 @@ export class PaperDocument {
     const rec = { ...info, node: this.addPage(info, 1) }
     rec.node.prepend(image)
     this.pages.push(rec)
-    rec.panels = webPanels(web, rec)
+    this.sha = web.sha
+    this.primary = web.primary
+    rec.panels = web.dynamic ? [{ ...web.dynamic, rec }] : webPanels(web, rec)
     this.paper = web.paper
     this.onPanels(rec, rec.panels)
   }
@@ -103,7 +105,10 @@ export class PaperDocument {
     this.signal.throwIfAborted()
     this.paper ??= coverArticle(this.pages[0])
     const query = document.querySelector('#primarySearch')?.checked
-      ? searchPrimary(primaryDOI(this.pages[0]), this.signal)
+      ? pdf
+          .getMetadata()
+          .catch(() => null)
+          .then((data) => searchPrimary(primaryDOI(this.pages[0], data?.metadata), this.signal))
       : null
     const archived = paperIndex(this.pages),
       predict = predictionIndex(this.pages),
@@ -113,7 +118,7 @@ export class PaperDocument {
     this.primary = await query
     this.signal.throwIfAborted()
     const evidence = primaryEvidence(this.pages, this.primary)
-    const focus = figureContextMap(this.pages, evidence)
+    const focus = figureContextMap(this.pages, evidence, !!query)
     const analyze = enhanced && pageAnalysis(this.pages, context, resolve)
     for (const rec of this.pages) {
       this.signal.throwIfAborted()

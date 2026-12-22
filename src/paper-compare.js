@@ -131,6 +131,18 @@ export async function clickSuggestion(panel, signal, shared) {
   const resolution = resolutionMatch(panel.focus?.scope || m.fullCaption, ranked, ids.length)
   const first = resolution || ranked.find((r) => r.fit >= 0.45)
   if (!first) return
+  // Avoid giving a partial candidate search the same weight as an explicit caption.
+  if (panel.focus && !resolution) {
+    const runnerUp = ranked.find((r) => r.id !== first.id)
+    if (
+      !panel.focus.explicit &&
+      (comparison.ranked.length !== ids.length ||
+        (runnerUp && first.score - runnerUp.score < 0.035) ||
+        (panel.focus.truncated && first.id !== panel.focus.ids[0]) ||
+        (panel.focus.secondary && first.id !== panel.focus.ids[0]))
+    )
+      return
+  }
   panel.suggestion = {
     ...m.choices.find((c) => c.id === first.id),
     source: resolution ? '图注与实验分辨率' : '图注与外形推测',

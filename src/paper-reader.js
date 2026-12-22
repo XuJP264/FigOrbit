@@ -227,14 +227,20 @@ export function setupPaperReader({ pause, manual, available }) {
     }
     button.dataset.reason = id ? '' : match.reason || '无存档依据'
     if (p.supplemental) button.dataset.supplemental = 'true'
-    button.classList.toggle('uncertain', !!suggested)
+    button.classList.toggle('uncertain', !!suggested || !!p.local)
     button.classList.toggle('unavailable', !id && !suggested)
     if (p.local) button.dataset.local = 'true'
     else delete button.dataset.local
     if (p.atlas) button.dataset.doi = p.atlas
     button.dataset.proposal = p.suggestion?.id || ''
     button.dataset.ai = String(!!p.ai)
-    button.dataset.action = row.dataset.action = id ? 'open' : suggested ? 'preview' : 'info'
+    button.dataset.action = row.dataset.action = p.local
+      ? 'preview'
+      : id
+        ? 'open'
+        : suggested
+          ? 'preview'
+          : 'info'
     button.querySelector('span').textContent = id
       ? predicted(id)
         ? '预测 3D'

@@ -1,4 +1,4 @@
-"""Score two frozen paired runs. No PDF, network or model is needed for rescoring."""
+"""Score the frozen pair, the disclosed replay and the separate confirmation set. No PDF, network or model is needed for rescoring."""
 
 import csv
 import hashlib
@@ -10,7 +10,10 @@ from pathlib import Path
 from statistics import median, quantiles
 
 root = Path(__file__).parent
-work = Path(".work/orbit")
+confirm="--confirm" in sys.argv
+if confirm:
+    root = root / "confirm"
+work = Path(".work/confirm" if confirm else ".work/orbit")
 collect = "--collect" in sys.argv
 refs = json.loads((root / "targets.json").read_text(encoding="utf-8"))
 for line in (root / "lock.sha256").read_text().splitlines():
@@ -24,7 +27,7 @@ for line in (root / "lock.sha256").read_text().splitlines():
 
 def data(arm):
     file = root / (arm + ".json")
-    if collect:
+    if collect and ("--release-only" not in sys.argv or arm=="release"):
         records = [
             json.loads((work / arm / (p["key"] + ".json")).read_text()) for p in refs
         ]
@@ -87,6 +90,7 @@ def evaluate(arm):
         assert all(q["method"] == "GET" for q in r["requests"]), key
         assert r["indexed"] == 0 and not r["doi"] and not any(b["indexed"] for b in r["boxes"])
         assert all(q["url"]=="https://search.rcsb.org/rcsbsearch/v2/query" for q in r["requests"] if q["target"]==-1)
+        assert r["saved"]==sum(v.get("saved",False) for v in r["views"])
         assert sorted(v["i"] for v in r["views"]) == list(range(len(ref["targets"])))
         seen = set()
         for v in sorted(r["views"], key=lambda z: z["i"]):
@@ -111,6 +115,7 @@ def interval(group, obs, field):
     scores = Counter()
     for o in obs:
         scores[o["key"]] += field(o)
+    strata=[[k for k in keys if k in total] for keys in strata]
     draws = []
     for _ in range(10000):
         sample = [rng.choice(keys) for keys in strata for _ in keys]
@@ -169,7 +174,7 @@ def aggregate(group, rows, raw, kind="single"):
 
 summary = {}
 joined = {}
-for arm in ["before","after"]:
+for arm in (["confirm"] if confirm else ["before","after","release"]):
     raw, rows = evaluate(arm)
     stats = summary[arm] = {
         g: aggregate(g, rows, raw, "resolved") for g in ("X","Y","XY")
@@ -207,7 +212,7 @@ for arm in ["before","after"]:
             }
         )
 p = [r for r in joined.values() if r["kind"] != "unclear"]
-for arm in ["after"]:
+for arm in ([] if confirm else ["after"]):
     delta = lambda r: (
         int(r[arm + "_result"] == "correct") - int(r["before_result"] == "correct")
     )

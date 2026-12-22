@@ -43,13 +43,14 @@ function serve(req, res) {
       })
       .end(
         '<!doctype html><title>Article</title>' +
+          (req.url === '/new' ? '<meta name="citation_doi" content="10.9999/fixture">' : '') +
           (req.url === '/indexed'
             ? '<meta name="citation_doi" content="https://doi.org/10.1038/S41467-019-10507-3">'
             : '') +
           '<figure><img width="640" height="400" src="' +
           origin +
           '/image.png"><figcaption>' +
-          caption +
+          (req.url === '/new' ? 'Figure 3. Crystal structure of Cas13d (PDB ID: 6IV9).' : caption) +
           '</figcaption></figure>'
       )
   }
@@ -177,6 +178,42 @@ try {
   assert.equal(await registered.locator('#importer').isVisible(), false)
   await mapped.close()
   console.log('PASS direct image click, DOI + fingerprint, four indexed views and 3D opening')
+  let searches = 0
+  await ctx.route('https://search.rcsb.org/**', (route) => {
+    const params = JSON.parse(new URL(route.request().url()).searchParams.get('json'))
+    assert.equal(params.query.parameters.value, '10.9999/fixture')
+    searches++
+    return route.fulfill({
+      json: { total_count: 1, result_set: [{ identifier: '6IV9' }] },
+      headers: { 'access-control-allow-origin': '*' }
+    })
+  })
+  for (const repeat of [false, true]) {
+    await page.goto(url(article) + '/new')
+    await activate()
+    await page.getByRole('checkbox', { name: /RCSB/ }).check()
+    await img.hover()
+    const [next] = await Promise.all([
+      ctx.waitForEvent('page'),
+      img.click({ position: { x: 80, y: 184 } })
+    ])
+    const view = next.frameLocator('iframe')
+    const dock = view.locator('#paperDock[data-state=ready]')
+    await dock.waitFor({ timeout: 30000 })
+    assert.equal(await dock.getAttribute('data-displayed'), '6IV9')
+    if (repeat) assert.equal(await view.locator('.paper-hotspot[data-local]').count(), 1)
+    else assert.equal(await dock.getAttribute('data-saved'), 'true')
+    await next.close()
+  }
+  assert.equal(searches, 1)
+  const opts = await ctx.newPage()
+  await opts.goto('chrome-extension://' + id + '/options.html')
+  assert.equal(await opts.locator('#count').textContent(), '1')
+  opts.once('dialog', (e) => e.accept())
+  await opts.locator('#clear').click()
+  assert.equal(await opts.locator('#count').textContent(), '0')
+  await opts.close()
+  console.log('PASS opt-in DOI fixture, candidate rendering, local extension reuse and deletion')
   await page.goto(url(article) + '/cross')
   await worker.evaluate(async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })

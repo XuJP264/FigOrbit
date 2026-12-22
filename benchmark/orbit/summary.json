@@ -229,8 +229,8 @@
       "percent": 42.3,
       "precision": 100.0,
       "interval": [
-        12.5,
-        70.0
+        15.4,
+        65.4
       ],
       "outcomes": {
         "abstain": 13,
@@ -273,7 +273,7 @@
       "precision": 42.9,
       "interval": [
         0.0,
-        25.0
+        22.6
       ],
       "outcomes": {
         "wrong": 4,
@@ -538,8 +538,8 @@
       "percent": 46.2,
       "precision": 85.7,
       "interval": [
-        20.8,
-        71.4
+        25.0,
+        69.2
       ],
       "outcomes": {
         "correct": 12,
@@ -583,8 +583,8 @@
       "percent": 15.6,
       "precision": 38.5,
       "interval": [
-        2.4,
-        31.6
+        3.0,
+        29.0
       ],
       "outcomes": {
         "wrong": 8,
@@ -626,6 +626,313 @@
         -1.9,
         13.6
       ]
+    }
+  },
+  "release": {
+    "X": {
+      "n": 29,
+      "papers": 8,
+      "pages": 112,
+      "located": 23,
+      "opened": 12,
+      "correct": 12,
+      "percent": 41.4,
+      "precision": 100.0,
+      "interval": [
+        16.1,
+        65.5
+      ],
+      "outcomes": {
+        "abstain": 11,
+        "miss": 6,
+        "correct": 12
+      },
+      "actions": {
+        "open": {
+          "correct": 6
+        },
+        "preview": {
+          "correct": 6,
+          "abstain": 1
+        },
+        "info": {
+          "abstain": 10
+        },
+        "miss": {
+          "miss": 6
+        }
+      },
+      "papersHit": 5,
+      "papersAll": 1,
+      "medianScanSec": 3.3,
+      "medianOpenSec": 0.9,
+      "saved": 4,
+      "savedCorrect": 4,
+      "direct": 6,
+      "compared": 2,
+      "comparedCorrect": 2,
+      "doiHits": 8
+    },
+    "Y": {
+      "n": 29,
+      "papers": 8,
+      "pages": 97,
+      "located": 26,
+      "opened": 16,
+      "correct": 15,
+      "percent": 51.7,
+      "precision": 93.8,
+      "interval": [
+        26.7,
+        75.0
+      ],
+      "outcomes": {
+        "miss": 3,
+        "abstain": 10,
+        "correct": 15,
+        "wrong": 1
+      },
+      "actions": {
+        "open": {},
+        "preview": {
+          "correct": 15,
+          "abstain": 4,
+          "wrong": 1
+        },
+        "info": {
+          "abstain": 6
+        },
+        "miss": {
+          "miss": 3
+        }
+      },
+      "papersHit": 6,
+      "papersAll": 1,
+      "medianScanSec": 3.2,
+      "medianOpenSec": 1.4,
+      "saved": 3,
+      "savedCorrect": 3,
+      "direct": 0,
+      "compared": 6,
+      "comparedCorrect": 5,
+      "doiHits": 6
+    },
+    "XY": {
+      "n": 58,
+      "papers": 16,
+      "pages": 209,
+      "located": 49,
+      "opened": 28,
+      "correct": 27,
+      "percent": 46.6,
+      "precision": 96.4,
+      "interval": [
+        29.3,
+        63.2
+      ],
+      "outcomes": {
+        "abstain": 21,
+        "miss": 9,
+        "correct": 27,
+        "wrong": 1
+      },
+      "actions": {
+        "open": {
+          "correct": 6
+        },
+        "preview": {
+          "correct": 21,
+          "abstain": 5,
+          "wrong": 1
+        },
+        "info": {
+          "abstain": 16
+        },
+        "miss": {
+          "miss": 9
+        }
+      },
+      "papersHit": 11,
+      "papersAll": 2,
+      "medianScanSec": 3.3,
+      "medianOpenSec": 1.0,
+      "saved": 7,
+      "savedCorrect": 7,
+      "direct": 6,
+      "compared": 8,
+      "comparedCorrect": 7,
+      "doiHits": 14
+    },
+    "single": {
+      "n": 53,
+      "papers": 16,
+      "pages": 209,
+      "located": 44,
+      "opened": 28,
+      "correct": 27,
+      "percent": 50.9,
+      "precision": 96.4,
+      "interval": [
+        32.0,
+        69.8
+      ],
+      "outcomes": {
+        "abstain": 16,
+        "miss": 9,
+        "correct": 27,
+        "wrong": 1
+      },
+      "actions": {
+        "open": {
+          "correct": 6
+        },
+        "preview": {
+          "correct": 21,
+          "abstain": 4,
+          "wrong": 1
+        },
+        "info": {
+          "abstain": 12
+        },
+        "miss": {
+          "miss": 9
+        }
+      },
+      "papersHit": 11,
+      "papersAll": 4,
+      "medianScanSec": 3.3,
+      "medianOpenSec": 1.0,
+      "saved": 7,
+      "savedCorrect": 7,
+      "direct": 6,
+      "compared": 8,
+      "comparedCorrect": 7,
+      "doiHits": 14
+    },
+    "multi": {
+      "n": 5,
+      "papers": 16,
+      "pages": 209,
+      "located": 5,
+      "opened": 0,
+      "correct": 0,
+      "percent": 0.0,
+      "precision": null,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcomes": {
+        "abstain": 5
+      },
+      "actions": {
+        "open": {},
+        "preview": {
+          "abstain": 1
+        },
+        "info": {
+          "abstain": 4
+        },
+        "miss": {}
+      },
+      "papersHit": 0,
+      "papersAll": 0,
+      "medianScanSec": 3.3,
+      "medianOpenSec": null,
+      "saved": 0,
+      "savedCorrect": 0,
+      "direct": 0,
+      "compared": 0,
+      "comparedCorrect": 0,
+      "doiHits": 14
+    },
+    "oneEntry": {
+      "n": 26,
+      "papers": 7,
+      "pages": 79,
+      "located": 24,
+      "opened": 18,
+      "correct": 18,
+      "percent": 69.2,
+      "precision": 100.0,
+      "interval": [
+        53.6,
+        86.4
+      ],
+      "outcomes": {
+        "correct": 18,
+        "abstain": 6,
+        "miss": 2
+      },
+      "actions": {
+        "open": {
+          "correct": 6
+        },
+        "preview": {
+          "correct": 12,
+          "abstain": 1
+        },
+        "info": {
+          "abstain": 5
+        },
+        "miss": {
+          "miss": 2
+        }
+      },
+      "papersHit": 7,
+      "papersAll": 2,
+      "medianScanSec": 3.1,
+      "medianOpenSec": 0.9,
+      "saved": 7,
+      "savedCorrect": 7,
+      "direct": 6,
+      "compared": 2,
+      "comparedCorrect": 2,
+      "doiHits": 7
+    },
+    "manyEntries": {
+      "n": 32,
+      "papers": 9,
+      "pages": 130,
+      "located": 25,
+      "opened": 10,
+      "correct": 9,
+      "percent": 28.1,
+      "precision": 90.0,
+      "interval": [
+        8.8,
+        46.9
+      ],
+      "outcomes": {
+        "abstain": 15,
+        "miss": 7,
+        "correct": 9,
+        "wrong": 1
+      },
+      "actions": {
+        "open": {},
+        "preview": {
+          "correct": 9,
+          "abstain": 4,
+          "wrong": 1
+        },
+        "info": {
+          "abstain": 11
+        },
+        "miss": {
+          "miss": 7
+        }
+      },
+      "papersHit": 4,
+      "papersAll": 0,
+      "medianScanSec": 3.3,
+      "medianOpenSec": 1.4,
+      "saved": 0,
+      "savedCorrect": 0,
+      "direct": 0,
+      "compared": 6,
+      "comparedCorrect": 5,
+      "doiHits": 7
     }
   }
 }

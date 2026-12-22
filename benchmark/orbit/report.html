@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FigOrbit · One click from a paper</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f9f9fe;
+        color: #201e38;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main,
+      nav {
+        max-width: 1080px;
+        margin: auto;
+        padding: 20px 28px;
+      }
+      nav,
+      .row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      nav {
+        border-bottom: 1px solid #dcdbec;
+      }
+      nav a:first-child {
+        font-size: 20px;
+        font-weight: 800;
+        color: #302579;
+      }
+      a {
+        color: #4939b3;
+        text-underline-offset: 4px;
+      }
+      button,
+      select {
+        font: inherit;
+        cursor: pointer;
+        padding: 8px 13px;
+        border: 1px solid #ccc9e1;
+        background: white;
+        color: #352478;
+        border-radius: 9px;
+      }
+      h1 {
+        font-size: clamp(29px, 4.8vw, 52px);
+        letter-spacing: -0.04em;
+        line-height: 1.12;
+        margin: 18px 0;
+      }
+      p {
+        max-width: 80ch;
+        color: #524e69;
+      }
+      #lead {
+        max-width: 78ch;
+        font-size: 18px;
+      }
+      #metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+      }
+      #metrics div {
+        background: white;
+        padding: 18px;
+        border: 1px solid #e1e0ed;
+        border-radius: 13px;
+      }
+      #metrics div:first-child {
+        background: #302579;
+        color: white;
+      }
+      strong {
+        display: block;
+        font-size: 34px;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      small {
+        display: block;
+        font-size: 14px;
+      }
+      #note {
+        padding: 12px 16px;
+        border-left: 3px solid #6456bc;
+        background: #eeedff;
+      }
+      #papers {
+        padding: 12px 0;
+      }
+      article {
+        background: white;
+        margin-bottom: 16px;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #e4e2f1;
+      }
+      h3 {
+        margin: 0;
+        font-size: 17px;
+      }
+      article p {
+        margin: 5px 0 14px;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        font-size: 14px;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      td,
+      th {
+        border-top: 1px solid #ebeaf1;
+        padding: 8px 4px;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      th {
+        color: #605b76;
+      }
+      td:nth-child(1) {
+        width: 16%;
+      }
+      td:nth-child(2) {
+        width: 28%;
+      }
+      td:nth-child(3) {
+        width: 27%;
+      }
+      .correct {
+        color: #08634f;
+      }
+      .wrong {
+        color: #a72721;
+      }
+      h2 {
+        font-size: 23px;
+        line-height: 1.2;
+      }
+      select {
+        max-width: 100%;
+      }
+      #method {
+        padding-bottom: 24px;
+      }
+      #refs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      label {
+        cursor: pointer;
+      }
+      input {
+        accent-color: #503dc0;
+        width: 16px;
+        height: 16px;
+      }
+      footer {
+        padding: 16px 0 50px;
+      }
+      @media (max-width: 660px) {
+        #metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+        main,
+        nav {
+          padding: 16px;
+        }
+        article {
+          padding: 12px;
+        }
+        #metrics div {
+          padding: 13px;
+        }
+        strong {
+          font-size: 28px;
+        }
+        td,
+        th {
+          font-size: 12px;
+        }
+        nav {
+          gap: 8px;
+        }
+        small {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="../">FigOrbit</a>
+      <a id="back" href="../"></a>
+      <button id="lang"></button>
+    </nav>
+    <main>
+      <h1 id="title"></h1>
+      <p id="lead"></p>
+      <div class="row">
+        <select id="arm" aria-label="Evaluation"></select>
+        <a id="csv" href="#"></a>
+      </div>
+      <div id="metrics"></div>
+      <p id="outcome"></p>
+      <p id="note"></p>
+      <div id="refs">
+        <a id="repo" href="https://github.com/XuJP264/FigOrbit/tree/main/benchmark/orbit"></a>
+        <a id="older" href="../atlas/"></a>
+      </div>
+      <div class="row">
+        <h2 id="sub"></h2>
+        <label>
+          <input type="checkbox" id="failed" />
+          <span id="filter"></span>
+        </label>
+      </div>
+      <div id="papers"></div>
+      <footer id="method"></footer>
+    </main>
+    <script>
+      const data = /*RESULTS*/ null
+      const $ = (id) => document.getElementById(id)
+      const qs = new URLSearchParams(location.search)
+      let zh = qs.get('lang') === 'zh',
+        key = Object.hasOwn(data, qs.get('arm')) ? qs.get('arm') : 'confirm'
+      const tr = (a, b) => (zh ? b : a)
+      function tag(parent, name, text, cls = '') {
+        const e = document.createElement(name)
+        e.textContent = text
+        e.className = cls
+        parent.append(e)
+        return e
+      }
+      function render() {
+        const { stats: s, papers } = data[key],
+          m = s.XY
+        document.documentElement.lang = zh ? 'zh-CN' : 'en'
+        const labels = {
+          confirm: tr('1.2 · New blind test · 8 papers', '1.2 新盲测 · 8 篇'),
+          before: tr('DOI baseline · 16 papers', 'DOI 基线 · 16 篇'),
+          after: tr('First prototype · Blind · 16 papers', '首轮原型盲测 · 16 篇'),
+          release: tr('1.2 · Replay · Same 16 papers', '1.2 修复后回放 · 同一批 16 篇')
+        }
+        $('lang').textContent = zh ? 'EN' : '中文'
+        $('arm').replaceChildren()
+        for (const [v, k] of Object.entries(labels)) $('arm').add(new Option(k, v, false, v === key))
+        $('title').textContent = tr(
+          'Did one click open the right structure?',
+          '点一次，打开的是正确结构吗？'
+        )
+        $('lead').textContent = tr(
+          'All papers have public experimental structures. The reader started with an empty local index and DOI lookup enabled. No test paper matched the built-in index.',
+          '论文均有公开实验结构。测试开启了 DOI 检索，每篇从空白本机索引开始，均未命中内置索引。'
+        )
+        $('back').textContent = tr('Open reader', '打开阅读器')
+        $('back').href = zh ? '../?lang=zh' : '../'
+        $('repo').textContent = tr('Protocol and data', '评测规则与数据')
+        $('older').textContent = tr('Earlier index study', '早期索引评测')
+        $('csv').textContent = tr('View-level CSV ↓', '逐图数据 CSV ↓')
+        $('csv').href =
+          'https://raw.githubusercontent.com/XuJP264/FigOrbit/main/benchmark/orbit/' +
+          (key === 'confirm' ? 'confirm/' : '') +
+          'views.csv'
+        $('metrics').replaceChildren()
+        const card = (label, top, detail) => {
+          const box = tag($('metrics'), 'div', '')
+          tag(box, 'small', label)
+          tag(box, 'strong', top)
+          tag(box, 'small', detail)
+        }
+        card(
+          tr('Full workflow', '全流程命中率'),
+          m.percent + '%',
+          m.correct + ' / ' + m.n + tr(' views', ' 个视图')
+        )
+        card(
+          tr('Located', '找到图框'),
+          m.located + ' / ' + m.n,
+          tr('Box overlap ≥ 50%', '图框交并比 ≥ 50%')
+        )
+        card(
+          tr('Rendered', '实际打开'),
+          m.opened + ' / ' + m.n,
+          tr('One click, ≤ 60 s', '一次点击，≤ 60 秒')
+        )
+        card(tr('Correct among opens', '已打开中正确'), m.correct + ' / ' + m.opened, m.precision + '%')
+        const o = m.outcomes
+        $('outcome').textContent =
+          tr(
+            'Out of ' +
+              m.n +
+              ' views, ' +
+              m.correct +
+              ' were correct, ' +
+              (o.wrong || 0) +
+              ' were wrong, ' +
+              (o.abstain || 0) +
+              ' produced no model and ' +
+              (o.miss || 0) +
+              ' had no matching box.',
+            m.n +
+              ' 个视图中，正确 ' +
+              m.correct +
+              ' 个，错误 ' +
+              (o.wrong || 0) +
+              ' 个，未打开 ' +
+              (o.abstain || 0) +
+              ' 个，漏框 ' +
+              (o.miss || 0) +
+              ' 个。'
+          ) +
+          tr(' Exact overlays ', ' 叠合图完全正确 ') +
+          s.multi.correct +
+          '/' +
+          s.multi.n +
+          tr('. Correct local saves ', '。自动入库正确 ') +
+          (m.saved ? m.savedCorrect + '/' + m.saved : tr('—', '无记录')) +
+          tr('.', '。')
+        $('note').textContent =
+          key === 'release'
+            ? tr(
+                'These papers informed fixes. This replay cannot estimate performance on unseen papers.',
+                '这些论文已用于排错，回放成绩不能代表未读论文。'
+              )
+            : key === 'confirm'
+              ? tr(
+                  'This is the independent set of articles for the final build. All five wrong opens involved papers with multiple primary PDB entries.',
+                  '这是发布版额外测试的新论文。5 次误开均来自同文关联多个 PDB 的论文。'
+                )
+              : tr(
+                  'The two earlier builds were compared on the same frozen set. The release was subsequently adjusted using these errors.',
+                  '两个早期版本在同一批论文上做了配对盲测，后续发布版使用了这些错误进行调整。'
+                )
+        $('filter').textContent = tr('Show failures only', '只看未命中')
+        $('sub').textContent = tr('Results by paper', '按论文查看')
+        $('papers').replaceChildren()
+        const status = {
+          correct: tr('Correct', '正确'),
+          wrong: tr('Wrong', '错误'),
+          abstain: tr('No model', '未打开'),
+          miss: tr('Missed box', '漏框'),
+          ambiguous: tr('Unscored', '未评分')
+        }
+        for (const p of papers) {
+          const views = p.views.filter(
+            (v) => !$('failed').checked || !['correct', 'ambiguous'].includes(v[4])
+          )
+          if (!views.length) continue
+          const a = tag($('papers'), 'article', '')
+          tag(tag(a, 'h3', ''), 'a', p.title).href = 'https://doi.org/' + p.doi
+          tag(a, 'p', p.doi + ' · ' + tr('Article entries ', '论文关联 ') + p.ids.join(', '))
+          const table = tag(a, 'table', ''),
+            head = tag(table, 'tr', '')
+          for (const t of [
+            tr('Page / Fig.', '页 / 图'),
+            tr('Reference', '参考编号'),
+            tr('Opened', '打开编号'),
+            tr('Result', '结果')
+          ])
+            tag(head, 'th', t)
+          for (const [pg, fig, truth, actual, res, preview, saved] of views) {
+            const r = tag(table, 'tr', '')
+            tag(r, 'td', pg + ' / ' + fig)
+            for (const ids of [truth, actual]) {
+              const cell = tag(r, 'td', ids ? '' : '—')
+              ids
+                .split('+')
+                .filter(Boolean)
+                .forEach((id, i) => {
+                  if (i) cell.append(' + ')
+                  tag(cell, 'a', id).href = 'https://www.rcsb.org/structure/' + id
+                })
+            }
+            tag(
+              r,
+              'td',
+              status[res] +
+                (preview ? tr(' · preview', ' · 试看') : '') +
+                (saved ? tr(' · saved', ' · 已存') : ''),
+              res
+            )
+          }
+        }
+        $('method').textContent = tr(
+          'A single reviewer chose up to four views per paper. Correct previews count. Overlays require the exact set of IDs. This study does not score chain selection, camera angle, colors or extra hotspots. Samples are small and targeted.',
+          '由单一标注者每篇选取至多四幅视图。正确的试看也计入命中，叠合图需要全部编号一致。未评估链选择、视角、配色或多余图框。样本小且有选题限制。'
+        )
+      }
+      $('lang').onclick = () => {
+        zh = !zh
+        render()
+      }
+      $('arm').onchange = (e) => {
+        key = e.target.value
+        render()
+      }
+      $('failed').onchange = render
+      render()
+    </script>
+  </body>
+</html>

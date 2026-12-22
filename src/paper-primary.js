@@ -9,10 +9,20 @@ const textOf = (page) =>
     .normalize('NFKC')
     .replace(/\s+/g, ' ')
 const format = /^10\.\d{4,9}\/[-a-z0-9.():_]{2,135}$/i
-export function primaryDOI(page) {
-  const cover = textOf(page).split(/\b(?:References|Bibliography)\b/i)[0]
+export function primaryDOI(page, metadata) {
+  const cover = textOf(page)
+    .replace(/\b10\s*\.\s*(\d{4,9})\s*\/\s*/gi, '10.$1/')
+    .replace(/(10\.\d{4,9}\/[a-z0-9._-]+\.)\s+(\d{4,})\b/gi, '$1$2')
+    .split(/\b(?:References|Bibliography)\b/i)[0]
   const hits = new Set()
   const wrapped = new Set()
+  for (const field of ['prism:doi', 'dc:identifier']) {
+    const id = String(metadata?.get?.(field) || '')
+      .trim()
+      .toLowerCase()
+      .replace(/^(?:doi:\s*|https?:\/\/doi\.org\/)/, '')
+    if (format.test(id) && !id.startsWith('10.2210/pdb')) hits.add(id)
+  }
   for (const m of cover.matchAll(
     /(?:\bdoi\s*[:：]?\s+|\bdoi\s*:\s*|(?:https?:\/\/)?(?:dx\.)?doi\.org\/\s*)(10\.\d{4,9}\/\s*[-a-z0-9.():_]+)/gi
   )) {
