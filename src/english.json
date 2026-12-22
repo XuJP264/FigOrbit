@@ -581,5 +581,16 @@
   "本机视觉模型": "Local vision model",
   "页已回退到基础识别": "pages used basic detection",
   "显示或隐藏叠合结构": "Show or hide aligned structure",
-  "未能叠合": "Could not align"
+  "未能叠合": "Could not align",
+  "盲测结果": "Blind test",
+  "结构图索引": "Figure index",
+  "浏览结构图索引": "Browse figure index",
+  "下载浏览器插件": "Download extension",
+  "个来自索引": "from index",
+  "篇论文": "papers",
+  "搜索 DOI、论文标题、PDB 或 UniProt": "Search by DOI, title, PDB or UniProt",
+  "搜索结构图索引": "Search figure index",
+  "索引暂无记录。仍可打开 PDF 自动查找。": "No indexed records. You can still open a PDF for automatic detection.",
+  "索引来源": "Sources",
+  "索引图注": "Indexed caption"
 }

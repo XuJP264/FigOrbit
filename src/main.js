@@ -1,3 +1,4 @@
+import { setupAtlas } from './atlas-browser.js'
 import trpcImage from '../benchmark/sets/b/6g1k.jpg'
 import example from '../benchmark/sets/b/6g1k.json'
 import { makeSession, letter, pixels, analysisData, warnings } from './workspace.js'
@@ -626,6 +627,7 @@ async function init() {
       ),
     () => spin(false)
   )
+  setupAtlas()
   const preview = () => openPaper(paperSample(figures[1], figures[7]))
   $('#samplePaper').onclick = $('#tryPaper').onclick = preview
   viewer = new MolecularView()

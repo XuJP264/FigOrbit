@@ -192,6 +192,7 @@ export function setupPaperReader({ pause, manual, available }) {
     if (p.supplemental) button.dataset.supplemental = 'true'
     button.classList.toggle('uncertain', !!suggested)
     button.classList.toggle('unavailable', !id && !suggested)
+    if (p.atlas) button.dataset.doi = p.atlas
     button.dataset.proposal = p.suggestion?.id || ''
     button.dataset.ai = String(!!p.ai)
     button.dataset.action = row.dataset.action = id ? 'open' : suggested ? 'preview' : 'info'
@@ -313,6 +314,9 @@ export function setupPaperReader({ pause, manual, available }) {
     const analyzed = doc.pages.filter((p) => p.ai === 'ok').length
     const failed = doc.pages.filter((p) => p.failed || p.scanFailed).length
     const linked = panels.filter((p) => p.id).length
+    const indexed = panels.filter((p) => p.atlas && !p.corrected).length
+    reader.dataset.indexed = String(indexed)
+    reader.dataset.doi = doc.paper?.doi || ''
     const previews = panels.filter((p) => !p.id && (p.suggestion || p.compareIds)).length
     status.textContent =
       doc.pages.length +
@@ -320,6 +324,7 @@ export function setupPaperReader({ pause, manual, available }) {
       linked +
       ' 个已关联' +
       (previews ? ' · ' + previews + ' 个可预览' : '') +
+      (indexed ? ' · ' + indexed + ' 个来自索引' : '') +
       (analyzed ? ' · AI × ' + analyzed : '') +
       (errors ? ' · ' + errors + ' 页已回退到基础识别' : '') +
       (failed ? ' · ' + failed + ' 页未识别' : '')
@@ -433,6 +438,8 @@ export function setupPaperReader({ pause, manual, available }) {
         ' 再查将向 UniProt 发送基因 / 物种编号 ' + pending.join('、') + '，再向 AlphaFold DB 查询编号。'
   }
   function clear() {
+    reader.dataset.indexed = '0'
+    reader.dataset.doi = ''
     geneButton.hidden = geneInfo.hidden = true
     geneButton.dataset.state = 'idle'
     geneButton.disabled = false
@@ -476,7 +483,7 @@ export function setupPaperReader({ pause, manual, available }) {
     manual(source, start)
   }
 
-  async function open(f) {
+  async function open(f, web) {
     if (!f || !available()) return
     if ($('#importer').open) $('#importer').close()
     pause()
@@ -503,11 +510,14 @@ export function setupPaperReader({ pause, manual, available }) {
     autoJump = true
     const current = (doc = new PaperDocument({ root: scroll, addPage, onPanels, progress: update }))
     try {
-      if (!isPdf(f)) throw Error('请选择 PDF 文件。')
+      if (!web && !isPdf(f)) throw Error('请选择 PDF 文件。')
       if (f.size > 64 * 1024 * 1024) throw Error('文件超过 64 MB，请分卷或改用单页截图。')
-      await current.open(f)
+      if (web) {
+        current.openFigure(web)
+        $('#paperManual').disabled = true
+      } else await current.open(f)
       if (current !== doc) return
-      $('#paperMark').disabled = false
+      $('#paperMark').disabled = !!web
       compare.disabled = !panels.some((p) => p.match.choices.length)
       const names = [...queries().keys()]
       if (names.length) {
@@ -516,6 +526,7 @@ export function setupPaperReader({ pause, manual, available }) {
           '将向 UniProt 发送基因 / 物种编号 ' + names.join('、') + '，再向 AlphaFold DB 查询编号。'
       }
       summary()
+      if (web && Number.isInteger(web.focus)) panels[web.focus]?.button.click()
       if (!panels.length) hint.textContent = '未识别到独立结构图。请用「框选」标记完整分子。'
       else if (autoJump) panels[0].button.scrollIntoView({ block: 'center', inline: 'nearest' })
     } catch (e) {

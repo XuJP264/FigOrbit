@@ -1,0 +1,949 @@
+[
+  {
+    "key": "XN02",
+    "doi": "10.1002/pro.4887",
+    "pmcid": "PMC10804666",
+    "title": "Crystal structure of human serum albumin in complex with megabody reveals unique human and murine cross-reactive binding site.",
+    "journal": "Protein Sci",
+    "date": "2024-02-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10804666.1/PMC10804666.1.pdf",
+    "sha256": "c21a23dcadc959c82bcfe7a79f2bce77547e179ea9ce54fe44ac077eb54867f4",
+    "pages": 12,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "8OI2",
+        "rect": [
+          0.1,
+          0.197826,
+          0.14,
+          0.240942
+        ],
+        "evidence": "Megabody component of the albumin complex"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "8OI2",
+        "rect": [
+          0.306667,
+          0.071015,
+          0.273333,
+          0.367754
+        ],
+        "evidence": "Albumin and megabody in the deposited complex"
+      },
+      {
+        "page": 6,
+        "figure": "3a",
+        "id": "",
+        "rect": [
+          0.09,
+          0.076087,
+          0.256667,
+          0.213044
+        ],
+        "evidence": "Mixed superposition includes an EMDB only reference"
+      },
+      {
+        "page": 6,
+        "figure": "3b",
+        "id": "",
+        "rect": [
+          0.376667,
+          0.076087,
+          0.25,
+          0.213044
+        ],
+        "evidence": "Second angle of the same mixed superposition"
+      }
+    ]
+  },
+  {
+    "key": "XN04",
+    "doi": "10.1002/pro.4085",
+    "pmcid": "PMC8138528",
+    "title": "Crystal structure and molecular dynamics of human POLDIP2, a multifaceted adaptor protein in metabolism and genome stability.",
+    "journal": "Protein Sci",
+    "date": "2021-05-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8138528.1/PMC8138528.1.pdf",
+    "sha256": "19e20fbe4179a0521635e7ca4b966da27af9550d929a8d9ddad692e7bdfe6485",
+    "pages": 14,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "2a",
+        "id": "6Z9C",
+        "rect": [
+          0.12,
+          0.065942,
+          0.343333,
+          0.273913
+        ],
+        "evidence": "This work POLDIP2 left orientation"
+      },
+      {
+        "page": 5,
+        "figure": "2a",
+        "id": "6Z9C",
+        "rect": [
+          0.543333,
+          0.065942,
+          0.35,
+          0.273913
+        ],
+        "evidence": "This work POLDIP2 reverse orientation"
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "",
+        "overlay": [
+          "6Z9C",
+          "5YCQ"
+        ],
+        "rect": [
+          0.213333,
+          0.360145,
+          0.183333,
+          0.167391
+        ],
+        "evidence": "Extended YccV and HspQ"
+      },
+      {
+        "page": 5,
+        "figure": "2b",
+        "id": "",
+        "overlay": [
+          "6Z9C",
+          "5HDW",
+          "2F1E"
+        ],
+        "rect": [
+          0.563333,
+          0.362682,
+          0.326667,
+          0.157247
+        ],
+        "evidence": "DUF525 and two ApaG references"
+      }
+    ]
+  },
+  {
+    "key": "XN05",
+    "doi": "10.1371/journal.pone.0242383",
+    "pmcid": "PMC7707506",
+    "title": "The crystal structure of mouse IRG1 suggests that cis-aconitate decarboxylase has an open and closed conformation.",
+    "journal": "PLoS One",
+    "date": "2020-12-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7707506.1/PMC7707506.1.pdf",
+    "sha256": "c8a67823bd106040661bfa4541bf720431ce4853e73a3c099e533aa3c57c940b",
+    "pages": 11,
+    "targets": [
+      {
+        "page": 6,
+        "figure": "2a",
+        "id": "7BR9",
+        "rect": [
+          0.086667,
+          0.636212,
+          0.356667,
+          0.208636
+        ],
+        "evidence": "Mouse IRG1 dimer in this study"
+      },
+      {
+        "page": 6,
+        "figure": "2b",
+        "id": "7BR9",
+        "rect": [
+          0.48,
+          0.669697,
+          0.17,
+          0.18803
+        ],
+        "evidence": "Single IRG1 chain in rainbow"
+      },
+      {
+        "page": 6,
+        "figure": "2c",
+        "id": "7BR9",
+        "rect": [
+          0.763333,
+          0.631061,
+          0.176667,
+          0.206061
+        ],
+        "evidence": "Two domains of one chain"
+      },
+      {
+        "page": 7,
+        "figure": "3a",
+        "id": "",
+        "overlay": [
+          "7BR9",
+          "6R6T"
+        ],
+        "rect": [
+          0.083333,
+          0.146818,
+          0.286667,
+          0.18803
+        ],
+        "evidence": "Comparison of two mouse IRG1 dimers"
+      }
+    ]
+  },
+  {
+    "key": "XN08",
+    "doi": "10.1371/journal.pone.0215140",
+    "pmcid": "PMC6457566",
+    "title": "Crystal structure of the SH3 domain of human Lyn non-receptor tyrosine kinase.",
+    "journal": "PLoS One",
+    "date": "2019-04-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6457566.1/PMC6457566.1.pdf",
+    "sha256": "692ca193aeb95fb94de6c2eefd193486f8812dfd6dac8690a44d4b46c87ea77f",
+    "pages": 10,
+    "targets": [
+      {
+        "page": 4,
+        "figure": "1a",
+        "id": "6NMW",
+        "rect": [
+          0.343333,
+          0.097879,
+          0.42,
+          0.283333
+        ],
+        "evidence": "Lyn SH3 crystal structure"
+      },
+      {
+        "page": 5,
+        "figure": "2a",
+        "id": "",
+        "overlay": [
+          "6NMW",
+          "1W1F"
+        ],
+        "rect": [
+          0.123333,
+          0.10303,
+          0.23,
+          0.167424
+        ],
+        "evidence": "Lyn SH3 and unbound NMR from reference 36 text typo 1WIF is a PDZ"
+      },
+      {
+        "page": 5,
+        "figure": "2c",
+        "id": "",
+        "overlay": [
+          "6NMW",
+          "1WA7"
+        ],
+        "rect": [
+          0.58,
+          0.108182,
+          0.36,
+          0.141667
+        ],
+        "evidence": "Backbone overlay with peptide bound Lyn SH3 from reference 36"
+      },
+      {
+        "page": 5,
+        "figure": "3b",
+        "id": "6NMW",
+        "rect": [
+          0.596667,
+          0.520303,
+          0.343333,
+          0.303939
+        ],
+        "evidence": "Mutation locations on Lyn SH3"
+      }
+    ]
+  },
+  {
+    "key": "XN09",
+    "doi": "10.1038/s41598-018-35783-9",
+    "pmcid": "PMC6255837",
+    "title": "Ternary crystal structure of human RORγ ligand-binding-domain, an inhibitor and corepressor peptide provides a new insight into corepressor interaction.",
+    "journal": "Sci Rep",
+    "date": "2018-11-26",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6255837.1/PMC6255837.1.pdf",
+    "sha256": "ce9efcd22fb4336b548e035682063afab6ae4054dfd20a4422e8fad65abe44a0",
+    "pages": 8,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "3a",
+        "id": "6A22",
+        "rect": [
+          0.263333,
+          0.081159,
+          0.143333,
+          0.142029
+        ],
+        "evidence": "Ternary complex with compound T"
+      },
+      {
+        "page": 5,
+        "figure": "3b",
+        "id": "",
+        "overlay": [
+          "6A22",
+          "5X8X"
+        ],
+        "rect": [
+          0.416667,
+          0.081159,
+          0.146667,
+          0.142029
+        ],
+        "evidence": "Ternary complex T and compound A comparison"
+      }
+    ]
+  },
+  {
+    "key": "XN10",
+    "doi": "10.1038/s41598-018-34615-0",
+    "pmcid": "PMC6214945",
+    "title": "Crystal Structure of Human Nocturnin Catalytic Domain.",
+    "journal": "Sci Rep",
+    "date": "2018-11-02",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6214945.1/PMC6214945.1.pdf",
+    "sha256": "1df2b9351e057132227750a9c52768f71e8a8cf787ffea92b93dbe2aeba99f9b",
+    "pages": 8,
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1a",
+        "id": "6MAL",
+        "rect": [
+          0.3,
+          0.60616,
+          0.213333,
+          0.192754
+        ],
+        "evidence": "NOCT catalytic domain"
+      },
+      {
+        "page": 3,
+        "figure": "2a",
+        "id": "6MAL",
+        "rect": [
+          0.296667,
+          0.078623,
+          0.116667,
+          0.101449
+        ],
+        "evidence": "First column NOCT"
+      },
+      {
+        "page": 3,
+        "figure": "2a",
+        "id": "4ZKF",
+        "rect": [
+          0.456667,
+          0.078623,
+          0.123333,
+          0.101449
+        ],
+        "evidence": "Second column PDE12"
+      },
+      {
+        "page": 3,
+        "figure": "2a",
+        "id": "3NGQ",
+        "rect": [
+          0.616667,
+          0.078623,
+          0.126667,
+          0.101449
+        ],
+        "evidence": "Third column CNOT6L"
+      }
+    ]
+  },
+  {
+    "key": "YN20",
+    "doi": "10.1038/s41467-023-41734-4",
+    "pmcid": "PMC10520083",
+    "title": "An original potentiating mechanism revealed by the cryo-EM structures of the human α7 nicotinic receptor in complex with nanobodies.",
+    "journal": "Nat Commun",
+    "date": "2023-09-25",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10520083.1/PMC10520083.1.pdf",
+    "sha256": "f02f9a284378a4d09133b9e480771697cc9d94e559ddd534228ac33ad43f3b93",
+    "pages": 13,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "8C9X",
+        "rect": [
+          0.433333,
+          0.062724,
+          0.12,
+          0.092832
+        ],
+        "evidence": "C4 apo top"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "8C9X",
+        "rect": [
+          0.433333,
+          0.158065,
+          0.12,
+          0.117921
+        ],
+        "evidence": "C4 apo side"
+      },
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "8C9X",
+        "rect": [
+          0.59,
+          0.082796,
+          0.116667,
+          0.092832
+        ],
+        "evidence": "C4 ring exploded view"
+      },
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "8C9X",
+        "rect": [
+          0.59,
+          0.185663,
+          0.116667,
+          0.087814
+        ],
+        "evidence": "Alpha7 extracellular ring of C4 apo"
+      }
+    ]
+  },
+  {
+    "key": "YN21",
+    "doi": "10.1038/s41467-023-40521-5",
+    "pmcid": "PMC10409766",
+    "title": "Cryo-EM structures of human zinc transporter ZnT7 reveal the mechanism of Zn2+ uptake into the Golgi apparatus.",
+    "journal": "Nat Commun",
+    "date": "2023-08-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10409766.1/PMC10409766.1.pdf",
+    "sha256": "d7165c8244533c1874fde4d347112bf7d1eb1a4487f8f0c33ad97ecab8260168",
+    "pages": 16,
+    "targets": [
+      {
+        "page": 4,
+        "figure": "2b",
+        "id": "8J7T",
+        "rect": [
+          0.363333,
+          0.082796,
+          0.273333,
+          0.233334
+        ],
+        "evidence": "Unbound OF OF dimer ribbons"
+      },
+      {
+        "page": 4,
+        "figure": "2c",
+        "id": "8J7T",
+        "rect": [
+          0.676667,
+          0.102867,
+          0.21,
+          0.125448
+        ],
+        "evidence": "OF OF transmembrane domains"
+      },
+      {
+        "page": 4,
+        "figure": "2d",
+        "id": "8J7T",
+        "rect": [
+          0.123333,
+          0.3638,
+          0.23,
+          0.188172
+        ],
+        "evidence": "OF protomer surface section"
+      },
+      {
+        "page": 5,
+        "figure": "3b",
+        "id": "8J7V",
+        "rect": [
+          0.363333,
+          0.082796,
+          0.273333,
+          0.233334
+        ],
+        "evidence": "Unbound IF OF heterodimer ribbons"
+      }
+    ]
+  },
+  {
+    "key": "YN22",
+    "doi": "10.1038/s41467-023-38698-w",
+    "pmcid": "PMC10232470",
+    "title": "Cryo-EM structure of the folded-back state of human β-cardiac myosin.",
+    "journal": "Nat Commun",
+    "date": "2023-05-31",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10232470.1/PMC10232470.1.pdf",
+    "sha256": "9743139008ddf4bc447f176c155a937d3ab00dd8bf87aae294c0c5496105bd8d",
+    "pages": 12,
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1a",
+        "id": "8ACT",
+        "rect": [
+          0.536667,
+          0.3638,
+          0.196667,
+          0.125448
+        ],
+        "evidence": "Cardiac myosin model in first map"
+      },
+      {
+        "page": 2,
+        "figure": "1b",
+        "id": "8ACT",
+        "rect": [
+          0.736667,
+          0.3638,
+          0.18,
+          0.125448
+        ],
+        "evidence": "Same atomic model shown with second map"
+      },
+      {
+        "page": 2,
+        "figure": "1f",
+        "id": "8ACT",
+        "rect": [
+          0.736667,
+          0.657348,
+          0.18,
+          0.102867
+        ],
+        "evidence": "Light chains and coiled coil in first map"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "8ACT",
+        "rect": [
+          0.216667,
+          0.062724,
+          0.21,
+          0.148029
+        ],
+        "evidence": "Cardiac IHM experimental model on left"
+      }
+    ]
+  },
+  {
+    "key": "YN24",
+    "doi": "10.1038/s41467-023-37305-2",
+    "pmcid": "PMC10042821",
+    "title": "Cryo-EM structure of human eIF5A-DHS complex reveals the molecular basis of hypusination-associated neurodegenerative disorders.",
+    "journal": "Nat Commun",
+    "date": "2023-03-27",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10042821.1/PMC10042821.1.pdf",
+    "sha256": "1d897795cdd20e75729da3444028e8ed29b96c754e9d9e61c7e1360847b9dbe0",
+    "pages": 14,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "8A0E",
+        "rect": [
+          0.503333,
+          0.070251,
+          0.326667,
+          0.323656
+        ],
+        "evidence": "Complex of eIF5A and DHS top row"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "8A0E",
+        "rect": [
+          0.503333,
+          0.406452,
+          0.326667,
+          0.210753
+        ],
+        "evidence": "Perpendicular view of complex"
+      },
+      {
+        "page": 8,
+        "figure": "5c",
+        "id": "",
+        "overlay": [
+          "6XXJ",
+          "7A6T"
+        ],
+        "rect": [
+          0.633333,
+          0.077778,
+          0.27,
+          0.286022
+        ],
+        "evidence": "Wild type and N173S DHS superposition"
+      },
+      {
+        "page": 9,
+        "figure": "6a",
+        "id": "8A0E",
+        "rect": [
+          0.233333,
+          0.26595,
+          0.263333,
+          0.203226
+        ],
+        "evidence": "eIF5A interface with DHS"
+      }
+    ]
+  },
+  {
+    "key": "YN25",
+    "doi": "10.1038/s41467-023-37040-8",
+    "pmcid": "PMC10008584",
+    "title": "Cryo-EM structures of human Cx36/GJD2 neuronal gap junction channel.",
+    "journal": "Nat Commun",
+    "date": "2023-03-11",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10008584.1/PMC10008584.1.pdf",
+    "sha256": "62b20104f191fdad052d4b39fd43bf1f0781bf02ce2bf09c8463e84e14a12e83",
+    "pages": 15,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "7XKT",
+        "rect": [
+          0.45,
+          0.110394,
+          0.193333,
+          0.205735
+        ],
+        "evidence": "Cx36 LMNG BRIL ribbon side"
+      },
+      {
+        "page": 3,
+        "figure": "1a",
+        "id": "7XKT",
+        "rect": [
+          0.72,
+          0.14552,
+          0.18,
+          0.143011
+        ],
+        "evidence": "Cx36 LMNG BRIL ribbon end"
+      },
+      {
+        "page": 3,
+        "figure": "1b",
+        "id": "7XKT",
+        "rect": [
+          0.28,
+          0.413979,
+          0.103333,
+          0.158065
+        ],
+        "evidence": "Subunit near channel entrance"
+      },
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "7XKT",
+        "rect": [
+          0.41,
+          0.368818,
+          0.08,
+          0.205735
+        ],
+        "evidence": "Paired Cx36 protomers left of Cx26 comparison"
+      }
+    ]
+  },
+  {
+    "key": "YN26",
+    "doi": "10.1038/s41467-023-36861-x",
+    "pmcid": "PMC9984531",
+    "title": "Cryo-EM structure of human heptameric pannexin 2 channel.",
+    "journal": "Nat Commun",
+    "date": "2023-03-03",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9984531.1/PMC9984531.1.pdf",
+    "sha256": "a116daa590d65cd7c118c0d491bda86c4fa76dccab63223902b74933eb5ff26f",
+    "pages": 12,
+    "targets": [
+      {
+        "page": 3,
+        "figure": "1c",
+        "id": "7XLB",
+        "rect": [
+          0.373333,
+          0.075269,
+          0.256667,
+          0.203226
+        ],
+        "evidence": "Panx2 heptamer side"
+      },
+      {
+        "page": 3,
+        "figure": "1d",
+        "id": "7XLB",
+        "rect": [
+          0.37,
+          0.316129,
+          0.26,
+          0.195699
+        ],
+        "evidence": "Panx2 heptamer end"
+      },
+      {
+        "page": 3,
+        "figure": "1f",
+        "id": "7XLB",
+        "rect": [
+          0.676667,
+          0.308602,
+          0.243333,
+          0.208244
+        ],
+        "evidence": "Panx2 opposite protomers in one view"
+      },
+      {
+        "page": 4,
+        "figure": "2a",
+        "id": "7XLB",
+        "rect": [
+          0.17,
+          0.070251,
+          0.323333,
+          0.213262
+        ],
+        "evidence": "Panx2 extracellular domains"
+      }
+    ]
+  },
+  {
+    "key": "ZN25",
+    "doi": "10.1186/s12864-025-11471-7",
+    "pmcid": "PMC11931800",
+    "title": "Identification and functional validation of a novel FBN1 variant in a Marfan syndrome family using a zebrafish model.",
+    "journal": "BMC Genomics",
+    "date": "2025-03-24",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11931800.1/PMC11931800.1.pdf",
+    "sha256": "12565d53509f2bf0697d6bb4f099a89204f9361416dc399d51d0f192d9f1ae56",
+    "pages": 19,
+    "targets": [
+      {
+        "page": 7,
+        "figure": "2c",
+        "id": "AF-P35555-F1",
+        "rect": [
+          0.18,
+          0.425,
+          0.306667,
+          0.185
+        ],
+        "evidence": "Human FBN1 wild type composite"
+      },
+      {
+        "page": 7,
+        "figure": "2d",
+        "id": "AF-P35555-F1",
+        "rect": [
+          0.186667,
+          0.655,
+          0.283333,
+          0.0925
+        ],
+        "evidence": "FBN1 wild type fragment cartoon"
+      },
+      {
+        "page": 7,
+        "figure": "2d",
+        "id": "AF-P35555-F1",
+        "rect": [
+          0.186667,
+          0.755,
+          0.283333,
+          0.1025
+        ],
+        "evidence": "FBN1 wild type fragment spheres"
+      }
+    ]
+  },
+  {
+    "key": "ZN26",
+    "doi": "10.1186/s13023-025-03639-x",
+    "pmcid": "PMC11912596",
+    "title": "Novel biallelic TK2 mutations cause mitochondrial DNA depletion syndrome with infantile early-onset lipid storage myopathy.",
+    "journal": "Orphanet J Rare Dis",
+    "date": "2025-03-17",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11912596.1/PMC11912596.1.pdf",
+    "sha256": "5d68bdb4eef90309ada97a687c7a9912dea5821d683d99ba78abbd06ff77b24e",
+    "pages": 18,
+    "targets": [
+      {
+        "page": 5,
+        "figure": "1Db",
+        "id": "AF-O00142-F1",
+        "rect": [
+          0.15,
+          0.644803,
+          0.2,
+          0.122939
+        ],
+        "evidence": "Wild type TK2 residue 104"
+      },
+      {
+        "page": 5,
+        "figure": "1Dc",
+        "id": "AF-O00142-F1",
+        "rect": [
+          0.61,
+          0.637277,
+          0.13,
+          0.125448
+        ],
+        "evidence": "Wild type TK2 before deletion"
+      }
+    ]
+  },
+  {
+    "key": "ZN27",
+    "doi": "10.1186/s13023-025-03578-7",
+    "pmcid": "PMC11921505",
+    "title": "Novel POMT2 variants associated with limb-girdle muscular dystrophy R14: genetic, histological and functional studies.",
+    "journal": "Orphanet J Rare Dis",
+    "date": "2025-03-03",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11921505.1/PMC11921505.1.pdf",
+    "sha256": "53d28ebfe644dafbfa881b911b9b369c8cfd758f3302d0c0717cad8db85ade1a",
+    "pages": 13,
+    "targets": [
+      {
+        "page": 10,
+        "figure": "4Aa",
+        "id": "AF-Q9UKY4-F1",
+        "rect": [
+          0.213333,
+          0.1125,
+          0.14,
+          0.0725
+        ],
+        "evidence": "Full POMT2 wild type"
+      },
+      {
+        "page": 10,
+        "figure": "4B",
+        "id": "AF-Q9UKY4-F1",
+        "rect": [
+          0.223333,
+          0.2075,
+          0.183333,
+          0.09
+        ],
+        "evidence": "POMT2 wild type before S271L"
+      }
+    ]
+  },
+  {
+    "key": "ZN29",
+    "doi": "10.3389/fped.2025.1476390",
+    "pmcid": "PMC11866843",
+    "title": "TUBGCP2 variants cause lissencephaly spectrum disorders: a case report and literature review.",
+    "journal": "Front Pediatr",
+    "date": "2025-02-13",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11866843.1/PMC11866843.1.pdf",
+    "sha256": "5ed041af6fbf29d935ca7d61c306bb9839fa2ca5d94922cb708b7371d226afc2",
+    "pages": 10,
+    "targets": [
+      {
+        "page": 8,
+        "figure": "6b",
+        "id": "",
+        "rect": [
+          0.15,
+          0.301684,
+          0.32,
+          0.087205
+        ],
+        "evidence": "TUBGCP2 conflicts with cited P48058 which is GRIA4"
+      },
+      {
+        "page": 8,
+        "figure": "6c",
+        "id": "",
+        "rect": [
+          0.626667,
+          0.275758,
+          0.266667,
+          0.073064
+        ],
+        "evidence": "Same accession conflict for wild type detail"
+      }
+    ]
+  },
+  {
+    "key": "ZN30",
+    "doi": "10.1186/s13052-025-01877-0",
+    "pmcid": "PMC11806549",
+    "title": "Identification of Houge type of X-linked syndromic mental retardation caused by CNKSR2 truncated variants.",
+    "journal": "Ital J Pediatr",
+    "date": "2025-02-07",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11806549.1/PMC11806549.1.pdf",
+    "sha256": "e1df26d1b5c24ffef4dac8f4f0aaf5d88e5d11ecb162e4550fd538a6eadc6700",
+    "pages": 10,
+    "targets": [
+      {
+        "page": 6,
+        "figure": "2c",
+        "id": "AF-Q8WXI2-F1",
+        "rect": [
+          0.183333,
+          0.345,
+          0.263333,
+          0.16
+        ],
+        "evidence": "Wild type CNKSR2 left of truncation"
+      }
+    ]
+  },
+  {
+    "key": "ZN32",
+    "doi": "10.1007/s00467-025-06682-9",
+    "pmcid": "PMC12116697",
+    "title": "Exocrine pancreatic insufficiency as an unusual extrarenal manifestation of proximal renal tubular acidosis associated with a novel SLC4A4 mutation.",
+    "journal": "Pediatr Nephrol",
+    "date": "2025-01-27",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12116697.1/PMC12116697.1.pdf",
+    "sha256": "3eb05fbb02563f943a439e5c967155ac8bc6376b81753b3bf438684635f67005",
+    "pages": 4,
+    "targets": [
+      {
+        "page": 2,
+        "figure": "1c",
+        "id": "AF-Q9Y6R1-F1",
+        "rect": [
+          0.636667,
+          0.67742,
+          0.266667,
+          0.148029
+        ],
+        "evidence": "Explicit SLC4A4 accession in caption"
+      }
+    ]
+  }
+]

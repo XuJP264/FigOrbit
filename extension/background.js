@@ -69,6 +69,14 @@ async function openSelection(message, sender) {
   const payload = {
     type: 'figorbit:import',
     image,
+    doi: typeof message.doi === 'string' ? message.doi.slice(0, 220) : '',
+    figure: typeof message.figure === 'string' ? message.figure.slice(0, 18) : '',
+    point:
+      Array.isArray(message.point) &&
+      message.point.length === 2 &&
+      message.point.every((x) => Number.isFinite(x) && x >= 0 && x <= 1)
+        ? message.point
+        : null,
     caption: message.caption.slice(0, 6000),
     name: message.name.slice(0, 140) + '.png',
     source: page.origin + page.pathname

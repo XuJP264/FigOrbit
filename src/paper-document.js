@@ -1,3 +1,4 @@
+import { identifyPDF, coverArticle, indexedPanels, webPanels } from './atlas.js'
 import { pageAnalysis, localAI } from './paper-ai.js'
 import { planPage } from './paper-caption.js'
 import { loadPdfJS, pageInfo, pdfOptions } from './pdf.js'
@@ -43,9 +44,32 @@ export class PaperDocument {
     )
   }
 
+  openFigure(web) {
+    const image = web.canvas
+    image.className = 'paper-raster'
+    const info = {
+      number: 1,
+      width: image.width,
+      height: image.height,
+      items: [],
+      image,
+      visible: true,
+      panels: []
+    }
+    const rec = { ...info, node: this.addPage(info, 1) }
+    rec.node.prepend(image)
+    this.pages.push(rec)
+    rec.panels = webPanels(web, rec)
+    this.paper = web.paper
+    this.onPanels(rec, rec.panels)
+  }
+
   async open(file) {
     const [lib, bytes] = await Promise.all([loadPdfJS(), file.arrayBuffer()])
     this.signal.throwIfAborted()
+    this.paper = await identifyPDF(bytes)
+    this.signal.throwIfAborted()
+    const exact = !!this.paper
     this.lib = lib
     this.task = lib.getDocument(pdfOptions(new Uint8Array(bytes)))
     const pdf = await this.task.promise
@@ -72,6 +96,7 @@ export class PaperDocument {
       if (number % 4 === 0) await yieldFrame()
     }
     this.signal.throwIfAborted()
+    this.paper ??= coverArticle(this.pages[0])
     const archived = paperIndex(this.pages),
       predict = predictionIndex(this.pages),
       context = contextIndex(this.pages)
@@ -119,6 +144,7 @@ export class PaperDocument {
             rec.ai = 'error'
           }
         }
+        indexedPanels(rec, source, this.paper, exact)
         this.onPanels(rec, rec.panels)
       } catch (e) {
         this.signal.throwIfAborted()
@@ -194,7 +220,7 @@ export class PaperDocument {
   }
 
   async textLayer(rec) {
-    if (!rec.items.length) return
+    if (!rec.items.length || !rec.page) return
     const image = rec.image
     const textContentSource = await rec.page.getTextContent()
     if (this.signal.aborted || rec.image !== image || !rec.visible || rec.text) return

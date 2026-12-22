@@ -42,7 +42,11 @@ function serve(req, res) {
           "default-src 'none'; img-src http://127.0.0.1:*; require-trusted-types-for 'script'"
       })
       .end(
-        '<!doctype html><title>Article</title><figure><img width="640" height="400" src="' +
+        '<!doctype html><title>Article</title>' +
+          (req.url === '/indexed'
+            ? '<meta name="citation_doi" content="https://doi.org/10.1038/S41467-019-10507-3">'
+            : '') +
+          '<figure><img width="640" height="400" src="' +
           origin +
           '/image.png"><figcaption>' +
           caption +
@@ -159,6 +163,20 @@ try {
   await reader.reload()
   await reader.getByText(/图像已过期/).waitFor()
   await reader.close()
+  await page.goto(url(article) + '/indexed')
+  await activate()
+  await img.hover()
+  const [mapped] = await Promise.all([
+    ctx.waitForEvent('page'),
+    img.click({ position: { x: 80, y: 184 } })
+  ])
+  const registered = mapped.frameLocator('iframe')
+  await registered.locator('#paperDock[data-state="ready"]').waitFor()
+  assert.equal(await registered.locator('#paperEdit strong').textContent(), '6IV9')
+  assert.equal(await registered.locator('.paper-hotspot[data-doi]').count(), 4)
+  assert.equal(await registered.locator('#importer').isVisible(), false)
+  await mapped.close()
+  console.log('PASS direct image click, DOI + fingerprint, four indexed views and 3D opening')
   await page.goto(url(article) + '/cross')
   await worker.evaluate(async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })

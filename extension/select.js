@@ -93,9 +93,17 @@
       'figcaption,.caption,.fig-caption,.figure__caption,.c-article-section__figure-caption'
     )
     const img = el instanceof HTMLImageElement ? el : figure?.querySelector('img')
+    const doi =
+      document.querySelector(
+        'meta[name="citation_doi" i],meta[name="dc.identifier" i][content*="10."],meta[name="prism.doi" i]'
+      )?.content ||
+      document.querySelector('link[rel="canonical"]')?.href?.match(/10\.\d{4,9}\/[^?#]+/)?.[0] ||
+      ''
     const title = figure?.querySelector('h2,h3,h4,strong,.label')?.innerText || ''
     const text = caption?.innerText || img?.alt || ''
     return {
+      doi: doi.slice(0, 220),
+      figure: (title.match(/^\s*(?:fig(?:ure)?\.?\s*|图\s*)\d{1,2}(?!\d)/i)?.[0] || '').trim(),
       name: (title || text || document.title || 'FigOrbit').trim().split('\n')[0].slice(0, 100),
       caption: (text.includes(title) ? text : title + ' ' + text)
         .replace(/\s+/g, ' ')
@@ -129,7 +137,33 @@
     }
   }
 
-  view.onclick = (e) => {
+  // While the picker is active, a direct click identifies the chosen
+  // subpanel. The floating button keeps the whole-figure workflow.
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (
+        !e.isTrusted ||
+        busy ||
+        !shade.hidden ||
+        !target ||
+        e.target !== target ||
+        e.button ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.altKey
+      )
+        return
+      const b = target.getBoundingClientRect()
+      e.preventDefault()
+      e.stopPropagation()
+      capture(e, [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height])
+    },
+    { capture: true, signal }
+  )
+  view.onclick = (e) => capture(e, null)
+  function capture(e, point) {
     if (!e.isTrusted || !target || !target.isConnected) return
     // Prefer the decoded original. Cross-origin images may taint the canvas.
     const img = target
@@ -139,14 +173,14 @@
       canvas.width = Math.round(img.naturalWidth * scale)
       canvas.height = Math.round(img.naturalHeight * scale)
       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
-      submit({ image: canvas.toDataURL() }, img)
+      submit({ image: canvas.toDataURL(), point }, img)
     } catch {
       const b = img.getBoundingClientRect()
       if (b.left < 0 || b.top < 0 || b.right > innerWidth || b.bottom > innerHeight) {
         hint.textContent = '请将整图滚动至可见区域，或手动框选。'
         return
       }
-      submit({ area: area(b.x, b.y, b.width, b.height) }, img)
+      submit({ area: area(b.x, b.y, b.width, b.height), point }, img)
     }
   }
 

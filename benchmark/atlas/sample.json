@@ -1,0 +1,200 @@
+[
+  {
+    "key": "XN02",
+    "doi": "10.1002/pro.4887",
+    "pmcid": "PMC10804666",
+    "title": "Crystal structure of human serum albumin in complex with megabody reveals unique human and murine cross-reactive binding site.",
+    "journal": "Protein Sci",
+    "date": "2024-02-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10804666.1/PMC10804666.1.pdf",
+    "sha256": "c21a23dcadc959c82bcfe7a79f2bce77547e179ea9ce54fe44ac077eb54867f4",
+    "pages": 12
+  },
+  {
+    "key": "XN04",
+    "doi": "10.1002/pro.4085",
+    "pmcid": "PMC8138528",
+    "title": "Crystal structure and molecular dynamics of human POLDIP2, a multifaceted adaptor protein in metabolism and genome stability.",
+    "journal": "Protein Sci",
+    "date": "2021-05-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8138528.1/PMC8138528.1.pdf",
+    "sha256": "19e20fbe4179a0521635e7ca4b966da27af9550d929a8d9ddad692e7bdfe6485",
+    "pages": 14
+  },
+  {
+    "key": "XN05",
+    "doi": "10.1371/journal.pone.0242383",
+    "pmcid": "PMC7707506",
+    "title": "The crystal structure of mouse IRG1 suggests that cis-aconitate decarboxylase has an open and closed conformation.",
+    "journal": "PLoS One",
+    "date": "2020-12-01",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7707506.1/PMC7707506.1.pdf",
+    "sha256": "c8a67823bd106040661bfa4541bf720431ce4853e73a3c099e533aa3c57c940b",
+    "pages": 11
+  },
+  {
+    "key": "XN08",
+    "doi": "10.1371/journal.pone.0215140",
+    "pmcid": "PMC6457566",
+    "title": "Crystal structure of the SH3 domain of human Lyn non-receptor tyrosine kinase.",
+    "journal": "PLoS One",
+    "date": "2019-04-10",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6457566.1/PMC6457566.1.pdf",
+    "sha256": "692ca193aeb95fb94de6c2eefd193486f8812dfd6dac8690a44d4b46c87ea77f",
+    "pages": 10
+  },
+  {
+    "key": "XN09",
+    "doi": "10.1038/s41598-018-35783-9",
+    "pmcid": "PMC6255837",
+    "title": "Ternary crystal structure of human RORγ ligand-binding-domain, an inhibitor and corepressor peptide provides a new insight into corepressor interaction.",
+    "journal": "Sci Rep",
+    "date": "2018-11-26",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6255837.1/PMC6255837.1.pdf",
+    "sha256": "ce9efcd22fb4336b548e035682063afab6ae4054dfd20a4422e8fad65abe44a0",
+    "pages": 8
+  },
+  {
+    "key": "XN10",
+    "doi": "10.1038/s41598-018-34615-0",
+    "pmcid": "PMC6214945",
+    "title": "Crystal Structure of Human Nocturnin Catalytic Domain.",
+    "journal": "Sci Rep",
+    "date": "2018-11-02",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6214945.1/PMC6214945.1.pdf",
+    "sha256": "1df2b9351e057132227750a9c52768f71e8a8cf787ffea92b93dbe2aeba99f9b",
+    "pages": 8
+  },
+  {
+    "key": "YN20",
+    "doi": "10.1038/s41467-023-41734-4",
+    "pmcid": "PMC10520083",
+    "title": "An original potentiating mechanism revealed by the cryo-EM structures of the human α7 nicotinic receptor in complex with nanobodies.",
+    "journal": "Nat Commun",
+    "date": "2023-09-25",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10520083.1/PMC10520083.1.pdf",
+    "sha256": "f02f9a284378a4d09133b9e480771697cc9d94e559ddd534228ac33ad43f3b93",
+    "pages": 13
+  },
+  {
+    "key": "YN21",
+    "doi": "10.1038/s41467-023-40521-5",
+    "pmcid": "PMC10409766",
+    "title": "Cryo-EM structures of human zinc transporter ZnT7 reveal the mechanism of Zn2+ uptake into the Golgi apparatus.",
+    "journal": "Nat Commun",
+    "date": "2023-08-08",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10409766.1/PMC10409766.1.pdf",
+    "sha256": "d7165c8244533c1874fde4d347112bf7d1eb1a4487f8f0c33ad97ecab8260168",
+    "pages": 16
+  },
+  {
+    "key": "YN22",
+    "doi": "10.1038/s41467-023-38698-w",
+    "pmcid": "PMC10232470",
+    "title": "Cryo-EM structure of the folded-back state of human β-cardiac myosin.",
+    "journal": "Nat Commun",
+    "date": "2023-05-31",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10232470.1/PMC10232470.1.pdf",
+    "sha256": "9743139008ddf4bc447f176c155a937d3ab00dd8bf87aae294c0c5496105bd8d",
+    "pages": 12
+  },
+  {
+    "key": "YN24",
+    "doi": "10.1038/s41467-023-37305-2",
+    "pmcid": "PMC10042821",
+    "title": "Cryo-EM structure of human eIF5A-DHS complex reveals the molecular basis of hypusination-associated neurodegenerative disorders.",
+    "journal": "Nat Commun",
+    "date": "2023-03-27",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10042821.1/PMC10042821.1.pdf",
+    "sha256": "1d897795cdd20e75729da3444028e8ed29b96c754e9d9e61c7e1360847b9dbe0",
+    "pages": 14
+  },
+  {
+    "key": "YN25",
+    "doi": "10.1038/s41467-023-37040-8",
+    "pmcid": "PMC10008584",
+    "title": "Cryo-EM structures of human Cx36/GJD2 neuronal gap junction channel.",
+    "journal": "Nat Commun",
+    "date": "2023-03-11",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10008584.1/PMC10008584.1.pdf",
+    "sha256": "62b20104f191fdad052d4b39fd43bf1f0781bf02ce2bf09c8463e84e14a12e83",
+    "pages": 15
+  },
+  {
+    "key": "YN26",
+    "doi": "10.1038/s41467-023-36861-x",
+    "pmcid": "PMC9984531",
+    "title": "Cryo-EM structure of human heptameric pannexin 2 channel.",
+    "journal": "Nat Commun",
+    "date": "2023-03-03",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9984531.1/PMC9984531.1.pdf",
+    "sha256": "a116daa590d65cd7c118c0d491bda86c4fa76dccab63223902b74933eb5ff26f",
+    "pages": 12
+  },
+  {
+    "key": "ZN25",
+    "doi": "10.1186/s12864-025-11471-7",
+    "pmcid": "PMC11931800",
+    "title": "Identification and functional validation of a novel FBN1 variant in a Marfan syndrome family using a zebrafish model.",
+    "journal": "BMC Genomics",
+    "date": "2025-03-24",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11931800.1/PMC11931800.1.pdf",
+    "sha256": "12565d53509f2bf0697d6bb4f099a89204f9361416dc399d51d0f192d9f1ae56",
+    "pages": 19
+  },
+  {
+    "key": "ZN26",
+    "doi": "10.1186/s13023-025-03639-x",
+    "pmcid": "PMC11912596",
+    "title": "Novel biallelic TK2 mutations cause mitochondrial DNA depletion syndrome with infantile early-onset lipid storage myopathy.",
+    "journal": "Orphanet J Rare Dis",
+    "date": "2025-03-17",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11912596.1/PMC11912596.1.pdf",
+    "sha256": "5d68bdb4eef90309ada97a687c7a9912dea5821d683d99ba78abbd06ff77b24e",
+    "pages": 18
+  },
+  {
+    "key": "ZN27",
+    "doi": "10.1186/s13023-025-03578-7",
+    "pmcid": "PMC11921505",
+    "title": "Novel POMT2 variants associated with limb-girdle muscular dystrophy R14: genetic, histological and functional studies.",
+    "journal": "Orphanet J Rare Dis",
+    "date": "2025-03-03",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11921505.1/PMC11921505.1.pdf",
+    "sha256": "53d28ebfe644dafbfa881b911b9b369c8cfd758f3302d0c0717cad8db85ade1a",
+    "pages": 13
+  },
+  {
+    "key": "ZN29",
+    "doi": "10.3389/fped.2025.1476390",
+    "pmcid": "PMC11866843",
+    "title": "TUBGCP2 variants cause lissencephaly spectrum disorders: a case report and literature review.",
+    "journal": "Front Pediatr",
+    "date": "2025-02-13",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11866843.1/PMC11866843.1.pdf",
+    "sha256": "5ed041af6fbf29d935ca7d61c306bb9839fa2ca5d94922cb708b7371d226afc2",
+    "pages": 10
+  },
+  {
+    "key": "ZN30",
+    "doi": "10.1186/s13052-025-01877-0",
+    "pmcid": "PMC11806549",
+    "title": "Identification of Houge type of X-linked syndromic mental retardation caused by CNKSR2 truncated variants.",
+    "journal": "Ital J Pediatr",
+    "date": "2025-02-07",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11806549.1/PMC11806549.1.pdf",
+    "sha256": "e1df26d1b5c24ffef4dac8f4f0aaf5d88e5d11ecb162e4550fd538a6eadc6700",
+    "pages": 10
+  },
+  {
+    "key": "ZN32",
+    "doi": "10.1007/s00467-025-06682-9",
+    "pmcid": "PMC12116697",
+    "title": "Exocrine pancreatic insufficiency as an unusual extrarenal manifestation of proximal renal tubular acidosis associated with a novel SLC4A4 mutation.",
+    "journal": "Pediatr Nephrol",
+    "date": "2025-01-27",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12116697.1/PMC12116697.1.pdf",
+    "sha256": "3eb05fbb02563f943a439e5c967155ac8bc6376b81753b3bf438684635f67005",
+    "pages": 4
+  }
+]

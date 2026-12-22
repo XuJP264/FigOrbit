@@ -1,3 +1,4 @@
+import { webFigure } from './atlas.js'
 import { withQuote } from './i18n.js'
 import { selectionQueue } from './multiselect.js'
 import { $, $$ } from './util.js'
@@ -459,6 +460,16 @@ export function setupImport(onMatch, practice, pause) {
         })
         await read(upload)
         if (file === upload && !$('#editor').hidden) {
+          const web = webFigure(canvas, event.data)
+          if (web) {
+            const copy = document.createElement('canvas')
+            copy.width = canvas.width
+            copy.height = canvas.height
+            copy.getContext('2d').drawImage(canvas, 0, 0)
+            web.canvas = copy
+            await readPaper(upload, web)
+            return
+          }
           $('#caption').value = typeof caption === 'string' ? caption.slice(0, 4096) : ''
           candidates()
           if (region && !$('#apply').disabled) msg('已导入网页选图。请核对编号和选区后开始匹配。')

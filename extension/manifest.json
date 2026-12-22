@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FigOrbit · 论文结构图转 3D",
   "description": "点选网页论文中的插图或框选可见区域，连同图注在本机交互式结构阅读器中打开。",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "permissions": ["activeTab", "scripting"],
   "icons": {
     "16": "icon16.png",
@@ -17,6 +17,6 @@
   "sandbox": { "pages": ["sandbox.html"] },
   "content_security_policy": {
     "extension_pages": "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; connect-src data:;",
-    "sandbox": "sandbox allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox; default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; worker-src blob:; img-src data: blob:; font-src data: blob:; connect-src data: blob: https://files.rcsb.org; base-uri 'none';"
+    "sandbox": "sandbox allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox; default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; worker-src blob:; img-src data: blob:; font-src data: blob:; connect-src data: blob: https://files.rcsb.org https://alphafold.ebi.ac.uk; base-uri 'none';"
   }
 }

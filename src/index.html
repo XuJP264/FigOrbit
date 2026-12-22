@@ -59,11 +59,55 @@
         </button>
       </nav>
     </header>
+    <dialog id="atlas" aria-labelledby="atlasTitle">
+      <div class="dialogHead">
+        <h2 id="atlasTitle">结构图索引</h2>
+        <button class="close icon" id="atlasClose" aria-label="关闭"><i data-lucide="x"></i></button>
+      </div>
+      <p id="atlasStats"></p>
+      <div class="atlas-search">
+        <input
+          id="atlasQuery"
+          type="search"
+          placeholder="搜索 DOI、论文标题、PDB 或 UniProt"
+          aria-label="搜索结构图索引"
+        />
+        <span id="atlasCount" aria-live="polite"></span>
+      </div>
+      <section id="atlasList"></section>
+      <div class="atlas-actions">
+        <button class="primary" id="atlasUpload">打开 PDF</button>
+        <a target="_blank" rel="noopener" href="https://xujp264.github.io/FigOrbit/atlas/">盲测结果</a>
+        <a target="_blank" rel="noopener" href="https://xujp264.github.io/FigOrbit/FigOrbit.sqlite">
+          SQLite
+        </a>
+        <a target="_blank" rel="noopener" href="https://xujp264.github.io/FigOrbit/registry.json">
+          JSON
+        </a>
+        <a target="_blank" rel="noopener" href="https://github.com/XuJP264/FigOrbit/tree/main/registry">
+          索引来源
+        </a>
+      </div>
+    </dialog>
     <main class="wrap">
       <section id="startPaper">
         <div class="start-copy">
           <h2>点一下论文里的蛋白质，让它转起来</h2>
           <p>拖入 PDF，点击图中的 3D 框，再拖动模型。图注和正文在本机分析。</p>
+          <div class="atlas-links">
+            <button id="atlasOpen" type="button">
+              <span>浏览结构图索引</span>
+              <span id="atlasTotal"></span>
+            </button>
+            <a
+              id="getExtension"
+              href="https://xujp264.github.io/FigOrbit/FigOrbit-extension.zip"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              下载浏览器插件
+            </a>
+          </div>
           <label id="aiMode" hidden>
             <input type="checkbox" id="enableAI" checked />
             本机 AI 读图 · 仅发送结构编号查询数据库
